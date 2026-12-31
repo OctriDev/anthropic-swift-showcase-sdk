@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaSessionsThreads")
         let actual = try await client.beta.sessions.threads.archive(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaSessionsThreads", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.threads.archive(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.threads.archive(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -35,12 +35,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaSessionsThreads")
         let actual = try await client.beta.sessions.threads.list(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    limit: 1,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            limit: 1,
+            page: "page",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -48,13 +48,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaSessionsThreads", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.threads.list(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    limit: 1,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.threads.list(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                limit: 1,
+                page: "page",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -62,11 +62,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaSessionsThreads")
         let actual = try await client.beta.sessions.threads.retrieve(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -74,12 +74,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaSessionsThreads", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.threads.retrieve(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.threads.retrieve(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -87,12 +87,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("streamBetaSessionsThreads")
         let actual = try await client.beta.sessions.threads.stream(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
-                    eventDeltas: example.argument("eventDeltas"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
+            eventDeltas: example.argument("eventDeltas"),
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -100,13 +100,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("streamBetaSessionsThreads", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.threads.stream(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
-                    eventDeltas: example.argument("eventDeltas"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.threads.stream(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                threadId: "sthr_011CZkZVWa6oIjw0rgXZpnBt",
+                eventDeltas: example.argument("eventDeltas"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

@@ -129,31 +129,31 @@ public struct ComputerToolsetConfigs: Codable {
     }
 }
 
-extension ComputerToolsetConfigs {
-    public init(from decoder: Decoder) throws {
+public extension ComputerToolsetConfigs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cursorPosition = try container.sdkDecodeIfPresent(.cursorPosition)
-        self.doubleClick = try container.sdkDecodeIfPresent(.doubleClick)
-        self.holdKey = try container.sdkDecodeIfPresent(.holdKey)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.leftClick = try container.sdkDecodeIfPresent(.leftClick)
-        self.leftClickDrag = try container.sdkDecodeIfPresent(.leftClickDrag)
-        self.leftMouseDown = try container.sdkDecodeIfPresent(.leftMouseDown)
-        self.leftMouseUp = try container.sdkDecodeIfPresent(.leftMouseUp)
-        self.middleClick = try container.sdkDecodeIfPresent(.middleClick)
-        self.mouseMove = try container.sdkDecodeIfPresent(.mouseMove)
-        self.rightClick = try container.sdkDecodeIfPresent(.rightClick)
-        self.screenshot = try container.sdkDecodeIfPresent(.screenshot)
-        self.scroll = try container.sdkDecodeIfPresent(.scroll)
-        self.tripleClick = try container.sdkDecodeIfPresent(.tripleClick)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.wait = try container.sdkDecodeIfPresent(.wait)
-        self.zoom = try container.sdkDecodeIfPresent(.zoom)
+        cursorPosition = try container.sdkDecodeIfPresent(.cursorPosition)
+        doubleClick = try container.sdkDecodeIfPresent(.doubleClick)
+        holdKey = try container.sdkDecodeIfPresent(.holdKey)
+        key = try container.sdkDecodeIfPresent(.key)
+        leftClick = try container.sdkDecodeIfPresent(.leftClick)
+        leftClickDrag = try container.sdkDecodeIfPresent(.leftClickDrag)
+        leftMouseDown = try container.sdkDecodeIfPresent(.leftMouseDown)
+        leftMouseUp = try container.sdkDecodeIfPresent(.leftMouseUp)
+        middleClick = try container.sdkDecodeIfPresent(.middleClick)
+        mouseMove = try container.sdkDecodeIfPresent(.mouseMove)
+        rightClick = try container.sdkDecodeIfPresent(.rightClick)
+        screenshot = try container.sdkDecodeIfPresent(.screenshot)
+        scroll = try container.sdkDecodeIfPresent(.scroll)
+        tripleClick = try container.sdkDecodeIfPresent(.tripleClick)
+        type = try container.sdkDecodeIfPresent(.type)
+        wait = try container.sdkDecodeIfPresent(.wait)
+        zoom = try container.sdkDecodeIfPresent(.zoom)
     }
 }
 
-extension ComputerToolsetConfigs {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerToolsetConfigs {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(cursorPosition, forKey: .cursorPosition)
         try container.encodeIfPresent(doubleClick, forKey: .doubleClick)
@@ -204,16 +204,16 @@ public struct ComputerTypeConfig: Codable {
     }
 }
 
-extension ComputerTypeConfig {
-    public init(from decoder: Decoder) throws {
+public extension ComputerTypeConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension ComputerTypeConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerTypeConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -249,16 +249,16 @@ public struct ComputerDoubleClickConfig: Codable {
     }
 }
 
-extension ComputerDoubleClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension ComputerDoubleClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension ComputerDoubleClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerDoubleClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -294,16 +294,16 @@ public struct ComputerLeftClickConfig: Codable {
     }
 }
 
-extension ComputerLeftClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension ComputerLeftClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension ComputerLeftClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerLeftClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -339,16 +339,16 @@ public struct ComputerWaitConfig: Codable {
     }
 }
 
-extension ComputerWaitConfig {
-    public init(from decoder: Decoder) throws {
+public extension ComputerWaitConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension ComputerWaitConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerWaitConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -363,7 +363,6 @@ public indirect enum ComputerToolset20260801CacheControl {
 }
 
 extension ComputerToolset20260801CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -390,8 +389,8 @@ extension ComputerToolset20260801CacheControl: Codable {
 extension ComputerToolset20260801CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -424,16 +423,16 @@ public struct ComputerRightClickConfig: Codable {
     }
 }
 
-extension ComputerRightClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension ComputerRightClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension ComputerRightClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerRightClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -469,16 +468,16 @@ public struct ComputerHoldKeyConfig: Codable {
     }
 }
 
-extension ComputerHoldKeyConfig {
-    public init(from decoder: Decoder) throws {
+public extension ComputerHoldKeyConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension ComputerHoldKeyConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension ComputerHoldKeyConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)

@@ -25,17 +25,17 @@ public struct RefusalStopDetails: Codable {
         self.category = category
         self.explanation = explanation
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RefusalStopDetailsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RefusalStopDetailsType.allCases.map(\.rawValue))
     }
 }
 
-extension RefusalStopDetails {
-    public init(from decoder: Decoder) throws {
+public extension RefusalStopDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.explanation = try container.sdkDecodeIfPresent(.explanation)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RefusalStopDetailsType.allCases.map(\.rawValue))
+        category = try container.sdkDecodeIfPresent(.category)
+        explanation = try container.sdkDecodeIfPresent(.explanation)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RefusalStopDetailsType.allCases.map(\.rawValue))
     }
 }
 

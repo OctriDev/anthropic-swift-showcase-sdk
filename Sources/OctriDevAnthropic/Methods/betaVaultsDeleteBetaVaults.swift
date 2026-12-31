@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaVaultsMethods {
+public extension BetaVaultsMethods {
     /// Deletes a vault. Use the vault identifier to select the vault to remove; a successful response confirms the
     /// deletion and includes the deleted vault's identifier.
     ///
@@ -18,7 +18,7 @@ extension BetaVaultsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteBetaVaults(
+    static func deleteBetaVaults(
         config: ClientConfig,
         vaultId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -51,8 +51,9 @@ extension BetaVaultsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

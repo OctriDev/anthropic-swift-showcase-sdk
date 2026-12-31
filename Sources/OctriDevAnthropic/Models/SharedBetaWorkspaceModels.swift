@@ -34,18 +34,18 @@ public struct BetaWorkspaceMemberSchema: Codable, SdkResource {
         self.userId = userId
         self.workspaceId = workspaceId
         self.workspaceRole = workspaceRole
-            try sdkValidateRawEnum("type", self.type, BetaWorkspaceMemberSchemaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWorkspaceMemberSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWorkspaceMemberSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaWorkspaceMemberSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-        self.workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
-            try sdkValidateRawEnum("type", self.type, BetaWorkspaceMemberSchemaType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        userId = try container.sdkDecodeRequired(.userId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
+        try sdkValidateRawEnum("type", type, BetaWorkspaceMemberSchemaType.allCases.map(\.rawValue))
     }
 }
 
@@ -117,26 +117,26 @@ public struct BetaWorkspace: Codable, SdkResource {
         self.name = name
         self.tags = tags
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaWorkspaceType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaWorkspaceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWorkspace {
-    public init(from decoder: Decoder) throws {
+public extension BetaWorkspace {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.compartmentId = try container.sdkDecodeRequired(.compartmentId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.dataResidency = try container.sdkDecodeRequired(.dataResidency)
-        self.displayColor = try container.sdkDecodeRequired(.displayColor)
-        self.externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.tags = try container.sdkDecodeRequired(.tags)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaWorkspaceType.allCases.map(\.rawValue))
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        compartmentId = try container.sdkDecodeRequired(.compartmentId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        dataResidency = try container.sdkDecodeRequired(.dataResidency)
+        displayColor = try container.sdkDecodeRequired(.displayColor)
+        externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        tags = try container.sdkDecodeRequired(.tags)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaWorkspaceType.allCases.map(\.rawValue))
     }
 }
 

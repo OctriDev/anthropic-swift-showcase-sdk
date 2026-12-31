@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaVaultsCredentialsMethods {
+public extension BetaVaultsCredentialsMethods {
     /// Deletes a credential from a vault. Use the vault and credential identifiers to select the credential to remove;
     /// a successful response confirms the deletion and includes the credential's identifier.
     ///
@@ -19,7 +19,7 @@ extension BetaVaultsCredentialsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteBetaVaultsCredentials(
+    static func deleteBetaVaultsCredentials(
         config: ClientConfig,
         vaultId: String,
         credentialId: String,
@@ -34,7 +34,7 @@ extension BetaVaultsCredentialsMethods {
                 sdkPathParameter("vault_id", vaultId),
                 "/credentials/",
                 sdkPathParameter("credential_id", credentialId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -59,8 +59,9 @@ extension BetaVaultsCredentialsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

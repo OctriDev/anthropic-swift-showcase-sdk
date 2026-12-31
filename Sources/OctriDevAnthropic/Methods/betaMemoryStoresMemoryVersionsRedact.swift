@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMemoryVersionsMethods {
+public extension BetaMemoryStoresMemoryVersionsMethods {
     /// Redacts a memory version in a memory store, removing its content and path-related data from the version record.
     /// Use this operation when you need to redact a specific historical version; the response returns the updated
     /// version record with redaction details.
@@ -20,7 +20,7 @@ extension BetaMemoryStoresMemoryVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func redactBetaMemoryStoresMemoryVersions(
+    static func redactBetaMemoryStoresMemoryVersions(
         config: ClientConfig,
         memoryStoreId: String,
         memoryVersionId: String,
@@ -35,7 +35,7 @@ extension BetaMemoryStoresMemoryVersionsMethods {
                 sdkPathParameter("memory_store_id", memoryStoreId),
                 "/memory_versions/",
                 sdkPathParameter("memory_version_id", memoryVersionId),
-                "/redact?beta=true"
+                "/redact?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -60,8 +60,9 @@ extension BetaMemoryStoresMemoryVersionsMethods {
                 "500": BetaManagedAgentsErrorResponse.self,
                 "501": BetaManagedAgentsErrorResponse.self,
                 "503": BetaManagedAgentsErrorResponse.self,
-                "504": BetaManagedAgentsErrorResponse.self
-            ])
+                "504": BetaManagedAgentsErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

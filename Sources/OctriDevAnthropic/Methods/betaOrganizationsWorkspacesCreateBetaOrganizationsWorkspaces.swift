@@ -82,8 +82,9 @@ extension BetaOrganizationsWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -103,11 +104,11 @@ extension BetaOrganizationsWorkspacesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.dataResidency, forKey: SdkCodingKey("data_residency"))
-            try keyedContainer.encodeIfPresent(self.displayColor, forKey: SdkCodingKey("display_color"))
-            try keyedContainer.encodeIfPresent(self.externalKeyId, forKey: SdkCodingKey("external_key_id"))
-            try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(dataResidency, forKey: SdkCodingKey("data_residency"))
+            try keyedContainer.encodeIfPresent(displayColor, forKey: SdkCodingKey("display_color"))
+            try keyedContainer.encodeIfPresent(externalKeyId, forKey: SdkCodingKey("external_key_id"))
+            try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
         }
     }
 }

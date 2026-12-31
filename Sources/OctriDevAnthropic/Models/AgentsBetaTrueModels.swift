@@ -72,28 +72,28 @@ public struct BetaManagedAgentsCreateAgentParams: Codable {
         self.metadata = metadata
         self.multiagent = multiagent
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 256)
+        try validateLength("name", self.name, min: 1, max: 256)
     }
 }
 
-extension BetaManagedAgentsCreateAgentParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsCreateAgentParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.multiagent = try container.sdkDecodeIfPresent(.multiagent)
-            try validateLength("name", self.name, min: 1, max: 256)
+        name = try container.sdkDecodeRequired(.name)
+        model = try container.sdkDecodeRequired(.model)
+        description = try container.sdkDecodeIfPresent(.description)
+        system = try container.sdkDecodeIfPresent(.system)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        multiagent = try container.sdkDecodeIfPresent(.multiagent)
+        try validateLength("name", name, min: 1, max: 256)
     }
 }
 
-extension BetaManagedAgentsCreateAgentParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsCreateAgentParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(model, forKey: .model)
@@ -127,10 +127,10 @@ public struct BetaManagedAgentsListAgents: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsListAgents {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListAgents {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

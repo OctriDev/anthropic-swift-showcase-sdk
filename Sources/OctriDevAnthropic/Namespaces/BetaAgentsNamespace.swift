@@ -15,22 +15,25 @@ public class BetaAgentsNamespace {
         versions = BetaAgentsVersionsNamespace(config: config)
     }
 
-/// Creates an agent with a name, model, and optional configuration for its instructions, tools, skills, and connected
-/// MCP servers. Supply `name` and `model` at minimum; configure `tools` and `mcp_servers` together when connecting an
-/// MCP server.
+    /// Creates an agent with a name, model, and optional configuration for its instructions, tools, skills, and
+    /// connected
+    /// MCP servers. Supply `name` and `model` at minimum; configure `tools` and `mcp_servers` together when connecting
+    /// an
+    /// MCP server.
     public func create(
         options: BetaAgentsMethods.CreateBetaAgentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsAgent {
-        return try await BetaAgentsMethods.createBetaAgents(
+        try await BetaAgentsMethods.createBetaAgents(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page` to
-/// continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
+    /// Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page`
+    /// to
+    /// continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -41,7 +44,7 @@ public class BetaAgentsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListAgents {
-        return try await BetaAgentsMethods.listBetaAgents(
+        try await BetaAgentsMethods.listBetaAgents(
             config: config,
             limit: limit,
             page: page,
@@ -54,8 +57,9 @@ public class BetaAgentsNamespace {
         )
     }
 
-/// Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page` to
-/// continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
+    /// Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page`
+    /// to
+    /// continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -66,7 +70,7 @@ public class BetaAgentsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsAgent, Swift.Error> {
-        return BetaAgentsMethods.listBetaAgentsPaginated(
+        BetaAgentsMethods.listBetaAgentsPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -79,8 +83,9 @@ public class BetaAgentsNamespace {
         )
     }
 
-/// Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit `version` to retrieve the
-/// most recent version; provide a value of at least 1 to select a version.
+    /// Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit `version` to retrieve
+    /// the
+    /// most recent version; provide a value of at least 1 to select a version.
     public func retrieve(
         agentId: String,
         version: Int? = nil,
@@ -88,7 +93,7 @@ public class BetaAgentsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsAgent {
-        return try await BetaAgentsMethods.retrieveBetaAgents(
+        try await BetaAgentsMethods.retrieveBetaAgents(
             config: config,
             agentId: agentId,
             version: version,
@@ -98,29 +103,31 @@ public class BetaAgentsNamespace {
         )
     }
 
-/// Updates an agent by replacing only the configuration fields you include in the request. Omitted fields retain their
-/// current values; use an empty value or `null` to clear fields where supported, and send the current `version` to
-/// guard against concurrent changes.
+    /// Updates an agent by replacing only the configuration fields you include in the request. Omitted fields retain
+    /// their
+    /// current values; use an empty value or `null` to clear fields where supported, and send the current `version` to
+    /// guard against concurrent changes.
     public func update(
         options: BetaAgentsMethods.UpdateBetaAgentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsAgent {
-        return try await BetaAgentsMethods.updateBetaAgents(
+        try await BetaAgentsMethods.updateBetaAgents(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Archives an agent so it is marked as archived rather than removed from the API. Use the agent identifier to select
-/// the agent; the response contains the agent record with its archived state.
+    /// Archives an agent so it is marked as archived rather than removed from the API. Use the agent identifier to
+    /// select
+    /// the agent; the response contains the agent record with its archived state.
     public func archive(
         agentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsAgent {
-        return try await BetaAgentsMethods.archiveBetaAgents(
+        try await BetaAgentsMethods.archiveBetaAgents(
             config: config,
             agentId: agentId,
             anthropicBeta: anthropicBeta,

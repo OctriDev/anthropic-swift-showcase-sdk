@@ -82,27 +82,27 @@ public struct BetaSelfHostedWork: Codable, SdkResource {
         self.stopRequestedAt = stopRequestedAt
         self.stoppedAt = stoppedAt
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSelfHostedWork {
-    public init(from decoder: Decoder) throws {
+public extension BetaSelfHostedWork {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.acknowledgedAt = try container.sdkDecodeIfPresent(.acknowledgedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.environmentId = try container.sdkDecodeRequired(.environmentId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.latestHeartbeatAt = try container.sdkDecodeIfPresent(.latestHeartbeatAt)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.stopRequestedAt = try container.sdkDecodeIfPresent(.stopRequestedAt)
-        self.stoppedAt = try container.sdkDecodeIfPresent(.stoppedAt)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkType.allCases.map(\.rawValue))
+        acknowledgedAt = try container.sdkDecodeIfPresent(.acknowledgedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        data = try container.sdkDecodeRequired(.data)
+        environmentId = try container.sdkDecodeRequired(.environmentId)
+        id = try container.sdkDecodeRequired(.id)
+        latestHeartbeatAt = try container.sdkDecodeIfPresent(.latestHeartbeatAt)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        secret = try container.sdkDecodeIfPresent(.secret)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        state = try container.sdkDecodeRequired(.state)
+        stopRequestedAt = try container.sdkDecodeIfPresent(.stopRequestedAt)
+        stoppedAt = try container.sdkDecodeIfPresent(.stoppedAt)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaSelfHostedWorkType.allCases.map(\.rawValue))
     }
 }
 
@@ -117,15 +117,15 @@ public struct BetaSelfHostedConfigParams: Codable {
 
     public init(type: BetaSelfHostedConfigParamsType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedConfigParamsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSelfHostedConfigParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSelfHostedConfigParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaSelfHostedConfigParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedConfigParamsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaSelfHostedConfigParamsType.allCases.map(\.rawValue))
     }
 }
 
@@ -140,15 +140,15 @@ public struct BetaSelfHostedConfig: Codable {
 
     public init(type: BetaSelfHostedConfigType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedConfigType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSelfHostedConfigType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSelfHostedConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaSelfHostedConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedConfigType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaSelfHostedConfigType.allCases.map(\.rawValue))
     }
 }
 

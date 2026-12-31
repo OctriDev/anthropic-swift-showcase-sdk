@@ -79,31 +79,31 @@ public struct BetaManagedAgentsCreateDeploymentParams: Codable {
         self.schedule = schedule
         self.budget = budget
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 256)
-            try validateLength("environment_id", self.environmentId, min: 1, max: 128)
+        try validateLength("name", self.name, min: 1, max: 256)
+        try validateLength("environment_id", self.environmentId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsCreateDeploymentParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsCreateDeploymentParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.agent = try container.sdkDecodeRequired(.agent)
-        self.environmentId = try container.sdkDecodeRequired(.environmentId)
-        self.initialEvents = try container.sdkDecodeRequired(.initialEvents)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.schedule = try container.sdkDecodeIfPresent(.schedule)
-        self.budget = try container.sdkDecodeIfPresent(.budget)
-            try validateLength("name", self.name, min: 1, max: 256)
-            try validateLength("environment_id", self.environmentId, min: 1, max: 128)
+        name = try container.sdkDecodeRequired(.name)
+        agent = try container.sdkDecodeRequired(.agent)
+        environmentId = try container.sdkDecodeRequired(.environmentId)
+        initialEvents = try container.sdkDecodeRequired(.initialEvents)
+        description = try container.sdkDecodeIfPresent(.description)
+        vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        schedule = try container.sdkDecodeIfPresent(.schedule)
+        budget = try container.sdkDecodeIfPresent(.budget)
+        try validateLength("name", name, min: 1, max: 256)
+        try validateLength("environment_id", environmentId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsCreateDeploymentParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsCreateDeploymentParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(agent, forKey: .agent)
@@ -138,10 +138,10 @@ public struct BetaManagedAgentsListDeploymentsData: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsListDeploymentsData {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListDeploymentsData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

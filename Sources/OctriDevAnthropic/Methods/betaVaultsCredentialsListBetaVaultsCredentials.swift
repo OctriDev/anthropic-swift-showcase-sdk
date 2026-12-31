@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaVaultsCredentialsMethods {
+public extension BetaVaultsCredentialsMethods {
     /// Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit`
     /// to set the page size and pass the returned `next_page` value as `page` to retrieve another page.
     ///
@@ -22,7 +22,7 @@ extension BetaVaultsCredentialsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaVaultsCredentials(
+    static func listBetaVaultsCredentials(
         config: ClientConfig,
         vaultId: String,
         limit: Int? = nil,
@@ -60,8 +60,9 @@ extension BetaVaultsCredentialsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -79,7 +80,7 @@ extension BetaVaultsCredentialsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaVaultsCredentialsPaginated(
+    static func listBetaVaultsCredentialsPaginated(
         config: ClientConfig,
         vaultId: String,
         limit: Int? = nil,
@@ -103,13 +104,13 @@ extension BetaVaultsCredentialsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaVaultsCredentialsPage {
+    struct ListBetaVaultsCredentialsPage {
         public let data: BetaManagedAgentsListCredentialsResponse
         public let items: [BetaManagedAgentsCredential]
         public let hasMore: Bool
     }
 
-    public static func listBetaVaultsCredentialsPages(
+    static func listBetaVaultsCredentialsPages(
         config: ClientConfig,
         vaultId: String,
         limit: Int? = nil,
@@ -119,7 +120,7 @@ extension BetaVaultsCredentialsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaVaultsCredentialsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaVaultsCredentials(
@@ -133,13 +134,19 @@ extension BetaVaultsCredentialsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaVaultsCredentialsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

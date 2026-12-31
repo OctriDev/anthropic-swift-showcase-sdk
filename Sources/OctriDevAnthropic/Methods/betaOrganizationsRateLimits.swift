@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsRateLimitsMethods {}
 
-extension BetaOrganizationsRateLimitsMethods {
+public extension BetaOrganizationsRateLimitsMethods {
     /// List Messages API rate limits for your organization. Each entry corresponds to one rate-limit group (either a
     /// model family or an API-surface category such as the Files API or Message Batches) and contains the set of
     /// limiter values that apply to it. When `limit` is omitted, every matching entry is returned in a single page;
@@ -24,7 +24,7 @@ extension BetaOrganizationsRateLimitsMethods {
     ///     `1000`. When omitted, every remaining entry is returned in a single page and
     ///     `next_page` is `null`.
     ///   - page: Opaque cursor from a previous response's `next_page`.
-    public static func listBetaOrganizationsRateLimits(
+    static func listBetaOrganizationsRateLimits(
         config: ClientConfig,
         model: String? = nil,
         groupType: ListBetaOrganizationsRateLimitsParameterPreset? = nil,
@@ -61,8 +61,9 @@ extension BetaOrganizationsRateLimitsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -80,7 +81,7 @@ extension BetaOrganizationsRateLimitsMethods {
     ///     `1000`. When omitted, every remaining entry is returned in a single page and
     ///     `next_page` is `null`.
     ///   - page: Opaque cursor from a previous response's `next_page`.
-    public static func listBetaOrganizationsRateLimitsPaginated(
+    static func listBetaOrganizationsRateLimitsPaginated(
         config: ClientConfig,
         model: String? = nil,
         groupType: ListBetaOrganizationsRateLimitsParameterPreset? = nil,
@@ -100,13 +101,13 @@ extension BetaOrganizationsRateLimitsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsRateLimitsPage {
+    struct ListBetaOrganizationsRateLimitsPage {
         public let data: BetaRateLimitListResponse
         public let items: [BetaRateLimit]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsRateLimitsPages(
+    static func listBetaOrganizationsRateLimitsPages(
         config: ClientConfig,
         model: String? = nil,
         groupType: ListBetaOrganizationsRateLimitsParameterPreset? = nil,
@@ -114,7 +115,7 @@ extension BetaOrganizationsRateLimitsMethods {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsRateLimitsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsRateLimits(
@@ -126,13 +127,19 @@ extension BetaOrganizationsRateLimitsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsRateLimitsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

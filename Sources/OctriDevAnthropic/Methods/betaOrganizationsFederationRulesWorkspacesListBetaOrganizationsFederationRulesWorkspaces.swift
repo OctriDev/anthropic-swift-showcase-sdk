@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsFederationRulesWorkspacesMethods {
+public extension BetaOrganizationsFederationRulesWorkspacesMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
     /// workspaces where this federation rule is enabled. Returns all workspace enablements in a single response; the
@@ -22,7 +22,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaOrganizationsFederationRulesWorkspaces(
+    static func listBetaOrganizationsFederationRulesWorkspaces(
         config: ClientConfig,
         federationRuleId: String,
         limit: Int? = nil,
@@ -30,7 +30,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationRuleWorkspaceListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -39,7 +39,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
             [
                 "/v1/organizations/federation_rules/",
                 sdkPathParameter("federation_rule_id", federationRuleId),
-                "/workspaces?beta=true"
+                "/workspaces?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -65,8 +65,9 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -84,7 +85,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaOrganizationsFederationRulesWorkspacesPaginated(
+    static func listBetaOrganizationsFederationRulesWorkspacesPaginated(
         config: ClientConfig,
         federationRuleId: String,
         limit: Int? = nil,
@@ -104,13 +105,13 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsFederationRulesWorkspacesPage {
+    struct ListBetaOrganizationsFederationRulesWorkspacesPage {
         public let data: BetaFederationRuleWorkspaceListResponse
         public let items: [BetaFederationRuleWorkspace]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsFederationRulesWorkspacesPages(
+    static func listBetaOrganizationsFederationRulesWorkspacesPages(
         config: ClientConfig,
         federationRuleId: String,
         limit: Int? = nil,
@@ -118,7 +119,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsFederationRulesWorkspacesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsFederationRulesWorkspaces(
@@ -130,7 +131,9 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsFederationRulesWorkspacesPage(
@@ -139,8 +142,12 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

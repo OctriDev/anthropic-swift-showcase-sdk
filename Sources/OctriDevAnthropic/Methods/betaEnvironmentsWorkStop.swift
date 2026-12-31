@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsWorkMethods {
+public extension BetaEnvironmentsWorkMethods {
     /// Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and
     /// CLI environment workers call this operation automatically; set `force` to true only when you want to skip
     /// graceful shutdown.
@@ -26,7 +26,7 @@ extension BetaEnvironmentsWorkMethods {
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
     ///   - force: If true, immediately stop work without graceful shutdown
-    public static func stopBetaEnvironmentsWork(
+    static func stopBetaEnvironmentsWork(
         config: ClientConfig,
         environmentId: String,
         workId: String,
@@ -45,7 +45,7 @@ extension BetaEnvironmentsWorkMethods {
                 sdkPathParameter("environment_id", environmentId),
                 "/work/",
                 sdkPathParameter("work_id", workId),
-                "/stop?beta=true"
+                "/stop?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -73,8 +73,9 @@ extension BetaEnvironmentsWorkMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -84,6 +85,6 @@ struct StopBetaEnvironmentsWorkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.force, forKey: SdkCodingKey("force"))
+        try keyedContainer.encodeIfPresent(force, forKey: SdkCodingKey("force"))
     }
 }

@@ -19,18 +19,20 @@ public class BetaOrganizationsWorkspacesNamespace {
         serviceAccounts = BetaOrganizationsWorkspacesServiceAccountsNamespace(config: config)
     }
 
-/// Retrieves a workspace by its identifier. Use `workspace_id` to select the workspace whose configuration and metadata
-/// you need. The response includes the workspace's data residency settings, tags, and archive state.
+    /// Retrieves a workspace by its identifier. Use `workspace_id` to select the workspace whose configuration and
+    /// metadata
+    /// you need. The response includes the workspace's data residency settings, tags, and archive state.
     public func retrieve(workspaceId: String, requestOptions: RequestOptions? = nil) async throws -> BetaWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.retrieveBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.retrieveBetaOrganizationsWorkspaces(
             config: config,
             workspaceId: workspaceId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates selected configuration fields for a workspace. Include only the fields you want to change; omitted fields
-/// remain unchanged. Use `name`, `display_color`, `tags`, `data_residency`, or `external_key_id` as needed.
+    /// Updates selected configuration fields for a workspace. Include only the fields you want to change; omitted
+    /// fields
+    /// remain unchanged. Use `name`, `display_color`, `tags`, `data_residency`, or `external_key_id` as needed.
     public func update(
         workspaceId: String,
         dataResidency: BetaDataResidencyUpdateParams? = nil,
@@ -40,7 +42,7 @@ public class BetaOrganizationsWorkspacesNamespace {
         tags: [String: String?]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.updateBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.updateBetaOrganizationsWorkspaces(
             config: config,
             workspaceId: workspaceId,
             dataResidency: dataResidency,
@@ -52,9 +54,9 @@ public class BetaOrganizationsWorkspacesNamespace {
         )
     }
 
-/// Lists workspaces in the organization, with cursor-based pagination. Set `include_archived` to include archived
-/// workspaces, and use `before_id` or `after_id` to navigate pages. The response includes cursors and a `has_more`
-/// flag.
+    /// Lists workspaces in the organization, with cursor-based pagination. Set `include_archived` to include archived
+    /// workspaces, and use `before_id` or `after_id` to navigate pages. The response includes cursors and a `has_more`
+    /// flag.
     public func list(
         includeArchived: Bool? = nil,
         beforeId: String? = nil,
@@ -62,7 +64,7 @@ public class BetaOrganizationsWorkspacesNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.listBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.listBetaOrganizationsWorkspaces(
             config: config,
             includeArchived: includeArchived,
             beforeId: beforeId,
@@ -72,9 +74,11 @@ public class BetaOrganizationsWorkspacesNamespace {
         )
     }
 
-/// Creates a workspace for the organization. Provide a `name` and optionally configure data residency, display color,
-/// tags, or a customer-managed encryption key. If `data_residency` is omitted, its settings default to a US workspace
-/// location, unrestricted inference geographies, and global default inference geography.
+    /// Creates a workspace for the organization. Provide a `name` and optionally configure data residency, display
+    /// color,
+    /// tags, or a customer-managed encryption key. If `data_residency` is omitted, its settings default to a US
+    /// workspace
+    /// location, unrestricted inference geographies, and global default inference geography.
     public func create(
         name: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -84,7 +88,7 @@ public class BetaOrganizationsWorkspacesNamespace {
         tags: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.createBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.createBetaOrganizationsWorkspaces(
             config: config,
             name: name,
             anthropicBeta: anthropicBeta,
@@ -96,10 +100,10 @@ public class BetaOrganizationsWorkspacesNamespace {
         )
     }
 
-/// Archives a workspace in the organization. Use `workspace_id` to identify the workspace to archive. The response
-/// returns the workspace object with its archive state.
+    /// Archives a workspace in the organization. Use `workspace_id` to identify the workspace to archive. The response
+    /// returns the workspace object with its archive state.
     public func archive(workspaceId: String, requestOptions: RequestOptions? = nil) async throws -> BetaWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.archiveBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.archiveBetaOrganizationsWorkspaces(
             config: config,
             workspaceId: workspaceId,
             requestOptions: requestOptions

@@ -13,8 +13,9 @@ public class BetaEnvironmentsWorkNamespace {
         self.config = config
     }
 
-/// Retrieves queue statistics for an environment's work queue. Use the metrics to inspect queued and pending work and,
-/// when workers send `Anthropic-Worker-ID` with poll requests, the number of workers polling recently.
+    /// Retrieves queue statistics for an environment's work queue. Use the metrics to inspect queued and pending work
+    /// and,
+    /// when workers send `Anthropic-Worker-ID` with poll requests, the number of workers polling recently.
     ///
     /// Get statistics about the work queue for an environment.
     public func retrieveStats(
@@ -24,7 +25,7 @@ public class BetaEnvironmentsWorkNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWorkQueueStats {
-        return try await BetaEnvironmentsWorkMethods.retrieveBetaEnvironmentsWorkStats(
+        try await BetaEnvironmentsWorkMethods.retrieveBetaEnvironmentsWorkStats(
             config: config,
             environmentId: environmentId,
             anthropicBeta: anthropicBeta,
@@ -34,8 +35,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The SDK
-/// and CLI environment workers call this operation automatically; you generally do not need to invoke it directly.
+    /// Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The
+    /// SDK
+    /// and CLI environment workers call this operation automatically; you generally do not need to invoke it directly.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -49,7 +51,7 @@ public class BetaEnvironmentsWorkNamespace {
         authorization: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWork {
-        return try await BetaEnvironmentsWorkMethods.pollBetaEnvironmentsWork(
+        try await BetaEnvironmentsWorkMethods.pollBetaEnvironmentsWork(
             config: config,
             environmentId: environmentId,
             blockMs: blockMs,
@@ -61,8 +63,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI environment
-/// workers call this operation automatically as part of handling work in self-hosted environments.
+    /// Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI
+    /// environment
+    /// workers call this operation automatically as part of handling work in self-hosted environments.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -75,7 +78,7 @@ public class BetaEnvironmentsWorkNamespace {
         authorization: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWork {
-        return try await BetaEnvironmentsWorkMethods.ackBetaEnvironmentsWork(
+        try await BetaEnvironmentsWorkMethods.ackBetaEnvironmentsWork(
             config: config,
             environmentId: environmentId,
             workId: workId,
@@ -85,8 +88,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI environment
-/// workers call this operation automatically; send the previous heartbeat value for conditional updates.
+    /// Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI
+    /// environment
+    /// workers call this operation automatically; send the previous heartbeat value for conditional updates.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -100,7 +104,7 @@ public class BetaEnvironmentsWorkNamespace {
         authorization: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWorkHeartbeatResponse {
-        return try await BetaEnvironmentsWorkMethods.heartbeatBetaEnvironmentsWork(
+        try await BetaEnvironmentsWorkMethods.heartbeatBetaEnvironmentsWork(
             config: config,
             environmentId: environmentId,
             workId: workId,
@@ -112,9 +116,10 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and CLI
-/// environment workers call this operation automatically; set `force` to true only when you want to skip graceful
-/// shutdown.
+    /// Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and
+    /// CLI
+    /// environment workers call this operation automatically; set `force` to true only when you want to skip graceful
+    /// shutdown.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -128,7 +133,7 @@ public class BetaEnvironmentsWorkNamespace {
         force: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWork {
-        return try await BetaEnvironmentsWorkMethods.stopBetaEnvironmentsWork(
+        try await BetaEnvironmentsWorkMethods.stopBetaEnvironmentsWork(
             config: config,
             environmentId: environmentId,
             workId: workId,
@@ -140,8 +145,8 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
-/// call this operation automatically as part of managing work in self-hosted environments.
+    /// Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
+    /// call this operation automatically as part of managing work in self-hosted environments.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -153,7 +158,7 @@ public class BetaEnvironmentsWorkNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWork {
-        return try await BetaEnvironmentsWorkMethods.retrieveBetaEnvironmentsWork(
+        try await BetaEnvironmentsWorkMethods.retrieveBetaEnvironmentsWork(
             config: config,
             environmentId: environmentId,
             workId: workId,
@@ -163,9 +168,11 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings to
-/// add or replace values, or to null to delete them; omitting the `metadata` field is not supported. The SDK and CLI
-/// environment workers call this operation automatically, so you do not need to invoke it directly.
+    /// Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings
+    /// to
+    /// add or replace values, or to null to delete them; omitting the `metadata` field is not supported. The SDK and
+    /// CLI
+    /// environment workers call this operation automatically, so you do not need to invoke it directly.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -178,7 +185,7 @@ public class BetaEnvironmentsWorkNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWork {
-        return try await BetaEnvironmentsWorkMethods.updateBetaEnvironmentsWork(
+        try await BetaEnvironmentsWorkMethods.updateBetaEnvironmentsWork(
             config: config,
             environmentId: environmentId,
             workId: workId,
@@ -189,9 +196,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
-/// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
-/// environment workers call this operation automatically, so you do not need to invoke it directly.
+    /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
+    /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
+    /// environment workers call this operation automatically, so you do not need to invoke it directly.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -204,7 +211,7 @@ public class BetaEnvironmentsWorkNamespace {
         authorization: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWorkListResponse {
-        return try await BetaEnvironmentsWorkMethods.listBetaEnvironmentsWork(
+        try await BetaEnvironmentsWorkMethods.listBetaEnvironmentsWork(
             config: config,
             environmentId: environmentId,
             limit: limit,
@@ -216,15 +223,15 @@ public class BetaEnvironmentsWorkNamespace {
     }
 }
 
-extension BetaEnvironmentsWorkNamespace {
-/// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
-/// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
-/// environment workers call this operation automatically, so you do not need to invoke it directly.
+public extension BetaEnvironmentsWorkNamespace {
+    /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
+    /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
+    /// environment workers call this operation automatically, so you do not need to invoke it directly.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
     /// not need to invoke them directly. List work items in an environment.
-    public func listPaginated(
+    func listPaginated(
         environmentId: String,
         limit: Int? = nil,
         page: String? = nil,
@@ -232,7 +239,7 @@ extension BetaEnvironmentsWorkNamespace {
         authorization: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaSelfHostedWork, Swift.Error> {
-        return BetaEnvironmentsWorkMethods.listBetaEnvironmentsWorkPaginated(
+        BetaEnvironmentsWorkMethods.listBetaEnvironmentsWorkPaginated(
             config: config,
             environmentId: environmentId,
             limit: limit,

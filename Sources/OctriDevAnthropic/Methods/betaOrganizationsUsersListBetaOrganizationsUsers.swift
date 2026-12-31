@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsUsersMethods {
+public extension BetaOrganizationsUsersMethods {
     /// Lists members of the organization, with cursor-based pagination and optional filters. Use `before_id` or
     /// `after_id` to navigate pages, and filter by `email` or one or more `roles[]` values. The response includes
     /// pagination cursors and a `has_more` flag.
@@ -27,7 +27,7 @@ extension BetaOrganizationsUsersMethods {
     ///     organization type: Console and API organizations accept `user`, `developer`,
     ///     `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations
     ///     accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`.
-    public static func listBetaOrganizationsUsers(
+    static func listBetaOrganizationsUsers(
         config: ClientConfig,
         beforeId: String? = nil,
         afterId: String? = nil,
@@ -36,11 +36,11 @@ extension BetaOrganizationsUsersMethods {
         roles: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseUser {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
-        if let email = email {
+        if let email {
             try sdkValidateEmail("email", email)
         }
 
@@ -74,8 +74,9 @@ extension BetaOrganizationsUsersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

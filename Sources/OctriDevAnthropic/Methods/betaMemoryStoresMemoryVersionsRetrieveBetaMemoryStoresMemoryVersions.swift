@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMemoryVersionsMethods {
+public extension BetaMemoryStoresMemoryVersionsMethods {
     /// Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the
     /// response includes the version's content; deleted or redacted versions can have content and related fields set to
     /// null.
@@ -21,7 +21,7 @@ extension BetaMemoryStoresMemoryVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaMemoryStoresMemoryVersions(
+    static func retrieveBetaMemoryStoresMemoryVersions(
         config: ClientConfig,
         memoryStoreId: String,
         memoryVersionId: String,
@@ -37,7 +37,7 @@ extension BetaMemoryStoresMemoryVersionsMethods {
                 sdkPathParameter("memory_store_id", memoryStoreId),
                 "/memory_versions/",
                 sdkPathParameter("memory_version_id", memoryVersionId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -62,8 +62,9 @@ extension BetaMemoryStoresMemoryVersionsMethods {
                 "500": BetaManagedAgentsErrorResponse.self,
                 "501": BetaManagedAgentsErrorResponse.self,
                 "503": BetaManagedAgentsErrorResponse.self,
-                "504": BetaManagedAgentsErrorResponse.self
-            ])
+                "504": BetaManagedAgentsErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

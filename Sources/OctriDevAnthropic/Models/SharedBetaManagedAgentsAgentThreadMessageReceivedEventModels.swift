@@ -43,28 +43,28 @@ public struct BetaManagedAgentsAgentThreadMessageReceivedEvent: Codable {
         self.content = content
         self.fromSessionThreadId = fromSessionThreadId
         self.fromAgentName = fromAgentName
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsAgentThreadMessageReceivedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsAgentThreadMessageReceivedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsAgentThreadMessageReceivedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentThreadMessageReceivedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.processedAt = try container.sdkDecodeRequired(.processedAt)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.fromSessionThreadId = try container.sdkDecodeRequired(.fromSessionThreadId)
-        self.fromAgentName = try container.sdkDecodeIfPresent(.fromAgentName)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsAgentThreadMessageReceivedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        processedAt = try container.sdkDecodeRequired(.processedAt)
+        content = try container.sdkDecodeRequired(.content)
+        fromSessionThreadId = try container.sdkDecodeRequired(.fromSessionThreadId)
+        fromAgentName = try container.sdkDecodeIfPresent(.fromAgentName)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsAgentThreadMessageReceivedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -79,23 +79,23 @@ public struct BetaManagedAgentsFileNotFoundDeploymentPausedReasonError: Codable 
 
     public init(type: BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsFileNotFoundDeploymentPausedReasonError {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsFileNotFoundDeploymentPausedReasonError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -122,25 +122,25 @@ public struct BetaManagedAgentsSessionStatusTerminatedEvent: Codable {
         self.type = type
         self.id = id
         self.processedAt = processedAt
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsSessionStatusTerminatedEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsSessionStatusTerminatedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsSessionStatusTerminatedEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsSessionStatusTerminatedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.processedAt = try container.sdkDecodeRequired(.processedAt)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsSessionStatusTerminatedEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        processedAt = try container.sdkDecodeRequired(.processedAt)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsSessionStatusTerminatedEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -159,18 +159,18 @@ public struct BetaManagedAgentsURLDocumentSource: Codable {
     public init(type: BetaManagedAgentsURLDocumentSourceType, url: String) throws {
         self.type = type
         self.url = url
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsURLDocumentSourceType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsURLDocumentSourceType.allCases.map(\.rawValue))
+        try validateLength("url", self.url, min: 1, max: nil)
     }
 }
 
-extension BetaManagedAgentsURLDocumentSource {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsURLDocumentSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsURLDocumentSourceType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsURLDocumentSourceType.allCases.map(\.rawValue))
+        try validateLength("url", url, min: 1, max: nil)
     }
 }
 
@@ -207,27 +207,27 @@ public struct BetaManagedAgentsSpanOutcomeEvaluationStartEvent: Codable {
         self.processedAt = processedAt
         self.iteration = iteration
         self.outcomeId = outcomeId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsSpanOutcomeEvaluationStartEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsSpanOutcomeEvaluationStartEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsSpanOutcomeEvaluationStartEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsSpanOutcomeEvaluationStartEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.processedAt = try container.sdkDecodeRequired(.processedAt)
-        self.iteration = try container.sdkDecodeRequired(.iteration)
-        self.outcomeId = try container.sdkDecodeRequired(.outcomeId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsSpanOutcomeEvaluationStartEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        processedAt = try container.sdkDecodeRequired(.processedAt)
+        iteration = try container.sdkDecodeRequired(.iteration)
+        outcomeId = try container.sdkDecodeRequired(.outcomeId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsSpanOutcomeEvaluationStartEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -260,18 +260,18 @@ public struct BetaManagedAgentsSystemMessageEvent: Codable {
         self.id = id
         self.content = content
         self.processedAt = processedAt
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsSystemMessageEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsSystemMessageEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaManagedAgentsSystemMessageEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsSystemMessageEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.processedAt = try container.sdkDecodeIfPresent(.processedAt)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsSystemMessageEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        content = try container.sdkDecodeRequired(.content)
+        processedAt = try container.sdkDecodeIfPresent(.processedAt)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsSystemMessageEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -286,15 +286,15 @@ public struct BetaManagedAgentsRetryStatusTerminal: Codable {
 
     public init(type: BetaManagedAgentsRetryStatusTerminalType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsRetryStatusTerminalType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsRetryStatusTerminalType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaManagedAgentsRetryStatusTerminal {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsRetryStatusTerminal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsRetryStatusTerminalType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsRetryStatusTerminalType.allCases.map(\.rawValue))
     }
 }
 
@@ -309,15 +309,15 @@ public struct BetaManagedAgentsEffortLow: Codable {
 
     public init(type: BetaManagedAgentsEffortLowType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEffortLowType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEffortLowType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaManagedAgentsEffortLow {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsEffortLow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEffortLowType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsEffortLowType.allCases.map(\.rawValue))
     }
 }
 
@@ -359,28 +359,28 @@ public struct BetaManagedAgentsAgentMcpToolResultEvent: Codable {
         self.processedAt = processedAt
         self.content = content
         self.isError = isError
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsAgentMcpToolResultEventType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsAgentMcpToolResultEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsAgentMcpToolResultEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentMcpToolResultEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.mcpToolUseId = try container.sdkDecodeRequired(.mcpToolUseId)
-        self.processedAt = try container.sdkDecodeRequired(.processedAt)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.isError = try container.sdkDecodeIfPresent(.isError)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsAgentMcpToolResultEventType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        mcpToolUseId = try container.sdkDecodeRequired(.mcpToolUseId)
+        processedAt = try container.sdkDecodeRequired(.processedAt)
+        content = try container.sdkDecodeIfPresent(.content)
+        isError = try container.sdkDecodeIfPresent(.isError)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsAgentMcpToolResultEventType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -395,23 +395,23 @@ public struct BetaManagedAgentsVaultArchivedDeploymentPausedReasonError: Codable
 
     public init(type: BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsVaultArchivedDeploymentPausedReasonError {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsVaultArchivedDeploymentPausedReasonError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -469,17 +469,17 @@ public struct BetaManagedAgentsDeploymentRun: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsDeploymentRun {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsDeploymentRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deploymentId = try container.sdkDecodeRequired(.deploymentId)
-        self.triggerContext = try container.sdkDecodeRequired(.triggerContext)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        deploymentId = try container.sdkDecodeRequired(.deploymentId)
+        triggerContext = try container.sdkDecodeRequired(.triggerContext)
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.agent = try container.sdkDecodeRequired(.agent)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        agent = try container.sdkDecodeRequired(.agent)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 
@@ -502,25 +502,25 @@ public struct BetaManagedAgentsMCPServerURLDefinition: Codable {
         self.type = type
         self.name = name
         self.url = url
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsMCPServerURLDefinitionType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsMCPServerURLDefinitionType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsMCPServerURLDefinition {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsMCPServerURLDefinition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsMCPServerURLDefinitionType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsMCPServerURLDefinitionType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -552,18 +552,18 @@ public struct BetaManagedAgentsSessionErrorEvent: Codable {
         self.id = id
         self.processedAt = processedAt
         self.error = error
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsSessionErrorEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsSessionErrorEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaManagedAgentsSessionErrorEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsSessionErrorEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.processedAt = try container.sdkDecodeRequired(.processedAt)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        processedAt = try container.sdkDecodeRequired(.processedAt)
         self.error = try container.sdkDecodeRequired(.error)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsSessionErrorEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsSessionErrorEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -586,20 +586,20 @@ public struct BetaManagedAgentsBase64ImageSource: Codable {
         self.type = type
         self.mediaType = mediaType
         self.data = data
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsBase64ImageSourceType.allCases.map(\.rawValue))
-            try validateLength("media_type", self.mediaType, min: 1, max: nil)
-            try validateLength("data", self.data, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsBase64ImageSourceType.allCases.map(\.rawValue))
+        try validateLength("media_type", self.mediaType, min: 1, max: nil)
+        try validateLength("data", self.data, min: 1, max: nil)
     }
 }
 
-extension BetaManagedAgentsBase64ImageSource {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsBase64ImageSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.data = try container.sdkDecodeRequired(.data)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsBase64ImageSourceType.allCases.map(\.rawValue))
-            try validateLength("media_type", self.mediaType, min: 1, max: nil)
-            try validateLength("data", self.data, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        data = try container.sdkDecodeRequired(.data)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsBase64ImageSourceType.allCases.map(\.rawValue))
+        try validateLength("media_type", mediaType, min: 1, max: nil)
+        try validateLength("data", data, min: 1, max: nil)
     }
 }

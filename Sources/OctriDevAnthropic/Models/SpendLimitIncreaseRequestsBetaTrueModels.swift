@@ -24,11 +24,11 @@ public struct BetaSpendLimitIncreaseRequestListResponse: Codable, SdkResource {
     }
 }
 
-extension BetaSpendLimitIncreaseRequestListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaSpendLimitIncreaseRequestListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

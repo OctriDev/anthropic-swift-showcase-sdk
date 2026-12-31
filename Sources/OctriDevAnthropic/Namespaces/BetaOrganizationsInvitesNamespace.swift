@@ -13,16 +13,18 @@ public class BetaOrganizationsInvitesNamespace {
         self.config = config
     }
 
-/// Invite a user to join the organization by email. On plans that draw members from a finite pool of purchased seats,
-/// the invite automatically consumes a seat from the lowest tier with availability; there is no seat-tier parameter.
-/// When no seat is free the request fails with a 400 error rather than purchasing a seat.
+    /// Invite a user to join the organization by email. On plans that draw members from a finite pool of purchased
+    /// seats,
+    /// the invite automatically consumes a seat from the lowest tier with availability; there is no seat-tier
+    /// parameter.
+    /// When no seat is free the request fails with a 400 error rather than purchasing a seat.
     public func create(
         email: String,
         role: BetaCreateInviteParamsRole,
         rbacGroupIds: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaInviteSchema {
-        return try await BetaOrganizationsInvitesMethods.createBetaOrganizationsInvites(
+        try await BetaOrganizationsInvitesMethods.createBetaOrganizationsInvites(
             config: config,
             email: email,
             role: role,
@@ -31,9 +33,10 @@ public class BetaOrganizationsInvitesNamespace {
         )
     }
 
-/// Lists organization invites with optional cursor pagination and filters. Use `before_id` or `after_id` to navigate
-/// pages, and filter by invite status, email address, or role as needed. Results include pagination cursors and a
-/// `has_more` indicator.
+    /// Lists organization invites with optional cursor pagination and filters. Use `before_id` or `after_id` to
+    /// navigate
+    /// pages, and filter by invite status, email address, or role as needed. Results include pagination cursors and a
+    /// `has_more` indicator.
     ///
     /// List the organization's invites.
     public func list(
@@ -45,7 +48,7 @@ public class BetaOrganizationsInvitesNamespace {
         roles: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseInviteSchema {
-        return try await BetaOrganizationsInvitesMethods.listBetaOrganizationsInvites(
+        try await BetaOrganizationsInvitesMethods.listBetaOrganizationsInvites(
             config: config,
             beforeId: beforeId,
             afterId: afterId,
@@ -57,28 +60,30 @@ public class BetaOrganizationsInvitesNamespace {
         )
     }
 
-/// Retrieves an organization invite by its identifier. Use this endpoint to inspect the recipient, assigned role,
-/// status, and expiration details for a specific invite. The invite status indicates whether it is accepted, deleted,
-/// expired, or pending.
+    /// Retrieves an organization invite by its identifier. Use this endpoint to inspect the recipient, assigned role,
+    /// status, and expiration details for a specific invite. The invite status indicates whether it is accepted,
+    /// deleted,
+    /// expired, or pending.
     ///
     /// Retrieve an invite by ID.
     public func retrieve(inviteId: String, requestOptions: RequestOptions? = nil) async throws -> BetaInviteSchema {
-        return try await BetaOrganizationsInvitesMethods.retrieveBetaOrganizationsInvites(
+        try await BetaOrganizationsInvitesMethods.retrieveBetaOrganizationsInvites(
             config: config,
             inviteId: inviteId,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a pending organization invite. Provide the invite's identifier to remove it. The response confirms deletion
-/// with the invite ID and a deleted-object type.
+    /// Deletes a pending organization invite. Provide the invite's identifier to remove it. The response confirms
+    /// deletion
+    /// with the invite ID and a deleted-object type.
     ///
     /// Delete a pending invite.
     public func delete(
         inviteId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteInviteResponse {
-        return try await BetaOrganizationsInvitesMethods.deleteBetaOrganizationsInvites(
+        try await BetaOrganizationsInvitesMethods.deleteBetaOrganizationsInvites(
             config: config,
             inviteId: inviteId,
             requestOptions: requestOptions

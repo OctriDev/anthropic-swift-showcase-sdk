@@ -14,7 +14,6 @@ public indirect enum BetaManagedAgentsCredentialUpdateAuth {
 }
 
 extension BetaManagedAgentsCredentialUpdateAuth: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,16 +42,16 @@ extension BetaManagedAgentsCredentialUpdateAuth: Codable {
 extension BetaManagedAgentsCredentialUpdateAuth {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "mcp_oauth": return .betaManagedAgentsMcpOauthUpdateParams(
-            try BetaManagedAgentsMcpOauthUpdateParams(from: decoder)
-        )
+        case "mcp_oauth": try .betaManagedAgentsMcpOauthUpdateParams(
+                BetaManagedAgentsMcpOauthUpdateParams(from: decoder)
+            )
         case "static_bearer":
-        return .betaManagedAgentsStaticBearerUpdateParams(try BetaManagedAgentsStaticBearerUpdateParams(from: decoder))
+            try .betaManagedAgentsStaticBearerUpdateParams(BetaManagedAgentsStaticBearerUpdateParams(from: decoder))
         case "environment_variable":
-        return .betaManagedAgentsEnvironmentVariableUpdateParams(
-            try BetaManagedAgentsEnvironmentVariableUpdateParams(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsEnvironmentVariableUpdateParams(
+                BetaManagedAgentsEnvironmentVariableUpdateParams(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -65,7 +64,6 @@ public indirect enum BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAu
 }
 
 extension BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -94,14 +92,14 @@ extension BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "client_secret_basic":
-        return .betaManagedAgentsTokenEndpointAuthBasicUpdateParam(
-            try BetaManagedAgentsTokenEndpointAuthBasicUpdateParam(from: decoder)
-        )
+            try .betaManagedAgentsTokenEndpointAuthBasicUpdateParam(
+                BetaManagedAgentsTokenEndpointAuthBasicUpdateParam(from: decoder)
+            )
         case "client_secret_post":
-        return .betaManagedAgentsTokenEndpointAuthPostUpdateParam(
-            try BetaManagedAgentsTokenEndpointAuthPostUpdateParam(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsTokenEndpointAuthPostUpdateParam(
+                BetaManagedAgentsTokenEndpointAuthPostUpdateParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -144,31 +142,31 @@ public struct BetaManagedAgentsEnvironmentVariableUpdateParams: Codable {
         self.networking = networking
         self.injectionLocation = injectionLocation
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEnvironmentVariableUpdateParamsType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsEnvironmentVariableUpdateParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsEnvironmentVariableUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsEnvironmentVariableUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.secretValue = try container.sdkDecodeIfPresent(.secretValue)
-        self.networking = try container.sdkDecodeIfPresent(.networking)
-        self.injectionLocation = try container.sdkDecodeIfPresent(.injectionLocation)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEnvironmentVariableUpdateParamsType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        secretValue = try container.sdkDecodeIfPresent(.secretValue)
+        networking = try container.sdkDecodeIfPresent(.networking)
+        injectionLocation = try container.sdkDecodeIfPresent(.injectionLocation)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsEnvironmentVariableUpdateParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsEnvironmentVariableUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsEnvironmentVariableUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(secretValue, forKey: .secretValue)
@@ -205,29 +203,29 @@ public struct BetaManagedAgentsTokenEndpointAuthBasicUpdateParam: Codable {
         self.type = type
         self.clientSecret = clientSecret
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsTokenEndpointAuthBasicUpdateParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsTokenEndpointAuthBasicUpdateParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsTokenEndpointAuthBasicUpdateParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsTokenEndpointAuthBasicUpdateParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(clientSecret, forKey: .clientSecret)
@@ -262,29 +260,29 @@ public struct BetaManagedAgentsStaticBearerUpdateParams: Codable {
         self.type = type
         self.token = token
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsStaticBearerUpdateParamsType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsStaticBearerUpdateParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsStaticBearerUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsStaticBearerUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.token = try container.sdkDecodeIfPresent(.token)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsStaticBearerUpdateParamsType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        token = try container.sdkDecodeIfPresent(.token)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsStaticBearerUpdateParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsStaticBearerUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsStaticBearerUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(token, forKey: .token)
@@ -319,29 +317,29 @@ public struct BetaManagedAgentsTokenEndpointAuthPostUpdateParam: Codable {
         self.type = type
         self.clientSecret = clientSecret
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthPostUpdateParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsTokenEndpointAuthPostUpdateParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsTokenEndpointAuthPostUpdateParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsTokenEndpointAuthPostUpdateParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthPostUpdateParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsTokenEndpointAuthPostUpdateParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsTokenEndpointAuthPostUpdateParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsTokenEndpointAuthPostUpdateParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(clientSecret, forKey: .clientSecret)
@@ -388,31 +386,31 @@ public struct BetaManagedAgentsMcpOauthUpdateParams: Codable {
         self.expiresAt = expiresAt
         self.refresh = refresh
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsMcpOauthUpdateParamsType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsMcpOauthUpdateParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsMcpOauthUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsMcpOauthUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.accessToken = try container.sdkDecodeIfPresent(.accessToken)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.refresh = try container.sdkDecodeIfPresent(.refresh)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsMcpOauthUpdateParamsType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        accessToken = try container.sdkDecodeIfPresent(.accessToken)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        refresh = try container.sdkDecodeIfPresent(.refresh)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsMcpOauthUpdateParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsMcpOauthUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsMcpOauthUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(accessToken, forKey: .accessToken)
@@ -458,17 +456,17 @@ public struct BetaManagedAgentsMcpOauthRefreshUpdateParams: Codable {
     }
 }
 
-extension BetaManagedAgentsMcpOauthRefreshUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsMcpOauthRefreshUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.tokenEndpointAuth = try container.sdkDecodeIfPresent(.tokenEndpointAuth)
+        refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        tokenEndpointAuth = try container.sdkDecodeIfPresent(.tokenEndpointAuth)
     }
 }
 
-extension BetaManagedAgentsMcpOauthRefreshUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsMcpOauthRefreshUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(refreshToken, forKey: .refreshToken)
         try container.encodeIfPresent(scope, forKey: .scope)
@@ -495,11 +493,11 @@ public struct BetaManagedAgentsInjectionLocationUpdateParams: Codable {
     }
 }
 
-extension BetaManagedAgentsInjectionLocationUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsInjectionLocationUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.header = try container.sdkDecodeIfPresent(.header)
-        self.body = try container.sdkDecodeIfPresent(.body)
+        header = try container.sdkDecodeIfPresent(.header)
+        body = try container.sdkDecodeIfPresent(.body)
     }
 }
 
@@ -540,17 +538,17 @@ public struct BetaManagedAgentsUpdateCredentialRequestBody: Codable {
     }
 }
 
-extension BetaManagedAgentsUpdateCredentialRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUpdateCredentialRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.auth = try container.sdkDecodeIfPresent(.auth)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        auth = try container.sdkDecodeIfPresent(.auth)
     }
 }
 
-extension BetaManagedAgentsUpdateCredentialRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUpdateCredentialRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(displayName, forKey: .displayName)
         try container.encodeIfPresent(metadata, forKey: .metadata)

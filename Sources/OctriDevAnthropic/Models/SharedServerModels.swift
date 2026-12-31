@@ -20,18 +20,18 @@ public struct ServerToolCaller: Codable {
     public init(toolId: String, type: ServerToolCallerType) throws {
         self.toolId = toolId
         self.type = type
-            try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ServerToolCallerType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, ServerToolCallerType.allCases.map(\.rawValue))
     }
 }
 
-extension ServerToolCaller {
-    public init(from decoder: Decoder) throws {
+public extension ServerToolCaller {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolId = try container.sdkDecodeRequired(.toolId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ServerToolCallerType.allCases.map(\.rawValue))
+        toolId = try container.sdkDecodeRequired(.toolId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_id", toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, ServerToolCallerType.allCases.map(\.rawValue))
     }
 }
 
@@ -50,50 +50,50 @@ public struct ServerToolUsage: Codable {
     public init(webFetchRequests: Int, webSearchRequests: Int) throws {
         self.webFetchRequests = webFetchRequests
         self.webSearchRequests = webSearchRequests
-            try validateRange(
-                "web_fetch_requests",
-                Double(self.webFetchRequests),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "web_search_requests",
-                Double(self.webSearchRequests),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "web_fetch_requests",
+            Double(self.webFetchRequests),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "web_search_requests",
+            Double(self.webSearchRequests),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension ServerToolUsage {
-    public init(from decoder: Decoder) throws {
+public extension ServerToolUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.webFetchRequests = try container.sdkDecodeRequired(.webFetchRequests)
-        self.webSearchRequests = try container.sdkDecodeRequired(.webSearchRequests)
-            try validateRange(
-                "web_fetch_requests",
-                Double(self.webFetchRequests),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "web_search_requests",
-                Double(self.webSearchRequests),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        webFetchRequests = try container.sdkDecodeRequired(.webFetchRequests)
+        webSearchRequests = try container.sdkDecodeRequired(.webSearchRequests)
+        try validateRange(
+            "web_fetch_requests",
+            Double(webFetchRequests),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "web_search_requests",
+            Double(webSearchRequests),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -112,18 +112,18 @@ public struct ServerToolCaller20260120: Codable {
     public init(toolId: String, type: ServerToolCaller20260120Type) throws {
         self.toolId = toolId
         self.type = type
-            try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ServerToolCaller20260120Type.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, ServerToolCaller20260120Type.allCases.map(\.rawValue))
     }
 }
 
-extension ServerToolCaller20260120 {
-    public init(from decoder: Decoder) throws {
+public extension ServerToolCaller20260120 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolId = try container.sdkDecodeRequired(.toolId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ServerToolCaller20260120Type.allCases.map(\.rawValue))
+        toolId = try container.sdkDecodeRequired(.toolId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_id", toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, ServerToolCaller20260120Type.allCases.map(\.rawValue))
     }
 }
 

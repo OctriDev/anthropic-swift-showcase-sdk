@@ -23,11 +23,11 @@ public struct BetaServiceAccountWorkspaceMemberCreateParams: Codable {
     }
 }
 
-extension BetaServiceAccountWorkspaceMemberCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountWorkspaceMemberCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
-        self.workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
+        serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
+        workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
     }
 }
 
@@ -63,22 +63,22 @@ public struct BetaServiceAccountCreateParams: Codable {
         self.description = description
         self.organizationRole = organizationRole
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
     }
 }
 
-extension BetaServiceAccountCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.organizationRole = try container.sdkDecodeIfPresent(.organizationRole)
-            try validateLength("name", self.name, min: 1, max: 255)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        organizationRole = try container.sdkDecodeIfPresent(.organizationRole)
+        try validateLength("name", name, min: 1, max: 255)
     }
 }
 
-extension BetaServiceAccountCreateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaServiceAccountCreateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)
@@ -106,11 +106,11 @@ public struct BetaServiceAccountListResponse: Codable, SdkResource {
     }
 }
 
-extension BetaServiceAccountListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

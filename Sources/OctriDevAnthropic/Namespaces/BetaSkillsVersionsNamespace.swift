@@ -13,8 +13,9 @@ public class BetaSkillsVersionsNamespace {
         self.config = config
     }
 
-/// Creates a new version of a skill by uploading its files. Send the files as `multipart/form-data`; they must share a
-/// top-level directory that contains `SKILL.md` at its root.
+    /// Creates a new version of a skill by uploading its files. Send the files as `multipart/form-data`; they must
+    /// share a
+    /// top-level directory that contains `SKILL.md` at its root.
     public func create(
         skillId: String,
         files: [SdkUploadFile],
@@ -22,7 +23,7 @@ public class BetaSkillsVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSkillVersion {
-        return try await BetaSkillsVersionsMethods.createBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.createBetaSkillsVersions(
             config: config,
             skillId: skillId,
             files: files,
@@ -32,8 +33,8 @@ public class BetaSkillsVersionsNamespace {
         )
     }
 
-/// Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
-/// previous response's `next_page` token in `page` to continue through its versions.
+    /// Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
+    /// previous response's `next_page` token in `page` to continue through its versions.
     public func list(
         skillId: String,
         page: String? = nil,
@@ -42,7 +43,7 @@ public class BetaSkillsVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListSkillVersionsResponse {
-        return try await BetaSkillsVersionsMethods.listBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.listBetaSkillsVersions(
             config: config,
             skillId: skillId,
             page: page,
@@ -53,8 +54,8 @@ public class BetaSkillsVersionsNamespace {
         )
     }
 
-/// Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
-/// previous response's `next_page` token in `page` to continue through its versions.
+    /// Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
+    /// previous response's `next_page` token in `page` to continue through its versions.
     public func listPaginated(
         skillId: String,
         page: String? = nil,
@@ -63,7 +64,7 @@ public class BetaSkillsVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaSkillVersion, Swift.Error> {
-        return BetaSkillsVersionsMethods.listBetaSkillsVersionsPaginated(
+        BetaSkillsVersionsMethods.listBetaSkillsVersionsPaginated(
             config: config,
             skillId: skillId,
             page: page,
@@ -74,8 +75,9 @@ public class BetaSkillsVersionsNamespace {
         )
     }
 
-/// Retrieves a specific version of a skill. Use `skill_id` to select the skill and `version` to identify a version, or
-/// use `latest` to retrieve the most recent version.
+    /// Retrieves a specific version of a skill. Use `skill_id` to select the skill and `version` to identify a version,
+    /// or
+    /// use `latest` to retrieve the most recent version.
     public func retrieve(
         skillId: String,
         version: String,
@@ -83,7 +85,7 @@ public class BetaSkillsVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSkillVersion {
-        return try await BetaSkillsVersionsMethods.retrieveBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.retrieveBetaSkillsVersions(
             config: config,
             skillId: skillId,
             version: version,
@@ -93,8 +95,9 @@ public class BetaSkillsVersionsNamespace {
         )
     }
 
-/// Deletes a specific version of a skill. Supply `skill_id` and the version's identifier, or its Unix epoch timestamp
-/// when using the `skills-2025-10-02` beta.
+    /// Deletes a specific version of a skill. Supply `skill_id` and the version's identifier, or its Unix epoch
+    /// timestamp
+    /// when using the `skills-2025-10-02` beta.
     public func delete(
         skillId: String,
         version: String,
@@ -102,7 +105,7 @@ public class BetaSkillsVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeletedSkillVersion {
-        return try await BetaSkillsVersionsMethods.deleteBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.deleteBetaSkillsVersions(
             config: config,
             skillId: skillId,
             version: version,
@@ -112,7 +115,7 @@ public class BetaSkillsVersionsNamespace {
         )
     }
 
-/// Download a skill version's content as a zip archive.
+    /// Download a skill version's content as a zip archive.
     public func download(
         skillId: String,
         version: String,
@@ -120,7 +123,7 @@ public class BetaSkillsVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await BetaSkillsVersionsMethods.downloadBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.downloadBetaSkillsVersions(
             config: config,
             skillId: skillId,
             version: version,

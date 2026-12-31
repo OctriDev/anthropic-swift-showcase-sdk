@@ -13,7 +13,6 @@ public indirect enum BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
 }
 
 extension BetaApproveSpendLimitIncreaseRequestResponseResolvedBy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension BetaApproveSpendLimitIncreaseRequestResponseResolvedBy: Codable {
 extension BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user_actor": return .betaUserActorSchema(try BetaUserActorSchema(from: decoder))
-        case "scoped_api_key_actor": return .betaScopedApiKeyActorSchema(try BetaScopedApiKeyActorSchema(from: decoder))
-        default: return nil
+        case "user_actor": try .betaUserActorSchema(BetaUserActorSchema(from: decoder))
+        case "scoped_api_key_actor": try .betaScopedApiKeyActorSchema(BetaScopedApiKeyActorSchema(from: decoder))
+        default: nil
         }
     }
 }
@@ -83,17 +82,17 @@ public struct BetaApproveSpendLimitIncreaseRequestParams: Codable {
     }
 }
 
-extension BetaApproveSpendLimitIncreaseRequestParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaApproveSpendLimitIncreaseRequestParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.period = try container.sdkDecodeIfPresent(.period)
-        self.suppressNotification = try container.sdkDecodeIfPresent(.suppressNotification)
+        amount = try container.sdkDecodeRequired(.amount)
+        period = try container.sdkDecodeIfPresent(.period)
+        suppressNotification = try container.sdkDecodeIfPresent(.suppressNotification)
     }
 }
 
-extension BetaApproveSpendLimitIncreaseRequestParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaApproveSpendLimitIncreaseRequestParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(amount, forKey: .amount)
         try container.encodeIfPresent(period, forKey: .period)
@@ -162,34 +161,34 @@ public struct BetaApproveSpendLimitIncreaseRequestResponse: Codable, SdkResource
         self.spendSummary = spendSummary
         self.status = status
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaApproveSpendLimitIncreaseRequestResponseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaApproveSpendLimitIncreaseRequestResponseType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaApproveSpendLimitIncreaseRequestResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaApproveSpendLimitIncreaseRequestResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.period = try container.sdkDecodeRequired(.period)
-        self.resolvedAt = try container.sdkDecodeIfPresent(.resolvedAt)
-        self.resolvedBy = try container.sdkDecodeIfPresent(.resolvedBy)
-        self.spendLimit = try container.sdkDecodeRequired(.spendLimit)
-        self.spendSummary = try container.sdkDecodeIfPresent(.spendSummary)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaApproveSpendLimitIncreaseRequestResponseType.allCases.map(\.rawValue)
-            )
+        actor = try container.sdkDecodeRequired(.actor)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        period = try container.sdkDecodeRequired(.period)
+        resolvedAt = try container.sdkDecodeIfPresent(.resolvedAt)
+        resolvedBy = try container.sdkDecodeIfPresent(.resolvedBy)
+        spendLimit = try container.sdkDecodeRequired(.spendLimit)
+        spendSummary = try container.sdkDecodeIfPresent(.spendSummary)
+        status = try container.sdkDecodeRequired(.status)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaApproveSpendLimitIncreaseRequestResponseType.allCases.map(\.rawValue)
+        )
     }
 }
 

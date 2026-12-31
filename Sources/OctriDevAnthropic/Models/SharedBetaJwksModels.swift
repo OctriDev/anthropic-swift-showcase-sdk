@@ -37,24 +37,24 @@ public struct BetaJwksExplicitUrl: Codable {
         self.url = url
         self.caCertPem = caCertPem
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaJwksExplicitUrlType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, BetaJwksExplicitUrlType.allCases.map(\.rawValue))
+        try validateLength("url", self.url, min: 1, max: nil)
     }
 }
 
-extension BetaJwksExplicitUrl {
-    public init(from decoder: Decoder) throws {
+public extension BetaJwksExplicitUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.caCertPem = try container.sdkDecodeIfPresent(.caCertPem)
-            try sdkValidateRawEnum("type", self.type, BetaJwksExplicitUrlType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        caCertPem = try container.sdkDecodeIfPresent(.caCertPem)
+        try sdkValidateRawEnum("type", type, BetaJwksExplicitUrlType.allCases.map(\.rawValue))
+        try validateLength("url", url, min: 1, max: nil)
     }
 }
 
-extension BetaJwksExplicitUrl {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaJwksExplicitUrl {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(url, forKey: .url)
@@ -96,22 +96,22 @@ public struct BetaJwksDiscovery: Codable {
         self.caCertPem = caCertPem
         self.discoveryBase = discoveryBase
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaJwksDiscoveryType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaJwksDiscoveryType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaJwksDiscovery {
-    public init(from decoder: Decoder) throws {
+public extension BetaJwksDiscovery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.caCertPem = try container.sdkDecodeIfPresent(.caCertPem)
-        self.discoveryBase = try container.sdkDecodeIfPresent(.discoveryBase)
-            try sdkValidateRawEnum("type", self.type, BetaJwksDiscoveryType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        caCertPem = try container.sdkDecodeIfPresent(.caCertPem)
+        discoveryBase = try container.sdkDecodeIfPresent(.discoveryBase)
+        try sdkValidateRawEnum("type", type, BetaJwksDiscoveryType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaJwksDiscovery {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaJwksDiscovery {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(caCertPem, forKey: .caCertPem)
@@ -135,18 +135,18 @@ public struct BetaJwksInline: Codable {
     public init(keys: [[String: JSONValue]], type: BetaJwksInlineType) throws {
         self.keys = keys
         self.type = type
-            try validateItems("keys", self.keys, min: 1, max: nil)
-            try sdkValidateRawEnum("type", self.type, BetaJwksInlineType.allCases.map(\.rawValue))
+        try validateItems("keys", self.keys, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, BetaJwksInlineType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaJwksInline {
-    public init(from decoder: Decoder) throws {
+public extension BetaJwksInline {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keys = try container.sdkDecodeRequired(.keys)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateItems("keys", self.keys, min: 1, max: nil)
-            try sdkValidateRawEnum("type", self.type, BetaJwksInlineType.allCases.map(\.rawValue))
+        keys = try container.sdkDecodeRequired(.keys)
+        type = try container.sdkDecodeRequired(.type)
+        try validateItems("keys", keys, min: 1, max: nil)
+        try sdkValidateRawEnum("type", type, BetaJwksInlineType.allCases.map(\.rawValue))
     }
 }
 

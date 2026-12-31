@@ -90,23 +90,23 @@ public struct BetaFederationRuleUpdateParams: Codable {
     }
 }
 
-extension BetaFederationRuleUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationRuleUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appliesToAllWorkspaces = try container.sdkDecodeIfPresent(.appliesToAllWorkspaces)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.match = try container.sdkDecodeIfPresent(.match)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.oauthScope = try container.sdkDecodeIfPresent(.oauthScope)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.tokenLifetimeSeconds = try container.sdkDecodeIfPresent(.tokenLifetimeSeconds)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        appliesToAllWorkspaces = try container.sdkDecodeIfPresent(.appliesToAllWorkspaces)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        description = try container.sdkDecodeIfPresent(.description)
+        match = try container.sdkDecodeIfPresent(.match)
+        name = try container.sdkDecodeIfPresent(.name)
+        oauthScope = try container.sdkDecodeIfPresent(.oauthScope)
+        target = try container.sdkDecodeIfPresent(.target)
+        tokenLifetimeSeconds = try container.sdkDecodeIfPresent(.tokenLifetimeSeconds)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
     }
 }
 
-extension BetaFederationRuleUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFederationRuleUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(appliesToAllWorkspaces, forKey: .appliesToAllWorkspaces)
         try container.encodeIfPresent(attributes, forKey: .attributes)

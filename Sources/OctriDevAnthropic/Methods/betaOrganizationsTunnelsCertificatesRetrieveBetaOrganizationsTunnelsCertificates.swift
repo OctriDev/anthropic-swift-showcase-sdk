@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsTunnelsCertificatesMethods {
+public extension BetaOrganizationsTunnelsCertificatesMethods {
     /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
     /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
     /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
@@ -21,7 +21,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
     ///     `mcp-tunnels-2026-05-19` in this header.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func retrieveBetaOrganizationsTunnelsCertificates(
+    static func retrieveBetaOrganizationsTunnelsCertificates(
         config: ClientConfig,
         tunnelId: String,
         certificateId: String,
@@ -35,7 +35,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
                 sdkPathParameter("tunnel_id", tunnelId),
                 "/certificates/",
                 sdkPathParameter("certificate_id", certificateId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -60,8 +60,9 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

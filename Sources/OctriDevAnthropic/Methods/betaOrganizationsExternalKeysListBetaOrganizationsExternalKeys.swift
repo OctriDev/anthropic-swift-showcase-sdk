@@ -7,20 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsExternalKeysMethods {
+public extension BetaOrganizationsExternalKeysMethods {
     /// List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use
     /// the `next_page` cursor from the response to fetch subsequent pages.
     ///
     /// - Parameters:
     ///   - limit: Number of results per page.
     ///   - page: Opaque cursor from a previous response's `next_page`.
-    public static func listBetaOrganizationsExternalKeys(
+    static func listBetaOrganizationsExternalKeys(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaExternalKeyListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -51,8 +51,9 @@ extension BetaOrganizationsExternalKeysMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension BetaOrganizationsExternalKeysMethods {
     /// - Parameters:
     ///   - limit: Number of results per page.
     ///   - page: Opaque cursor from a previous response's `next_page`.
-    public static func listBetaOrganizationsExternalKeysPaginated(
+    static func listBetaOrganizationsExternalKeysPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -78,19 +79,19 @@ extension BetaOrganizationsExternalKeysMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsExternalKeysPage {
+    struct ListBetaOrganizationsExternalKeysPage {
         public let data: BetaExternalKeyListResponse
         public let items: [BetaExternalKey]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsExternalKeysPages(
+    static func listBetaOrganizationsExternalKeysPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsExternalKeysPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsExternalKeys(
@@ -100,13 +101,19 @@ extension BetaOrganizationsExternalKeysMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsExternalKeysPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

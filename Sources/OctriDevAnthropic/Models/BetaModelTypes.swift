@@ -20,16 +20,16 @@ public struct BetaTextContentBlockDelta: Codable {
     public init(text: String, type: BetaTextContentBlockDeltaType) throws {
         self.text = text
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaTextContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaTextContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaTextContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaTextContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaTextContentBlockDeltaType.allCases.map(\.rawValue))
+        text = try container.sdkDecodeRequired(.text)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaTextContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -48,16 +48,16 @@ public struct BetaInputJsonContentBlockDelta: Codable {
     public init(partialJson: String, type: BetaInputJsonContentBlockDeltaType) throws {
         self.partialJson = partialJson
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaInputJsonContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaInputJsonContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaInputJsonContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputJsonContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.partialJson = try container.sdkDecodeRequired(.partialJson)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaInputJsonContentBlockDeltaType.allCases.map(\.rawValue))
+        partialJson = try container.sdkDecodeRequired(.partialJson)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaInputJsonContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -85,17 +85,17 @@ public struct BetaThinkingContentBlockDelta: Codable {
         self.estimatedTokens = estimatedTokens
         self.thinking = thinking
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaThinkingContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaThinkingContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaThinkingContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.estimatedTokens = try container.sdkDecodeIfPresent(.estimatedTokens)
-        self.thinking = try container.sdkDecodeRequired(.thinking)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaThinkingContentBlockDeltaType.allCases.map(\.rawValue))
+        estimatedTokens = try container.sdkDecodeIfPresent(.estimatedTokens)
+        thinking = try container.sdkDecodeRequired(.thinking)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaThinkingContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -118,17 +118,17 @@ public struct BetaCompactionContentBlockDelta: Codable {
         self.content = content
         self.encryptedContent = encryptedContent
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCompactionContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCompactionContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCompactionContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaCompactionContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.encryptedContent = try container.sdkDecodeIfPresent(.encryptedContent)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCompactionContentBlockDeltaType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeIfPresent(.content)
+        encryptedContent = try container.sdkDecodeIfPresent(.encryptedContent)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCompactionContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -149,16 +149,16 @@ public struct BetaSignatureContentBlockDelta: Codable {
     public init(signature: String, type: BetaSignatureContentBlockDeltaType) throws {
         self.signature = signature
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaSignatureContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSignatureContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSignatureContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaSignatureContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.signature = try container.sdkDecodeRequired(.signature)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaSignatureContentBlockDeltaType.allCases.map(\.rawValue))
+        signature = try container.sdkDecodeRequired(.signature)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaSignatureContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 

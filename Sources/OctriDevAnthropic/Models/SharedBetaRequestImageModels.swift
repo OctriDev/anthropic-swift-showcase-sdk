@@ -14,7 +14,6 @@ public indirect enum BetaRequestImageBlockSource {
 }
 
 extension BetaRequestImageBlockSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaRequestImageBlockSource: Codable {
 extension BetaRequestImageBlockSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "base64": return .betaBase64ImageSource(try BetaBase64ImageSource(from: decoder))
-        case "url": return .betaUrlImageSource(try BetaURLImageSource(from: decoder))
-        case "file": return .betaFileImageSource(try BetaFileImageSource(from: decoder))
-        default: return nil
+        case "base64": try .betaBase64ImageSource(BetaBase64ImageSource(from: decoder))
+        case "url": try .betaUrlImageSource(BetaURLImageSource(from: decoder))
+        case "file": try .betaFileImageSource(BetaFileImageSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -91,23 +90,23 @@ public struct BetaRequestImageBlock: Codable {
         self.cacheControl = cacheControl
         self.transformations = transformations
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaRequestImageBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRequestImageBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestImageBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestImageBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.transformations = try container.sdkDecodeIfPresent(.transformations)
-            try sdkValidateRawEnum("type", self.type, BetaRequestImageBlockType.allCases.map(\.rawValue))
+        source = try container.sdkDecodeRequired(.source)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        transformations = try container.sdkDecodeIfPresent(.transformations)
+        try sdkValidateRawEnum("type", type, BetaRequestImageBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestImageBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestImageBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(source, forKey: .source)
         try container.encode(type, forKey: .type)
@@ -136,10 +135,10 @@ public struct BetaRequestImageTransformations: Codable {
     }
 }
 
-extension BetaRequestImageTransformations {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestImageTransformations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.oversizedImage = try container.sdkDecodeIfPresent(.oversizedImage)
+        oversizedImage = try container.sdkDecodeIfPresent(.oversizedImage)
     }
 }
 
@@ -150,7 +149,6 @@ public indirect enum BetaRequestImageBlockCacheControl {
 }
 
 extension BetaRequestImageBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -177,8 +175,8 @@ extension BetaRequestImageBlockCacheControl: Codable {
 extension BetaRequestImageBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

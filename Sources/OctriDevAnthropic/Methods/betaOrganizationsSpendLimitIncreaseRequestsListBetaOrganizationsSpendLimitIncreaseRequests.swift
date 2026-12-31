@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
+public extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
     /// Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
     /// and use the `page` cursor from a previous response to continue through the results; pending requests include a
     /// live `spend_summary`, while requests from former members are excluded.
@@ -19,7 +19,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
     ///   - status: Filter by status. Omit to return all.
     ///   - actorIds: Filter by requester, as `user_...` tagged IDs.
     ///   - page: Opaque cursor from a previous response's `next_page`.
-    public static func listBetaOrganizationsSpendLimitIncreaseRequests(
+    static func listBetaOrganizationsSpendLimitIncreaseRequests(
         config: ClientConfig,
         status: [ListBetaOrganizationsSpendLimitIncreaseRequestsStatus]? = nil,
         actorIds: [String]? = nil,
@@ -27,7 +27,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSpendLimitIncreaseRequestListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -60,8 +60,9 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -76,7 +77,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
     ///   - status: Filter by status. Omit to return all.
     ///   - actorIds: Filter by requester, as `user_...` tagged IDs.
     ///   - page: Opaque cursor from a previous response's `next_page`.
-    public static func listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
+    static func listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
         config: ClientConfig,
         status: [ListBetaOrganizationsSpendLimitIncreaseRequestsStatus]? = nil,
         actorIds: [String]? = nil,
@@ -96,13 +97,13 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsSpendLimitIncreaseRequestsPage {
+    struct ListBetaOrganizationsSpendLimitIncreaseRequestsPage {
         public let data: BetaSpendLimitIncreaseRequestListResponse
         public let items: [BetaSpendLimitIncreaseRequestSchema]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsSpendLimitIncreaseRequestsPages(
+    static func listBetaOrganizationsSpendLimitIncreaseRequestsPages(
         config: ClientConfig,
         status: [ListBetaOrganizationsSpendLimitIncreaseRequestsStatus]? = nil,
         actorIds: [String]? = nil,
@@ -110,7 +111,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsSpendLimitIncreaseRequestsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsSpendLimitIncreaseRequests(
@@ -122,7 +123,9 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsSpendLimitIncreaseRequestsPage(
@@ -131,8 +134,12 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

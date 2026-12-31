@@ -16,7 +16,6 @@ public indirect enum ResponseTextBlockCitationsItem {
 }
 
 extension ResponseTextBlockCitationsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,17 +46,17 @@ extension ResponseTextBlockCitationsItem: Codable {
 extension ResponseTextBlockCitationsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "char_location": return .responseCharLocationCitation(try ResponseCharLocationCitation(from: decoder))
-        case "page_location": return .responsePageLocationCitation(try ResponsePageLocationCitation(from: decoder))
-        case "content_block_location": return .responseContentBlockLocationCitation(
-            try ResponseContentBlockLocationCitation(from: decoder)
-        )
+        case "char_location": try .responseCharLocationCitation(ResponseCharLocationCitation(from: decoder))
+        case "page_location": try .responsePageLocationCitation(ResponsePageLocationCitation(from: decoder))
+        case "content_block_location": try .responseContentBlockLocationCitation(
+                ResponseContentBlockLocationCitation(from: decoder)
+            )
         case "web_search_result_location":
-        return .responseWebSearchResultLocationCitation(try ResponseWebSearchResultLocationCitation(from: decoder))
-        case "search_result_location": return .responseSearchResultLocationCitation(
-            try ResponseSearchResultLocationCitation(from: decoder)
-        )
-        default: return nil
+            try .responseWebSearchResultLocationCitation(ResponseWebSearchResultLocationCitation(from: decoder))
+        case "search_result_location": try .responseSearchResultLocationCitation(
+                ResponseSearchResultLocationCitation(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -72,7 +71,6 @@ public indirect enum ResponseTextEditorCodeExecutionToolResultBlockContent {
 }
 
 extension ResponseTextEditorCodeExecutionToolResultBlockContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -103,22 +101,22 @@ extension ResponseTextEditorCodeExecutionToolResultBlockContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "text_editor_code_execution_tool_result_error":
-        return .responseTextEditorCodeExecutionToolResultError(
-            try ResponseTextEditorCodeExecutionToolResultError(from: decoder)
-        )
+            try .responseTextEditorCodeExecutionToolResultError(
+                ResponseTextEditorCodeExecutionToolResultError(from: decoder)
+            )
         case "text_editor_code_execution_view_result":
-        return .responseTextEditorCodeExecutionViewResultBlock(
-            try ResponseTextEditorCodeExecutionViewResultBlock(from: decoder)
-        )
+            try .responseTextEditorCodeExecutionViewResultBlock(
+                ResponseTextEditorCodeExecutionViewResultBlock(from: decoder)
+            )
         case "text_editor_code_execution_create_result":
-        return .responseTextEditorCodeExecutionCreateResultBlock(
-            try ResponseTextEditorCodeExecutionCreateResultBlock(from: decoder)
-        )
+            try .responseTextEditorCodeExecutionCreateResultBlock(
+                ResponseTextEditorCodeExecutionCreateResultBlock(from: decoder)
+            )
         case "text_editor_code_execution_str_replace_result":
-        return .responseTextEditorCodeExecutionStrReplaceResultBlock(
-            try ResponseTextEditorCodeExecutionStrReplaceResultBlock(from: decoder)
-        )
-        default: return nil
+            try .responseTextEditorCodeExecutionStrReplaceResultBlock(
+                ResponseTextEditorCodeExecutionStrReplaceResultBlock(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -144,19 +142,19 @@ public struct ResponseTextBlock: Codable {
         self.citations = citations
         self.text = text
         self.type = type
-            try validateLength("text", self.text, min: 0, max: 5000000)
-            try sdkValidateRawEnum("type", self.type, ResponseTextBlockType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: 0, max: 5_000_000)
+        try sdkValidateRawEnum("type", self.type, ResponseTextBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseTextBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateLength("text", self.text, min: 0, max: 5000000)
-            try sdkValidateRawEnum("type", self.type, ResponseTextBlockType.allCases.map(\.rawValue))
+        citations = try container.sdkDecodeIfPresent(.citations)
+        text = try container.sdkDecodeRequired(.text)
+        type = try container.sdkDecodeRequired(.type)
+        try validateLength("text", text, min: 0, max: 5_000_000)
+        try sdkValidateRawEnum("type", type, ResponseTextBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -175,24 +173,24 @@ public struct ResponseTextEditorCodeExecutionCreateResultBlock: Codable {
     public init(isFileUpdate: Bool, type: ResponseTextEditorCodeExecutionCreateResultBlockType) throws {
         self.isFileUpdate = isFileUpdate
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionCreateResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseTextEditorCodeExecutionCreateResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseTextEditorCodeExecutionCreateResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextEditorCodeExecutionCreateResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isFileUpdate = try container.sdkDecodeRequired(.isFileUpdate)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionCreateResultBlockType.allCases.map(\.rawValue)
-            )
+        isFileUpdate = try container.sdkDecodeRequired(.isFileUpdate)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseTextEditorCodeExecutionCreateResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -219,25 +217,25 @@ public struct ResponseTextEditorCodeExecutionToolResultError: Codable {
         self.errorCode = errorCode
         self.errorMessage = errorMessage
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseTextEditorCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseTextEditorCodeExecutionToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextEditorCodeExecutionToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorCode = try container.sdkDecodeRequired(.errorCode)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
-            )
+        errorCode = try container.sdkDecodeRequired(.errorCode)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseTextEditorCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -264,27 +262,27 @@ public struct ResponseTextEditorCodeExecutionToolResultBlock: Codable {
         self.content = content
         self.toolUseId = toolUseId
         self.type = type
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseTextEditorCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseTextEditorCodeExecutionToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextEditorCodeExecutionToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
-            )
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseTextEditorCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -326,28 +324,28 @@ public struct ResponseTextEditorCodeExecutionViewResultBlock: Codable {
         self.startLine = startLine
         self.totalLines = totalLines
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionViewResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseTextEditorCodeExecutionViewResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseTextEditorCodeExecutionViewResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextEditorCodeExecutionViewResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.fileType = try container.sdkDecodeRequired(.fileType)
-        self.numLines = try container.sdkDecodeIfPresent(.numLines)
-        self.startLine = try container.sdkDecodeIfPresent(.startLine)
-        self.totalLines = try container.sdkDecodeIfPresent(.totalLines)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionViewResultBlockType.allCases.map(\.rawValue)
-            )
+        content = try container.sdkDecodeRequired(.content)
+        fileType = try container.sdkDecodeRequired(.fileType)
+        numLines = try container.sdkDecodeIfPresent(.numLines)
+        startLine = try container.sdkDecodeIfPresent(.startLine)
+        totalLines = try container.sdkDecodeIfPresent(.totalLines)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseTextEditorCodeExecutionViewResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -389,28 +387,28 @@ public struct ResponseTextEditorCodeExecutionStrReplaceResultBlock: Codable {
         self.oldLines = oldLines
         self.oldStart = oldStart
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionStrReplaceResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseTextEditorCodeExecutionStrReplaceResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseTextEditorCodeExecutionStrReplaceResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseTextEditorCodeExecutionStrReplaceResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.lines = try container.sdkDecodeIfPresent(.lines)
-        self.newLines = try container.sdkDecodeIfPresent(.newLines)
-        self.newStart = try container.sdkDecodeIfPresent(.newStart)
-        self.oldLines = try container.sdkDecodeIfPresent(.oldLines)
-        self.oldStart = try container.sdkDecodeIfPresent(.oldStart)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseTextEditorCodeExecutionStrReplaceResultBlockType.allCases.map(\.rawValue)
-            )
+        lines = try container.sdkDecodeIfPresent(.lines)
+        newLines = try container.sdkDecodeIfPresent(.newLines)
+        newStart = try container.sdkDecodeIfPresent(.newStart)
+        oldLines = try container.sdkDecodeIfPresent(.oldLines)
+        oldStart = try container.sdkDecodeIfPresent(.oldStart)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseTextEditorCodeExecutionStrReplaceResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 

@@ -20,10 +20,10 @@ public struct BetaAnalyticsPluginClaudeCodeMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsPluginClaudeCodeMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsPluginClaudeCodeMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctSessionPluginUsedCount = try container.sdkDecodeIfPresent(.distinctSessionPluginUsedCount)
+        distinctSessionPluginUsedCount = try container.sdkDecodeIfPresent(.distinctSessionPluginUsedCount)
     }
 }
 
@@ -42,10 +42,10 @@ public struct BetaAnalyticsPluginCoworkMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsPluginCoworkMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsPluginCoworkMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctSessionPluginUsedCount = try container.sdkDecodeIfPresent(.distinctSessionPluginUsedCount)
+        distinctSessionPluginUsedCount = try container.sdkDecodeIfPresent(.distinctSessionPluginUsedCount)
     }
 }
 
@@ -68,11 +68,11 @@ public struct BetaAnalyticsPluginsResponse: Codable, SdkResource {
     }
 }
 
-extension BetaAnalyticsPluginsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsPluginsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -156,20 +156,20 @@ public struct BetaAnalyticsPluginActivity: Codable {
     }
 }
 
-extension BetaAnalyticsPluginActivity {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsPluginActivity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.claudeCodeMetrics = try container.sdkDecodeRequired(.claudeCodeMetrics)
-        self.coworkMetrics = try container.sdkDecodeRequired(.coworkMetrics)
-        self.distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
-        self.installCount = try container.sdkDecodeIfPresent(.installCount)
-        self.invocationCount = try container.sdkDecodeRequired(.invocationCount)
-        self.pluginName = try container.sdkDecodeRequired(.pluginName)
-        self.pluginId = try container.sdkDecodeIfPresent(.pluginId)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        claudeCodeMetrics = try container.sdkDecodeRequired(.claudeCodeMetrics)
+        coworkMetrics = try container.sdkDecodeRequired(.coworkMetrics)
+        distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
+        installCount = try container.sdkDecodeIfPresent(.installCount)
+        invocationCount = try container.sdkDecodeRequired(.invocationCount)
+        pluginName = try container.sdkDecodeRequired(.pluginName)
+        pluginId = try container.sdkDecodeIfPresent(.pluginId)
+        product = try container.sdkDecodeIfPresent(.product)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsServiceAccountsMethods {
+public extension BetaOrganizationsServiceAccountsMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve
     /// a service account by its ID (`svac_...`).
@@ -17,7 +17,7 @@ extension BetaOrganizationsServiceAccountsMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func retrieveBetaOrganizationsServiceAccounts(
+    static func retrieveBetaOrganizationsServiceAccounts(
         config: ClientConfig,
         serviceAccountId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -28,7 +28,7 @@ extension BetaOrganizationsServiceAccountsMethods {
             [
                 "/v1/organizations/service_accounts/",
                 sdkPathParameter("service_account_id", serviceAccountId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,8 +53,9 @@ extension BetaOrganizationsServiceAccountsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -19,58 +19,63 @@ public class BetaSessionsNamespace {
         resources = BetaSessionsResourcesNamespace(config: config)
     }
 
-/// Creates a session using an agent and an environment, with optional resources, credentials, events, and a spend
-/// budget. Provide `agent` and `environment_id`; use `initial_events` to send events as the session is created, or omit
-/// it to create the session without initial events. The response contains the created session and its initial status.
+    /// Creates a session using an agent and an environment, with optional resources, credentials, events, and a spend
+    /// budget. Provide `agent` and `environment_id`; use `initial_events` to send events as the session is created, or
+    /// omit
+    /// it to create the session without initial events. The response contains the created session and its initial
+    /// status.
     public func create(
         options: BetaSessionsMethods.CreateBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSession {
-        return try await BetaSessionsMethods.createBetaSessions(
+        try await BetaSessionsMethods.createBetaSessions(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store, deployment,
-/// and status. Use `include_archived` to include archived sessions and `order` to choose the creation-time sort
-/// direction. Pass a returned cursor in `page` to navigate between pages.
+    /// Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store,
+    /// deployment,
+    /// and status. Use `include_archived` to include archived sessions and `order` to choose the creation-time sort
+    /// direction. Pass a returned cursor in `page` to navigate between pages.
     public func list(
         options: BetaSessionsMethods.ListBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListSessions {
-        return try await BetaSessionsMethods.listBetaSessions(
+        try await BetaSessionsMethods.listBetaSessions(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store, deployment,
-/// and status. Use `include_archived` to include archived sessions and `order` to choose the creation-time sort
-/// direction. Pass a returned cursor in `page` to navigate between pages.
+    /// Lists sessions with cursor-based pagination and optional filters for creation time, agent, memory store,
+    /// deployment,
+    /// and status. Use `include_archived` to include archived sessions and `order` to choose the creation-time sort
+    /// direction. Pass a returned cursor in `page` to navigate between pages.
     public func listPaginated(
         options: BetaSessionsMethods.ListBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsSession, Swift.Error> {
-        return BetaSessionsMethods.listBetaSessionsPaginated(
+        BetaSessionsMethods.listBetaSessionsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a session by its identifier, including its status, agent snapshot, resources, usage, and timing
-/// statistics. Use `session_id` to select the session you need to inspect. The response includes the session's archive
-/// timestamp when it has been archived.
+    /// Retrieves a session by its identifier, including its status, agent snapshot, resources, usage, and timing
+    /// statistics. Use `session_id` to select the session you need to inspect. The response includes the session's
+    /// archive
+    /// timestamp when it has been archived.
     public func retrieve(
         sessionId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSession {
-        return try await BetaSessionsMethods.retrieveBetaSessions(
+        try await BetaSessionsMethods.retrieveBetaSessions(
             config: config,
             sessionId: sessionId,
             anthropicBeta: anthropicBeta,
@@ -79,29 +84,29 @@ public class BetaSessionsNamespace {
         )
     }
 
-/// Updates selected properties of a session while preserving fields you omit. Use `title`, `metadata`, `agent`, or
-/// `budget` as needed; `vault_ids` is reserved and requests that set it are rejected. Mid-session agent updates can
-/// change only `tools` and `mcp_servers`, require a session that is not running, and replace those arrays in full.
+    /// Updates selected properties of a session while preserving fields you omit. Use `title`, `metadata`, `agent`, or
+    /// `budget` as needed; `vault_ids` is reserved and requests that set it are rejected. Mid-session agent updates can
+    /// change only `tools` and `mcp_servers`, require a session that is not running, and replace those arrays in full.
     public func update(
         options: BetaSessionsMethods.UpdateBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSession {
-        return try await BetaSessionsMethods.updateBetaSessions(
+        try await BetaSessionsMethods.updateBetaSessions(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a session permanently. Supply the session identifier for the session you want to remove. A successful
-/// response confirms deletion and includes the deleted session's identifier.
+    /// Deletes a session permanently. Supply the session identifier for the session you want to remove. A successful
+    /// response confirms deletion and includes the deleted session's identifier.
     public func delete(
         sessionId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeletedSession {
-        return try await BetaSessionsMethods.deleteBetaSessions(
+        try await BetaSessionsMethods.deleteBetaSessions(
             config: config,
             sessionId: sessionId,
             anthropicBeta: anthropicBeta,
@@ -110,15 +115,16 @@ public class BetaSessionsNamespace {
         )
     }
 
-/// Archives a session, marking it as archived while retaining its session record. Use this operation when the session
-/// should no longer be active; the response includes the session's `archived_at` value and other session details.
+    /// Archives a session, marking it as archived while retaining its session record. Use this operation when the
+    /// session
+    /// should no longer be active; the response includes the session's `archived_at` value and other session details.
     public func archive(
         sessionId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSession {
-        return try await BetaSessionsMethods.archiveBetaSessions(
+        try await BetaSessionsMethods.archiveBetaSessions(
             config: config,
             sessionId: sessionId,
             anthropicBeta: anthropicBeta,

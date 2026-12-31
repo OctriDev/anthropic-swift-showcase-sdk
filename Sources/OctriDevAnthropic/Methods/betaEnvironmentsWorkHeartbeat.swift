@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsWorkMethods {
+public extension BetaEnvironmentsWorkMethods {
     /// Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI
     /// environment workers call this operation automatically; send the previous heartbeat value for conditional
     /// updates.
@@ -26,7 +26,7 @@ extension BetaEnvironmentsWorkMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func heartbeatBetaEnvironmentsWork(
+    static func heartbeatBetaEnvironmentsWork(
         config: ClientConfig,
         environmentId: String,
         workId: String,
@@ -43,7 +43,7 @@ extension BetaEnvironmentsWorkMethods {
                 sdkPathParameter("environment_id", environmentId),
                 "/work/",
                 sdkPathParameter("work_id", workId),
-                "/heartbeat?beta=true"
+                "/heartbeat?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -70,8 +70,9 @@ extension BetaEnvironmentsWorkMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

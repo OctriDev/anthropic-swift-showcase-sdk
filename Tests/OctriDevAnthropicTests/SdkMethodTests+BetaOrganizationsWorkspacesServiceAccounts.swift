@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsWorkspacesServiceAccounts")
         let actual = try await client.beta.organizations.workspaces.serviceAccounts.create(
-                    workspaceId: "workspace-1",
-                    serviceAccountId: "service_account-1",
-                    workspaceRole: example.argument("workspaceRole"),
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            workspaceId: "workspace-1",
+            serviceAccountId: "service_account-1",
+            workspaceRole: example.argument("workspaceRole"),
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsWorkspacesServiceAccounts", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.serviceAccounts.create(
-                    workspaceId: "workspace-1",
-                    serviceAccountId: "service_account-1",
-                    workspaceRole: example.argument("workspaceRole"),
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.workspaces.serviceAccounts.create(
+                workspaceId: "workspace-1",
+                serviceAccountId: "service_account-1",
+                workspaceRole: example.argument("workspaceRole"),
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -35,10 +35,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsWorkspacesServiceAccounts")
         let actual = try await client.beta.organizations.workspaces.serviceAccounts.delete(
-                    workspaceId: "workspace-1",
-                    serviceAccountId: "service_account-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            workspaceId: "workspace-1",
+            serviceAccountId: "service_account-1",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -46,11 +46,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsWorkspacesServiceAccounts", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.serviceAccounts.delete(
-                    workspaceId: "workspace-1",
-                    serviceAccountId: "service_account-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.workspaces.serviceAccounts.delete(
+                workspaceId: "workspace-1",
+                serviceAccountId: "service_account-1",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -58,11 +58,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsWorkspacesServiceAccounts")
         let actual = try await client.beta.organizations.workspaces.serviceAccounts.list(
-                    workspaceId: "workspace-1",
-                    limit: 20,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            workspaceId: "workspace-1",
+            limit: 20,
+            page: "page",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -70,12 +70,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsWorkspacesServiceAccounts", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.serviceAccounts.list(
-                    workspaceId: "workspace-1",
-                    limit: 20,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.workspaces.serviceAccounts.list(
+                workspaceId: "workspace-1",
+                limit: 20,
+                page: "page",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -83,10 +83,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsWorkspacesServiceAccounts")
         let actual = try await client.beta.organizations.workspaces.serviceAccounts.retrieve(
-                    workspaceId: "workspace-1",
-                    serviceAccountId: "service_account-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            workspaceId: "workspace-1",
+            serviceAccountId: "service_account-1",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -94,11 +94,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsWorkspacesServiceAccounts", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.serviceAccounts.retrieve(
-                    workspaceId: "workspace-1",
-                    serviceAccountId: "service_account-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.workspaces.serviceAccounts.retrieve(
+                workspaceId: "workspace-1",
+                serviceAccountId: "service_account-1",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -106,11 +106,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsWorkspacesServiceAccounts")
         let actual = try await client.beta.organizations.workspaces.serviceAccounts.update(
-                    workspaceId: "workspace-1",
-                    serviceAccountId: "service_account-1",
-                    workspaceRole: example.argument("workspaceRole"),
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            workspaceId: "workspace-1",
+            serviceAccountId: "service_account-1",
+            workspaceRole: example.argument("workspaceRole"),
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -118,12 +118,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsWorkspacesServiceAccounts", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.serviceAccounts.update(
-                    workspaceId: "workspace-1",
-                    serviceAccountId: "service_account-1",
-                    workspaceRole: example.argument("workspaceRole"),
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.workspaces.serviceAccounts.update(
+                workspaceId: "workspace-1",
+                serviceAccountId: "service_account-1",
+                workspaceRole: example.argument("workspaceRole"),
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 }

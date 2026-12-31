@@ -14,7 +14,6 @@ public indirect enum BetaExternalKeyCreateParamsProviderConfig {
 }
 
 extension BetaExternalKeyCreateParamsProviderConfig: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaExternalKeyCreateParamsProviderConfig: Codable {
 extension BetaExternalKeyCreateParamsProviderConfig {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "aws": return .betaAwsExternalKeyConfig(try BetaAwsExternalKeyConfig(from: decoder))
-        case "gcp": return .betaGcpExternalKeyConfig(try BetaGcpExternalKeyConfig(from: decoder))
-        case "azure": return .betaAzureExternalKeyConfigParams(try BetaAzureExternalKeyConfigParams(from: decoder))
-        default: return nil
+        case "aws": try .betaAwsExternalKeyConfig(BetaAwsExternalKeyConfig(from: decoder))
+        case "gcp": try .betaGcpExternalKeyConfig(BetaGcpExternalKeyConfig(from: decoder))
+        case "azure": try .betaAzureExternalKeyConfigParams(BetaAzureExternalKeyConfigParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -89,20 +88,20 @@ public struct BetaExternalKeyCreateParams: Codable {
     }
 }
 
-extension BetaExternalKeyCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaExternalKeyCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providerConfig = try container.sdkDecodeRequired(.providerConfig)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.geo = try container.sdkDecodeIfPresent(.geo)
-        if let value = self.geo {
+        providerConfig = try container.sdkDecodeRequired(.providerConfig)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        geo = try container.sdkDecodeIfPresent(.geo)
+        if let value = geo {
             try sdkValidateRawEnum("geo", value, BetaExternalKeyCreateParamsGeo.allCases.map(\.rawValue))
         }
     }
 }
 
-extension BetaExternalKeyCreateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaExternalKeyCreateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(providerConfig, forKey: .providerConfig)
         try container.encodeIfPresent(displayName, forKey: .displayName)
@@ -130,11 +129,11 @@ public struct BetaExternalKeyListResponse: Codable, SdkResource {
     }
 }
 
-extension BetaExternalKeyListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaExternalKeyListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

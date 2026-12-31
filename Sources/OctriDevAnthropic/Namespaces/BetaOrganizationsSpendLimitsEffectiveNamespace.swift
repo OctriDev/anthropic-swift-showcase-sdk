@@ -13,9 +13,11 @@ public class BetaOrganizationsSpendLimitsEffectiveNamespace {
         self.config = config
     }
 
-/// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the member
-/// resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by member, so a
-/// member's periods never split across pages.
+    /// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the
+    /// member
+    /// resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by member, so
+    /// a
+    /// member's periods never split across pages.
     public func retrieve(
         userIds: [String]? = nil,
         period: [RetrieveBetaOrganizationsSpendLimitsEffectivePeriod]? = nil,
@@ -23,7 +25,7 @@ public class BetaOrganizationsSpendLimitsEffectiveNamespace {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListEffectiveSpendLimitsResponse {
-        return try await BetaOrganizationsSpendLimitsEffectiveMethods.retrieveBetaOrganizationsSpendLimitsEffective(
+        try await BetaOrganizationsSpendLimitsEffectiveMethods.retrieveBetaOrganizationsSpendLimitsEffective(
             config: config,
             userIds: userIds,
             period: period,
@@ -33,9 +35,11 @@ public class BetaOrganizationsSpendLimitsEffectiveNamespace {
         )
     }
 
-/// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the member
-/// resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by member, so a
-/// member's periods never split across pages.
+    /// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the
+    /// member
+    /// resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by member, so
+    /// a
+    /// member's periods never split across pages.
     public func retrievePaginated(
         userIds: [String]? = nil,
         period: [RetrieveBetaOrganizationsSpendLimitsEffectivePeriod]? = nil,
@@ -43,7 +47,7 @@ public class BetaOrganizationsSpendLimitsEffectiveNamespace {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaSpendSummary, Swift.Error> {
-        return BetaOrganizationsSpendLimitsEffectiveMethods.retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
+        BetaOrganizationsSpendLimitsEffectiveMethods.retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
             config: config,
             userIds: userIds,
             period: period,

@@ -9,13 +9,13 @@ import Foundation
 
 public enum BetaOrganizationsApiKeysMethods {}
 
-extension BetaOrganizationsApiKeysMethods {
+public extension BetaOrganizationsApiKeysMethods {
     /// Retrieves a specific API key by its ID. Use `api_key_id` to identify the key whose metadata you need. The
     /// response includes its status, scope, creation and expiration details, and a partially redacted key hint.
     ///
     /// - Parameters:
     ///   - apiKeyId: ID of the API key.
-    public static func retrieveBetaOrganizationsApiKeys(
+    static func retrieveBetaOrganizationsApiKeys(
         config: ClientConfig,
         apiKeyId: String,
         requestOptions: RequestOptions? = nil
@@ -43,7 +43,7 @@ extension BetaOrganizationsApiKeysMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -57,7 +57,7 @@ extension BetaOrganizationsApiKeysMethods {
     ///   - apiKeyId: ID of the API key.
     ///   - name: Name of the API key.
     ///   - status: Status of the API key.
-    public static func updateBetaOrganizationsApiKeys(
+    static func updateBetaOrganizationsApiKeys(
         config: ClientConfig,
         apiKeyId: String,
         name: String? = nil,
@@ -90,7 +90,7 @@ extension BetaOrganizationsApiKeysMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -107,8 +107,8 @@ extension BetaOrganizationsApiKeysMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
         }
     }
 }

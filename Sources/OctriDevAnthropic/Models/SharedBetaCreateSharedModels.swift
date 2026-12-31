@@ -37,7 +37,6 @@ public indirect enum BetaCreateMessageParamsToolsItem {
 }
 
 extension BetaCreateMessageParamsToolsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -74,9 +73,15 @@ extension BetaCreateMessageParamsToolsItem: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromBetaTool(to: encoder) { return }
-        if try encodeBranchesFromBetaComputerUseTool20251124(to: encoder) { return }
-        if try encodeBranchesFromBetaAdvisorTool20260301(to: encoder) { return }
+        if try encodeBranchesFromBetaTool(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaComputerUseTool20251124(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaAdvisorTool20260301(to: encoder) {
+            return
+        }
     }
 }
 
@@ -199,9 +204,15 @@ extension BetaCreateMessageParamsToolsItem {
 
 extension BetaCreateMessageParamsToolsItem {
     static func decodeBranchesFromBetaTool(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BetaTool.self) { return .betaTool(value) }
-        if let value = try? container.decode(BetaBashTool20241022.self) { return .betaBashTool20241022(value) }
-        if let value = try? container.decode(BetaBashTool20250124.self) { return .betaBashTool20250124(value) }
+        if let value = try? container.decode(BetaTool.self) {
+            return .betaTool(value)
+        }
+        if let value = try? container.decode(BetaBashTool20241022.self) {
+            return .betaBashTool20241022(value)
+        }
+        if let value = try? container.decode(BetaBashTool20250124.self) {
+            return .betaBashTool20250124(value)
+        }
         if let value = try? container.decode(BetaCodeExecutionTool20250522.self) {
             return .betaCodeExecutionTool20250522(value)
         }
@@ -220,11 +231,15 @@ extension BetaCreateMessageParamsToolsItem {
         if let value = try? container.decode(BetaComputerUseTool20241022.self) {
             return .betaComputerUseTool20241022(value)
         }
-        if let value = try? container.decode(BetaMemoryTool20250818.self) { return .betaMemoryTool20250818(value) }
+        if let value = try? container.decode(BetaMemoryTool20250818.self) {
+            return .betaMemoryTool20250818(value)
+        }
         if let value = try? container.decode(BetaComputerUseTool20250124.self) {
             return .betaComputerUseTool20250124(value)
         }
-        if let value = try? container.decode(BetaTextEditor20241022.self) { return .betaTextEditor20241022(value) }
+        if let value = try? container.decode(BetaTextEditor20241022.self) {
+            return .betaTextEditor20241022(value)
+        }
         return nil
     }
 }
@@ -237,36 +252,54 @@ extension BetaCreateMessageParamsToolsItem {
         if let value = try? container.decode(BetaComputerToolset20260801.self) {
             return .betaComputerToolset20260801(value)
         }
-        if let value = try? container.decode(BetaTextEditor20250124.self) { return .betaTextEditor20250124(value) }
-        if let value = try? container.decode(BetaTextEditor20250429.self) { return .betaTextEditor20250429(value) }
-        if let value = try? container.decode(BetaTextEditor20250728.self) { return .betaTextEditor20250728(value) }
+        if let value = try? container.decode(BetaTextEditor20250124.self) {
+            return .betaTextEditor20250124(value)
+        }
+        if let value = try? container.decode(BetaTextEditor20250429.self) {
+            return .betaTextEditor20250429(value)
+        }
+        if let value = try? container.decode(BetaTextEditor20250728.self) {
+            return .betaTextEditor20250728(value)
+        }
         if let value = try? container.decode(BetaWebSearchTool20250305.self) {
             return .betaWebSearchTool20250305(value)
         }
-        if let value = try? container.decode(BetaWebFetchTool20250910.self) { return .betaWebFetchTool20250910(value) }
+        if let value = try? container.decode(BetaWebFetchTool20250910.self) {
+            return .betaWebFetchTool20250910(value)
+        }
         if let value = try? container.decode(BetaWebSearchTool20260209.self) {
             return .betaWebSearchTool20260209(value)
         }
-        if let value = try? container.decode(BetaWebFetchTool20260209.self) { return .betaWebFetchTool20260209(value) }
-        if let value = try? container.decode(BetaWebFetchTool20260309.self) { return .betaWebFetchTool20260309(value) }
+        if let value = try? container.decode(BetaWebFetchTool20260209.self) {
+            return .betaWebFetchTool20260209(value)
+        }
+        if let value = try? container.decode(BetaWebFetchTool20260309.self) {
+            return .betaWebFetchTool20260309(value)
+        }
         if let value = try? container.decode(BetaWebSearchTool20260318.self) {
             return .betaWebSearchTool20260318(value)
         }
-        if let value = try? container.decode(BetaWebFetchTool20260318.self) { return .betaWebFetchTool20260318(value) }
+        if let value = try? container.decode(BetaWebFetchTool20260318.self) {
+            return .betaWebFetchTool20260318(value)
+        }
         return nil
     }
 }
 
 extension BetaCreateMessageParamsToolsItem {
     static func decodeBranchesFromBetaAdvisorTool20260301(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BetaAdvisorTool20260301.self) { return .betaAdvisorTool20260301(value) }
+        if let value = try? container.decode(BetaAdvisorTool20260301.self) {
+            return .betaAdvisorTool20260301(value)
+        }
         if let value = try? container.decode(BetaToolSearchToolBM2520251119.self) {
             return .betaToolSearchToolBm2520251119(value)
         }
         if let value = try? container.decode(BetaToolSearchToolRegex20251119.self) {
             return .betaToolSearchToolRegex20251119(value)
         }
-        if let value = try? container.decode(BetaMCPToolset.self) { return .betaMcpToolset(value) }
+        if let value = try? container.decode(BetaMCPToolset.self) {
+            return .betaMcpToolset(value)
+        }
         return nil
     }
 }
@@ -332,7 +365,6 @@ public indirect enum BetaCreateMessageParamsSystem {
 }
 
 extension BetaCreateMessageParamsSystem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -365,7 +397,6 @@ public indirect enum BetaCreateMessageParamsContainer {
 }
 
 extension BetaCreateMessageParamsContainer: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(BetaContainerParams.self) {
@@ -399,7 +430,6 @@ public indirect enum BetaCreateMessageParamsCacheControl {
 }
 
 extension BetaCreateMessageParamsCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -426,8 +456,8 @@ extension BetaCreateMessageParamsCacheControl: Codable {
 extension BetaCreateMessageParamsCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -438,7 +468,6 @@ public indirect enum BetaCreateMessageParamsFallbackCreditToken {
 }
 
 extension BetaCreateMessageParamsFallbackCreditToken: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

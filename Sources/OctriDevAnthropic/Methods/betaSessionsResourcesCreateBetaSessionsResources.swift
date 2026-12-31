@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsResourcesMethods {
+public extension BetaSessionsResourcesMethods {
     /// Adds a previously uploaded file as a resource attached to a session. Provide the file's `file_id` and optionally
     /// set `mount_path`; if omitted, the file is mounted at `/mnt/session/uploads/<file_id>`.
     ///
@@ -18,7 +18,7 @@ extension BetaSessionsResourcesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func createBetaSessionsResources(
+    static func createBetaSessionsResources(
         config: ClientConfig,
         sessionId: String,
         body: BetaManagedAgentsAddSessionResourceParams,
@@ -30,7 +30,7 @@ extension BetaSessionsResourcesMethods {
             "POST",
             ["/v1/sessions/", sdkPathParameter("session_id", sessionId), "/resources?beta=true"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "createBetaSessionsResources",
             extraHeaders: sdkHeaders([
@@ -53,8 +53,9 @@ extension BetaSessionsResourcesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

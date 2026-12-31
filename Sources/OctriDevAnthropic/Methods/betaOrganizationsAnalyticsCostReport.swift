@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaOrganizationsAnalyticsCostReportMethods {}
 
-extension BetaOrganizationsAnalyticsCostReportMethods {
-    public struct RetrieveBetaOrganizationsAnalyticsCostReportOptions: Codable {
+public extension BetaOrganizationsAnalyticsCostReportMethods {
+    struct RetrieveBetaOrganizationsAnalyticsCostReportOptions: Codable {
         public var startingAt: Date
         public var endingAt: Date?
         public var bucketWidth: RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth?
@@ -96,7 +96,7 @@ extension BetaOrganizationsAnalyticsCostReportMethods {
     ///     groups; a group beyond that cap has no row in that bucket (there is no
     ///     remainder row), so grouped buckets are not exhaustive when a dimension has
     ///     more than 100 distinct values.
-    public static func retrieveBetaOrganizationsAnalyticsCostReport(
+    static func retrieveBetaOrganizationsAnalyticsCostReport(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil
@@ -178,8 +178,9 @@ extension BetaOrganizationsAnalyticsCostReportMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -220,7 +221,7 @@ extension BetaOrganizationsAnalyticsCostReportMethods {
     ///     groups; a group beyond that cap has no row in that bucket (there is no
     ///     remainder row), so grouped buckets are not exhaustive when a dimension has
     ///     more than 100 distinct values.
-    public static func retrieveBetaOrganizationsAnalyticsCostReportPaginated(
+    static func retrieveBetaOrganizationsAnalyticsCostReportPaginated(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil
@@ -234,13 +235,13 @@ extension BetaOrganizationsAnalyticsCostReportMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsAnalyticsCostReportPage {
+    struct RetrieveBetaOrganizationsAnalyticsCostReportPage {
         public let data: BetaAnalyticsCostBucketedResponse
         public let items: [BetaAnalyticsCostReportTimeBucket]
         public let hasMore: Bool
     }
 
-    public static func retrieveBetaOrganizationsAnalyticsCostReportPages(
+    static func retrieveBetaOrganizationsAnalyticsCostReportPages(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil
@@ -257,7 +258,9 @@ extension BetaOrganizationsAnalyticsCostReportMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     RetrieveBetaOrganizationsAnalyticsCostReportPage(
@@ -266,8 +269,12 @@ extension BetaOrganizationsAnalyticsCostReportMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

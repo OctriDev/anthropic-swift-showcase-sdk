@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsSpendLimits")
         let actual = try await client.beta.organizations.spendLimits.create(
-                    amount: "50000",
-                    scope: example.argument("scope"),
-                    period: example.argument("period")
-                )
+            amount: "50000",
+            scope: example.argument("scope"),
+            period: example.argument("period")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsSpendLimits", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.spendLimits.create(
-                    amount: "50000",
-                    scope: example.argument("scope"),
-                    period: example.argument("period")
-                )
+            try await client.beta.organizations.spendLimits.create(
+                amount: "50000",
+                scope: example.argument("scope"),
+                period: example.argument("period")
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsSpendLimits")
         let actual = try await client.beta.organizations.spendLimits.delete(
-                    spendLimitId: "spend_limit-1"
-                )
+            spendLimitId: "spend_limit-1"
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsSpendLimits", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.spendLimits.delete(
-                    spendLimitId: "spend_limit-1"
-                )
+            try await client.beta.organizations.spendLimits.delete(
+                spendLimitId: "spend_limit-1"
+            )
         }
     }
 
@@ -52,8 +52,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsSpendLimits")
         let actual = try await client.beta.organizations.spendLimits.retrieve(
-                    spendLimitId: "spend_limit-1"
-                )
+            spendLimitId: "spend_limit-1"
+        )
         try example.expect(actual)
     }
 
@@ -61,9 +61,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsSpendLimits", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.spendLimits.retrieve(
-                    spendLimitId: "spend_limit-1"
-                )
+            try await client.beta.organizations.spendLimits.retrieve(
+                spendLimitId: "spend_limit-1"
+            )
         }
     }
 }

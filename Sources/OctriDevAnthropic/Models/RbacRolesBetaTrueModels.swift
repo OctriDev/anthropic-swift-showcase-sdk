@@ -28,11 +28,11 @@ public struct BetaRbacRoleList: Codable, SdkResource {
     }
 }
 
-extension BetaRbacRoleList {
-    public init(from decoder: Decoder) throws {
+public extension BetaRbacRoleList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

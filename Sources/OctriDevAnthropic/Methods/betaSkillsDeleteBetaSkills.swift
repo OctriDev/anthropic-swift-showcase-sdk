@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSkillsMethods {
+public extension BetaSkillsMethods {
     /// Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill to remove; the response
     /// confirms deletion with the deleted skill's identifier.
     ///
@@ -22,7 +22,7 @@ extension BetaSkillsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteBetaSkills(
+    static func deleteBetaSkills(
         config: ClientConfig,
         skillId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -56,8 +56,9 @@ extension BetaSkillsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

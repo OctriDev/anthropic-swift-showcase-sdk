@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesBatchesMethods {
+public extension MessagesBatchesMethods {
     /// This endpoint is idempotent and can be used to poll for Message Batch completion. To access the results of a
     /// Message Batch, make a request to the `results_url` field in the response. Learn more about the Message Batches
     /// API in our user guide
@@ -19,7 +19,7 @@ extension MessagesBatchesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveMessagesBatches(
+    static func retrieveMessagesBatches(
         config: ClientConfig,
         messageBatchId: String,
         anthropicWorkspaceId: String? = nil,
@@ -51,8 +51,9 @@ extension MessagesBatchesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

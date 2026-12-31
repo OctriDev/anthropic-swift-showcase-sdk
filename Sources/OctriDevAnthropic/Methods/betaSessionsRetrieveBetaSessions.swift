@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsMethods {
+public extension BetaSessionsMethods {
     /// Retrieves a session by its identifier, including its status, agent snapshot, resources, usage, and timing
     /// statistics. Use `session_id` to select the session you need to inspect. The response includes the session's
     /// archive timestamp when it has been archived.
@@ -19,7 +19,7 @@ extension BetaSessionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaSessions(
+    static func retrieveBetaSessions(
         config: ClientConfig,
         sessionId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -52,8 +52,9 @@ extension BetaSessionsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

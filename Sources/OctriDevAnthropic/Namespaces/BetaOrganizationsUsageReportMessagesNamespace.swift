@@ -13,28 +13,32 @@ public class BetaOrganizationsUsageReportMessagesNamespace {
         self.config = config
     }
 
-/// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
-/// set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
-/// `next_page` cursor in each response to retrieve additional buckets.
+    /// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at`
+    /// to
+    /// set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow
+    /// the
+    /// `next_page` cursor in each response to retrieve additional buckets.
     public func list(
         options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaGetMessagesUsageReportResponse {
-        return try await BetaOrganizationsUsageReportMessagesMethods.listBetaOrganizationsUsageReportMessages(
+        try await BetaOrganizationsUsageReportMessagesMethods.listBetaOrganizationsUsageReportMessages(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
-/// set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
-/// `next_page` cursor in each response to retrieve additional buckets.
+    /// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at`
+    /// to
+    /// set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow
+    /// the
+    /// `next_page` cursor in each response to retrieve additional buckets.
     public func listPaginated(
         options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaMessagesUsageReportTimeBucket, Swift.Error> {
-        return BetaOrganizationsUsageReportMessagesMethods.listBetaOrganizationsUsageReportMessagesPaginated(
+        BetaOrganizationsUsageReportMessagesMethods.listBetaOrganizationsUsageReportMessagesPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

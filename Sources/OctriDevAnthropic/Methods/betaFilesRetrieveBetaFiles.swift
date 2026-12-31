@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaFilesMethods {
+public extension BetaFilesMethods {
     /// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The response
     /// includes file details such as its filename, MIME type, size, and expiration time.
     ///
@@ -21,7 +21,7 @@ extension BetaFilesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaFiles(
+    static func retrieveBetaFiles(
         config: ClientConfig,
         fileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -55,8 +55,9 @@ extension BetaFilesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

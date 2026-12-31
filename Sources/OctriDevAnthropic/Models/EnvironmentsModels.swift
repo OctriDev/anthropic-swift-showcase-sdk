@@ -13,7 +13,6 @@ public indirect enum BetaPublicEnvironmentUpdateRequestConfig {
 }
 
 extension BetaPublicEnvironmentUpdateRequestConfig: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension BetaPublicEnvironmentUpdateRequestConfig: Codable {
 extension BetaPublicEnvironmentUpdateRequestConfig {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "cloud": return .betaCloudConfigParams(try BetaCloudConfigParams(from: decoder))
-        case "self_hosted": return .betaSelfHostedConfigParams(try BetaSelfHostedConfigParams(from: decoder))
-        default: return nil
+        case "cloud": try .betaCloudConfigParams(BetaCloudConfigParams(from: decoder))
+        case "self_hosted": try .betaSelfHostedConfigParams(BetaSelfHostedConfigParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -98,19 +97,19 @@ public struct BetaPublicEnvironmentUpdateRequest: Codable {
     }
 }
 
-extension BetaPublicEnvironmentUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaPublicEnvironmentUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
+        config = try container.sdkDecodeIfPresent(.config)
+        description = try container.sdkDecodeIfPresent(.description)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        name = try container.sdkDecodeIfPresent(.name)
+        scope = try container.sdkDecodeIfPresent(.scope)
     }
 }
 
-extension BetaPublicEnvironmentUpdateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaPublicEnvironmentUpdateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(config, forKey: .config)
         try container.encodeIfPresent(description, forKey: .description)
@@ -140,11 +139,11 @@ public struct BetaEnvironmentDeleteResponse: Codable, SdkResource {
     }
 }
 
-extension BetaEnvironmentDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaEnvironmentDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

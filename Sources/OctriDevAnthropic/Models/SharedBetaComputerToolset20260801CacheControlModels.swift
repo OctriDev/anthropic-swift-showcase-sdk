@@ -12,7 +12,6 @@ public indirect enum BetaComputerToolset20260801CacheControl {
 }
 
 extension BetaComputerToolset20260801CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,8 +38,8 @@ extension BetaComputerToolset20260801CacheControl: Codable {
 extension BetaComputerToolset20260801CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -73,16 +72,16 @@ public struct BetaComputerKeyConfig: Codable {
     }
 }
 
-extension BetaComputerKeyConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerKeyConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerKeyConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerKeyConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -118,16 +117,16 @@ public struct BetaComputerLeftMouseDownConfig: Codable {
     }
 }
 
-extension BetaComputerLeftMouseDownConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerLeftMouseDownConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerLeftMouseDownConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerLeftMouseDownConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -163,16 +162,16 @@ public struct BetaComputerMiddleClickConfig: Codable {
     }
 }
 
-extension BetaComputerMiddleClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerMiddleClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerMiddleClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerMiddleClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -208,16 +207,16 @@ public struct BetaComputerCursorPositionConfig: Codable {
     }
 }
 
-extension BetaComputerCursorPositionConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerCursorPositionConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerCursorPositionConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerCursorPositionConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -232,7 +231,6 @@ public indirect enum BetaComputerUseTool20250124CacheControl {
 }
 
 extension BetaComputerUseTool20250124CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -259,8 +257,8 @@ extension BetaComputerUseTool20250124CacheControl: Codable {
 extension BetaComputerUseTool20250124CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -293,16 +291,16 @@ public struct BetaComputerLeftMouseUpConfig: Codable {
     }
 }
 
-extension BetaComputerLeftMouseUpConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerLeftMouseUpConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerLeftMouseUpConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerLeftMouseUpConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -317,7 +315,6 @@ public indirect enum BetaComputerUseTool20251124CacheControl {
 }
 
 extension BetaComputerUseTool20251124CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -344,8 +341,8 @@ extension BetaComputerUseTool20251124CacheControl: Codable {
 extension BetaComputerUseTool20251124CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -378,16 +375,16 @@ public struct BetaComputerWaitConfig: Codable {
     }
 }
 
-extension BetaComputerWaitConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerWaitConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerWaitConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerWaitConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)

@@ -213,45 +213,45 @@ public struct BrowserToolsetConfigs: Codable {
     }
 }
 
-extension BrowserToolsetConfigs {
-    public init(from decoder: Decoder) throws {
+public extension BrowserToolsetConfigs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.closeTab = try container.sdkDecodeIfPresent(.closeTab)
-        self.doubleClick = try container.sdkDecodeIfPresent(.doubleClick)
-        self.fileUpload = try container.sdkDecodeIfPresent(.fileUpload)
-        self.find = try container.sdkDecodeIfPresent(.find)
-        self.formInput = try container.sdkDecodeIfPresent(.formInput)
-        self.getPageText = try container.sdkDecodeIfPresent(.getPageText)
-        self.holdKey = try container.sdkDecodeIfPresent(.holdKey)
-        self.hover = try container.sdkDecodeIfPresent(.hover)
-        self.javascriptExec = try container.sdkDecodeIfPresent(.javascriptExec)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.leftClick = try container.sdkDecodeIfPresent(.leftClick)
-        self.leftClickDrag = try container.sdkDecodeIfPresent(.leftClickDrag)
-        self.leftMouseDown = try container.sdkDecodeIfPresent(.leftMouseDown)
-        self.leftMouseUp = try container.sdkDecodeIfPresent(.leftMouseUp)
-        self.listTabs = try container.sdkDecodeIfPresent(.listTabs)
-        self.middleClick = try container.sdkDecodeIfPresent(.middleClick)
-        self.mouseMove = try container.sdkDecodeIfPresent(.mouseMove)
-        self.navigate = try container.sdkDecodeIfPresent(.navigate)
-        self.newTab = try container.sdkDecodeIfPresent(.newTab)
-        self.readConsole = try container.sdkDecodeIfPresent(.readConsole)
-        self.readNetwork = try container.sdkDecodeIfPresent(.readNetwork)
-        self.readPage = try container.sdkDecodeIfPresent(.readPage)
-        self.rightClick = try container.sdkDecodeIfPresent(.rightClick)
-        self.screenshot = try container.sdkDecodeIfPresent(.screenshot)
-        self.scroll = try container.sdkDecodeIfPresent(.scroll)
-        self.scrollTo = try container.sdkDecodeIfPresent(.scrollTo)
-        self.switchTab = try container.sdkDecodeIfPresent(.switchTab)
-        self.tripleClick = try container.sdkDecodeIfPresent(.tripleClick)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.wait = try container.sdkDecodeIfPresent(.wait)
-        self.zoom = try container.sdkDecodeIfPresent(.zoom)
+        closeTab = try container.sdkDecodeIfPresent(.closeTab)
+        doubleClick = try container.sdkDecodeIfPresent(.doubleClick)
+        fileUpload = try container.sdkDecodeIfPresent(.fileUpload)
+        find = try container.sdkDecodeIfPresent(.find)
+        formInput = try container.sdkDecodeIfPresent(.formInput)
+        getPageText = try container.sdkDecodeIfPresent(.getPageText)
+        holdKey = try container.sdkDecodeIfPresent(.holdKey)
+        hover = try container.sdkDecodeIfPresent(.hover)
+        javascriptExec = try container.sdkDecodeIfPresent(.javascriptExec)
+        key = try container.sdkDecodeIfPresent(.key)
+        leftClick = try container.sdkDecodeIfPresent(.leftClick)
+        leftClickDrag = try container.sdkDecodeIfPresent(.leftClickDrag)
+        leftMouseDown = try container.sdkDecodeIfPresent(.leftMouseDown)
+        leftMouseUp = try container.sdkDecodeIfPresent(.leftMouseUp)
+        listTabs = try container.sdkDecodeIfPresent(.listTabs)
+        middleClick = try container.sdkDecodeIfPresent(.middleClick)
+        mouseMove = try container.sdkDecodeIfPresent(.mouseMove)
+        navigate = try container.sdkDecodeIfPresent(.navigate)
+        newTab = try container.sdkDecodeIfPresent(.newTab)
+        readConsole = try container.sdkDecodeIfPresent(.readConsole)
+        readNetwork = try container.sdkDecodeIfPresent(.readNetwork)
+        readPage = try container.sdkDecodeIfPresent(.readPage)
+        rightClick = try container.sdkDecodeIfPresent(.rightClick)
+        screenshot = try container.sdkDecodeIfPresent(.screenshot)
+        scroll = try container.sdkDecodeIfPresent(.scroll)
+        scrollTo = try container.sdkDecodeIfPresent(.scrollTo)
+        switchTab = try container.sdkDecodeIfPresent(.switchTab)
+        tripleClick = try container.sdkDecodeIfPresent(.tripleClick)
+        type = try container.sdkDecodeIfPresent(.type)
+        wait = try container.sdkDecodeIfPresent(.wait)
+        zoom = try container.sdkDecodeIfPresent(.zoom)
     }
 }
 
-extension BrowserToolsetConfigs {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserToolsetConfigs {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(closeTab, forKey: .closeTab)
         try container.encodeIfPresent(doubleClick, forKey: .doubleClick)
@@ -316,16 +316,16 @@ public struct BrowserRightClickConfig: Codable {
     }
 }
 
-extension BrowserRightClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserRightClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserRightClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserRightClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -361,16 +361,16 @@ public struct BrowserScrollConfig: Codable {
     }
 }
 
-extension BrowserScrollConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserScrollConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserScrollConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserScrollConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -405,28 +405,28 @@ public struct BrowserStateTabEntry: Codable {
         self.title = title
         self.url = url
         self.active = active
-            try validateLength("tab_id", self.tabId, min: 1, max: 4096)
-            try sdkValidatePattern("tab_id", self.tabId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try validateLength("title", self.title, min: nil, max: 4096)
-            try sdkValidatePattern("title", self.title, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try validateLength("url", self.url, min: nil, max: 4096)
-            try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("tab_id", self.tabId, min: 1, max: 4096)
+        try sdkValidatePattern("tab_id", self.tabId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("title", self.title, min: nil, max: 4096)
+        try sdkValidatePattern("title", self.title, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("url", self.url, min: nil, max: 4096)
+        try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
     }
 }
 
-extension BrowserStateTabEntry {
-    public init(from decoder: Decoder) throws {
+public extension BrowserStateTabEntry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tabId = try container.sdkDecodeRequired(.tabId)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.active = try container.sdkDecodeIfPresent(.active)
-            try validateLength("tab_id", self.tabId, min: 1, max: 4096)
-            try sdkValidatePattern("tab_id", self.tabId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try validateLength("title", self.title, min: nil, max: 4096)
-            try sdkValidatePattern("title", self.title, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try validateLength("url", self.url, min: nil, max: 4096)
-            try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        tabId = try container.sdkDecodeRequired(.tabId)
+        title = try container.sdkDecodeRequired(.title)
+        url = try container.sdkDecodeRequired(.url)
+        active = try container.sdkDecodeIfPresent(.active)
+        try validateLength("tab_id", tabId, min: 1, max: 4096)
+        try sdkValidatePattern("tab_id", tabId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("title", title, min: nil, max: 4096)
+        try sdkValidatePattern("title", title, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("url", url, min: nil, max: 4096)
+        try sdkValidatePattern("url", url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
     }
 }
 
@@ -458,16 +458,16 @@ public struct BrowserFormInputConfig: Codable {
     }
 }
 
-extension BrowserFormInputConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserFormInputConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserFormInputConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserFormInputConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -503,16 +503,16 @@ public struct BrowserHoldKeyConfig: Codable {
     }
 }
 
-extension BrowserHoldKeyConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserHoldKeyConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserHoldKeyConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserHoldKeyConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -548,16 +548,16 @@ public struct BrowserLeftClickDragConfig: Codable {
     }
 }
 
-extension BrowserLeftClickDragConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserLeftClickDragConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserLeftClickDragConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserLeftClickDragConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -593,16 +593,16 @@ public struct BrowserTripleClickConfig: Codable {
     }
 }
 
-extension BrowserTripleClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserTripleClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserTripleClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserTripleClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)

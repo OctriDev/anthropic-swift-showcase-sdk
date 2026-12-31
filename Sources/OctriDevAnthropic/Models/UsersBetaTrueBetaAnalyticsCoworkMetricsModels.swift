@@ -117,26 +117,26 @@ public struct BetaAnalyticsCoworkMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsCoworkMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsCoworkMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actionCount = try container.sdkDecodeRequired(.actionCount)
-        self.artifactsCreatedCount = try container.sdkDecodeRequired(.artifactsCreatedCount)
-        self.connectorsUsedCount = try container.sdkDecodeRequired(.connectorsUsedCount)
-        self.dispatchTurnCount = try container.sdkDecodeRequired(.dispatchTurnCount)
-        self.distinctConnectorsUsedCount = try container.sdkDecodeIfPresent(.distinctConnectorsUsedCount)
-        self.distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
-        self.distinctSkillsUsedCount = try container.sdkDecodeIfPresent(.distinctSkillsUsedCount)
-        self.messageCount = try container.sdkDecodeRequired(.messageCount)
-        self.skillsUsedCount = try container.sdkDecodeRequired(.skillsUsedCount)
-        self.distinctPluginsUsedCount = try container.sdkDecodeIfPresent(.distinctPluginsUsedCount)
-        self.editToolCount = try container.sdkDecodeIfPresent(.editToolCount)
-        self.fileEditCount = try container.sdkDecodeIfPresent(.fileEditCount)
-        self.multiEditToolCount = try container.sdkDecodeIfPresent(.multiEditToolCount)
-        self.notebookEditToolCount = try container.sdkDecodeIfPresent(.notebookEditToolCount)
-        self.pluginsUsedCount = try container.sdkDecodeIfPresent(.pluginsUsedCount)
-        self.sessionsWithFileEditsCount = try container.sdkDecodeIfPresent(.sessionsWithFileEditsCount)
-        self.writeToolCount = try container.sdkDecodeIfPresent(.writeToolCount)
+        actionCount = try container.sdkDecodeRequired(.actionCount)
+        artifactsCreatedCount = try container.sdkDecodeRequired(.artifactsCreatedCount)
+        connectorsUsedCount = try container.sdkDecodeRequired(.connectorsUsedCount)
+        dispatchTurnCount = try container.sdkDecodeRequired(.dispatchTurnCount)
+        distinctConnectorsUsedCount = try container.sdkDecodeIfPresent(.distinctConnectorsUsedCount)
+        distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
+        distinctSkillsUsedCount = try container.sdkDecodeIfPresent(.distinctSkillsUsedCount)
+        messageCount = try container.sdkDecodeRequired(.messageCount)
+        skillsUsedCount = try container.sdkDecodeRequired(.skillsUsedCount)
+        distinctPluginsUsedCount = try container.sdkDecodeIfPresent(.distinctPluginsUsedCount)
+        editToolCount = try container.sdkDecodeIfPresent(.editToolCount)
+        fileEditCount = try container.sdkDecodeIfPresent(.fileEditCount)
+        multiEditToolCount = try container.sdkDecodeIfPresent(.multiEditToolCount)
+        notebookEditToolCount = try container.sdkDecodeIfPresent(.notebookEditToolCount)
+        pluginsUsedCount = try container.sdkDecodeIfPresent(.pluginsUsedCount)
+        sessionsWithFileEditsCount = try container.sdkDecodeIfPresent(.sessionsWithFileEditsCount)
+        writeToolCount = try container.sdkDecodeIfPresent(.writeToolCount)
     }
 }
 
@@ -171,13 +171,13 @@ public struct BetaAnalyticsToolActions: Codable {
     }
 }
 
-extension BetaAnalyticsToolActions {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsToolActions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.editTool = try container.sdkDecodeRequired(.editTool)
-        self.multiEditTool = try container.sdkDecodeRequired(.multiEditTool)
-        self.notebookEditTool = try container.sdkDecodeRequired(.notebookEditTool)
-        self.writeTool = try container.sdkDecodeRequired(.writeTool)
+        editTool = try container.sdkDecodeRequired(.editTool)
+        multiEditTool = try container.sdkDecodeRequired(.multiEditTool)
+        notebookEditTool = try container.sdkDecodeRequired(.notebookEditTool)
+        writeTool = try container.sdkDecodeRequired(.writeTool)
     }
 }
 
@@ -218,14 +218,14 @@ public struct BetaAnalyticsScienceMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsScienceMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsScienceMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.delegationCount = try container.sdkDecodeRequired(.delegationCount)
-        self.distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
-        self.messageCount = try container.sdkDecodeRequired(.messageCount)
-        self.remoteComputeJobCount = try container.sdkDecodeRequired(.remoteComputeJobCount)
-        self.skillsUsedCount = try container.sdkDecodeRequired(.skillsUsedCount)
+        delegationCount = try container.sdkDecodeRequired(.delegationCount)
+        distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
+        messageCount = try container.sdkDecodeRequired(.messageCount)
+        remoteComputeJobCount = try container.sdkDecodeRequired(.remoteComputeJobCount)
+        skillsUsedCount = try container.sdkDecodeRequired(.skillsUsedCount)
     }
 }
 

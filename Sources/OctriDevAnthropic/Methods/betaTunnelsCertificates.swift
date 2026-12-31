@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaTunnelsCertificatesMethods {}
 
-extension BetaTunnelsCertificatesMethods {
+public extension BetaTunnelsCertificatesMethods {
     /// Creates a tunnel certificate by registering a public CA certificate that Anthropic uses to verify the gateway's
     /// server certificate during the inner TLS session. Supply one PEM-encoded X.509 CA certificate without private-key
     /// material; each tunnel can have at most two non-archived certificates. Send the `anthropic-beta` header with the
@@ -30,7 +30,7 @@ extension BetaTunnelsCertificatesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func createBetaTunnelsCertificates(
+    static func createBetaTunnelsCertificates(
         config: ClientConfig,
         tunnelId: String,
         caCertificatePem: String,
@@ -69,8 +69,9 @@ extension BetaTunnelsCertificatesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -80,6 +81,6 @@ struct CreateBetaTunnelsCertificatesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.caCertificatePem, forKey: SdkCodingKey("ca_certificate_pem"))
+        try keyedContainer.encode(caCertificatePem, forKey: SdkCodingKey("ca_certificate_pem"))
     }
 }

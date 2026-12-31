@@ -13,7 +13,6 @@ public indirect enum BetaApiKeyPrincipal {
 }
 
 extension BetaApiKeyPrincipal: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,11 +40,11 @@ extension BetaApiKeyPrincipal: Codable {
 extension BetaApiKeyPrincipal {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user_actor": return .betaApiKeyUserActor(try BetaApiKeyUserActor(from: decoder))
-        case "service_account_actor": return .betaApiKeyServiceAccountActor(
-            try BetaApiKeyServiceAccountActor(from: decoder)
-        )
-        default: return nil
+        case "user_actor": try .betaApiKeyUserActor(BetaApiKeyUserActor(from: decoder))
+        case "service_account_actor": try .betaApiKeyServiceAccountActor(
+                BetaApiKeyServiceAccountActor(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -58,7 +57,6 @@ public indirect enum BetaApiKeyScope {
 }
 
 extension BetaApiKeyScope: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -86,9 +84,9 @@ extension BetaApiKeyScope: Codable {
 extension BetaApiKeyScope {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "organization": return .betaApiKeyOrganizationScope(try BetaApiKeyOrganizationScope(from: decoder))
-        case "workspace": return .betaApiKeyWorkspaceScope(try BetaApiKeyWorkspaceScope(from: decoder))
-        default: return nil
+        case "organization": try .betaApiKeyOrganizationScope(BetaApiKeyOrganizationScope(from: decoder))
+        case "workspace": try .betaApiKeyWorkspaceScope(BetaApiKeyWorkspaceScope(from: decoder))
+        default: nil
         }
     }
 }
@@ -109,16 +107,16 @@ public struct BetaApiKeyWorkspaceScope: Codable {
     public init(type: BetaApiKeyWorkspaceScopeType, workspaceId: String) throws {
         self.type = type
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyWorkspaceScopeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaApiKeyWorkspaceScopeType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaApiKeyWorkspaceScope {
-    public init(from decoder: Decoder) throws {
+public extension BetaApiKeyWorkspaceScope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyWorkspaceScopeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum("type", type, BetaApiKeyWorkspaceScopeType.allCases.map(\.rawValue))
     }
 }
 
@@ -134,15 +132,15 @@ public struct BetaApiKeyOrganizationScope: Codable {
 
     public init(type: BetaApiKeyOrganizationScopeType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyOrganizationScopeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaApiKeyOrganizationScopeType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaApiKeyOrganizationScope {
-    public init(from decoder: Decoder) throws {
+public extension BetaApiKeyOrganizationScope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyOrganizationScopeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaApiKeyOrganizationScopeType.allCases.map(\.rawValue))
     }
 }
 
@@ -161,16 +159,16 @@ public struct BetaApiKeyServiceAccountActor: Codable {
     public init(serviceAccountId: String, type: BetaApiKeyServiceAccountActorType) throws {
         self.serviceAccountId = serviceAccountId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyServiceAccountActorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaApiKeyServiceAccountActorType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaApiKeyServiceAccountActor {
-    public init(from decoder: Decoder) throws {
+public extension BetaApiKeyServiceAccountActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyServiceAccountActorType.allCases.map(\.rawValue))
+        serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaApiKeyServiceAccountActorType.allCases.map(\.rawValue))
     }
 }
 
@@ -244,27 +242,27 @@ public struct BetaApiKey: Codable, SdkResource {
         self.status = status
         self.type = type
         self.workspaceId = workspaceId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaApiKeyType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaApiKey {
-    public init(from decoder: Decoder) throws {
+public extension BetaApiKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.partialKeyHint = try container.sdkDecodeIfPresent(.partialKeyHint)
-        self.principal = try container.sdkDecodeIfPresent(.principal)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        partialKeyHint = try container.sdkDecodeIfPresent(.partialKeyHint)
+        principal = try container.sdkDecodeIfPresent(.principal)
+        scope = try container.sdkDecodeRequired(.scope)
+        status = try container.sdkDecodeRequired(.status)
+        type = try container.sdkDecodeRequired(.type)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaApiKeyType.allCases.map(\.rawValue))
     }
 }
 
@@ -283,16 +281,16 @@ public struct BetaApiKeyUserActor: Codable {
     public init(type: BetaApiKeyUserActorType, userId: String) throws {
         self.type = type
         self.userId = userId
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyUserActorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaApiKeyUserActorType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaApiKeyUserActor {
-    public init(from decoder: Decoder) throws {
+public extension BetaApiKeyUserActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userId = try container.sdkDecodeRequired(.userId)
-            try sdkValidateRawEnum("type", self.type, BetaApiKeyUserActorType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        userId = try container.sdkDecodeRequired(.userId)
+        try sdkValidateRawEnum("type", type, BetaApiKeyUserActorType.allCases.map(\.rawValue))
     }
 }
 

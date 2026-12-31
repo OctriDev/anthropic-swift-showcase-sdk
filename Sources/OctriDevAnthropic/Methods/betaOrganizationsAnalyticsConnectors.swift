@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaOrganizationsAnalyticsConnectorsMethods {}
 
-extension BetaOrganizationsAnalyticsConnectorsMethods {
-    public struct ListBetaOrganizationsAnalyticsConnectorsOptions: Codable {
+public extension BetaOrganizationsAnalyticsConnectorsMethods {
+    struct ListBetaOrganizationsAnalyticsConnectorsOptions: Codable {
         public var date: String?
         public var startingDate: String?
         public var endingDate: String?
@@ -104,7 +104,7 @@ extension BetaOrganizationsAnalyticsConnectorsMethods {
     ///     endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
     ///     ranking). Applies to `order_by`, or to the endpoint's default sort field
     ///     when `order_by` is omitted.
-    public static func listBetaOrganizationsAnalyticsConnectors(
+    static func listBetaOrganizationsAnalyticsConnectors(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsConnectorsOptions,
         requestOptions: RequestOptions? = nil
@@ -151,8 +151,9 @@ extension BetaOrganizationsAnalyticsConnectorsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -216,7 +217,7 @@ extension BetaOrganizationsAnalyticsConnectorsMethods {
     ///     endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
     ///     ranking). Applies to `order_by`, or to the endpoint's default sort field
     ///     when `order_by` is omitted.
-    public static func listBetaOrganizationsAnalyticsConnectorsPaginated(
+    static func listBetaOrganizationsAnalyticsConnectorsPaginated(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsConnectorsOptions,
         requestOptions: RequestOptions? = nil
@@ -230,13 +231,13 @@ extension BetaOrganizationsAnalyticsConnectorsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsAnalyticsConnectorsPage {
+    struct ListBetaOrganizationsAnalyticsConnectorsPage {
         public let data: BetaAnalyticsConnectorsResponse
         public let items: [BetaAnalyticsConnectorActivity]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsAnalyticsConnectorsPages(
+    static func listBetaOrganizationsAnalyticsConnectorsPages(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsConnectorsOptions,
         requestOptions: RequestOptions? = nil
@@ -253,13 +254,19 @@ extension BetaOrganizationsAnalyticsConnectorsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsAnalyticsConnectorsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

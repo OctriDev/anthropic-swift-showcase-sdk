@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaMemoryStores")
         let actual = try await client.beta.memoryStores.archive(
-                    memoryStoreId: "memory_store-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            memoryStoreId: "memory_store-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaMemoryStores", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.archive(
-                    memoryStoreId: "memory_store-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.memoryStores.archive(
+                memoryStoreId: "memory_store-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -33,12 +33,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaMemoryStores")
         let actual = try await client.beta.memoryStores.create(
-                    name: "Example Name",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    description: "example text",
-                    metadata: example.argument("metadata")
-                )
+            name: "Example Name",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            description: "example text",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -46,13 +46,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaMemoryStores", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.create(
-                    name: "Example Name",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    description: "example text",
-                    metadata: example.argument("metadata")
-                )
+            try await client.beta.memoryStores.create(
+                name: "Example Name",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                description: "example text",
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -60,10 +60,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaMemoryStores")
         let actual = try await client.beta.memoryStores.delete(
-                    memoryStoreId: "memory_store-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            memoryStoreId: "memory_store-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -71,11 +71,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaMemoryStores", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.delete(
-                    memoryStoreId: "memory_store-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.memoryStores.delete(
+                memoryStoreId: "memory_store-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -83,14 +83,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaMemoryStores")
         let actual = try await client.beta.memoryStores.list(
-                    limit: 1,
-                    page: "page",
-                    includeArchived: false,
-                    createdAtGte: example.argument("createdAtGte"),
-                    createdAtLte: example.argument("createdAtGte"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            limit: 1,
+            page: "page",
+            includeArchived: false,
+            createdAtGte: example.argument("createdAtGte"),
+            createdAtLte: example.argument("createdAtGte"),
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -98,15 +98,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaMemoryStores", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.list(
-                    limit: 1,
-                    page: "page",
-                    includeArchived: false,
-                    createdAtGte: example.argument("createdAtGte"),
-                    createdAtLte: example.argument("createdAtGte"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.memoryStores.list(
+                limit: 1,
+                page: "page",
+                includeArchived: false,
+                createdAtGte: example.argument("createdAtGte"),
+                createdAtLte: example.argument("createdAtGte"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -114,10 +114,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaMemoryStores")
         let actual = try await client.beta.memoryStores.retrieve(
-                    memoryStoreId: "memory_store-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            memoryStoreId: "memory_store-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -125,11 +125,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaMemoryStores", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.retrieve(
-                    memoryStoreId: "memory_store-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.memoryStores.retrieve(
+                memoryStoreId: "memory_store-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -137,13 +137,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaMemoryStores")
         let actual = try await client.beta.memoryStores.update(
-                    memoryStoreId: "memory_store-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    name: "Example Name",
-                    description: "example text",
-                    metadata: example.argument("metadata")
-                )
+            memoryStoreId: "memory_store-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            name: "Example Name",
+            description: "example text",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -151,14 +151,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaMemoryStores", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.update(
-                    memoryStoreId: "memory_store-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    name: "Example Name",
-                    description: "example text",
-                    metadata: example.argument("metadata")
-                )
+            try await client.beta.memoryStores.update(
+                memoryStoreId: "memory_store-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                name: "Example Name",
+                description: "example text",
+                metadata: example.argument("metadata")
+            )
         }
     }
 }

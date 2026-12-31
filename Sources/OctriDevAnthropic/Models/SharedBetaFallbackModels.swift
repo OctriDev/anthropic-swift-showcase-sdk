@@ -14,7 +14,6 @@ public indirect enum BetaFallbackConfigV2Thinking {
 }
 
 extension BetaFallbackConfigV2Thinking: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaFallbackConfigV2Thinking: Codable {
 extension BetaFallbackConfigV2Thinking {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "enabled": return .betaThinkingConfigEnabled(try BetaThinkingConfigEnabled(from: decoder))
-        case "disabled": return .betaThinkingConfigDisabled(try BetaThinkingConfigDisabled(from: decoder))
-        case "adaptive": return .betaThinkingConfigAdaptive(try BetaThinkingConfigAdaptive(from: decoder))
-        default: return nil
+        case "enabled": try .betaThinkingConfigEnabled(BetaThinkingConfigEnabled(from: decoder))
+        case "disabled": try .betaThinkingConfigDisabled(BetaThinkingConfigDisabled(from: decoder))
+        case "adaptive": try .betaThinkingConfigAdaptive(BetaThinkingConfigAdaptive(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum BetaFallbackCreditUsageStatus {
 }
 
 extension BetaFallbackCreditUsageStatus: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -87,9 +85,9 @@ extension BetaFallbackCreditUsageStatus: Codable {
 extension BetaFallbackCreditUsageStatus {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "redeemed": return .betaFallbackCreditRedeemed(try BetaFallbackCreditRedeemed(from: decoder))
-        case "not_applied": return .betaFallbackCreditNotApplied(try BetaFallbackCreditNotApplied(from: decoder))
-        default: return nil
+        case "redeemed": try .betaFallbackCreditRedeemed(BetaFallbackCreditRedeemed(from: decoder))
+        case "not_applied": try .betaFallbackCreditNotApplied(BetaFallbackCreditNotApplied(from: decoder))
+        default: nil
         }
     }
 }
@@ -110,16 +108,16 @@ public struct BetaFallbackRefusalTrigger: Codable {
     public init(category: BetaRefusalCategory?, type: BetaFallbackRefusalTriggerType) throws {
         self.category = category
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaFallbackRefusalTriggerType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFallbackRefusalTriggerType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFallbackRefusalTrigger {
-    public init(from decoder: Decoder) throws {
+public extension BetaFallbackRefusalTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaFallbackRefusalTriggerType.allCases.map(\.rawValue))
+        category = try container.sdkDecodeIfPresent(.category)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaFallbackRefusalTriggerType.allCases.map(\.rawValue))
     }
 }
 
@@ -151,17 +149,17 @@ public struct BetaFallbackCreditNotApplied: Codable {
         self.reason = reason
         self.type = type
         self.removeToRedeem = removeToRedeem
-            try sdkValidateRawEnum("type", self.type, BetaFallbackCreditNotAppliedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFallbackCreditNotAppliedType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFallbackCreditNotApplied {
-    public init(from decoder: Decoder) throws {
+public extension BetaFallbackCreditNotApplied {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.removeToRedeem = try container.sdkDecodeIfPresent(.removeToRedeem)
-            try sdkValidateRawEnum("type", self.type, BetaFallbackCreditNotAppliedType.allCases.map(\.rawValue))
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        removeToRedeem = try container.sdkDecodeIfPresent(.removeToRedeem)
+        try sdkValidateRawEnum("type", type, BetaFallbackCreditNotAppliedType.allCases.map(\.rawValue))
     }
 }
 
@@ -176,15 +174,15 @@ public struct BetaFallbackCreditRedeemed: Codable {
 
     public init(type: BetaFallbackCreditRedeemedType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaFallbackCreditRedeemedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFallbackCreditRedeemedType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFallbackCreditRedeemed {
-    public init(from decoder: Decoder) throws {
+public extension BetaFallbackCreditRedeemed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaFallbackCreditRedeemedType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaFallbackCreditRedeemedType.allCases.map(\.rawValue))
     }
 }
 
@@ -211,16 +209,16 @@ public struct BetaFallbackCreditTokenParam: Codable {
     public init(token: String, mode: BetaFallbackCreditTokenParamMode? = nil) throws {
         self.token = token
         self.mode = mode
-            try validateLength("token", self.token, min: 1, max: 2048)
+        try validateLength("token", self.token, min: 1, max: 2048)
     }
 }
 
-extension BetaFallbackCreditTokenParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaFallbackCreditTokenParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-            try validateLength("token", self.token, min: 1, max: 2048)
+        token = try container.sdkDecodeRequired(.token)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        try validateLength("token", token, min: 1, max: 2048)
     }
 }
 
@@ -276,20 +274,20 @@ public struct BetaFallbackConfigV2: Codable {
     }
 }
 
-extension BetaFallbackConfigV2 {
-    public init(from decoder: Decoder) throws {
+public extension BetaFallbackConfigV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        self.thinking = try container.sdkDecodeIfPresent(.thinking)
+        model = try container.sdkDecodeRequired(.model)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        thinking = try container.sdkDecodeIfPresent(.thinking)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension BetaFallbackConfigV2 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFallbackConfigV2 {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
@@ -346,93 +344,93 @@ public struct BetaFallbackMessageIterationUsage: Codable {
         self.model = model
         self.outputTokens = outputTokens
         self.type = type
-            try validateRange(
-                "cache_creation_input_tokens",
-                Double(self.cacheCreationInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cache_read_input_tokens",
-                Double(self.cacheReadInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, BetaFallbackMessageIterationUsageType.allCases.map(\.rawValue))
+        try validateRange(
+            "cache_creation_input_tokens",
+            Double(self.cacheCreationInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cache_read_input_tokens",
+            Double(self.cacheReadInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "input_tokens",
+            Double(self.inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(self.outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, BetaFallbackMessageIterationUsageType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFallbackMessageIterationUsage {
-    public init(from decoder: Decoder) throws {
+public extension BetaFallbackMessageIterationUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheCreation = try container.sdkDecodeIfPresent(.cacheCreation)
-        self.cacheCreationInputTokens = try container.sdkDecodeRequired(.cacheCreationInputTokens)
-        self.cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateRange(
-                "cache_creation_input_tokens",
-                Double(self.cacheCreationInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cache_read_input_tokens",
-                Double(self.cacheReadInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, BetaFallbackMessageIterationUsageType.allCases.map(\.rawValue))
+        cacheCreation = try container.sdkDecodeIfPresent(.cacheCreation)
+        cacheCreationInputTokens = try container.sdkDecodeRequired(.cacheCreationInputTokens)
+        cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        model = try container.sdkDecodeRequired(.model)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        type = try container.sdkDecodeRequired(.type)
+        try validateRange(
+            "cache_creation_input_tokens",
+            Double(cacheCreationInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cache_read_input_tokens",
+            Double(cacheReadInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "input_tokens",
+            Double(inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, BetaFallbackMessageIterationUsageType.allCases.map(\.rawValue))
     }
 }
 
@@ -453,10 +451,10 @@ public struct BetaFallbackCreditUsage: Codable {
     }
 }
 
-extension BetaFallbackCreditUsage {
-    public init(from decoder: Decoder) throws {
+public extension BetaFallbackCreditUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 

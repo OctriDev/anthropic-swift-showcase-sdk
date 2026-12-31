@@ -49,14 +49,14 @@ public struct BetaAnalyticsUsageUsersResponse: Codable, SdkResource {
     }
 }
 
-extension BetaAnalyticsUsageUsersResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsUsageUsersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.dataRefreshedAt = try container.sdkDecodeIfPresent(.dataRefreshedAt)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
+        data = try container.sdkDecodeRequired(.data)
+        dataRefreshedAt = try container.sdkDecodeIfPresent(.dataRefreshedAt)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
     }
 }
 
@@ -172,26 +172,26 @@ public struct BetaAnalyticsUsageUsersItem: Codable {
     }
 }
 
-extension BetaAnalyticsUsageUsersItem {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsUsageUsersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
-        self.cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-        self.endingAt = try container.sdkDecodeIfPresent(.endingAt)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.requests = try container.sdkDecodeIfPresent(.requests)
-        self.serverToolUse = try container.sdkDecodeRequired(.serverToolUse)
-        self.slackChannelId = try container.sdkDecodeIfPresent(.slackChannelId)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        self.startingAt = try container.sdkDecodeIfPresent(.startingAt)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
-        self.uncachedInputTokens = try container.sdkDecodeRequired(.uncachedInputTokens)
+        actor = try container.sdkDecodeRequired(.actor)
+        cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
+        cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        endingAt = try container.sdkDecodeIfPresent(.endingAt)
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        model = try container.sdkDecodeIfPresent(.model)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        product = try container.sdkDecodeIfPresent(.product)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        requests = try container.sdkDecodeIfPresent(.requests)
+        serverToolUse = try container.sdkDecodeRequired(.serverToolUse)
+        slackChannelId = try container.sdkDecodeIfPresent(.slackChannelId)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        startingAt = try container.sdkDecodeIfPresent(.startingAt)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        uncachedInputTokens = try container.sdkDecodeRequired(.uncachedInputTokens)
     }
 }
 

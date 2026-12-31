@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsUsers")
         let actual = try await client.beta.organizations.users.delete(
-                    userId: "user-1"
-                )
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsUsers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.users.delete(
-                    userId: "user-1"
-                )
+            try await client.beta.organizations.users.delete(
+                userId: "user-1"
+            )
         }
     }
 
@@ -29,12 +29,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsUsers")
         let actual = try await client.beta.organizations.users.list(
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20,
-                    email: "user@example.com",
-                    roles: ["roles[]"]
-                )
+            beforeId: "before-1",
+            afterId: "after-1",
+            limit: 20,
+            email: "user@example.com",
+            roles: ["roles[]"]
+        )
         try example.expect(actual)
     }
 
@@ -42,13 +42,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsUsers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.users.list(
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20,
-                    email: "user@example.com",
-                    roles: ["roles[]"]
-                )
+            try await client.beta.organizations.users.list(
+                beforeId: "before-1",
+                afterId: "after-1",
+                limit: 20,
+                email: "user@example.com",
+                roles: ["roles[]"]
+            )
         }
     }
 
@@ -56,8 +56,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsUsers")
         let actual = try await client.beta.organizations.users.retrieve(
-                    userId: "user-1"
-                )
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -65,9 +65,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsUsers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.users.retrieve(
-                    userId: "user-1"
-                )
+            try await client.beta.organizations.users.retrieve(
+                userId: "user-1"
+            )
         }
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsUsers")
         let actual = try await client.beta.organizations.users.update(
-                    userId: "user-1",
-                    role: example.argument("role")
-                )
+            userId: "user-1",
+            role: example.argument("role")
+        )
         try example.expect(actual)
     }
 
@@ -85,10 +85,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsUsers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.users.update(
-                    userId: "user-1",
-                    role: example.argument("role")
-                )
+            try await client.beta.organizations.users.update(
+                userId: "user-1",
+                role: example.argument("role")
+            )
         }
     }
 }

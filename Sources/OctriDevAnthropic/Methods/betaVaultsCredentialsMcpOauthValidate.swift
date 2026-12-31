@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaVaultsCredentialsMethods {
+public extension BetaVaultsCredentialsMethods {
     /// Verifies a credential by probing its configured MCP server and reports the validation result. Use the vault and
     /// credential identifiers to select the credential; inspect the response's status and probe details to understand
     /// the outcome.
@@ -20,7 +20,7 @@ extension BetaVaultsCredentialsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func validateBetaVaultsCredentialsMcpOauth(
+    static func validateBetaVaultsCredentialsMcpOauth(
         config: ClientConfig,
         vaultId: String,
         credentialId: String,
@@ -35,7 +35,7 @@ extension BetaVaultsCredentialsMethods {
                 sdkPathParameter("vault_id", vaultId),
                 "/credentials/",
                 sdkPathParameter("credential_id", credentialId),
-                "/mcp_oauth_validate?beta=true"
+                "/mcp_oauth_validate?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -60,8 +60,9 @@ extension BetaVaultsCredentialsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

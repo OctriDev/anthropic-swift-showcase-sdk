@@ -9,7 +9,7 @@ import Foundation
 
 public enum SkillsVersionsMethods {}
 
-extension SkillsVersionsMethods {
+public extension SkillsVersionsMethods {
     /// Creates a new version of a skill by uploading its files. Put all files in the same top-level directory and
     /// include `SKILL.md` at that directory's root. The response contains the created skill version and its generated
     /// identifier.
@@ -25,7 +25,7 @@ extension SkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func createSkillsVersions(
+    static func createSkillsVersions(
         config: ClientConfig,
         skillId: String,
         files: [SdkUploadFile],
@@ -66,8 +66,9 @@ extension SkillsVersionsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

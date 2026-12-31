@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsExternalKeysMethods {
+public extension BetaOrganizationsExternalKeysMethods {
     /// Delete an external key config. The request is rejected if any workspace still references this config.
     ///
     /// - Parameters:
     ///   - externalKeyId: ID of the External Key.
-    public static func deleteBetaOrganizationsExternalKeys(
+    static func deleteBetaOrganizationsExternalKeys(
         config: ClientConfig,
         externalKeyId: String,
         requestOptions: RequestOptions? = nil
@@ -24,7 +24,7 @@ extension BetaOrganizationsExternalKeysMethods {
             [
                 "/v1/organizations/external_keys/",
                 sdkPathParameter("external_key_id", externalKeyId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -46,7 +46,7 @@ extension BetaOrganizationsExternalKeysMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

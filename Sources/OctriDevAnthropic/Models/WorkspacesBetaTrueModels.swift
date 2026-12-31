@@ -23,11 +23,11 @@ public struct BetaServiceAccountWorkspaceMemberCreateFromSAParams: Codable {
     }
 }
 
-extension BetaServiceAccountWorkspaceMemberCreateFromSAParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountWorkspaceMemberCreateFromSAParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-        self.workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
     }
 }
 
@@ -45,10 +45,10 @@ public struct BetaAddFederationRuleWorkspaceParams: Codable {
     }
 }
 
-extension BetaAddFederationRuleWorkspaceParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaAddFederationRuleWorkspaceParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
     }
 }
 
@@ -91,22 +91,22 @@ public struct BetaFederationRuleWorkspace: Codable, SdkResource {
         self.type = type
         self.workspaceId = workspaceId
         self.workspaceName = workspaceName
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaFederationRuleWorkspaceType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaFederationRuleWorkspaceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFederationRuleWorkspace {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationRuleWorkspace {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
-        self.federationRuleId = try container.sdkDecodeRequired(.federationRuleId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-        self.workspaceName = try container.sdkDecodeIfPresent(.workspaceName)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaFederationRuleWorkspaceType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
+        federationRuleId = try container.sdkDecodeRequired(.federationRuleId)
+        type = try container.sdkDecodeRequired(.type)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        workspaceName = try container.sdkDecodeIfPresent(.workspaceName)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaFederationRuleWorkspaceType.allCases.map(\.rawValue))
     }
 }
 
@@ -116,7 +116,6 @@ public indirect enum BetaDataResidencyCreateParamsAllowedInferenceGeos {
 }
 
 extension BetaDataResidencyCreateParamsAllowedInferenceGeos: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([BetaAllowedInferenceGeo].self) {
@@ -170,13 +169,13 @@ public struct BetaListResponseWorkspace: Codable, SdkResource {
     }
 }
 
-extension BetaListResponseWorkspace {
-    public init(from decoder: Decoder) throws {
+public extension BetaListResponseWorkspace {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -219,17 +218,17 @@ public struct BetaDataResidencyCreateParams: Codable {
     }
 }
 
-extension BetaDataResidencyCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaDataResidencyCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedInferenceGeos = try container.sdkDecodeIfPresent(.allowedInferenceGeos)
-        self.defaultInferenceGeo = try container.sdkDecodeIfPresent(.defaultInferenceGeo)
-        self.workspaceGeo = try container.sdkDecodeIfPresent(.workspaceGeo)
+        allowedInferenceGeos = try container.sdkDecodeIfPresent(.allowedInferenceGeos)
+        defaultInferenceGeo = try container.sdkDecodeIfPresent(.defaultInferenceGeo)
+        workspaceGeo = try container.sdkDecodeIfPresent(.workspaceGeo)
     }
 }
 
-extension BetaDataResidencyCreateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaDataResidencyCreateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowedInferenceGeos, forKey: .allowedInferenceGeos)
         try container.encodeIfPresent(defaultInferenceGeo, forKey: .defaultInferenceGeo)
@@ -288,24 +287,24 @@ public struct BetaWorkspaceCreateParams: Codable {
         self.externalKeyId = externalKeyId
         self.tags = tags
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 40)
+        try validateLength("name", self.name, min: 1, max: 40)
     }
 }
 
-extension BetaWorkspaceCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaWorkspaceCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataResidency = try container.sdkDecodeIfPresent(.dataResidency)
-        self.displayColor = try container.sdkDecodeIfPresent(.displayColor)
-        self.externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-            try validateLength("name", self.name, min: 1, max: 40)
+        name = try container.sdkDecodeRequired(.name)
+        dataResidency = try container.sdkDecodeIfPresent(.dataResidency)
+        displayColor = try container.sdkDecodeIfPresent(.displayColor)
+        externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        try validateLength("name", name, min: 1, max: 40)
     }
 }
 
-extension BetaWorkspaceCreateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWorkspaceCreateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(dataResidency, forKey: .dataResidency)
@@ -335,11 +334,11 @@ public struct BetaFederationRuleWorkspaceListResponse: Codable, SdkResource {
     }
 }
 
-extension BetaFederationRuleWorkspaceListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationRuleWorkspaceListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

@@ -16,7 +16,6 @@ public indirect enum CitationsDeltaCitation {
 }
 
 extension CitationsDeltaCitation: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,17 +46,17 @@ extension CitationsDeltaCitation: Codable {
 extension CitationsDeltaCitation {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "char_location": return .responseCharLocationCitation(try ResponseCharLocationCitation(from: decoder))
-        case "page_location": return .responsePageLocationCitation(try ResponsePageLocationCitation(from: decoder))
-        case "content_block_location": return .responseContentBlockLocationCitation(
-            try ResponseContentBlockLocationCitation(from: decoder)
-        )
+        case "char_location": try .responseCharLocationCitation(ResponseCharLocationCitation(from: decoder))
+        case "page_location": try .responsePageLocationCitation(ResponsePageLocationCitation(from: decoder))
+        case "content_block_location": try .responseContentBlockLocationCitation(
+                ResponseContentBlockLocationCitation(from: decoder)
+            )
         case "web_search_result_location":
-        return .responseWebSearchResultLocationCitation(try ResponseWebSearchResultLocationCitation(from: decoder))
-        case "search_result_location": return .responseSearchResultLocationCitation(
-            try ResponseSearchResultLocationCitation(from: decoder)
-        )
-        default: return nil
+            try .responseWebSearchResultLocationCitation(ResponseWebSearchResultLocationCitation(from: decoder))
+        case "search_result_location": try .responseSearchResultLocationCitation(
+                ResponseSearchResultLocationCitation(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -73,7 +72,6 @@ public indirect enum ContentBlockDeltaEventDelta {
 }
 
 extension ContentBlockDeltaEventDelta: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -104,12 +102,12 @@ extension ContentBlockDeltaEventDelta: Codable {
 extension ContentBlockDeltaEventDelta {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text_delta": return .textContentBlockDelta(try TextContentBlockDelta(from: decoder))
-        case "input_json_delta": return .inputJsonContentBlockDelta(try InputJsonContentBlockDelta(from: decoder))
-        case "citations_delta": return .citationsDelta(try CitationsDelta(from: decoder))
-        case "thinking_delta": return .thinkingContentBlockDelta(try ThinkingContentBlockDelta(from: decoder))
-        case "signature_delta": return .signatureContentBlockDelta(try SignatureContentBlockDelta(from: decoder))
-        default: return nil
+        case "text_delta": try .textContentBlockDelta(TextContentBlockDelta(from: decoder))
+        case "input_json_delta": try .inputJsonContentBlockDelta(InputJsonContentBlockDelta(from: decoder))
+        case "citations_delta": try .citationsDelta(CitationsDelta(from: decoder))
+        case "thinking_delta": try .thinkingContentBlockDelta(ThinkingContentBlockDelta(from: decoder))
+        case "signature_delta": try .signatureContentBlockDelta(SignatureContentBlockDelta(from: decoder))
+        default: nil
         }
     }
 }
@@ -132,7 +130,6 @@ public indirect enum ContentBlockStartEventContentBlock {
 }
 
 extension ContentBlockStartEventContentBlock: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -170,32 +167,32 @@ extension ContentBlockStartEventContentBlock: Codable {
 extension ContentBlockStartEventContentBlock {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .responseTextBlock(try ResponseTextBlock(from: decoder))
-        case "thinking": return .responseThinkingBlock(try ResponseThinkingBlock(from: decoder))
-        case "redacted_thinking": return .responseRedactedThinkingBlock(
-            try ResponseRedactedThinkingBlock(from: decoder)
-        )
-        case "tool_use": return .responseToolUseBlock(try ResponseToolUseBlock(from: decoder))
-        case "server_tool_use": return .responseServerToolUseBlock(try ResponseServerToolUseBlock(from: decoder))
-        case "web_search_tool_result": return .responseWebSearchToolResultBlock(
-            try ResponseWebSearchToolResultBlock(from: decoder)
-        )
-        case "web_fetch_tool_result": return .responseWebFetchToolResultBlock(
-            try ResponseWebFetchToolResultBlock(from: decoder)
-        )
+        case "text": try .responseTextBlock(ResponseTextBlock(from: decoder))
+        case "thinking": try .responseThinkingBlock(ResponseThinkingBlock(from: decoder))
+        case "redacted_thinking": try .responseRedactedThinkingBlock(
+                ResponseRedactedThinkingBlock(from: decoder)
+            )
+        case "tool_use": try .responseToolUseBlock(ResponseToolUseBlock(from: decoder))
+        case "server_tool_use": try .responseServerToolUseBlock(ResponseServerToolUseBlock(from: decoder))
+        case "web_search_tool_result": try .responseWebSearchToolResultBlock(
+                ResponseWebSearchToolResultBlock(from: decoder)
+            )
+        case "web_fetch_tool_result": try .responseWebFetchToolResultBlock(
+                ResponseWebFetchToolResultBlock(from: decoder)
+            )
         case "code_execution_tool_result":
-        return .responseCodeExecutionToolResultBlock(try ResponseCodeExecutionToolResultBlock(from: decoder))
+            try .responseCodeExecutionToolResultBlock(ResponseCodeExecutionToolResultBlock(from: decoder))
         case "bash_code_execution_tool_result":
-        return .responseBashCodeExecutionToolResultBlock(try ResponseBashCodeExecutionToolResultBlock(from: decoder))
+            try .responseBashCodeExecutionToolResultBlock(ResponseBashCodeExecutionToolResultBlock(from: decoder))
         case "text_editor_code_execution_tool_result":
-        return .responseTextEditorCodeExecutionToolResultBlock(
-            try ResponseTextEditorCodeExecutionToolResultBlock(from: decoder)
-        )
-        case "tool_search_tool_result": return .responseToolSearchToolResultBlock(
-            try ResponseToolSearchToolResultBlock(from: decoder)
-        )
-        case "container_upload": return .responseContainerUploadBlock(try ResponseContainerUploadBlock(from: decoder))
-        default: return nil
+            try .responseTextEditorCodeExecutionToolResultBlock(
+                ResponseTextEditorCodeExecutionToolResultBlock(from: decoder)
+            )
+        case "tool_search_tool_result": try .responseToolSearchToolResultBlock(
+                ResponseToolSearchToolResultBlock(from: decoder)
+            )
+        case "container_upload": try .responseContainerUploadBlock(ResponseContainerUploadBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -212,7 +209,6 @@ public indirect enum MessageStreamEvent {
 }
 
 extension MessageStreamEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -244,13 +240,13 @@ extension MessageStreamEvent: Codable {
 extension MessageStreamEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message_start": return .messageStartEvent(try MessageStartEvent(from: decoder))
-        case "message_delta": return .messageDeltaEvent(try MessageDeltaEvent(from: decoder))
-        case "message_stop": return .messageStopEvent(try MessageStopEvent(from: decoder))
-        case "content_block_start": return .contentBlockStartEvent(try ContentBlockStartEvent(from: decoder))
-        case "content_block_delta": return .contentBlockDeltaEvent(try ContentBlockDeltaEvent(from: decoder))
-        case "content_block_stop": return .contentBlockStopEvent(try ContentBlockStopEvent(from: decoder))
-        default: return nil
+        case "message_start": try .messageStartEvent(MessageStartEvent(from: decoder))
+        case "message_delta": try .messageDeltaEvent(MessageDeltaEvent(from: decoder))
+        case "message_stop": try .messageStopEvent(MessageStopEvent(from: decoder))
+        case "content_block_start": try .contentBlockStartEvent(ContentBlockStartEvent(from: decoder))
+        case "content_block_delta": try .contentBlockDeltaEvent(ContentBlockDeltaEvent(from: decoder))
+        case "content_block_stop": try .contentBlockStopEvent(ContentBlockStopEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -299,15 +295,15 @@ public struct MessageDeltaUsage: Codable {
     }
 }
 
-extension MessageDeltaUsage {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
-        self.cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
-        self.inputTokens = try container.sdkDecodeIfPresent(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
-        self.serverToolUse = try container.sdkDecodeIfPresent(.serverToolUse)
+        cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
+        cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
+        inputTokens = try container.sdkDecodeIfPresent(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
+        serverToolUse = try container.sdkDecodeIfPresent(.serverToolUse)
     }
 }
 
@@ -334,17 +330,17 @@ public struct MessageDeltaEvent: Codable {
         self.delta = delta
         self.type = type
         self.usage = usage
-            try sdkValidateRawEnum("type", self.type, MessageDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension MessageDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.usage = try container.sdkDecodeRequired(.usage)
-            try sdkValidateRawEnum("type", self.type, MessageDeltaEventType.allCases.map(\.rawValue))
+        delta = try container.sdkDecodeRequired(.delta)
+        type = try container.sdkDecodeRequired(.type)
+        usage = try container.sdkDecodeRequired(.usage)
+        try sdkValidateRawEnum("type", type, MessageDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -363,16 +359,16 @@ public struct TextContentBlockDelta: Codable {
     public init(text: String, type: TextContentBlockDeltaType) throws {
         self.text = text
         self.type = type
-            try sdkValidateRawEnum("type", self.type, TextContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, TextContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension TextContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension TextContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, TextContentBlockDeltaType.allCases.map(\.rawValue))
+        text = try container.sdkDecodeRequired(.text)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, TextContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -395,17 +391,17 @@ public struct ContentBlockStartEvent: Codable {
         self.contentBlock = contentBlock
         self.index = index
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ContentBlockStartEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ContentBlockStartEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ContentBlockStartEvent {
-    public init(from decoder: Decoder) throws {
+public extension ContentBlockStartEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contentBlock = try container.sdkDecodeRequired(.contentBlock)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ContentBlockStartEventType.allCases.map(\.rawValue))
+        contentBlock = try container.sdkDecodeRequired(.contentBlock)
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ContentBlockStartEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -420,15 +416,15 @@ public struct MessageStopEvent: Codable {
 
     public init(type: MessageStopEventType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, MessageStopEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageStopEventType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageStopEvent {
-    public init(from decoder: Decoder) throws {
+public extension MessageStopEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, MessageStopEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, MessageStopEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -447,16 +443,16 @@ public struct InputJsonContentBlockDelta: Codable {
     public init(partialJson: String, type: InputJsonContentBlockDeltaType) throws {
         self.partialJson = partialJson
         self.type = type
-            try sdkValidateRawEnum("type", self.type, InputJsonContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InputJsonContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension InputJsonContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension InputJsonContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.partialJson = try container.sdkDecodeRequired(.partialJson)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, InputJsonContentBlockDeltaType.allCases.map(\.rawValue))
+        partialJson = try container.sdkDecodeRequired(.partialJson)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, InputJsonContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -479,17 +475,17 @@ public struct ContentBlockDeltaEvent: Codable {
         self.delta = delta
         self.index = index
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ContentBlockDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ContentBlockDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ContentBlockDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension ContentBlockDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ContentBlockDeltaEventType.allCases.map(\.rawValue))
+        delta = try container.sdkDecodeRequired(.delta)
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ContentBlockDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -509,16 +505,16 @@ public struct ThinkingContentBlockDelta: Codable {
     public init(thinking: String, type: ThinkingContentBlockDeltaType) throws {
         self.thinking = thinking
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ThinkingContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ThinkingContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension ThinkingContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension ThinkingContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.thinking = try container.sdkDecodeRequired(.thinking)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ThinkingContentBlockDeltaType.allCases.map(\.rawValue))
+        thinking = try container.sdkDecodeRequired(.thinking)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ThinkingContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -537,16 +533,16 @@ public struct MessageStartEvent: Codable {
     public init(message: Message, type: MessageStartEventType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, MessageStartEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessageStartEventType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageStartEvent {
-    public init(from decoder: Decoder) throws {
+public extension MessageStartEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, MessageStartEventType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, MessageStartEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -576,19 +572,19 @@ public struct MessageDelta: Codable {
         stopReason: StopReason?,
         stopSequence: String?
     ) {
-        self.container = containerValue
+        container = containerValue
         self.stopDetails = stopDetails
         self.stopReason = stopReason
         self.stopSequence = stopSequence
     }
 }
 
-extension MessageDelta {
-    public init(from decoder: Decoder) throws {
+public extension MessageDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.container = try container.sdkDecodeIfPresent(.container)
-        self.stopDetails = try container.sdkDecodeIfPresent(.stopDetails)
-        self.stopReason = try container.sdkDecodeIfPresent(.stopReason)
-        self.stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
+        stopDetails = try container.sdkDecodeIfPresent(.stopDetails)
+        stopReason = try container.sdkDecodeIfPresent(.stopReason)
+        stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
     }
 }

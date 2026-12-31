@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsWorkMethods {
+public extension BetaEnvironmentsWorkMethods {
     /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
     /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
     /// environment workers call this operation automatically, so you do not need to invoke it directly.
@@ -22,7 +22,7 @@ extension BetaEnvironmentsWorkMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaEnvironmentsWork(
+    static func listBetaEnvironmentsWork(
         config: ClientConfig,
         environmentId: String,
         limit: Int? = nil,
@@ -31,7 +31,7 @@ extension BetaEnvironmentsWorkMethods {
         authorization: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSelfHostedWorkListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -63,8 +63,9 @@ extension BetaEnvironmentsWorkMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -82,7 +83,7 @@ extension BetaEnvironmentsWorkMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaEnvironmentsWorkPaginated(
+    static func listBetaEnvironmentsWorkPaginated(
         config: ClientConfig,
         environmentId: String,
         limit: Int? = nil,
@@ -104,13 +105,13 @@ extension BetaEnvironmentsWorkMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaEnvironmentsWorkPage {
+    struct ListBetaEnvironmentsWorkPage {
         public let data: BetaSelfHostedWorkListResponse
         public let items: [BetaSelfHostedWork]
         public let hasMore: Bool
     }
 
-    public static func listBetaEnvironmentsWorkPages(
+    static func listBetaEnvironmentsWorkPages(
         config: ClientConfig,
         environmentId: String,
         limit: Int? = nil,
@@ -119,7 +120,7 @@ extension BetaEnvironmentsWorkMethods {
         authorization: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaEnvironmentsWorkPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaEnvironmentsWork(
@@ -132,13 +133,19 @@ extension BetaEnvironmentsWorkMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaEnvironmentsWorkPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

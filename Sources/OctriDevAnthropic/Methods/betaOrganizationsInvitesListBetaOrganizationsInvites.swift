@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsInvitesMethods {
+public extension BetaOrganizationsInvitesMethods {
     /// Lists organization invites with optional cursor pagination and filters. Use `before_id` or `after_id` to
     /// navigate pages, and filter by invite status, email address, or role as needed. Results include pagination
     /// cursors and a `has_more` indicator.
@@ -30,7 +30,7 @@ extension BetaOrganizationsInvitesMethods {
     ///     organization type: Console and API organizations accept `user`, `developer`,
     ///     `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations
     ///     accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`.
-    public static func listBetaOrganizationsInvites(
+    static func listBetaOrganizationsInvites(
         config: ClientConfig,
         beforeId: String? = nil,
         afterId: String? = nil,
@@ -40,11 +40,11 @@ extension BetaOrganizationsInvitesMethods {
         roles: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseInviteSchema {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
-        if let email = email {
+        if let email {
             try sdkValidateEmail("email", email)
         }
 
@@ -79,8 +79,9 @@ extension BetaOrganizationsInvitesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

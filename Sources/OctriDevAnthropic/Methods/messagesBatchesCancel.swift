@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesBatchesMethods {
+public extension MessagesBatchesMethods {
     /// Batches may be canceled any time before processing ends. Once cancellation is initiated, the batch enters a
     /// `canceling` state, at which time the system may complete any in-progress, non-interruptible requests before
     /// finalizing cancellation. The number of canceled requests is specified in `request_counts`. To determine which
@@ -21,7 +21,7 @@ extension MessagesBatchesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func cancelMessagesBatches(
+    static func cancelMessagesBatches(
         config: ClientConfig,
         messageBatchId: String,
         anthropicWorkspaceId: String? = nil,
@@ -53,8 +53,9 @@ extension MessagesBatchesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

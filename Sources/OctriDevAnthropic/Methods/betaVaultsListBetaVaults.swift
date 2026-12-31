@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaVaultsMethods {
+public extension BetaVaultsMethods {
     /// Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
     /// archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
     /// records and a next-page token when more results are available.
@@ -22,7 +22,7 @@ extension BetaVaultsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaVaults(
+    static func listBetaVaults(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -59,8 +59,9 @@ extension BetaVaultsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -78,7 +79,7 @@ extension BetaVaultsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaVaultsPaginated(
+    static func listBetaVaultsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -100,13 +101,13 @@ extension BetaVaultsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaVaultsPage {
+    struct ListBetaVaultsPage {
         public let data: BetaManagedAgentsListVaultsResponse
         public let items: [BetaManagedAgentsVault]
         public let hasMore: Bool
     }
 
-    public static func listBetaVaultsPages(
+    static func listBetaVaultsPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -115,7 +116,7 @@ extension BetaVaultsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaVaultsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaVaults(
@@ -128,11 +129,17 @@ extension BetaVaultsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaVaultsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

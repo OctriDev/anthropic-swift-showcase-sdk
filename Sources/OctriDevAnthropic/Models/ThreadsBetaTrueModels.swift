@@ -24,10 +24,10 @@ public struct BetaManagedAgentsListSessionThreads: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsListSessionThreads {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListSessionThreads {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeIfPresent(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

@@ -20,16 +20,16 @@ public struct CitationsDelta: Codable {
     public init(citation: CitationsDeltaCitation, type: CitationsDeltaType) throws {
         self.citation = citation
         self.type = type
-            try sdkValidateRawEnum("type", self.type, CitationsDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CitationsDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension CitationsDelta {
-    public init(from decoder: Decoder) throws {
+public extension CitationsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citation = try container.sdkDecodeRequired(.citation)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, CitationsDeltaType.allCases.map(\.rawValue))
+        citation = try container.sdkDecodeRequired(.citation)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, CitationsDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -50,16 +50,16 @@ public struct SignatureContentBlockDelta: Codable {
     public init(signature: String, type: SignatureContentBlockDeltaType) throws {
         self.signature = signature
         self.type = type
-            try sdkValidateRawEnum("type", self.type, SignatureContentBlockDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, SignatureContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension SignatureContentBlockDelta {
-    public init(from decoder: Decoder) throws {
+public extension SignatureContentBlockDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.signature = try container.sdkDecodeRequired(.signature)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, SignatureContentBlockDeltaType.allCases.map(\.rawValue))
+        signature = try container.sdkDecodeRequired(.signature)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, SignatureContentBlockDeltaType.allCases.map(\.rawValue))
     }
 }
 
@@ -78,16 +78,16 @@ public struct ContentBlockStopEvent: Codable {
     public init(index: Int, type: ContentBlockStopEventType) throws {
         self.index = index
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ContentBlockStopEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ContentBlockStopEventType.allCases.map(\.rawValue))
     }
 }
 
-extension ContentBlockStopEvent {
-    public init(from decoder: Decoder) throws {
+public extension ContentBlockStopEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ContentBlockStopEventType.allCases.map(\.rawValue))
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ContentBlockStopEventType.allCases.map(\.rawValue))
     }
 }
 

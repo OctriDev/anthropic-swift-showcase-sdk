@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSkillsMethods {
+public extension BetaSkillsMethods {
     /// Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
     /// Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
     /// skills.
@@ -29,7 +29,7 @@ extension BetaSkillsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSkills(
+    static func listBetaSkills(
         config: ClientConfig,
         page: String? = nil,
         limit: Int? = nil,
@@ -38,7 +38,7 @@ extension BetaSkillsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListSkillsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -71,8 +71,9 @@ extension BetaSkillsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -97,7 +98,7 @@ extension BetaSkillsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSkillsPaginated(
+    static func listBetaSkillsPaginated(
         config: ClientConfig,
         page: String? = nil,
         limit: Int? = nil,
@@ -119,13 +120,13 @@ extension BetaSkillsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSkillsPage {
+    struct ListBetaSkillsPage {
         public let data: BetaListSkillsResponse
         public let items: [BetaSkill]
         public let hasMore: Bool
     }
 
-    public static func listBetaSkillsPages(
+    static func listBetaSkillsPages(
         config: ClientConfig,
         page: String? = nil,
         limit: Int? = nil,
@@ -134,7 +135,7 @@ extension BetaSkillsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaSkillsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaSkills(
@@ -147,11 +148,17 @@ extension BetaSkillsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaSkillsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

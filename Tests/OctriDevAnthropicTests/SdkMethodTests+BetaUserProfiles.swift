@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaUserProfiles")
         let actual = try await client.beta.userProfiles.create(
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    externalId: "user_12345",
-                    name: example.argument("name"),
-                    accessType: example.argument("name"),
-                    externalUserOnboardedAt: example.argument("externalUserOnboardedAt"),
-                    metadata: example.argument("metadata")
-                )
+            anthropicBeta: example.argument("anthropicBeta"),
+            externalId: "user_12345",
+            name: example.argument("name"),
+            accessType: example.argument("name"),
+            externalUserOnboardedAt: example.argument("externalUserOnboardedAt"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaUserProfiles", "400")
         await example.expectError(400) {
-        try await client.beta.userProfiles.create(
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    externalId: "user_12345",
-                    name: example.argument("name"),
-                    accessType: example.argument("name"),
-                    externalUserOnboardedAt: example.argument("externalUserOnboardedAt"),
-                    metadata: example.argument("metadata")
-                )
+            try await client.beta.userProfiles.create(
+                anthropicBeta: example.argument("anthropicBeta"),
+                externalId: "user_12345",
+                name: example.argument("name"),
+                accessType: example.argument("name"),
+                externalUserOnboardedAt: example.argument("externalUserOnboardedAt"),
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -39,9 +39,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaUserProfilesEnrollmentUrl")
         let actual = try await client.beta.userProfiles.createEnrollmentUrl(
-                    userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -49,10 +49,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaUserProfilesEnrollmentUrl", "400")
         await example.expectError(400) {
-        try await client.beta.userProfiles.createEnrollmentUrl(
-                    userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.userProfiles.createEnrollmentUrl(
+                userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -60,12 +60,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaUserProfiles")
         let actual = try await client.beta.userProfiles.list(
-                    limit: 1,
-                    page: "page",
-                    order: example.argument("order"),
-                    orderBy: example.argument("orderBy"),
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            limit: 1,
+            page: "page",
+            order: example.argument("order"),
+            orderBy: example.argument("orderBy"),
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -73,13 +73,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaUserProfiles", "400")
         await example.expectError(400) {
-        try await client.beta.userProfiles.list(
-                    limit: 1,
-                    page: "page",
-                    order: example.argument("order"),
-                    orderBy: example.argument("orderBy"),
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.userProfiles.list(
+                limit: 1,
+                page: "page",
+                order: example.argument("order"),
+                orderBy: example.argument("orderBy"),
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -87,9 +87,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaUserProfiles")
         let actual = try await client.beta.userProfiles.retrieve(
-                    userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -97,10 +97,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaUserProfiles", "400")
         await example.expectError(400) {
-        try await client.beta.userProfiles.retrieve(
-                    userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.userProfiles.retrieve(
+                userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -108,14 +108,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaUserProfiles")
         let actual = try await client.beta.userProfiles.update(
-                    userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    externalId: "user_12345",
-                    metadata: example.argument("metadata"),
-                    name: example.argument("metadata"),
-                    accessType: example.argument("metadata"),
-                    externalUserOnboardedAt: example.argument("metadata")
-                )
+            userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+            anthropicBeta: example.argument("anthropicBeta"),
+            externalId: "user_12345",
+            metadata: example.argument("metadata"),
+            name: example.argument("metadata"),
+            accessType: example.argument("metadata"),
+            externalUserOnboardedAt: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -123,15 +123,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaUserProfiles", "400")
         await example.expectError(400) {
-        try await client.beta.userProfiles.update(
-                    userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    externalId: "user_12345",
-                    metadata: example.argument("metadata"),
-                    name: example.argument("metadata"),
-                    accessType: example.argument("metadata"),
-                    externalUserOnboardedAt: example.argument("metadata")
-                )
+            try await client.beta.userProfiles.update(
+                userProfileId: "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+                anthropicBeta: example.argument("anthropicBeta"),
+                externalId: "user_12345",
+                metadata: example.argument("metadata"),
+                name: example.argument("metadata"),
+                accessType: example.argument("metadata"),
+                externalUserOnboardedAt: example.argument("metadata")
+            )
         }
     }
 }

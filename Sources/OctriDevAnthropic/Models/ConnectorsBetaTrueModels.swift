@@ -20,10 +20,10 @@ public struct BetaAnalyticsConnectorCoworkMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsConnectorCoworkMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsConnectorCoworkMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctSessionConnectorUsedCount = try container.sdkDecodeIfPresent(.distinctSessionConnectorUsedCount)
+        distinctSessionConnectorUsedCount = try container.sdkDecodeIfPresent(.distinctSessionConnectorUsedCount)
     }
 }
 
@@ -46,11 +46,11 @@ public struct BetaAnalyticsConnectorsResponse: Codable, SdkResource {
     }
 }
 
-extension BetaAnalyticsConnectorsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsConnectorsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -69,10 +69,10 @@ public struct BetaAnalyticsConnectorChatMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsConnectorChatMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsConnectorChatMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctConversationConnectorUsedCount =
+        distinctConversationConnectorUsedCount =
             try container.sdkDecodeIfPresent(.distinctConversationConnectorUsedCount)
     }
 }
@@ -108,13 +108,13 @@ public struct BetaAnalyticsConnectorOfficeMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsConnectorOfficeMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsConnectorOfficeMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.excel = try container.sdkDecodeRequired(.excel)
-        self.outlook = try container.sdkDecodeRequired(.outlook)
-        self.powerpoint = try container.sdkDecodeRequired(.powerpoint)
-        self.word = try container.sdkDecodeRequired(.word)
+        excel = try container.sdkDecodeRequired(.excel)
+        outlook = try container.sdkDecodeRequired(.outlook)
+        powerpoint = try container.sdkDecodeRequired(.powerpoint)
+        word = try container.sdkDecodeRequired(.word)
     }
 }
 
@@ -239,25 +239,25 @@ public struct BetaAnalyticsConnectorActivity: Codable {
     }
 }
 
-extension BetaAnalyticsConnectorActivity {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsConnectorActivity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.chatMetrics = try container.sdkDecodeRequired(.chatMetrics)
-        self.claudeCodeMetrics = try container.sdkDecodeRequired(.claudeCodeMetrics)
-        self.connectorName = try container.sdkDecodeRequired(.connectorName)
-        self.coworkMetrics = try container.sdkDecodeRequired(.coworkMetrics)
-        self.distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
-        self.officeMetrics = try container.sdkDecodeRequired(.officeMetrics)
-        self.connectorDisplayName = try container.sdkDecodeIfPresent(.connectorDisplayName)
-        self.individualAuthDistinctUserCount = try container.sdkDecodeIfPresent(.individualAuthDistinctUserCount)
-        self.managedAuthDistinctUserCount = try container.sdkDecodeIfPresent(.managedAuthDistinctUserCount)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
-        self.readCallCount = try container.sdkDecodeIfPresent(.readCallCount)
-        self.unclassifiedCallCount = try container.sdkDecodeIfPresent(.unclassifiedCallCount)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.writeCallCount = try container.sdkDecodeIfPresent(.writeCallCount)
+        chatMetrics = try container.sdkDecodeRequired(.chatMetrics)
+        claudeCodeMetrics = try container.sdkDecodeRequired(.claudeCodeMetrics)
+        connectorName = try container.sdkDecodeRequired(.connectorName)
+        coworkMetrics = try container.sdkDecodeRequired(.coworkMetrics)
+        distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
+        officeMetrics = try container.sdkDecodeRequired(.officeMetrics)
+        connectorDisplayName = try container.sdkDecodeIfPresent(.connectorDisplayName)
+        individualAuthDistinctUserCount = try container.sdkDecodeIfPresent(.individualAuthDistinctUserCount)
+        managedAuthDistinctUserCount = try container.sdkDecodeIfPresent(.managedAuthDistinctUserCount)
+        product = try container.sdkDecodeIfPresent(.product)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
+        readCallCount = try container.sdkDecodeIfPresent(.readCallCount)
+        unclassifiedCallCount = try container.sdkDecodeIfPresent(.unclassifiedCallCount)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        writeCallCount = try container.sdkDecodeIfPresent(.writeCallCount)
     }
 }
 
@@ -276,10 +276,10 @@ public struct BetaAnalyticsConnectorClaudeCodeMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsConnectorClaudeCodeMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsConnectorClaudeCodeMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctSessionConnectorUsedCount = try container.sdkDecodeIfPresent(.distinctSessionConnectorUsedCount)
+        distinctSessionConnectorUsedCount = try container.sdkDecodeIfPresent(.distinctSessionConnectorUsedCount)
     }
 }
 
@@ -298,10 +298,10 @@ public struct BetaAnalyticsConnectorOfficeProductMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsConnectorOfficeProductMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsConnectorOfficeProductMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctSessionConnectorUsedCount = try container.sdkDecodeIfPresent(.distinctSessionConnectorUsedCount)
+        distinctSessionConnectorUsedCount = try container.sdkDecodeIfPresent(.distinctSessionConnectorUsedCount)
     }
 }
 

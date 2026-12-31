@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsFederationRulesWorkspaces")
         let actual = try await client.beta.organizations.federationRules.workspaces.create(
-                    federationRuleId: "federation_rule-1",
-                    workspaceId: "workspace-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            federationRuleId: "federation_rule-1",
+            workspaceId: "workspace-1",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsFederationRulesWorkspaces", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationRules.workspaces.create(
-                    federationRuleId: "federation_rule-1",
-                    workspaceId: "workspace-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationRules.workspaces.create(
+                federationRuleId: "federation_rule-1",
+                workspaceId: "workspace-1",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -33,10 +33,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsFederationRulesWorkspaces")
         let actual = try await client.beta.organizations.federationRules.workspaces.delete(
-                    federationRuleId: "federation_rule-1",
-                    workspaceId: "workspace-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            federationRuleId: "federation_rule-1",
+            workspaceId: "workspace-1",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -44,11 +44,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsFederationRulesWorkspaces", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationRules.workspaces.delete(
-                    federationRuleId: "federation_rule-1",
-                    workspaceId: "workspace-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationRules.workspaces.delete(
+                federationRuleId: "federation_rule-1",
+                workspaceId: "workspace-1",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -56,11 +56,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsFederationRulesWorkspaces")
         let actual = try await client.beta.organizations.federationRules.workspaces.list(
-                    federationRuleId: "federation_rule-1",
-                    limit: 20,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            federationRuleId: "federation_rule-1",
+            limit: 20,
+            page: "page",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -68,12 +68,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsFederationRulesWorkspaces", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationRules.workspaces.list(
-                    federationRuleId: "federation_rule-1",
-                    limit: 20,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationRules.workspaces.list(
+                federationRuleId: "federation_rule-1",
+                limit: 20,
+                page: "page",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 }

@@ -21,16 +21,16 @@ public struct CacheControlEphemeral: Codable {
     public init(type: CacheControlEphemeralType, ttl: CacheControlEphemeralTtl? = nil) throws {
         self.type = type
         self.ttl = ttl
-            try sdkValidateRawEnum("type", self.type, CacheControlEphemeralType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CacheControlEphemeralType.allCases.map(\.rawValue))
     }
 }
 
-extension CacheControlEphemeral {
-    public init(from decoder: Decoder) throws {
+public extension CacheControlEphemeral {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-            try sdkValidateRawEnum("type", self.type, CacheControlEphemeralType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        try sdkValidateRawEnum("type", type, CacheControlEphemeralType.allCases.map(\.rawValue))
     }
 }
 
@@ -49,50 +49,50 @@ public struct CacheCreation: Codable {
     public init(ephemeral1hInputTokens: Int, ephemeral5mInputTokens: Int) throws {
         self.ephemeral1hInputTokens = ephemeral1hInputTokens
         self.ephemeral5mInputTokens = ephemeral5mInputTokens
-            try validateRange(
-                "ephemeral_1h_input_tokens",
-                Double(self.ephemeral1hInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "ephemeral_5m_input_tokens",
-                Double(self.ephemeral5mInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "ephemeral_1h_input_tokens",
+            Double(self.ephemeral1hInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "ephemeral_5m_input_tokens",
+            Double(self.ephemeral5mInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension CacheCreation {
-    public init(from decoder: Decoder) throws {
+public extension CacheCreation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ephemeral1hInputTokens = try container.sdkDecodeRequired(.ephemeral1hInputTokens)
-        self.ephemeral5mInputTokens = try container.sdkDecodeRequired(.ephemeral5mInputTokens)
-            try validateRange(
-                "ephemeral_1h_input_tokens",
-                Double(self.ephemeral1hInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "ephemeral_5m_input_tokens",
-                Double(self.ephemeral5mInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        ephemeral1hInputTokens = try container.sdkDecodeRequired(.ephemeral1hInputTokens)
+        ephemeral5mInputTokens = try container.sdkDecodeRequired(.ephemeral5mInputTokens)
+        try validateRange(
+            "ephemeral_1h_input_tokens",
+            Double(ephemeral1hInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "ephemeral_5m_input_tokens",
+            Double(ephemeral5mInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

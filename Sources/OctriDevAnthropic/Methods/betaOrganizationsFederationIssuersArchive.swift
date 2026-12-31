@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsFederationIssuersMethods {
+public extension BetaOrganizationsFederationIssuersMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a
     /// federation issuer. Idempotent; re-archiving returns the issuer with its original `archived_at`. Rejected with
@@ -19,7 +19,7 @@ extension BetaOrganizationsFederationIssuersMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func archiveBetaOrganizationsFederationIssuers(
+    static func archiveBetaOrganizationsFederationIssuers(
         config: ClientConfig,
         federationIssuerId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -30,7 +30,7 @@ extension BetaOrganizationsFederationIssuersMethods {
             [
                 "/v1/organizations/federation_issuers/",
                 sdkPathParameter("federation_issuer_id", federationIssuerId),
-                "/archive?beta=true"
+                "/archive?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -55,8 +55,9 @@ extension BetaOrganizationsFederationIssuersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

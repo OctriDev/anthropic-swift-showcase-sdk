@@ -13,15 +13,15 @@ public class BetaOrganizationsUsageReportClaudeCodeNamespace {
         self.config = config
     }
 
-/// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
-/// productivity and build custom dashboards.
+    /// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
+    /// productivity and build custom dashboards.
     public func retrieve(
         startingAt: String,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaGetClaudeCodeUsageReportResponse {
-        return try await BetaOrganizationsUsageReportClaudeCodeMethods.retrieveBetaOrganizationsUsageReportClaudeCode(
+        try await BetaOrganizationsUsageReportClaudeCodeMethods.retrieveBetaOrganizationsUsageReportClaudeCode(
             config: config,
             startingAt: startingAt,
             limit: limit,
@@ -30,15 +30,15 @@ public class BetaOrganizationsUsageReportClaudeCodeNamespace {
         )
     }
 
-/// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
-/// productivity and build custom dashboards.
+    /// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
+    /// productivity and build custom dashboards.
     public func retrievePaginated(
         startingAt: String,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaClaudeCodeUsageReportItem, Swift.Error> {
-        return BetaOrganizationsUsageReportClaudeCodeMethods.retrieveBetaOrganizationsUsageReportClaudeCodePaginated(
+        BetaOrganizationsUsageReportClaudeCodeMethods.retrieveBetaOrganizationsUsageReportClaudeCodePaginated(
             config: config,
             startingAt: startingAt,
             limit: limit,

@@ -13,9 +13,10 @@ public class BetaFilesNamespace {
         self.config = config
     }
 
-/// Uploads a file for use with the beta Files API. Send the file as multipart form data and optionally set
-/// `expires_in_seconds` to control when its bytes become unavailable; the value must be between 3600 and 7776000. The
-/// response includes the created file's metadata.
+    /// Uploads a file for use with the beta Files API. Send the file as multipart form data and optionally set
+    /// `expires_in_seconds` to control when its bytes become unavailable; the value must be between 3600 and 7776000.
+    /// The
+    /// response includes the created file's metadata.
     public func upload(
         file: SdkUploadFile,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -23,7 +24,7 @@ public class BetaFilesNamespace {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileMetadataSchema {
-        return try await BetaFilesMethods.uploadBetaFiles(
+        try await BetaFilesMethods.uploadBetaFiles(
             config: config,
             file: file,
             anthropicBeta: anthropicBeta,
@@ -33,8 +34,9 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate, or
-/// use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
+    /// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to
+    /// paginate, or
+    /// use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
     public func list(
         page: String? = nil,
         ids: [String]? = nil,
@@ -44,7 +46,7 @@ public class BetaFilesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileListResponse {
-        return try await BetaFilesMethods.listBetaFiles(
+        try await BetaFilesMethods.listBetaFiles(
             config: config,
             page: page,
             ids: ids,
@@ -56,8 +58,9 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate, or
-/// use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
+    /// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to
+    /// paginate, or
+    /// use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
     public func listPaginated(
         page: String? = nil,
         ids: [String]? = nil,
@@ -67,7 +70,7 @@ public class BetaFilesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaFileMetadataSchema, Swift.Error> {
-        return BetaFilesMethods.listBetaFilesPaginated(
+        BetaFilesMethods.listBetaFilesPaginated(
             config: config,
             page: page,
             ids: ids,
@@ -79,15 +82,15 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The response
-/// includes file details such as its filename, MIME type, size, and expiration time.
+    /// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The response
+    /// includes file details such as its filename, MIME type, size, and expiration time.
     public func retrieve(
         fileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileMetadataSchema {
-        return try await BetaFilesMethods.retrieveBetaFiles(
+        try await BetaFilesMethods.retrieveBetaFiles(
             config: config,
             fileId: fileId,
             anthropicBeta: anthropicBeta,
@@ -96,15 +99,16 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A successful response confirms
-/// deletion by returning the deleted file's ID.
+    /// Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A successful response
+    /// confirms
+    /// deletion by returning the deleted file's ID.
     public func delete(
         fileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileDeleteResponse {
-        return try await BetaFilesMethods.deleteBetaFiles(
+        try await BetaFilesMethods.deleteBetaFiles(
             config: config,
             fileId: fileId,
             anthropicBeta: anthropicBeta,
@@ -113,15 +117,15 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to retrieve. The
-/// successful response contains the file data as an octet stream.
+    /// Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to retrieve. The
+    /// successful response contains the file data as an octet stream.
     public func download(
         fileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await BetaFilesMethods.downloadBetaFiles(
+        try await BetaFilesMethods.downloadBetaFiles(
             config: config,
             fileId: fileId,
             anthropicBeta: anthropicBeta,

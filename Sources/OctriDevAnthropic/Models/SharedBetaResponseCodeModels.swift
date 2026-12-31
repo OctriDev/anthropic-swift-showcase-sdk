@@ -14,7 +14,6 @@ public indirect enum BetaResponseCodeExecutionToolResultBlockContent {
 }
 
 extension BetaResponseCodeExecutionToolResultBlockContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -44,15 +43,15 @@ extension BetaResponseCodeExecutionToolResultBlockContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "code_execution_tool_result_error":
-        return .betaResponseCodeExecutionToolResultError(try BetaResponseCodeExecutionToolResultError(from: decoder))
-        case "code_execution_result": return .betaResponseCodeExecutionResultBlock(
-            try BetaResponseCodeExecutionResultBlock(from: decoder)
-        )
+            try .betaResponseCodeExecutionToolResultError(BetaResponseCodeExecutionToolResultError(from: decoder))
+        case "code_execution_result": try .betaResponseCodeExecutionResultBlock(
+                BetaResponseCodeExecutionResultBlock(from: decoder)
+            )
         case "encrypted_code_execution_result":
-        return .betaResponseEncryptedCodeExecutionResultBlock(
-            try BetaResponseEncryptedCodeExecutionResultBlock(from: decoder)
-        )
-        default: return nil
+            try .betaResponseEncryptedCodeExecutionResultBlock(
+                BetaResponseEncryptedCodeExecutionResultBlock(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -75,24 +74,24 @@ public struct BetaResponseCodeExecutionToolResultError: Codable {
     ) throws {
         self.errorCode = errorCode
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseCodeExecutionToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseCodeExecutionToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorCode = try container.sdkDecodeRequired(.errorCode)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
-            )
+        errorCode = try container.sdkDecodeRequired(.errorCode)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -129,19 +128,19 @@ public struct BetaResponseCodeExecutionResultBlock: Codable {
         self.stderr = stderr
         self.stdout = stdout
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaResponseCodeExecutionResultBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseCodeExecutionResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseCodeExecutionResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseCodeExecutionResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.returnCode = try container.sdkDecodeRequired(.returnCode)
-        self.stderr = try container.sdkDecodeRequired(.stderr)
-        self.stdout = try container.sdkDecodeRequired(.stdout)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaResponseCodeExecutionResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        returnCode = try container.sdkDecodeRequired(.returnCode)
+        stderr = try container.sdkDecodeRequired(.stderr)
+        stdout = try container.sdkDecodeRequired(.stdout)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaResponseCodeExecutionResultBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -168,27 +167,27 @@ public struct BetaResponseCodeExecutionToolResultBlock: Codable {
         self.content = content
         self.toolUseId = toolUseId
         self.type = type
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseCodeExecutionToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseCodeExecutionToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
-            )
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -207,16 +206,16 @@ public struct BetaResponseCodeExecutionOutputBlock: Codable {
     public init(fileId: String, type: BetaResponseCodeExecutionOutputBlockType) throws {
         self.fileId = fileId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaResponseCodeExecutionOutputBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseCodeExecutionOutputBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseCodeExecutionOutputBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseCodeExecutionOutputBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaResponseCodeExecutionOutputBlockType.allCases.map(\.rawValue))
+        fileId = try container.sdkDecodeRequired(.fileId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaResponseCodeExecutionOutputBlockType.allCases.map(\.rawValue))
     }
 }
 

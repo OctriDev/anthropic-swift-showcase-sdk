@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaAgentsMethods {
+public extension BetaAgentsMethods {
     /// Archives an agent so it is marked as archived rather than removed from the API. Use the agent identifier to
     /// select the agent; the response contains the agent record with its archived state.
     ///
@@ -18,7 +18,7 @@ extension BetaAgentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func archiveBetaAgents(
+    static func archiveBetaAgents(
         config: ClientConfig,
         agentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -51,8 +51,9 @@ extension BetaAgentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

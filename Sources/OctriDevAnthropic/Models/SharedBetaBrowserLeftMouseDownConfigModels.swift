@@ -33,16 +33,16 @@ public struct BetaBrowserLeftMouseDownConfig: Codable {
     }
 }
 
-extension BetaBrowserLeftMouseDownConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaBrowserLeftMouseDownConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaBrowserLeftMouseDownConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBrowserLeftMouseDownConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -78,16 +78,16 @@ public struct BetaBrowserSwitchTabConfig: Codable {
     }
 }
 
-extension BetaBrowserSwitchTabConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaBrowserSwitchTabConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaBrowserSwitchTabConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBrowserSwitchTabConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -123,16 +123,16 @@ public struct BetaBrowserTypeConfig: Codable {
     }
 }
 
-extension BetaBrowserTypeConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaBrowserTypeConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaBrowserTypeConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBrowserTypeConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -168,16 +168,16 @@ public struct BetaBrowserReadNetworkConfig: Codable {
     }
 }
 
-extension BetaBrowserReadNetworkConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaBrowserReadNetworkConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaBrowserReadNetworkConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBrowserReadNetworkConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -213,16 +213,16 @@ public struct BetaBrowserFormInputConfig: Codable {
     }
 }
 
-extension BetaBrowserFormInputConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaBrowserFormInputConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaBrowserFormInputConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBrowserFormInputConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -258,16 +258,16 @@ public struct BetaBrowserScrollToConfig: Codable {
     }
 }
 
-extension BetaBrowserScrollToConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaBrowserScrollToConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaBrowserScrollToConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBrowserScrollToConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)

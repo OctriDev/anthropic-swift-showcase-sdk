@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaMemoryStoresMemoriesMethods {}
 
-extension BetaMemoryStoresMemoriesMethods {
+public extension BetaMemoryStoresMemoriesMethods {
     /// Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the path must be
     /// unoccupied, and content can be an empty string. Use `view` to choose whether the response includes the memory
     /// content.
@@ -29,7 +29,7 @@ extension BetaMemoryStoresMemoriesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func createBetaMemoryStoresMemories(
+    static func createBetaMemoryStoresMemories(
         config: ClientConfig,
         memoryStoreId: String,
         path: String,
@@ -73,8 +73,9 @@ extension BetaMemoryStoresMemoriesMethods {
                 "500": BetaManagedAgentsErrorResponse.self,
                 "501": BetaManagedAgentsErrorResponse.self,
                 "503": BetaManagedAgentsErrorResponse.self,
-                "504": BetaManagedAgentsErrorResponse.self
-            ])
+                "504": BetaManagedAgentsErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -85,7 +86,7 @@ struct CreateBetaMemoryStoresMemoriesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encode(self.content, forKey: SdkCodingKey("content"))
+        try keyedContainer.encode(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encode(content, forKey: SdkCodingKey("content"))
     }
 }

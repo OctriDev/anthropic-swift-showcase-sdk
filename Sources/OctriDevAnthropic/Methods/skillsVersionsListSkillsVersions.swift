@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsVersionsMethods {
+public extension SkillsVersionsMethods {
     /// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
     /// `limit` to control the number of results per page.
     ///
@@ -22,7 +22,7 @@ extension SkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listSkillsVersions(
+    static func listSkillsVersions(
         config: ClientConfig,
         skillId: String,
         page: String? = nil,
@@ -57,8 +57,9 @@ extension SkillsVersionsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -76,7 +77,7 @@ extension SkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listSkillsVersionsPaginated(
+    static func listSkillsVersionsPaginated(
         config: ClientConfig,
         skillId: String,
         page: String? = nil,
@@ -96,13 +97,13 @@ extension SkillsVersionsMethods {
         ) { $0.items }
     }
 
-    public struct ListSkillsVersionsPage {
+    struct ListSkillsVersionsPage {
         public let data: ListSkillVersionsResponse
         public let items: [SkillVersion]
         public let hasMore: Bool
     }
 
-    public static func listSkillsVersionsPages(
+    static func listSkillsVersionsPages(
         config: ClientConfig,
         skillId: String,
         page: String? = nil,
@@ -110,7 +111,7 @@ extension SkillsVersionsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSkillsVersionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listSkillsVersions(
@@ -122,11 +123,17 @@ extension SkillsVersionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListSkillsVersionsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

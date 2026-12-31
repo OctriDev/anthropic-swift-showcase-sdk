@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsWorkspacesMethods {
+public extension BetaOrganizationsWorkspacesMethods {
     /// Archives a workspace in the organization. Use `workspace_id` to identify the workspace to archive. The response
     /// returns the workspace object with its archive state.
-    public static func archiveBetaOrganizationsWorkspaces(
+    static func archiveBetaOrganizationsWorkspaces(
         config: ClientConfig,
         workspaceId: String,
         requestOptions: RequestOptions? = nil
@@ -20,7 +20,7 @@ extension BetaOrganizationsWorkspacesMethods {
             [
                 "/v1/organizations/workspaces/",
                 sdkPathParameter("workspace_id", workspaceId),
-                "/archive?beta=true"
+                "/archive?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -42,7 +42,7 @@ extension BetaOrganizationsWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

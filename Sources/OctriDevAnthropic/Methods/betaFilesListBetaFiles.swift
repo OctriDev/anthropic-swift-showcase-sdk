@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaFilesMethods {
+public extension BetaFilesMethods {
     /// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to
     /// paginate, or use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or
     /// `limit`.
@@ -32,7 +32,7 @@ extension BetaFilesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaFiles(
+    static func listBetaFiles(
         config: ClientConfig,
         page: String? = nil,
         ids: [String]? = nil,
@@ -42,7 +42,7 @@ extension BetaFilesMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -76,8 +76,9 @@ extension BetaFilesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -105,7 +106,7 @@ extension BetaFilesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaFilesPaginated(
+    static func listBetaFilesPaginated(
         config: ClientConfig,
         page: String? = nil,
         ids: [String]? = nil,
@@ -129,13 +130,13 @@ extension BetaFilesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaFilesPage {
+    struct ListBetaFilesPage {
         public let data: BetaFileListResponse
         public let items: [BetaFileMetadataSchema]
         public let hasMore: Bool
     }
 
-    public static func listBetaFilesPages(
+    static func listBetaFilesPages(
         config: ClientConfig,
         page: String? = nil,
         ids: [String]? = nil,
@@ -145,7 +146,7 @@ extension BetaFilesMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaFilesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaFiles(
@@ -159,11 +160,17 @@ extension BetaFilesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaFilesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaAgentsMethods {
+public extension BetaAgentsMethods {
     /// Retrieves an agent by its identifier, with the option to retrieve a specific version. Omit `version` to retrieve
     /// the most recent version; provide a value of at least 1 to select a version.
     ///
@@ -20,7 +20,7 @@ extension BetaAgentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaAgents(
+    static func retrieveBetaAgents(
         config: ClientConfig,
         agentId: String,
         version: Int? = nil,
@@ -54,8 +54,9 @@ extension BetaAgentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

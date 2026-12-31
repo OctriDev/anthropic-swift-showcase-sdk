@@ -15,7 +15,7 @@ public class BetaEnvironmentsNamespace {
         work = BetaEnvironmentsWorkNamespace(config: config)
     }
 
-/// Create a new environment with the specified configuration.
+    /// Create a new environment with the specified configuration.
     public func create(
         name: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -26,7 +26,7 @@ public class BetaEnvironmentsNamespace {
         scope: BetaPublicEnvironmentCreateRequestScopePreset? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironment {
-        return try await BetaEnvironmentsMethods.createBetaEnvironments(
+        try await BetaEnvironmentsMethods.createBetaEnvironments(
             config: self.config,
             name: name,
             anthropicBeta: anthropicBeta,
@@ -39,8 +39,9 @@ public class BetaEnvironmentsNamespace {
         )
     }
 
-/// Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and pass
-/// the previous response's `next_page` value in `page` to retrieve the next page.
+    /// Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
+    /// pass
+    /// the previous response's `next_page` value in `page` to retrieve the next page.
     ///
     /// List environments with pagination support.
     public func list(
@@ -51,7 +52,7 @@ public class BetaEnvironmentsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironmentListResponse {
-        return try await BetaEnvironmentsMethods.listBetaEnvironments(
+        try await BetaEnvironmentsMethods.listBetaEnvironments(
             config: config,
             limit: limit,
             page: page,
@@ -62,8 +63,9 @@ public class BetaEnvironmentsNamespace {
         )
     }
 
-/// Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and pass
-/// the previous response's `next_page` value in `page` to retrieve the next page.
+    /// Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
+    /// pass
+    /// the previous response's `next_page` value in `page` to retrieve the next page.
     ///
     /// List environments with pagination support.
     public func listPaginated(
@@ -74,7 +76,7 @@ public class BetaEnvironmentsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaEnvironment, Swift.Error> {
-        return BetaEnvironmentsMethods.listBetaEnvironmentsPaginated(
+        BetaEnvironmentsMethods.listBetaEnvironmentsPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -85,8 +87,8 @@ public class BetaEnvironmentsNamespace {
         )
     }
 
-/// Retrieves a specific environment by its identifier. Use `environment_id` to select the environment, and supply
-/// `anthropic-workspace-id` when your credentials can access multiple workspaces.
+    /// Retrieves a specific environment by its identifier. Use `environment_id` to select the environment, and supply
+    /// `anthropic-workspace-id` when your credentials can access multiple workspaces.
     ///
     /// Retrieve a specific environment by ID.
     public func retrieve(
@@ -95,7 +97,7 @@ public class BetaEnvironmentsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironment {
-        return try await BetaEnvironmentsMethods.retrieveBetaEnvironments(
+        try await BetaEnvironmentsMethods.retrieveBetaEnvironments(
             config: config,
             environmentId: environmentId,
             anthropicBeta: anthropicBeta,
@@ -104,24 +106,25 @@ public class BetaEnvironmentsNamespace {
         )
     }
 
-/// Updates the configuration and other editable properties of an existing environment. Send only the properties you
-/// want to change; use `scope` to control whether the environment is visible to the organization or only its owning
-/// account.
+    /// Updates the configuration and other editable properties of an existing environment. Send only the properties you
+    /// want to change; use `scope` to control whether the environment is visible to the organization or only its owning
+    /// account.
     ///
     /// Update an existing environment's configuration.
     public func update(
         options: BetaEnvironmentsMethods.UpdateBetaEnvironmentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironment {
-        return try await BetaEnvironmentsMethods.updateBetaEnvironments(
+        try await BetaEnvironmentsMethods.updateBetaEnvironments(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes an environment by its identifier and returns a deletion confirmation. Use this operation when you want to
-/// remove an environment rather than archive it.
+    /// Deletes an environment by its identifier and returns a deletion confirmation. Use this operation when you want
+    /// to
+    /// remove an environment rather than archive it.
     ///
     /// Delete an environment by ID. Returns a confirmation of the deletion.
     public func delete(
@@ -130,7 +133,7 @@ public class BetaEnvironmentsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironmentDeleteResponse {
-        return try await BetaEnvironmentsMethods.deleteBetaEnvironments(
+        try await BetaEnvironmentsMethods.deleteBetaEnvironments(
             config: config,
             environmentId: environmentId,
             anthropicBeta: anthropicBeta,
@@ -139,8 +142,8 @@ public class BetaEnvironmentsNamespace {
         )
     }
 
-/// Archives an environment so it can no longer be used to create new sessions. Use this operation to retire an
-/// environment while retaining its resource record.
+    /// Archives an environment so it can no longer be used to create new sessions. Use this operation to retire an
+    /// environment while retaining its resource record.
     ///
     /// Archive an environment by ID. Archived environments cannot be used to create new sessions.
     public func archive(
@@ -149,7 +152,7 @@ public class BetaEnvironmentsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironment {
-        return try await BetaEnvironmentsMethods.archiveBetaEnvironments(
+        try await BetaEnvironmentsMethods.archiveBetaEnvironments(
             config: config,
             environmentId: environmentId,
             anthropicBeta: anthropicBeta,

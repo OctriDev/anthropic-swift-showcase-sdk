@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsWorkspacesServiceAccountsMethods {
+public extension BetaOrganizationsWorkspacesServiceAccountsMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Change a
     /// service account's role in a workspace. The new `workspace_role` replaces the current one. Only explicit
@@ -22,7 +22,7 @@ extension BetaOrganizationsWorkspacesServiceAccountsMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func updateBetaOrganizationsWorkspacesServiceAccounts(
+    static func updateBetaOrganizationsWorkspacesServiceAccounts(
         config: ClientConfig,
         workspaceId: String,
         serviceAccountId: String,
@@ -39,7 +39,7 @@ extension BetaOrganizationsWorkspacesServiceAccountsMethods {
                 sdkPathParameter("workspace_id", workspaceId),
                 "/service_accounts/",
                 sdkPathParameter("service_account_id", serviceAccountId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,8 +65,9 @@ extension BetaOrganizationsWorkspacesServiceAccountsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -76,6 +77,6 @@ struct UpdateBetaOrganizationsWorkspacesServiceAccountsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.workspaceRole, forKey: SdkCodingKey("workspace_role"))
+        try keyedContainer.encode(workspaceRole, forKey: SdkCodingKey("workspace_role"))
     }
 }

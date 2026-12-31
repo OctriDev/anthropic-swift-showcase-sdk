@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMethods {
-    public struct CountMessagesTokensOptions: Codable {
+public extension MessagesMethods {
+    struct CountMessagesTokensOptions: Codable {
         public var messages: [InputMessage]
         public var model: Model
         public var anthropicUserProfileId: String?
@@ -126,7 +126,7 @@ extension MessagesMethods {
     ///     model in a subsequent `user` message: ```json [ { "type": "tool_result",
     ///     "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ]
     ///     ``` Tools can be used for workflows that include running client-side tools…
-    public static func countMessagesTokens(
+    static func countMessagesTokens(
         config: ClientConfig,
         options: CountMessagesTokensOptions,
         requestOptions: RequestOptions? = nil
@@ -161,8 +161,9 @@ extension MessagesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -182,25 +183,25 @@ extension MessagesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.messages, forKey: SdkCodingKey("messages"))
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.cacheControl, forKey: SdkCodingKey("cache_control"))
-            try keyedContainer.encodeIfPresent(self.outputConfig, forKey: SdkCodingKey("output_config"))
-            try keyedContainer.encodeIfPresent(self.system, forKey: SdkCodingKey("system"))
-            try keyedContainer.encodeIfPresent(self.thinking, forKey: SdkCodingKey("thinking"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encode(messages, forKey: SdkCodingKey("messages"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(cacheControl, forKey: SdkCodingKey("cache_control"))
+            try keyedContainer.encodeIfPresent(outputConfig, forKey: SdkCodingKey("output_config"))
+            try keyedContainer.encodeIfPresent(system, forKey: SdkCodingKey("system"))
+            try keyedContainer.encodeIfPresent(thinking, forKey: SdkCodingKey("thinking"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
         }
 
         init(options: CountMessagesTokensOptions) {
-            self.messages = options.messages
-            self.model = options.model
-            self.cacheControl = options.cacheControl
-            self.outputConfig = options.outputConfig
-            self.system = options.system
-            self.thinking = options.thinking
-            self.toolChoice = options.toolChoice
-            self.tools = options.tools
+            messages = options.messages
+            model = options.model
+            cacheControl = options.cacheControl
+            outputConfig = options.outputConfig
+            system = options.system
+            thinking = options.thinking
+            toolChoice = options.toolChoice
+            tools = options.tools
         }
     }
 }

@@ -32,13 +32,13 @@ public struct BetaManagedAgentsAgentToolset20260401EditInput: Codable {
     }
 }
 
-extension BetaManagedAgentsAgentToolset20260401EditInput {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentToolset20260401EditInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filePath = try container.sdkDecodeRequired(.filePath)
-        self.oldString = try container.sdkDecodeRequired(.oldString)
-        self.newString = try container.sdkDecodeRequired(.newString)
-        self.replaceAll = try container.sdkDecodeIfPresent(.replaceAll)
+        filePath = try container.sdkDecodeRequired(.filePath)
+        oldString = try container.sdkDecodeRequired(.oldString)
+        newString = try container.sdkDecodeRequired(.newString)
+        replaceAll = try container.sdkDecodeIfPresent(.replaceAll)
     }
 }
 
@@ -61,11 +61,11 @@ public struct BetaManagedAgentsAgentToolset20260401GlobInput: Codable {
     }
 }
 
-extension BetaManagedAgentsAgentToolset20260401GlobInput {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentToolset20260401GlobInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.path = try container.sdkDecodeIfPresent(.path)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        path = try container.sdkDecodeIfPresent(.path)
     }
 }
 
@@ -92,12 +92,12 @@ public struct BetaManagedAgentsAgentToolset20260401ReadInput: Codable {
     }
 }
 
-extension BetaManagedAgentsAgentToolset20260401ReadInput {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentToolset20260401ReadInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filePath = try container.sdkDecodeRequired(.filePath)
-        self.viewRange = try container.sdkDecodeIfPresent(.viewRange)
-        if let value = self.viewRange {
+        filePath = try container.sdkDecodeRequired(.filePath)
+        viewRange = try container.sdkDecodeIfPresent(.viewRange)
+        if let value = viewRange {
             try validateItems("view_range", value, min: 2, max: 2)
         }
     }
@@ -121,11 +121,11 @@ public struct BetaManagedAgentsAgentToolset20260401WriteInput: Codable {
     }
 }
 
-extension BetaManagedAgentsAgentToolset20260401WriteInput {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentToolset20260401WriteInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filePath = try container.sdkDecodeRequired(.filePath)
-        self.content = try container.sdkDecodeRequired(.content)
+        filePath = try container.sdkDecodeRequired(.filePath)
+        content = try container.sdkDecodeRequired(.content)
     }
 }
 
@@ -147,11 +147,11 @@ public struct BetaManagedAgentsAgentToolset20260401GrepInput: Codable {
     }
 }
 
-extension BetaManagedAgentsAgentToolset20260401GrepInput {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentToolset20260401GrepInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pattern = try container.sdkDecodeRequired(.pattern)
-        self.path = try container.sdkDecodeIfPresent(.path)
+        pattern = try container.sdkDecodeRequired(.pattern)
+        path = try container.sdkDecodeIfPresent(.path)
     }
 }
 
@@ -190,13 +190,13 @@ public struct BetaManagedAgentsAgentToolset20260401BashInput: Codable {
     }
 }
 
-extension BetaManagedAgentsAgentToolset20260401BashInput {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentToolset20260401BashInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeIfPresent(.command)
-        self.restart = try container.sdkDecodeIfPresent(.restart)
-        self.timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
-        if let value = self.timeoutMs {
+        command = try container.sdkDecodeIfPresent(.command)
+        restart = try container.sdkDecodeIfPresent(.restart)
+        timeoutMs = try container.sdkDecodeIfPresent(.timeoutMs)
+        if let value = timeoutMs {
             try validateRange(
                 "timeout_ms",
                 Double(value),

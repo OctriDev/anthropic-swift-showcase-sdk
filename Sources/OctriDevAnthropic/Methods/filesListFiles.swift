@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
     /// results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns
     /// a single page. IDs that do not resolve to visible files are omitted.
@@ -27,7 +27,7 @@ extension FilesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listFiles(
+    static func listFiles(
         config: ClientConfig,
         page: String? = nil,
         ids: [String]? = nil,
@@ -35,7 +35,7 @@ extension FilesMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -67,8 +67,9 @@ extension FilesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -91,7 +92,7 @@ extension FilesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listFilesPaginated(
+    static func listFilesPaginated(
         config: ClientConfig,
         page: String? = nil,
         ids: [String]? = nil,
@@ -111,13 +112,13 @@ extension FilesMethods {
         ) { $0.items }
     }
 
-    public struct ListFilesPage {
+    struct ListFilesPage {
         public let data: FileListResponse
         public let items: [FileMetadataSchema]
         public let hasMore: Bool
     }
 
-    public static func listFilesPages(
+    static func listFilesPages(
         config: ClientConfig,
         page: String? = nil,
         ids: [String]? = nil,
@@ -125,7 +126,7 @@ extension FilesMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListFilesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listFiles(
@@ -137,11 +138,17 @@ extension FilesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListFilesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaOrganizationsAnalyticsUserUsageReportMethods {}
 
-extension BetaOrganizationsAnalyticsUserUsageReportMethods {
-    public struct RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions: Codable {
+public extension BetaOrganizationsAnalyticsUserUsageReportMethods {
+    struct RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions: Codable {
         public var startingAt: Date
         public var endingAt: Date?
         public var products: [BetaAnalyticsProductFilter]?
@@ -117,7 +117,7 @@ extension BetaOrganizationsAnalyticsUserUsageReportMethods {
     ///     same values as the bucketed `/usage_report` endpoint. `limit` bounds (actor
     ///     × time bucket × dimension) rows — with dimensions or `bucket_width` present,
     ///     one actor may span several rows.
-    public static func retrieveBetaOrganizationsAnalyticsUserUsageReport(
+    static func retrieveBetaOrganizationsAnalyticsUserUsageReport(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions,
         requestOptions: RequestOptions? = nil
@@ -206,8 +206,9 @@ extension BetaOrganizationsAnalyticsUserUsageReportMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -260,7 +261,7 @@ extension BetaOrganizationsAnalyticsUserUsageReportMethods {
     ///     same values as the bucketed `/usage_report` endpoint. `limit` bounds (actor
     ///     × time bucket × dimension) rows — with dimensions or `bucket_width` present,
     ///     one actor may span several rows.
-    public static func retrieveBetaOrganizationsAnalyticsUserUsageReportPaginated(
+    static func retrieveBetaOrganizationsAnalyticsUserUsageReportPaginated(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions,
         requestOptions: RequestOptions? = nil
@@ -274,13 +275,13 @@ extension BetaOrganizationsAnalyticsUserUsageReportMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsAnalyticsUserUsageReportPage {
+    struct RetrieveBetaOrganizationsAnalyticsUserUsageReportPage {
         public let data: BetaAnalyticsUsageUsersResponse
         public let items: [BetaAnalyticsUsageUsersItem]
         public let hasMore: Bool
     }
 
-    public static func retrieveBetaOrganizationsAnalyticsUserUsageReportPages(
+    static func retrieveBetaOrganizationsAnalyticsUserUsageReportPages(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions,
         requestOptions: RequestOptions? = nil
@@ -297,7 +298,9 @@ extension BetaOrganizationsAnalyticsUserUsageReportMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     RetrieveBetaOrganizationsAnalyticsUserUsageReportPage(
@@ -306,8 +309,12 @@ extension BetaOrganizationsAnalyticsUserUsageReportMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

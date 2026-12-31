@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsEventsMethods {
+public extension BetaSessionsEventsMethods {
     /// Streams events from a session as server-sent events. Set `event_deltas[]` to preview supported agent message or
     /// thinking events before their complete events arrive; deltas are best-effort, and an interrupted or failed model
     /// request may end without a final event. Use this operation when you need session events as they are produced
@@ -30,7 +30,7 @@ extension BetaSessionsEventsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func streamBetaSessionsEvents(
+    static func streamBetaSessionsEvents(
         config: ClientConfig,
         sessionId: String,
         eventDeltas: [BetaManagedAgentsEventDeltaType]? = nil,
@@ -64,8 +64,9 @@ extension BetaSessionsEventsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

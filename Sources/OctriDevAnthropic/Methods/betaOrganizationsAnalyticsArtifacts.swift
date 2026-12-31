@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsAnalyticsArtifactsMethods {}
 
-extension BetaOrganizationsAnalyticsArtifactsMethods {
+public extension BetaOrganizationsAnalyticsArtifactsMethods {
     /// Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
     /// `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
     /// can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`.
@@ -44,7 +44,7 @@ extension BetaOrganizationsAnalyticsArtifactsMethods {
     ///     each covered UTC day (time-of-usage attribution); `user_id` takes a tagged
     ///     user id (`user_...`), as emitted in responses. An unsupported dimension
     ///     returns 400. At most 100 entries.
-    public static func listBetaOrganizationsAnalyticsArtifacts(
+    static func listBetaOrganizationsAnalyticsArtifacts(
         config: ClientConfig,
         date: String,
         limit: Int? = nil,
@@ -55,11 +55,11 @@ extension BetaOrganizationsAnalyticsArtifactsMethods {
     ) async throws -> BetaAnalyticsArtifactsResponse {
         try sdkValidateDate("date", date)
 
-        if let groupBy = groupBy {
+        if let groupBy {
             try validateItems("group_by[]", groupBy, max: 100)
         }
 
-        if let filter = filter {
+        if let filter {
             try validateItems("filter[]", filter, max: 100)
         }
 
@@ -93,8 +93,9 @@ extension BetaOrganizationsAnalyticsArtifactsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -132,7 +133,7 @@ extension BetaOrganizationsAnalyticsArtifactsMethods {
     ///     each covered UTC day (time-of-usage attribution); `user_id` takes a tagged
     ///     user id (`user_...`), as emitted in responses. An unsupported dimension
     ///     returns 400. At most 100 entries.
-    public static func listBetaOrganizationsAnalyticsArtifactsPaginated(
+    static func listBetaOrganizationsAnalyticsArtifactsPaginated(
         config: ClientConfig,
         date: String,
         limit: Int? = nil,
@@ -154,13 +155,13 @@ extension BetaOrganizationsAnalyticsArtifactsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsAnalyticsArtifactsPage {
+    struct ListBetaOrganizationsAnalyticsArtifactsPage {
         public let data: BetaAnalyticsArtifactsResponse
         public let items: [BetaAnalyticsArtifactActivity]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsAnalyticsArtifactsPages(
+    static func listBetaOrganizationsAnalyticsArtifactsPages(
         config: ClientConfig,
         date: String,
         limit: Int? = nil,
@@ -169,7 +170,7 @@ extension BetaOrganizationsAnalyticsArtifactsMethods {
         filter: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsAnalyticsArtifactsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsAnalyticsArtifacts(
@@ -182,13 +183,19 @@ extension BetaOrganizationsAnalyticsArtifactsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsAnalyticsArtifactsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

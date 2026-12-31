@@ -13,9 +13,11 @@ public class BetaOrganizationsCostReportNamespace {
         self.config = config
     }
 
-/// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the RFC
-/// 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page` cursor in
-/// each response to retrieve additional buckets.
+    /// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
+    /// RFC
+    /// 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
+    /// cursor in
+    /// each response to retrieve additional buckets.
     public func retrieve(
         startingAt: Date,
         limit: Int? = nil,
@@ -26,7 +28,7 @@ public class BetaOrganizationsCostReportNamespace {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaGetCostReportResponse {
-        return try await BetaOrganizationsCostReportMethods.retrieveBetaOrganizationsCostReport(
+        try await BetaOrganizationsCostReportMethods.retrieveBetaOrganizationsCostReport(
             config: config,
             startingAt: startingAt,
             limit: limit,
@@ -39,9 +41,11 @@ public class BetaOrganizationsCostReportNamespace {
         )
     }
 
-/// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the RFC
-/// 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page` cursor in
-/// each response to retrieve additional buckets.
+    /// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
+    /// RFC
+    /// 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
+    /// cursor in
+    /// each response to retrieve additional buckets.
     public func retrievePaginated(
         startingAt: Date,
         limit: Int? = nil,
@@ -52,7 +56,7 @@ public class BetaOrganizationsCostReportNamespace {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaCostReportTimeBucket, Swift.Error> {
-        return BetaOrganizationsCostReportMethods.retrieveBetaOrganizationsCostReportPaginated(
+        BetaOrganizationsCostReportMethods.retrieveBetaOrganizationsCostReportPaginated(
             config: config,
             startingAt: startingAt,
             limit: limit,

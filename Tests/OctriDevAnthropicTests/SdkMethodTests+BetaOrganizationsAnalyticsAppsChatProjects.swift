@@ -10,18 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsAnalyticsAppsChatProjects")
         let actual = try await client.beta.organizations.analytics.apps.chat.projects.list(
-                    options: BetaOrganizationsAnalyticsAppsChatProjectsMethods.ListBetaOrganizationsAnalyticsAppsChatProjectsOptions(
-                        date: "2024-01-01",
-                        startingDate: "2024-01-01",
-                        endingDate: "2024-01-01",
-                        limit: 1,
-                        page: "page",
-                        groupBy: example.argument("groupBy"),
-                        filter: ["filter[]"],
-                        orderBy: "order_by",
-                        order: example.argument("order")
-                    )
+            options: BetaOrganizationsAnalyticsAppsChatProjectsMethods
+                .ListBetaOrganizationsAnalyticsAppsChatProjectsOptions(
+                    date: "2024-01-01",
+                    startingDate: "2024-01-01",
+                    endingDate: "2024-01-01",
+                    limit: 1,
+                    page: "page",
+                    groupBy: example.argument("groupBy"),
+                    filter: ["filter[]"],
+                    orderBy: "order_by",
+                    order: example.argument("order")
                 )
+        )
         try example.expect(actual)
     }
 
@@ -29,8 +30,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsAnalyticsAppsChatProjects", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.analytics.apps.chat.projects.list(
-                    options: BetaOrganizationsAnalyticsAppsChatProjectsMethods.ListBetaOrganizationsAnalyticsAppsChatProjectsOptions(
+            try await client.beta.organizations.analytics.apps.chat.projects.list(
+                options: BetaOrganizationsAnalyticsAppsChatProjectsMethods
+                    .ListBetaOrganizationsAnalyticsAppsChatProjectsOptions(
                         date: "2024-01-01",
                         startingDate: "2024-01-01",
                         endingDate: "2024-01-01",
@@ -41,7 +43,7 @@ extension SdkMethodTests {
                         orderBy: "order_by",
                         order: example.argument("order")
                     )
-                )
+            )
         }
     }
 }

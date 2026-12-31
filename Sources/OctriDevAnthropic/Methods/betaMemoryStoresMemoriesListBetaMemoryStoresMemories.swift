@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMemoriesMethods {
-    public struct ListBetaMemoryStoresMemoriesOptions: Codable {
+public extension BetaMemoryStoresMemoriesMethods {
+    struct ListBetaMemoryStoresMemoriesOptions: Codable {
         public var memoryStoreId: String
         public var pathPrefix: String?
         public var depth: Int?
@@ -66,7 +66,7 @@ extension BetaMemoryStoresMemoriesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaMemoryStoresMemories(
+    static func listBetaMemoryStoresMemories(
         config: ClientConfig,
         options: ListBetaMemoryStoresMemoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -76,7 +76,7 @@ extension BetaMemoryStoresMemoriesMethods {
             [
                 "/v1/memory_stores/",
                 sdkPathParameter("memory_store_id", options.memoryStoreId),
-                "/memories?beta=true"
+                "/memories?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -105,8 +105,9 @@ extension BetaMemoryStoresMemoriesMethods {
                 "500": BetaManagedAgentsErrorResponse.self,
                 "501": BetaManagedAgentsErrorResponse.self,
                 "503": BetaManagedAgentsErrorResponse.self,
-                "504": BetaManagedAgentsErrorResponse.self
-            ])
+                "504": BetaManagedAgentsErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -137,7 +138,7 @@ extension BetaMemoryStoresMemoriesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaMemoryStoresMemoriesPaginated(
+    static func listBetaMemoryStoresMemoriesPaginated(
         config: ClientConfig,
         options: ListBetaMemoryStoresMemoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -147,13 +148,13 @@ extension BetaMemoryStoresMemoriesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaMemoryStoresMemoriesPage {
+    struct ListBetaMemoryStoresMemoriesPage {
         public let data: BetaManagedAgentsListMemoriesResult
         public let items: [BetaManagedAgentsMemoryListItem]
         public let hasMore: Bool
     }
 
-    public static func listBetaMemoryStoresMemoriesPages(
+    static func listBetaMemoryStoresMemoriesPages(
         config: ClientConfig,
         options: ListBetaMemoryStoresMemoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -170,13 +171,19 @@ extension BetaMemoryStoresMemoriesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaMemoryStoresMemoriesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

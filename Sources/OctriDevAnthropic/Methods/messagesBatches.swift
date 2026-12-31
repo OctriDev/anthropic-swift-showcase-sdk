@@ -9,7 +9,7 @@ import Foundation
 
 public enum MessagesBatchesMethods {}
 
-extension MessagesBatchesMethods {
+public extension MessagesBatchesMethods {
     /// Send a batch of Message creation requests. The Message Batches API can be used to process multiple Messages API
     /// requests at once. Once a Message Batch is created, it begins processing immediately. Batches can take up to 24
     /// hours to complete. Learn more about the Message Batches API in our user guide
@@ -27,14 +27,14 @@ extension MessagesBatchesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func createMessagesBatches(
+    static func createMessagesBatches(
         config: ClientConfig,
         requests: [MessageBatchIndividualRequestParams],
         anthropicUserProfileId: String? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessageBatch {
-        try validateItems("requests", requests, min: 1, max: 100000)
+        try validateItems("requests", requests, min: 1, max: 100_000)
 
         let requestBody = CreateMessagesBatchesRequestBody(requests: requests)
 
@@ -66,8 +66,9 @@ extension MessagesBatchesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -77,6 +78,6 @@ struct CreateMessagesBatchesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.requests, forKey: SdkCodingKey("requests"))
+        try keyedContainer.encode(requests, forKey: SdkCodingKey("requests"))
     }
 }

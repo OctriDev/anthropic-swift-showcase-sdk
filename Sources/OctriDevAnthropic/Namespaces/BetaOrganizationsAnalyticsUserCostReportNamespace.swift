@@ -13,30 +13,36 @@ public class BetaOrganizationsAnalyticsUserCostReportNamespace {
         self.config = config
     }
 
-/// Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which users
-/// account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals including
-/// direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report` endpoint.
-/// Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which
+    /// users
+    /// account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals
+    /// including
+    /// direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report` endpoint.
+    /// Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func retrieve(
-        options: BetaOrganizationsAnalyticsUserCostReportMethods.RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
+        options: BetaOrganizationsAnalyticsUserCostReportMethods
+            .RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsCostUsersResponse {
-        return try await BetaOrganizationsAnalyticsUserCostReportMethods.retrieveBetaOrganizationsAnalyticsUserCostReport(
+        try await BetaOrganizationsAnalyticsUserCostReportMethods.retrieveBetaOrganizationsAnalyticsUserCostReport(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which users
-/// account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals including
-/// direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report` endpoint.
-/// Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get per-user cost in USD across a date range. Returns one row per user, ranked by spend. Use this to see which
+    /// users
+    /// account for the most cost. Only cost attributable to a seat user is included; for organization-wide totals
+    /// including
+    /// direct API-key and automation traffic, use the bucketed `/v1/organizations/analytics/cost_report` endpoint.
+    /// Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func retrievePaginated(
-        options: BetaOrganizationsAnalyticsUserCostReportMethods.RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
+        options: BetaOrganizationsAnalyticsUserCostReportMethods
+            .RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsCostUsersItem, Swift.Error> {
-        return BetaOrganizationsAnalyticsUserCostReportMethods.retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
+        BetaOrganizationsAnalyticsUserCostReportMethods.retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

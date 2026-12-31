@@ -13,8 +13,8 @@ public class BetaSessionsThreadsEventsNamespace {
         self.config = config
     }
 
-/// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
-/// response's cursor and `limit` to control the number of events requested per page.
+    /// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
+    /// response's cursor and `limit` to control the number of events requested per page.
     public func list(
         sessionId: String,
         threadId: String,
@@ -24,7 +24,7 @@ public class BetaSessionsThreadsEventsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListSessionThreadEvents {
-        return try await BetaSessionsThreadsEventsMethods.listBetaSessionsThreadsEvents(
+        try await BetaSessionsThreadsEventsMethods.listBetaSessionsThreadsEvents(
             config: config,
             sessionId: sessionId,
             threadId: threadId,
@@ -36,8 +36,8 @@ public class BetaSessionsThreadsEventsNamespace {
         )
     }
 
-/// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
-/// response's cursor and `limit` to control the number of events requested per page.
+    /// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
+    /// response's cursor and `limit` to control the number of events requested per page.
     public func listPaginated(
         sessionId: String,
         threadId: String,
@@ -47,7 +47,7 @@ public class BetaSessionsThreadsEventsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsSessionEvent, Swift.Error> {
-        return BetaSessionsThreadsEventsMethods.listBetaSessionsThreadsEventsPaginated(
+        BetaSessionsThreadsEventsMethods.listBetaSessionsThreadsEventsPaginated(
             config: config,
             sessionId: sessionId,
             threadId: threadId,

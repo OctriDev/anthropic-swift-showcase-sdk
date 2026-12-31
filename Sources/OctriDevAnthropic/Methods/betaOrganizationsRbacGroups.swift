@@ -9,13 +9,13 @@ import Foundation
 
 public enum BetaOrganizationsRbacGroupsMethods {}
 
-extension BetaOrganizationsRbacGroupsMethods {
+public extension BetaOrganizationsRbacGroupsMethods {
     /// Create an RBAC Group in the Claude Enterprise tenant. Groups created via the API have source type `"direct"`.
     /// The RBAC Groups API is available to Claude Enterprise organizations only.
     ///
     /// - Parameters:
     ///   - name: Name of the RBAC Group. Not uniqueness-enforced.
-    public static func createBetaOrganizationsRbacGroups(
+    static func createBetaOrganizationsRbacGroups(
         config: ClientConfig,
         name: String,
         requestOptions: RequestOptions? = nil
@@ -48,7 +48,7 @@ extension BetaOrganizationsRbacGroupsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -60,6 +60,6 @@ struct CreateBetaOrganizationsRbacGroupsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

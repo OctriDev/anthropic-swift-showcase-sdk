@@ -14,7 +14,6 @@ public indirect enum BetaResponseServerToolUseBlockCaller {
 }
 
 extension BetaResponseServerToolUseBlockCaller: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,12 +42,12 @@ extension BetaResponseServerToolUseBlockCaller: Codable {
 extension BetaResponseServerToolUseBlockCaller {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "direct": return .betaDirectCaller(try BetaDirectCaller(from: decoder))
-        case "code_execution_20250825": return .betaServerToolCaller(try BetaServerToolCaller(from: decoder))
-        case "code_execution_20260120": return .betaServerToolCaller20260120(
-            try BetaServerToolCaller20260120(from: decoder)
-        )
-        default: return nil
+        case "direct": try .betaDirectCaller(BetaDirectCaller(from: decoder))
+        case "code_execution_20250825": try .betaServerToolCaller(BetaServerToolCaller(from: decoder))
+        case "code_execution_20260120": try .betaServerToolCaller20260120(
+                BetaServerToolCaller20260120(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -86,21 +85,21 @@ public struct BetaResponseServerToolUseBlock: Codable {
         self.name = name
         self.type = type
         self.caller = caller
-            try sdkValidatePattern("id", self.id, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaResponseServerToolUseBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("id", self.id, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaResponseServerToolUseBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseServerToolUseBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseServerToolUseBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.caller = try container.sdkDecodeIfPresent(.caller)
-            try sdkValidatePattern("id", self.id, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaResponseServerToolUseBlockType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        input = try container.sdkDecodeRequired(.input)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        caller = try container.sdkDecodeIfPresent(.caller)
+        try sdkValidatePattern("id", id, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, BetaResponseServerToolUseBlockType.allCases.map(\.rawValue))
     }
 }
 

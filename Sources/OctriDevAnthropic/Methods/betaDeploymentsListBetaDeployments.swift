@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDeploymentsMethods {
-    public struct ListBetaDeploymentsOptions: Codable {
+public extension BetaDeploymentsMethods {
+    struct ListBetaDeploymentsOptions: Codable {
         public var limit: Int?
         public var page: String?
         public var agentId: String?
@@ -64,7 +64,7 @@ extension BetaDeploymentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaDeployments(
+    static func listBetaDeployments(
         config: ClientConfig,
         options: ListBetaDeploymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -109,8 +109,9 @@ extension BetaDeploymentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -136,7 +137,7 @@ extension BetaDeploymentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaDeploymentsPaginated(
+    static func listBetaDeploymentsPaginated(
         config: ClientConfig,
         options: ListBetaDeploymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -146,13 +147,13 @@ extension BetaDeploymentsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaDeploymentsPage {
+    struct ListBetaDeploymentsPage {
         public let data: BetaManagedAgentsListDeploymentsData
         public let items: [BetaManagedAgentsDeployment]
         public let hasMore: Bool
     }
 
-    public static func listBetaDeploymentsPages(
+    static func listBetaDeploymentsPages(
         config: ClientConfig,
         options: ListBetaDeploymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -169,11 +170,17 @@ extension BetaDeploymentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaDeploymentsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

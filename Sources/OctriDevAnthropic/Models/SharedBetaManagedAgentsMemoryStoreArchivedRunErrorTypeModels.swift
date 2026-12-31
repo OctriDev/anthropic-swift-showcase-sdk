@@ -361,7 +361,7 @@ public enum BetaManagedAgentsFileImageSourceType: String, CaseIterable, Codable 
 
 /// Required enumerated value serialized in the `type` wire field.
 public enum BetaManagedAgentsMultiagentSelfParamsType: String, CaseIterable, Codable {
-    case `self` = "self"
+    case `self`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

@@ -20,9 +20,9 @@ public struct BetaSelfHostedWorkUpdateRequest: Codable {
     }
 }
 
-extension BetaSelfHostedWorkUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaSelfHostedWorkUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
+        metadata = try container.sdkDecodeRequired(.metadata)
     }
 }

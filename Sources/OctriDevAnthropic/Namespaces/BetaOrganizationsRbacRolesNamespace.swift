@@ -13,13 +13,13 @@ public class BetaOrganizationsRbacRolesNamespace {
         self.config = config
     }
 
-/// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRbacRoleList {
-        return try await BetaOrganizationsRbacRolesMethods.listBetaOrganizationsRbacRoles(
+        try await BetaOrganizationsRbacRolesMethods.listBetaOrganizationsRbacRoles(
             config: config,
             limit: limit,
             page: page,
@@ -27,13 +27,13 @@ public class BetaOrganizationsRbacRolesNamespace {
         )
     }
 
-/// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaRbacRole, Swift.Error> {
-        return BetaOrganizationsRbacRolesMethods.listBetaOrganizationsRbacRolesPaginated(
+        BetaOrganizationsRbacRolesMethods.listBetaOrganizationsRbacRolesPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -41,23 +41,24 @@ public class BetaOrganizationsRbacRolesNamespace {
         )
     }
 
-/// Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
     public func retrieve(roleId: String, requestOptions: RequestOptions? = nil) async throws -> BetaRbacRole {
-        return try await BetaOrganizationsRbacRolesMethods.retrieveBetaOrganizationsRbacRoles(
+        try await BetaOrganizationsRbacRolesMethods.retrieveBetaOrganizationsRbacRoles(
             config: config,
             roleId: roleId,
             requestOptions: requestOptions
         )
     }
 
-/// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
+    /// only.
     public func permissions(
         roleId: String,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRbacRolePermissionList {
-        return try await BetaOrganizationsRbacRolesMethods.permissionsBetaOrganizationsRbacRoles(
+        try await BetaOrganizationsRbacRolesMethods.permissionsBetaOrganizationsRbacRoles(
             config: config,
             roleId: roleId,
             limit: limit,
@@ -66,14 +67,15 @@ public class BetaOrganizationsRbacRolesNamespace {
         )
     }
 
-/// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
+    /// only.
     public func permissionsPaginated(
         roleId: String,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaRbacRolePermission, Swift.Error> {
-        return BetaOrganizationsRbacRolesMethods.permissionsBetaOrganizationsRbacRolesPaginated(
+        BetaOrganizationsRbacRolesMethods.permissionsBetaOrganizationsRbacRolesPaginated(
             config: config,
             roleId: roleId,
             limit: limit,

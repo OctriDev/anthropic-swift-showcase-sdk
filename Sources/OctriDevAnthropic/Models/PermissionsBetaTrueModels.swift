@@ -16,7 +16,6 @@ public indirect enum BetaRbacRolePermissionResource {
 }
 
 extension BetaRbacRolePermissionResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,20 +46,20 @@ extension BetaRbacRolePermissionResource: Codable {
 extension BetaRbacRolePermissionResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "organization": return .betaOrganizationPermissionResource(
-            try BetaOrganizationPermissionResource(from: decoder)
-        )
-        case "connector_tool": return .betaConnectorToolPermissionResource(
-            try BetaConnectorToolPermissionResource(from: decoder)
-        )
-        case "connector_scope": return .betaConnectorScopePermissionResource(
-            try BetaConnectorScopePermissionResource(from: decoder)
-        )
-        case "connector": return .betaConnectorPermissionResource(try BetaConnectorPermissionResource(from: decoder))
-        case "all_connectors": return .betaAllConnectorsPermissionResource(
-            try BetaAllConnectorsPermissionResource(from: decoder)
-        )
-        default: return nil
+        case "organization": try .betaOrganizationPermissionResource(
+                BetaOrganizationPermissionResource(from: decoder)
+            )
+        case "connector_tool": try .betaConnectorToolPermissionResource(
+                BetaConnectorToolPermissionResource(from: decoder)
+            )
+        case "connector_scope": try .betaConnectorScopePermissionResource(
+                BetaConnectorScopePermissionResource(from: decoder)
+            )
+        case "connector": try .betaConnectorPermissionResource(BetaConnectorPermissionResource(from: decoder))
+        case "all_connectors": try .betaAllConnectorsPermissionResource(
+                BetaAllConnectorsPermissionResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -80,16 +79,16 @@ public struct BetaOrganizationPermissionResource: Codable {
     public init(organizationId: String, type: BetaOrganizationPermissionResourceType) throws {
         self.organizationId = organizationId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationPermissionResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaOrganizationPermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOrganizationPermissionResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaOrganizationPermissionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationPermissionResourceType.allCases.map(\.rawValue))
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaOrganizationPermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -108,16 +107,16 @@ public struct BetaConnectorPermissionResource: Codable {
     public init(connectorId: String, type: BetaConnectorPermissionResourceType) throws {
         self.connectorId = connectorId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaConnectorPermissionResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaConnectorPermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaConnectorPermissionResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaConnectorPermissionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectorId = try container.sdkDecodeRequired(.connectorId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaConnectorPermissionResourceType.allCases.map(\.rawValue))
+        connectorId = try container.sdkDecodeRequired(.connectorId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaConnectorPermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -145,17 +144,17 @@ public struct BetaRbacRolePermission: Codable {
         self.action = action
         self.resource = resource
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaRbacRolePermissionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRbacRolePermissionType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRbacRolePermission {
-    public init(from decoder: Decoder) throws {
+public extension BetaRbacRolePermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.resource = try container.sdkDecodeRequired(.resource)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaRbacRolePermissionType.allCases.map(\.rawValue))
+        action = try container.sdkDecodeRequired(.action)
+        resource = try container.sdkDecodeRequired(.resource)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaRbacRolePermissionType.allCases.map(\.rawValue))
     }
 }
 
@@ -181,17 +180,17 @@ public struct BetaConnectorToolPermissionResource: Codable {
         self.connectorId = connectorId
         self.toolName = toolName
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaConnectorToolPermissionResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaConnectorToolPermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaConnectorToolPermissionResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaConnectorToolPermissionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectorId = try container.sdkDecodeRequired(.connectorId)
-        self.toolName = try container.sdkDecodeRequired(.toolName)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaConnectorToolPermissionResourceType.allCases.map(\.rawValue))
+        connectorId = try container.sdkDecodeRequired(.connectorId)
+        toolName = try container.sdkDecodeRequired(.toolName)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaConnectorToolPermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -218,12 +217,12 @@ public struct BetaRbacRolePermissionList: Codable, SdkResource {
     }
 }
 
-extension BetaRbacRolePermissionList {
-    public init(from decoder: Decoder) throws {
+public extension BetaRbacRolePermissionList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -238,15 +237,15 @@ public struct BetaAllConnectorsPermissionResource: Codable {
 
     public init(type: BetaAllConnectorsPermissionResourceType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaAllConnectorsPermissionResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAllConnectorsPermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAllConnectorsPermissionResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaAllConnectorsPermissionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaAllConnectorsPermissionResourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaAllConnectorsPermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -272,17 +271,17 @@ public struct BetaConnectorScopePermissionResource: Codable {
         self.connectorId = connectorId
         self.scope = scope
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaConnectorScopePermissionResourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaConnectorScopePermissionResourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaConnectorScopePermissionResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaConnectorScopePermissionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectorId = try container.sdkDecodeRequired(.connectorId)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaConnectorScopePermissionResourceType.allCases.map(\.rawValue))
+        connectorId = try container.sdkDecodeRequired(.connectorId)
+        scope = try container.sdkDecodeRequired(.scope)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaConnectorScopePermissionResourceType.allCases.map(\.rawValue))
     }
 }
 

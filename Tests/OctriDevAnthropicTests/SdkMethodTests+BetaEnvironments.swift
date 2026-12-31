@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaEnvironments")
         let actual = try await client.beta.environments.archive(
-                    environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaEnvironments", "400")
         await example.expectError(400) {
-        try await client.beta.environments.archive(
-                    environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.environments.archive(
+                environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -33,14 +33,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaEnvironments")
         let actual = try await client.beta.environments.create(
-                    name: "python-data-analysis",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    config: example.argument("config"),
-                    description: "Python environment with data-analysis packages.",
-                    metadata: example.argument("metadata"),
-                    scope: example.argument("metadata")
-                )
+            name: "python-data-analysis",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            config: example.argument("config"),
+            description: "Python environment with data-analysis packages.",
+            metadata: example.argument("metadata"),
+            scope: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -48,15 +48,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaEnvironments", "400")
         await example.expectError(400) {
-        try await client.beta.environments.create(
-                    name: "python-data-analysis",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    config: example.argument("config"),
-                    description: "Python environment with data-analysis packages.",
-                    metadata: example.argument("metadata"),
-                    scope: example.argument("metadata")
-                )
+            try await client.beta.environments.create(
+                name: "python-data-analysis",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                config: example.argument("config"),
+                description: "Python environment with data-analysis packages.",
+                metadata: example.argument("metadata"),
+                scope: example.argument("metadata")
+            )
         }
     }
 
@@ -64,10 +64,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaEnvironments")
         let actual = try await client.beta.environments.delete(
-                    environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -75,11 +75,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaEnvironments", "400")
         await example.expectError(400) {
-        try await client.beta.environments.delete(
-                    environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.environments.delete(
+                environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -87,12 +87,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaEnvironments")
         let actual = try await client.beta.environments.list(
-                    limit: 20,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            limit: 20,
+            page: "page",
+            includeArchived: false,
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -100,13 +100,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaEnvironments", "400")
         await example.expectError(400) {
-        try await client.beta.environments.list(
-                    limit: 20,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.environments.list(
+                limit: 20,
+                page: "page",
+                includeArchived: false,
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -114,10 +114,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaEnvironments")
         let actual = try await client.beta.environments.retrieve(
-                    environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -125,11 +125,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaEnvironments", "400")
         await example.expectError(400) {
-        try await client.beta.environments.retrieve(
-                    environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.environments.retrieve(
+                environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -137,17 +137,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaEnvironments")
         let actual = try await client.beta.environments.update(
-                    options: BetaEnvironmentsMethods.UpdateBetaEnvironmentsOptions(
-                        environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        config: example.argument("config"),
-                        description: "Python environment with data-analysis packages.",
-                        metadata: example.argument("config"),
-                        name: example.argument("config"),
-                        scope: example.argument("config")
-                    )
-                )
+            options: BetaEnvironmentsMethods.UpdateBetaEnvironmentsOptions(
+                environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                config: example.argument("config"),
+                description: "Python environment with data-analysis packages.",
+                metadata: example.argument("config"),
+                name: example.argument("config"),
+                scope: example.argument("config")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -155,18 +155,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaEnvironments", "400")
         await example.expectError(400) {
-        try await client.beta.environments.update(
-                    options: BetaEnvironmentsMethods.UpdateBetaEnvironmentsOptions(
-                        environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        config: example.argument("config"),
-                        description: "Python environment with data-analysis packages.",
-                        metadata: example.argument("config"),
-                        name: example.argument("config"),
-                        scope: example.argument("config")
-                    )
+            try await client.beta.environments.update(
+                options: BetaEnvironmentsMethods.UpdateBetaEnvironmentsOptions(
+                    environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                    config: example.argument("config"),
+                    description: "Python environment with data-analysis packages.",
+                    metadata: example.argument("config"),
+                    name: example.argument("config"),
+                    scope: example.argument("config")
                 )
+            )
         }
     }
 }

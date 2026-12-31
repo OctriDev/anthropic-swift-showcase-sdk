@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsWorkspacesServiceAccountsMethods {
+public extension BetaOrganizationsWorkspacesServiceAccountsMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve
     /// a service account's membership in a workspace. Returns the membership record, including the service account's
@@ -21,7 +21,7 @@ extension BetaOrganizationsWorkspacesServiceAccountsMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func retrieveBetaOrganizationsWorkspacesServiceAccounts(
+    static func retrieveBetaOrganizationsWorkspacesServiceAccounts(
         config: ClientConfig,
         workspaceId: String,
         serviceAccountId: String,
@@ -35,7 +35,7 @@ extension BetaOrganizationsWorkspacesServiceAccountsMethods {
                 sdkPathParameter("workspace_id", workspaceId),
                 "/service_accounts/",
                 sdkPathParameter("service_account_id", serviceAccountId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -60,8 +60,9 @@ extension BetaOrganizationsWorkspacesServiceAccountsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

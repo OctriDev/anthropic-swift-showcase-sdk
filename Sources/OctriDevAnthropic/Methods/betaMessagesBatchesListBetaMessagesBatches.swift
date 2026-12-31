@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMessagesBatchesMethods {
+public extension BetaMessagesBatchesMethods {
     /// List all Message Batches within a Workspace. Most recently created batches are returned first. Learn more about
     /// the Message Batches API in our user guide
     ///
@@ -26,7 +26,7 @@ extension BetaMessagesBatchesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaMessagesBatches(
+    static func listBetaMessagesBatches(
         config: ClientConfig,
         beforeId: String? = nil,
         afterId: String? = nil,
@@ -35,7 +35,7 @@ extension BetaMessagesBatchesMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseMessageBatch {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -68,8 +68,9 @@ extension BetaMessagesBatchesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

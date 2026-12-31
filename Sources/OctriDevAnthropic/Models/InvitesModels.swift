@@ -21,16 +21,16 @@ public struct BetaDeleteInviteResponse: Codable, SdkResource {
     public init(id: String, type: BetaDeleteInviteResponseType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDeleteInviteResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeleteInviteResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeleteInviteResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeleteInviteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDeleteInviteResponseType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDeleteInviteResponseType.allCases.map(\.rawValue))
     }
 }
 

@@ -13,7 +13,6 @@ public indirect enum BetaCloudConfigNetworking {
 }
 
 extension BetaCloudConfigNetworking: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,9 +40,9 @@ extension BetaCloudConfigNetworking: Codable {
 extension BetaCloudConfigNetworking {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "unrestricted": return .betaUnrestrictedNetwork(try BetaUnrestrictedNetwork(from: decoder))
-        case "limited": return .betaLimitedNetwork(try BetaLimitedNetwork(from: decoder))
-        default: return nil
+        case "unrestricted": try .betaUnrestrictedNetwork(BetaUnrestrictedNetwork(from: decoder))
+        case "limited": try .betaLimitedNetwork(BetaLimitedNetwork(from: decoder))
+        default: nil
         }
     }
 }
@@ -56,7 +55,6 @@ public indirect enum BetaCloudConfigParamsNetworking {
 }
 
 extension BetaCloudConfigParamsNetworking: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -84,9 +82,9 @@ extension BetaCloudConfigParamsNetworking: Codable {
 extension BetaCloudConfigParamsNetworking {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "unrestricted": return .betaUnrestrictedNetwork(try BetaUnrestrictedNetwork(from: decoder))
-        case "limited": return .betaLimitedNetworkParams(try BetaLimitedNetworkParams(from: decoder))
-        default: return nil
+        case "unrestricted": try .betaUnrestrictedNetwork(BetaUnrestrictedNetwork(from: decoder))
+        case "limited": try .betaLimitedNetworkParams(BetaLimitedNetworkParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -110,17 +108,17 @@ public struct BetaCloudConfig: Codable {
         self.networking = networking
         self.packages = packages
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCloudConfigType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCloudConfigType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCloudConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaCloudConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.networking = try container.sdkDecodeRequired(.networking)
-        self.packages = try container.sdkDecodeRequired(.packages)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCloudConfigType.allCases.map(\.rawValue))
+        networking = try container.sdkDecodeRequired(.networking)
+        packages = try container.sdkDecodeRequired(.packages)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCloudConfigType.allCases.map(\.rawValue))
     }
 }
 
@@ -159,22 +157,22 @@ public struct BetaCloudConfigParams: Codable {
         self.networking = networking
         self.packages = packages
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaCloudConfigParamsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCloudConfigParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCloudConfigParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaCloudConfigParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.networking = try container.sdkDecodeIfPresent(.networking)
-        self.packages = try container.sdkDecodeIfPresent(.packages)
-            try sdkValidateRawEnum("type", self.type, BetaCloudConfigParamsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        networking = try container.sdkDecodeIfPresent(.networking)
+        packages = try container.sdkDecodeIfPresent(.packages)
+        try sdkValidateRawEnum("type", type, BetaCloudConfigParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCloudConfigParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaCloudConfigParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(networking, forKey: .networking)

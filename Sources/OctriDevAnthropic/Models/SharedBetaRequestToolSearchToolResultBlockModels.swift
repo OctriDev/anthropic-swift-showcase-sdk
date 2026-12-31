@@ -42,25 +42,25 @@ public struct BetaRequestToolSearchToolResultBlock: Codable {
         self.type = type
         self.cacheControl = cacheControl
         self.clear = clear
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaRequestToolSearchToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaRequestToolSearchToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestToolSearchToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestToolSearchToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaRequestToolSearchToolResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, BetaRequestToolSearchToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestToolSearchToolResultBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestToolSearchToolResultBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(content, forKey: .content)
         try container.encode(toolUseId, forKey: .toolUseId)
@@ -118,27 +118,27 @@ public struct BetaRequestToolResultBlock: Codable {
         self.isError = isError
         self.toolsetName = toolsetName
         self.clear = clear
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaRequestToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaRequestToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.isError = try container.sdkDecodeIfPresent(.isError)
-        self.toolsetName = try container.sdkDecodeIfPresent(.toolsetName)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaRequestToolResultBlockType.allCases.map(\.rawValue))
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        content = try container.sdkDecodeIfPresent(.content)
+        isError = try container.sdkDecodeIfPresent(.isError)
+        toolsetName = try container.sdkDecodeIfPresent(.toolsetName)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", type, BetaRequestToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestToolResultBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestToolResultBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(toolUseId, forKey: .toolUseId)
         try container.encode(type, forKey: .type)
@@ -157,7 +157,6 @@ public indirect enum BetaRequestToolReferenceBlockCacheControl {
 }
 
 extension BetaRequestToolReferenceBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -184,8 +183,8 @@ extension BetaRequestToolReferenceBlockCacheControl: Codable {
 extension BetaRequestToolReferenceBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -197,7 +196,6 @@ public indirect enum BetaRequestToolResultBlockCacheControl {
 }
 
 extension BetaRequestToolResultBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -224,8 +222,8 @@ extension BetaRequestToolResultBlockCacheControl: Codable {
 extension BetaRequestToolResultBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -237,7 +235,6 @@ public indirect enum BetaRequestToolUseBlockCacheControl {
 }
 
 extension BetaRequestToolUseBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -264,8 +261,8 @@ extension BetaRequestToolUseBlockCacheControl: Codable {
 extension BetaRequestToolUseBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -303,22 +300,22 @@ public struct BetaRequestToolRemovalBlock: Codable {
         self.type = type
         self.cacheControl = cacheControl
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaRequestToolRemovalBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRequestToolRemovalBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestToolRemovalBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestToolRemovalBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tool = try container.sdkDecodeRequired(.tool)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-            try sdkValidateRawEnum("type", self.type, BetaRequestToolRemovalBlockType.allCases.map(\.rawValue))
+        tool = try container.sdkDecodeRequired(.tool)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        try sdkValidateRawEnum("type", type, BetaRequestToolRemovalBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestToolRemovalBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestToolRemovalBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(tool, forKey: .tool)
         try container.encode(type, forKey: .type)
@@ -345,24 +342,24 @@ public struct BetaRequestToolSearchToolSearchResultBlock: Codable {
     ) throws {
         self.toolReferences = toolReferences
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaRequestToolSearchToolSearchResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaRequestToolSearchToolSearchResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaRequestToolSearchToolSearchResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestToolSearchToolSearchResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolReferences = try container.sdkDecodeRequired(.toolReferences)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaRequestToolSearchToolSearchResultBlockType.allCases.map(\.rawValue)
-            )
+        toolReferences = try container.sdkDecodeRequired(.toolReferences)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaRequestToolSearchToolSearchResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -372,7 +369,6 @@ public indirect enum BetaRequestToolResultBlockContent {
 }
 
 extension BetaRequestToolResultBlockContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -406,7 +402,6 @@ public indirect enum BetaRequestToolRemovalBlockCacheControl {
 }
 
 extension BetaRequestToolRemovalBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -433,8 +428,8 @@ extension BetaRequestToolRemovalBlockCacheControl: Codable {
 extension BetaRequestToolRemovalBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

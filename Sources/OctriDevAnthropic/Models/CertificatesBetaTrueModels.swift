@@ -24,11 +24,11 @@ public struct BetaTunnelCertificateListResponse: Codable, SdkResource {
     }
 }
 
-extension BetaTunnelCertificateListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaTunnelCertificateListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -51,11 +51,11 @@ public struct BetaListTunnelCertificatesResponse: Codable, SdkResource {
     }
 }
 
-extension BetaListTunnelCertificatesResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaListTunnelCertificatesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -71,15 +71,15 @@ public struct BetaCreateTunnelCertificateRequestBody: Codable {
 
     public init(caCertificatePem: String) throws {
         self.caCertificatePem = caCertificatePem
-            try validateLength("ca_certificate_pem", self.caCertificatePem, min: nil, max: 8192)
+        try validateLength("ca_certificate_pem", self.caCertificatePem, min: nil, max: 8192)
     }
 }
 
-extension BetaCreateTunnelCertificateRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateTunnelCertificateRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.caCertificatePem = try container.sdkDecodeRequired(.caCertificatePem)
-            try validateLength("ca_certificate_pem", self.caCertificatePem, min: nil, max: 8192)
+        caCertificatePem = try container.sdkDecodeRequired(.caCertificatePem)
+        try validateLength("ca_certificate_pem", caCertificatePem, min: nil, max: 8192)
     }
 }
 
@@ -94,14 +94,14 @@ public struct BetaCreateTunnelCertificateParams: Codable {
 
     public init(caCertificatePem: String) throws {
         self.caCertificatePem = caCertificatePem
-            try validateLength("ca_certificate_pem", self.caCertificatePem, min: nil, max: 8192)
+        try validateLength("ca_certificate_pem", self.caCertificatePem, min: nil, max: 8192)
     }
 }
 
-extension BetaCreateTunnelCertificateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateTunnelCertificateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.caCertificatePem = try container.sdkDecodeRequired(.caCertificatePem)
-            try validateLength("ca_certificate_pem", self.caCertificatePem, min: nil, max: 8192)
+        caCertificatePem = try container.sdkDecodeRequired(.caCertificatePem)
+        try validateLength("ca_certificate_pem", caCertificatePem, min: nil, max: 8192)
     }
 }

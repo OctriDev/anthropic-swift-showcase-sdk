@@ -33,26 +33,26 @@ public struct BetaWebhookSessionStatusRunStartedEventData: Codable {
         self.id = id
         self.organizationId = organizationId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookSessionStatusRunStartedEventDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaWebhookSessionStatusRunStartedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaWebhookSessionStatusRunStartedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookSessionStatusRunStartedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookSessionStatusRunStartedEventDataType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaWebhookSessionStatusRunStartedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -84,26 +84,26 @@ public struct BetaWebhookSessionStatusRescheduledEventData: Codable {
         self.id = id
         self.organizationId = organizationId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookSessionStatusRescheduledEventDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaWebhookSessionStatusRescheduledEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaWebhookSessionStatusRescheduledEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookSessionStatusRescheduledEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookSessionStatusRescheduledEventDataType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaWebhookSessionStatusRescheduledEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -135,26 +135,26 @@ public struct BetaWebhookSessionRequiresActionEventData: Codable {
         self.id = id
         self.organizationId = organizationId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookSessionRequiresActionEventDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaWebhookSessionRequiresActionEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaWebhookSessionRequiresActionEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookSessionRequiresActionEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookSessionRequiresActionEventDataType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaWebhookSessionRequiresActionEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -186,26 +186,26 @@ public struct BetaWebhookSessionStatusTerminatedEventData: Codable {
         self.id = id
         self.organizationId = organizationId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookSessionStatusTerminatedEventDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaWebhookSessionStatusTerminatedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaWebhookSessionStatusTerminatedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookSessionStatusTerminatedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookSessionStatusTerminatedEventDataType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaWebhookSessionStatusTerminatedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -237,18 +237,18 @@ public struct BetaWebhookSessionCreatedEventData: Codable {
         self.id = id
         self.organizationId = organizationId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum("type", self.type, BetaWebhookSessionCreatedEventDataType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebhookSessionCreatedEventDataType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebhookSessionCreatedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookSessionCreatedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum("type", self.type, BetaWebhookSessionCreatedEventDataType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum("type", type, BetaWebhookSessionCreatedEventDataType.allCases.map(\.rawValue))
     }
 }
 

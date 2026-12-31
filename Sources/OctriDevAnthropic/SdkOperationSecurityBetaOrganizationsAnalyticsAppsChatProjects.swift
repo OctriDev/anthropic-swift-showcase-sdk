@@ -7,258 +7,258 @@ import Foundation
     import FoundationNetworking
 #endif
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsAppsChatProjects(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsAppsChatProjects(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsAnalyticsAppsChatProjects":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsArtifacts(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsArtifacts(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsAnalyticsArtifacts":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsConnectors(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsConnectors(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsAnalyticsConnectors":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsSkills(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsSkills(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsAnalyticsSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsSummaries(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsSummaries(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsAnalyticsSummaries":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsUsers(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsUsers(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsAnalyticsUsers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsApiKeys(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsApiKeys(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsApiKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsApiKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaOrganizationsApiKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsRateLimits(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsRateLimits(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsRateLimits":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsRbacRoles(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsRbacRoles(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsRbacRoles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "permissionsBetaOrganizationsRbacRoles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsRbacRoles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsUsageReportMessages(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsUsageReportMessages(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsUsageReportMessages":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsWorkspacesRateLimits(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsWorkspacesRateLimits(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationsWorkspacesRateLimits":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaSessionsThreadsEvents(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaSessionsThreadsEvents(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaSessionsThreadsEvents":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityModels(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityModels(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listModels":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveModels":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsCostReport(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsCostReport(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "retrieveBetaOrganizationsAnalyticsCostReport":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsUsageReport(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsUsageReport(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "retrieveBetaOrganizationsAnalyticsUsageReport":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsUserCostReport(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsUserCostReport(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "retrieveBetaOrganizationsAnalyticsUserCostReport":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsUserUsageReport(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsUserUsageReport(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "retrieveBetaOrganizationsAnalyticsUserUsageReport":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsCostReport(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsCostReport(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "retrieveBetaOrganizationsCostReport":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsMe(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsMe(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "retrieveBetaOrganizationsMe":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsSpendLimitsEffective(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsSpendLimitsEffective(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "retrieveBetaOrganizationsSpendLimitsEffective":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsUsageReportClaudeCode(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsUsageReportClaudeCode(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "retrieveBetaOrganizationsUsageReportClaudeCode":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurity(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurity(_ operationId: String) -> [[String]]? {
     let lookups: [(String) -> [[String]]?] = [
         apiKeyOperationSecurityBetaEnvironmentsWork,
         apiKeyOperationSecurityBetaOrganizationsSpendLimitIncreaseRequests,
@@ -333,7 +333,9 @@ internal func apiKeyOperationSecurity(_ operationId: String) -> [[String]]? {
         apiKeyOperationSecurityBetaOrganizationsUsageReportClaudeCode,
     ]
     for lookup in lookups {
-        if let found = lookup(operationId) { return found }
+        if let found = lookup(operationId) {
+            return found
+        }
     }
     return nil
 }

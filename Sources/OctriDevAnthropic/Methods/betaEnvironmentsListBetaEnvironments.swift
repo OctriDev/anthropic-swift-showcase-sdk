@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsMethods {
+public extension BetaEnvironmentsMethods {
     /// Lists environments using cursor-based pagination. Set `include_archived` to include archived environments, and
     /// pass the previous response's `next_page` value in `page` to retrieve the next page.
     ///
@@ -26,7 +26,7 @@ extension BetaEnvironmentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaEnvironments(
+    static func listBetaEnvironments(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -35,7 +35,7 @@ extension BetaEnvironmentsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironmentListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -68,8 +68,9 @@ extension BetaEnvironmentsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -91,7 +92,7 @@ extension BetaEnvironmentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaEnvironmentsPaginated(
+    static func listBetaEnvironmentsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -113,13 +114,13 @@ extension BetaEnvironmentsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaEnvironmentsPage {
+    struct ListBetaEnvironmentsPage {
         public let data: BetaEnvironmentListResponse
         public let items: [BetaEnvironment]
         public let hasMore: Bool
     }
 
-    public static func listBetaEnvironmentsPages(
+    static func listBetaEnvironmentsPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -128,7 +129,7 @@ extension BetaEnvironmentsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaEnvironmentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaEnvironments(
@@ -141,11 +142,17 @@ extension BetaEnvironmentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaEnvironmentsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

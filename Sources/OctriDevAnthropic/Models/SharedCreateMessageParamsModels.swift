@@ -126,7 +126,7 @@ public struct CreateMessageParams: Codable {
         self.messages = messages
         self.maxTokens = maxTokens
         self.cacheControl = cacheControl
-        self.container = containerValue
+        container = containerValue
         self.inferenceGeo = inferenceGeo
         self.metadata = metadata
         self.outputConfig = outputConfig
@@ -141,15 +141,15 @@ public struct CreateMessageParams: Codable {
         self.topK = topK
         self.topP = topP
         self.clear = clear
-            try validateRange(
-                "max_tokens",
-                Double(self.maxTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "max_tokens",
+            Double(self.maxTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
         if let value = self.temperature {
             try validateRange(
                 "temperature",
@@ -186,37 +186,37 @@ public struct CreateMessageParams: Codable {
     }
 }
 
-extension CreateMessageParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateMessageParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.messages = try container.sdkDecodeRequired(.messages)
-        self.maxTokens = try container.sdkDecodeRequired(.maxTokens)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        model = try container.sdkDecodeRequired(.model)
+        messages = try container.sdkDecodeRequired(.messages)
+        maxTokens = try container.sdkDecodeRequired(.maxTokens)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
         self.container = try container.sdkDecodeIfPresent(.container)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.stopSequences = try container.sdkDecodeIfPresent(.stopSequences)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.thinking = try container.sdkDecodeIfPresent(.thinking)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.topK = try container.sdkDecodeIfPresent(.topK)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-            try validateRange(
-                "max_tokens",
-                Double(self.maxTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-        if let value = self.temperature {
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        stopSequences = try container.sdkDecodeIfPresent(.stopSequences)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        system = try container.sdkDecodeIfPresent(.system)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        thinking = try container.sdkDecodeIfPresent(.thinking)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        topK = try container.sdkDecodeIfPresent(.topK)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        try validateRange(
+            "max_tokens",
+            Double(maxTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        if let value = temperature {
             try validateRange(
                 "temperature",
                 Double(value),
@@ -227,7 +227,7 @@ extension CreateMessageParams {
                 multipleOf: nil
             )
         }
-        if let value = self.topK {
+        if let value = topK {
             try validateRange(
                 "top_k",
                 Double(value),
@@ -238,7 +238,7 @@ extension CreateMessageParams {
                 multipleOf: nil
             )
         }
-        if let value = self.topP {
+        if let value = topP {
             try validateRange(
                 "top_p",
                 Double(value),
@@ -252,8 +252,8 @@ extension CreateMessageParams {
     }
 }
 
-extension CreateMessageParams {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateMessageParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encode(messages, forKey: .messages)

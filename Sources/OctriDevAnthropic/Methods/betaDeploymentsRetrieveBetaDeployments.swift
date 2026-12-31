@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDeploymentsMethods {
+public extension BetaDeploymentsMethods {
     /// Retrieves a deployment by its identifier, including its agent and environment references, configuration,
     /// schedule, and current status. Use this operation to inspect a deployment's settings and whether it is active or
     /// paused.
@@ -19,7 +19,7 @@ extension BetaDeploymentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaDeployments(
+    static func retrieveBetaDeployments(
         config: ClientConfig,
         deploymentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -52,8 +52,9 @@ extension BetaDeploymentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

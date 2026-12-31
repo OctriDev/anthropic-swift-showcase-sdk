@@ -9,13 +9,13 @@ import Foundation
 
 public enum BetaOrganizationsWorkspacesMethods {}
 
-extension BetaOrganizationsWorkspacesMethods {
+public extension BetaOrganizationsWorkspacesMethods {
     /// Retrieves a workspace by its identifier. Use `workspace_id` to select the workspace whose configuration and
     /// metadata you need. The response includes the workspace's data residency settings, tags, and archive state.
     ///
     /// - Parameters:
     ///   - workspaceId: ID of the Workspace.
-    public static func retrieveBetaOrganizationsWorkspaces(
+    static func retrieveBetaOrganizationsWorkspaces(
         config: ClientConfig,
         workspaceId: String,
         requestOptions: RequestOptions? = nil
@@ -43,7 +43,7 @@ extension BetaOrganizationsWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

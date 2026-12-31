@@ -61,18 +61,18 @@ public struct ModelCapabilities: Codable {
     }
 }
 
-extension ModelCapabilities {
-    public init(from decoder: Decoder) throws {
+public extension ModelCapabilities {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.batch = try container.sdkDecodeRequired(.batch)
-        self.citations = try container.sdkDecodeRequired(.citations)
-        self.codeExecution = try container.sdkDecodeRequired(.codeExecution)
-        self.contextManagement = try container.sdkDecodeRequired(.contextManagement)
-        self.effort = try container.sdkDecodeRequired(.effort)
-        self.imageInput = try container.sdkDecodeRequired(.imageInput)
-        self.pdfInput = try container.sdkDecodeRequired(.pdfInput)
-        self.structuredOutputs = try container.sdkDecodeRequired(.structuredOutputs)
-        self.thinking = try container.sdkDecodeRequired(.thinking)
+        batch = try container.sdkDecodeRequired(.batch)
+        citations = try container.sdkDecodeRequired(.citations)
+        codeExecution = try container.sdkDecodeRequired(.codeExecution)
+        contextManagement = try container.sdkDecodeRequired(.contextManagement)
+        effort = try container.sdkDecodeRequired(.effort)
+        imageInput = try container.sdkDecodeRequired(.imageInput)
+        pdfInput = try container.sdkDecodeRequired(.pdfInput)
+        structuredOutputs = try container.sdkDecodeRequired(.structuredOutputs)
+        thinking = try container.sdkDecodeRequired(.thinking)
     }
 }
 
@@ -94,11 +94,11 @@ public struct ThinkingCapability: Codable {
     }
 }
 
-extension ThinkingCapability {
-    public init(from decoder: Decoder) throws {
+public extension ThinkingCapability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.supported = try container.sdkDecodeRequired(.supported)
-        self.types = try container.sdkDecodeRequired(.types)
+        supported = try container.sdkDecodeRequired(.supported)
+        types = try container.sdkDecodeRequired(.types)
     }
 }
 
@@ -143,15 +143,15 @@ public struct EffortCapability: Codable {
     }
 }
 
-extension EffortCapability {
-    public init(from decoder: Decoder) throws {
+public extension EffortCapability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.high = try container.sdkDecodeRequired(.high)
-        self.low = try container.sdkDecodeRequired(.low)
+        high = try container.sdkDecodeRequired(.high)
+        low = try container.sdkDecodeRequired(.low)
         self.max = try container.sdkDecodeRequired(.max)
-        self.medium = try container.sdkDecodeRequired(.medium)
-        self.supported = try container.sdkDecodeRequired(.supported)
-        self.xhigh = try container.sdkDecodeIfPresent(.xhigh)
+        medium = try container.sdkDecodeRequired(.medium)
+        supported = try container.sdkDecodeRequired(.supported)
+        xhigh = try container.sdkDecodeIfPresent(.xhigh)
     }
 }
 
@@ -169,10 +169,10 @@ public struct CapabilitySupport: Codable {
     }
 }
 
-extension CapabilitySupport {
-    public init(from decoder: Decoder) throws {
+public extension CapabilitySupport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.supported = try container.sdkDecodeRequired(.supported)
+        supported = try container.sdkDecodeRequired(.supported)
     }
 }
 
@@ -222,23 +222,23 @@ public struct ModelInfo: Codable, SdkResource {
         self.maxInputTokens = maxInputTokens
         self.maxTokens = maxTokens
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, ModelInfoType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, ModelInfoType.allCases.map(\.rawValue))
     }
 }
 
-extension ModelInfo {
-    public init(from decoder: Decoder) throws {
+public extension ModelInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.maxInputTokens = try container.sdkDecodeIfPresent(.maxInputTokens)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, ModelInfoType.allCases.map(\.rawValue))
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        id = try container.sdkDecodeRequired(.id)
+        maxInputTokens = try container.sdkDecodeIfPresent(.maxInputTokens)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, ModelInfoType.allCases.map(\.rawValue))
     }
 }
 
@@ -269,13 +269,13 @@ public struct ListResponseModelInfo: Codable, SdkResource {
     }
 }
 
-extension ListResponseModelInfo {
-    public init(from decoder: Decoder) throws {
+public extension ListResponseModelInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -297,11 +297,11 @@ public struct ThinkingTypes: Codable {
     }
 }
 
-extension ThinkingTypes {
-    public init(from decoder: Decoder) throws {
+public extension ThinkingTypes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adaptive = try container.sdkDecodeRequired(.adaptive)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        adaptive = try container.sdkDecodeRequired(.adaptive)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -336,13 +336,13 @@ public struct ContextManagementCapability: Codable {
     }
 }
 
-extension ContextManagementCapability {
-    public init(from decoder: Decoder) throws {
+public extension ContextManagementCapability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clearThinking20251015 = try container.sdkDecodeIfPresent(.clearThinking20251015)
-        self.clearToolUses20250919 = try container.sdkDecodeIfPresent(.clearToolUses20250919)
-        self.compact20260112 = try container.sdkDecodeIfPresent(.compact20260112)
-        self.supported = try container.sdkDecodeRequired(.supported)
+        clearThinking20251015 = try container.sdkDecodeIfPresent(.clearThinking20251015)
+        clearToolUses20250919 = try container.sdkDecodeIfPresent(.clearToolUses20250919)
+        compact20260112 = try container.sdkDecodeIfPresent(.compact20260112)
+        supported = try container.sdkDecodeRequired(.supported)
     }
 }
 

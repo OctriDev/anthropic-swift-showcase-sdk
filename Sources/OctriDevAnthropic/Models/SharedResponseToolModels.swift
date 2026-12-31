@@ -13,7 +13,6 @@ public indirect enum ResponseToolSearchToolResultBlockContent {
 }
 
 extension ResponseToolSearchToolResultBlockContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,10 +41,10 @@ extension ResponseToolSearchToolResultBlockContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "tool_search_tool_result_error":
-        return .responseToolSearchToolResultError(try ResponseToolSearchToolResultError(from: decoder))
+            try .responseToolSearchToolResultError(ResponseToolSearchToolResultError(from: decoder))
         case "tool_search_tool_search_result":
-        return .responseToolSearchToolSearchResultBlock(try ResponseToolSearchToolSearchResultBlock(from: decoder))
-        default: return nil
+            try .responseToolSearchToolSearchResultBlock(ResponseToolSearchToolSearchResultBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum ResponseToolUseBlockCaller {
 }
 
 extension ResponseToolUseBlockCaller: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,10 +86,10 @@ extension ResponseToolUseBlockCaller: Codable {
 extension ResponseToolUseBlockCaller {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "direct": return .directCaller(try DirectCaller(from: decoder))
-        case "code_execution_20250825": return .serverToolCaller(try ServerToolCaller(from: decoder))
-        case "code_execution_20260120": return .serverToolCaller20260120(try ServerToolCaller20260120(from: decoder))
-        default: return nil
+        case "direct": try .directCaller(DirectCaller(from: decoder))
+        case "code_execution_20250825": try .serverToolCaller(ServerToolCaller(from: decoder))
+        case "code_execution_20260120": try .serverToolCaller20260120(ServerToolCaller20260120(from: decoder))
+        default: nil
         }
     }
 }
@@ -119,17 +117,17 @@ public struct ResponseToolSearchToolResultError: Codable {
         self.errorCode = errorCode
         self.errorMessage = errorMessage
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ResponseToolSearchToolResultErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseToolSearchToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseToolSearchToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension ResponseToolSearchToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorCode = try container.sdkDecodeRequired(.errorCode)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ResponseToolSearchToolResultErrorType.allCases.map(\.rawValue))
+        errorCode = try container.sdkDecodeRequired(.errorCode)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ResponseToolSearchToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -151,24 +149,24 @@ public struct ResponseToolSearchToolSearchResultBlock: Codable {
     ) throws {
         self.toolReferences = toolReferences
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseToolSearchToolSearchResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseToolSearchToolSearchResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseToolSearchToolSearchResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseToolSearchToolSearchResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolReferences = try container.sdkDecodeRequired(.toolReferences)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseToolSearchToolSearchResultBlockType.allCases.map(\.rawValue)
-            )
+        toolReferences = try container.sdkDecodeRequired(.toolReferences)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseToolSearchToolSearchResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -210,24 +208,24 @@ public struct ResponseToolUseBlock: Codable {
         self.name = name
         self.type = type
         self.toolsetName = toolsetName
-            try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
-            try validateLength("name", self.name, min: 1, max: nil)
-            try sdkValidateRawEnum("type", self.type, ResponseToolUseBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
+        try validateLength("name", self.name, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, ResponseToolUseBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseToolUseBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseToolUseBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.caller = try container.sdkDecodeRequired(.caller)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.toolsetName = try container.sdkDecodeIfPresent(.toolsetName)
-            try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
-            try validateLength("name", self.name, min: 1, max: nil)
-            try sdkValidateRawEnum("type", self.type, ResponseToolUseBlockType.allCases.map(\.rawValue))
+        caller = try container.sdkDecodeRequired(.caller)
+        id = try container.sdkDecodeRequired(.id)
+        input = try container.sdkDecodeRequired(.input)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        toolsetName = try container.sdkDecodeIfPresent(.toolsetName)
+        try sdkValidatePattern("id", id, #"^[a-zA-Z0-9_-]+$"#)
+        try validateLength("name", name, min: 1, max: nil)
+        try sdkValidateRawEnum("type", type, ResponseToolUseBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -246,20 +244,20 @@ public struct ResponseToolReferenceBlock: Codable {
     public init(toolName: String, type: ResponseToolReferenceBlockType) throws {
         self.toolName = toolName
         self.type = type
-            try validateLength("tool_name", self.toolName, min: 1, max: 256)
-            try sdkValidatePattern("tool_name", self.toolName, #"^[a-zA-Z0-9_-]{1,256}$"#)
-            try sdkValidateRawEnum("type", self.type, ResponseToolReferenceBlockType.allCases.map(\.rawValue))
+        try validateLength("tool_name", self.toolName, min: 1, max: 256)
+        try sdkValidatePattern("tool_name", self.toolName, #"^[a-zA-Z0-9_-]{1,256}$"#)
+        try sdkValidateRawEnum("type", self.type, ResponseToolReferenceBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseToolReferenceBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseToolReferenceBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolName = try container.sdkDecodeRequired(.toolName)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateLength("tool_name", self.toolName, min: 1, max: 256)
-            try sdkValidatePattern("tool_name", self.toolName, #"^[a-zA-Z0-9_-]{1,256}$"#)
-            try sdkValidateRawEnum("type", self.type, ResponseToolReferenceBlockType.allCases.map(\.rawValue))
+        toolName = try container.sdkDecodeRequired(.toolName)
+        type = try container.sdkDecodeRequired(.type)
+        try validateLength("tool_name", toolName, min: 1, max: 256)
+        try sdkValidatePattern("tool_name", toolName, #"^[a-zA-Z0-9_-]{1,256}$"#)
+        try sdkValidateRawEnum("type", type, ResponseToolReferenceBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -286,19 +284,19 @@ public struct ResponseToolSearchToolResultBlock: Codable {
         self.content = content
         self.toolUseId = toolUseId
         self.type = type
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ResponseToolSearchToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, ResponseToolSearchToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseToolSearchToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseToolSearchToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ResponseToolSearchToolResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, ResponseToolSearchToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 

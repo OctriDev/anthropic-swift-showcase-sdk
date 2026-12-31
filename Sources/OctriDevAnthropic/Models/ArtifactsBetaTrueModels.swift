@@ -74,18 +74,18 @@ public struct BetaAnalyticsArtifactActivity: Codable {
     }
 }
 
-extension BetaAnalyticsArtifactActivity {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsArtifactActivity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.artifactType = try container.sdkDecodeRequired(.artifactType)
-        self.artifactsCreatedCount = try container.sdkDecodeRequired(.artifactsCreatedCount)
-        self.distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
-        self.isShared = try container.sdkDecodeRequired(.isShared)
-        self.publishedArtifactsCreatedCount = try container.sdkDecodeRequired(.publishedArtifactsCreatedCount)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        artifactType = try container.sdkDecodeRequired(.artifactType)
+        artifactsCreatedCount = try container.sdkDecodeRequired(.artifactsCreatedCount)
+        distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
+        isShared = try container.sdkDecodeRequired(.isShared)
+        publishedArtifactsCreatedCount = try container.sdkDecodeRequired(.publishedArtifactsCreatedCount)
+        product = try container.sdkDecodeIfPresent(.product)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -111,11 +111,11 @@ public struct BetaAnalyticsArtifactsResponse: Codable, SdkResource {
     }
 }
 
-extension BetaAnalyticsArtifactsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsArtifactsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaOrganizationsAnalyticsAppsChatProjectsMethods {}
 
-extension BetaOrganizationsAnalyticsAppsChatProjectsMethods {
-    public struct ListBetaOrganizationsAnalyticsAppsChatProjectsOptions: Codable {
+public extension BetaOrganizationsAnalyticsAppsChatProjectsMethods {
+    struct ListBetaOrganizationsAnalyticsAppsChatProjectsOptions: Codable {
         public var date: String?
         public var startingDate: String?
         public var endingDate: String?
@@ -98,7 +98,7 @@ extension BetaOrganizationsAnalyticsAppsChatProjectsMethods {
     ///     endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
     ///     ranking). Applies to `order_by`, or to the endpoint's default sort field
     ///     when `order_by` is omitted.
-    public static func listBetaOrganizationsAnalyticsAppsChatProjects(
+    static func listBetaOrganizationsAnalyticsAppsChatProjects(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
         requestOptions: RequestOptions? = nil
@@ -145,8 +145,9 @@ extension BetaOrganizationsAnalyticsAppsChatProjectsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -204,7 +205,7 @@ extension BetaOrganizationsAnalyticsAppsChatProjectsMethods {
     ///     endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
     ///     ranking). Applies to `order_by`, or to the endpoint's default sort field
     ///     when `order_by` is omitted.
-    public static func listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
+    static func listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
         requestOptions: RequestOptions? = nil
@@ -218,13 +219,13 @@ extension BetaOrganizationsAnalyticsAppsChatProjectsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsAnalyticsAppsChatProjectsPage {
+    struct ListBetaOrganizationsAnalyticsAppsChatProjectsPage {
         public let data: BetaAnalyticsProjectsResponse
         public let items: [BetaAnalyticsProjectActivity]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsAnalyticsAppsChatProjectsPages(
+    static func listBetaOrganizationsAnalyticsAppsChatProjectsPages(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
         requestOptions: RequestOptions? = nil
@@ -241,7 +242,9 @@ extension BetaOrganizationsAnalyticsAppsChatProjectsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsAnalyticsAppsChatProjectsPage(
@@ -250,8 +253,12 @@ extension BetaOrganizationsAnalyticsAppsChatProjectsMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

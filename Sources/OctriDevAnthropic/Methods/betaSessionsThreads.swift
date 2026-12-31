@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaSessionsThreadsMethods {}
 
-extension BetaSessionsThreadsMethods {
+public extension BetaSessionsThreadsMethods {
     /// Lists execution threads belonging to a session, with the primary thread first and child threads following in
     /// spawn order. Use `page` to continue from a previous response's cursor and `limit` to control the number of
     /// results per page.
@@ -24,7 +24,7 @@ extension BetaSessionsThreadsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSessionsThreads(
+    static func listBetaSessionsThreads(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -60,8 +60,9 @@ extension BetaSessionsThreadsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -79,7 +80,7 @@ extension BetaSessionsThreadsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSessionsThreadsPaginated(
+    static func listBetaSessionsThreadsPaginated(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -101,13 +102,13 @@ extension BetaSessionsThreadsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSessionsThreadsPage {
+    struct ListBetaSessionsThreadsPage {
         public let data: BetaManagedAgentsListSessionThreads
         public let items: [BetaManagedAgentsSessionThread]
         public let hasMore: Bool
     }
 
-    public static func listBetaSessionsThreadsPages(
+    static func listBetaSessionsThreadsPages(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -116,7 +117,7 @@ extension BetaSessionsThreadsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaSessionsThreadsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaSessionsThreads(
@@ -129,13 +130,19 @@ extension BetaSessionsThreadsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaSessionsThreadsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

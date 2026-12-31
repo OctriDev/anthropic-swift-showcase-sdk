@@ -13,30 +13,36 @@ public class BetaOrganizationsAnalyticsAppsChatProjectsNamespace {
         self.config = config
     }
 
-/// Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project in
-/// the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group, and
-/// `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to organizations on
-/// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each
+    /// project in
+    /// the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group, and
+    /// `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
+    /// organizations on
+    /// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func list(
-        options: BetaOrganizationsAnalyticsAppsChatProjectsMethods.ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
+        options: BetaOrganizationsAnalyticsAppsChatProjectsMethods
+            .ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsProjectsResponse {
-        return try await BetaOrganizationsAnalyticsAppsChatProjectsMethods.listBetaOrganizationsAnalyticsAppsChatProjects(
+        try await BetaOrganizationsAnalyticsAppsChatProjectsMethods.listBetaOrganizationsAnalyticsAppsChatProjects(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each project in
-/// the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group, and
-/// `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to organizations on
-/// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get per-project activity for a given day, with cursor-based pagination. Returns activity metrics for each
+    /// project in
+    /// the organization, sorted by project ID. Use `group_by[]` to break projects out per member or per RBAC group, and
+    /// `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
+    /// organizations on
+    /// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func listPaginated(
-        options: BetaOrganizationsAnalyticsAppsChatProjectsMethods.ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
+        options: BetaOrganizationsAnalyticsAppsChatProjectsMethods
+            .ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsProjectActivity, Swift.Error> {
-        return BetaOrganizationsAnalyticsAppsChatProjectsMethods.listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
+        BetaOrganizationsAnalyticsAppsChatProjectsMethods.listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

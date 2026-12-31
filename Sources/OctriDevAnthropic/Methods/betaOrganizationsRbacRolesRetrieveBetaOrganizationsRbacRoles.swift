@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsRbacRolesMethods {
+public extension BetaOrganizationsRbacRolesMethods {
     /// Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
     ///
     /// - Parameters:
     ///   - roleId: ID of the RBAC Role.
-    public static func retrieveBetaOrganizationsRbacRoles(
+    static func retrieveBetaOrganizationsRbacRoles(
         config: ClientConfig,
         roleId: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension BetaOrganizationsRbacRolesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

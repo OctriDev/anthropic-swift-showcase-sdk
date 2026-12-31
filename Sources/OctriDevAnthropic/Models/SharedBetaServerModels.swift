@@ -20,50 +20,50 @@ public struct BetaServerToolUsage: Codable {
     public init(webFetchRequests: Int, webSearchRequests: Int) throws {
         self.webFetchRequests = webFetchRequests
         self.webSearchRequests = webSearchRequests
-            try validateRange(
-                "web_fetch_requests",
-                Double(self.webFetchRequests),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "web_search_requests",
-                Double(self.webSearchRequests),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "web_fetch_requests",
+            Double(self.webFetchRequests),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "web_search_requests",
+            Double(self.webSearchRequests),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaServerToolUsage {
-    public init(from decoder: Decoder) throws {
+public extension BetaServerToolUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.webFetchRequests = try container.sdkDecodeRequired(.webFetchRequests)
-        self.webSearchRequests = try container.sdkDecodeRequired(.webSearchRequests)
-            try validateRange(
-                "web_fetch_requests",
-                Double(self.webFetchRequests),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "web_search_requests",
-                Double(self.webSearchRequests),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        webFetchRequests = try container.sdkDecodeRequired(.webFetchRequests)
+        webSearchRequests = try container.sdkDecodeRequired(.webSearchRequests)
+        try validateRange(
+            "web_fetch_requests",
+            Double(webFetchRequests),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "web_search_requests",
+            Double(webSearchRequests),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -81,10 +81,10 @@ public struct BetaServerToolUse: Codable {
     }
 }
 
-extension BetaServerToolUse {
-    public init(from decoder: Decoder) throws {
+public extension BetaServerToolUse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.webSearchRequests = try container.sdkDecodeRequired(.webSearchRequests)
+        webSearchRequests = try container.sdkDecodeRequired(.webSearchRequests)
     }
 }
 
@@ -103,18 +103,18 @@ public struct BetaServerToolCaller: Codable {
     public init(toolId: String, type: BetaServerToolCallerType) throws {
         self.toolId = toolId
         self.type = type
-            try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaServerToolCallerType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaServerToolCallerType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaServerToolCaller {
-    public init(from decoder: Decoder) throws {
+public extension BetaServerToolCaller {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolId = try container.sdkDecodeRequired(.toolId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaServerToolCallerType.allCases.map(\.rawValue))
+        toolId = try container.sdkDecodeRequired(.toolId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_id", toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, BetaServerToolCallerType.allCases.map(\.rawValue))
     }
 }
 
@@ -133,18 +133,18 @@ public struct BetaServerToolCaller20260120: Codable {
     public init(toolId: String, type: BetaServerToolCaller20260120Type) throws {
         self.toolId = toolId
         self.type = type
-            try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaServerToolCaller20260120Type.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaServerToolCaller20260120Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaServerToolCaller20260120 {
-    public init(from decoder: Decoder) throws {
+public extension BetaServerToolCaller20260120 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolId = try container.sdkDecodeRequired(.toolId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_id", self.toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaServerToolCaller20260120Type.allCases.map(\.rawValue))
+        toolId = try container.sdkDecodeRequired(.toolId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_id", toolId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, BetaServerToolCaller20260120Type.allCases.map(\.rawValue))
     }
 }
 

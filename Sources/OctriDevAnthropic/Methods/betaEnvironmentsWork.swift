@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaEnvironmentsWorkMethods {}
 
-extension BetaEnvironmentsWorkMethods {
+public extension BetaEnvironmentsWorkMethods {
     /// Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
     /// call this operation automatically as part of managing work in self-hosted environments.
     ///
@@ -26,7 +26,7 @@ extension BetaEnvironmentsWorkMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaEnvironmentsWork(
+    static func retrieveBetaEnvironmentsWork(
         config: ClientConfig,
         environmentId: String,
         workId: String,
@@ -41,7 +41,7 @@ extension BetaEnvironmentsWorkMethods {
                 sdkPathParameter("environment_id", environmentId),
                 "/work/",
                 sdkPathParameter("work_id", workId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -67,8 +67,9 @@ extension BetaEnvironmentsWorkMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -13,8 +13,8 @@ public class BetaAgentsVersionsNamespace {
         self.config = config
     }
 
-/// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-/// control the page size; the response provides a `next_page` cursor when more versions are available.
+    /// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
+    /// control the page size; the response provides a `next_page` cursor when more versions are available.
     public func list(
         agentId: String,
         limit: Int? = nil,
@@ -23,7 +23,7 @@ public class BetaAgentsVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListAgentVersions {
-        return try await BetaAgentsVersionsMethods.listBetaAgentsVersions(
+        try await BetaAgentsVersionsMethods.listBetaAgentsVersions(
             config: config,
             agentId: agentId,
             limit: limit,
@@ -34,8 +34,8 @@ public class BetaAgentsVersionsNamespace {
         )
     }
 
-/// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-/// control the page size; the response provides a `next_page` cursor when more versions are available.
+    /// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
+    /// control the page size; the response provides a `next_page` cursor when more versions are available.
     public func listPaginated(
         agentId: String,
         limit: Int? = nil,
@@ -44,7 +44,7 @@ public class BetaAgentsVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsAgent, Swift.Error> {
-        return BetaAgentsVersionsMethods.listBetaAgentsVersionsPaginated(
+        BetaAgentsVersionsMethods.listBetaAgentsVersionsPaginated(
             config: config,
             agentId: agentId,
             limit: limit,

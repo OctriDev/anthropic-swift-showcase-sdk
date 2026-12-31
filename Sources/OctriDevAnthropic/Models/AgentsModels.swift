@@ -91,27 +91,27 @@ public struct BetaManagedAgentsUpdateAgentParams: Codable {
     }
 }
 
-extension BetaManagedAgentsUpdateAgentParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUpdateAgentParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.multiagent = try container.sdkDecodeIfPresent(.multiagent)
-        if let value = self.name {
+        version = try container.sdkDecodeIfPresent(.version)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        model = try container.sdkDecodeIfPresent(.model)
+        system = try container.sdkDecodeIfPresent(.system)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        multiagent = try container.sdkDecodeIfPresent(.multiagent)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 256)
         }
     }
 }
 
-extension BetaManagedAgentsUpdateAgentParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUpdateAgentParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(version, forKey: .version)
         try container.encodeIfPresent(name, forKey: .name)

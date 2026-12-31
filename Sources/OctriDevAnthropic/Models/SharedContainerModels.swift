@@ -24,17 +24,17 @@ public struct Container: Codable {
         self.expiresAt = expiresAt
         self.id = id
         self.skills = skills
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
     }
 }
 
-extension Container {
-    public init(from decoder: Decoder) throws {
+public extension Container {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        try sdkValidateDateTime("expires_at", sdkWireString(expiresAt))
     }
 }
 
@@ -68,19 +68,19 @@ public struct ContainerParams: Codable {
     }
 }
 
-extension ContainerParams {
-    public init(from decoder: Decoder) throws {
+public extension ContainerParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        if let value = self.skills {
+        id = try container.sdkDecodeIfPresent(.id)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        if let value = skills {
             try validateItems("skills", value, min: nil, max: 20)
         }
     }
 }
 
-extension ContainerParams {
-    public func encode(to encoder: Encoder) throws {
+public extension ContainerParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(skills, forKey: .skills)
@@ -107,19 +107,19 @@ public struct ContainerSkill: Codable {
         self.skillId = skillId
         self.type = type
         self.version = version
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
-            try validateLength("version", self.version, min: 1, max: 64)
+        try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        try validateLength("version", self.version, min: 1, max: 64)
     }
 }
 
-extension ContainerSkill {
-    public init(from decoder: Decoder) throws {
+public extension ContainerSkill {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.version = try container.sdkDecodeRequired(.version)
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
-            try validateLength("version", self.version, min: 1, max: 64)
+        skillId = try container.sdkDecodeRequired(.skillId)
+        type = try container.sdkDecodeRequired(.type)
+        version = try container.sdkDecodeRequired(.version)
+        try validateLength("skill_id", skillId, min: 1, max: 64)
+        try validateLength("version", version, min: 1, max: 64)
     }
 }
 

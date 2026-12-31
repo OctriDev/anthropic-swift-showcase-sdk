@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsExternalKeys")
         let actual = try await client.beta.organizations.externalKeys.create(
-                    providerConfig: example.argument("providerConfig"),
-                    displayName: "Example Name",
-                    geo: example.argument("geo")
-                )
+            providerConfig: example.argument("providerConfig"),
+            displayName: "Example Name",
+            geo: example.argument("geo")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsExternalKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.externalKeys.create(
-                    providerConfig: example.argument("providerConfig"),
-                    displayName: "Example Name",
-                    geo: example.argument("geo")
-                )
+            try await client.beta.organizations.externalKeys.create(
+                providerConfig: example.argument("providerConfig"),
+                displayName: "Example Name",
+                geo: example.argument("geo")
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsExternalKeys")
         let actual = try await client.beta.organizations.externalKeys.delete(
-                    externalKeyId: "external_key-1"
-                )
+            externalKeyId: "external_key-1"
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsExternalKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.externalKeys.delete(
-                    externalKeyId: "external_key-1"
-                )
+            try await client.beta.organizations.externalKeys.delete(
+                externalKeyId: "external_key-1"
+            )
         }
     }
 
@@ -52,9 +52,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsExternalKeys")
         let actual = try await client.beta.organizations.externalKeys.list(
-                    limit: 20,
-                    page: "page"
-                )
+            limit: 20,
+            page: "page"
+        )
         try example.expect(actual)
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsExternalKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.externalKeys.list(
-                    limit: 20,
-                    page: "page"
-                )
+            try await client.beta.organizations.externalKeys.list(
+                limit: 20,
+                page: "page"
+            )
         }
     }
 
@@ -73,8 +73,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsExternalKeys")
         let actual = try await client.beta.organizations.externalKeys.retrieve(
-                    externalKeyId: "external_key-1"
-                )
+            externalKeyId: "external_key-1"
+        )
         try example.expect(actual)
     }
 
@@ -82,9 +82,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsExternalKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.externalKeys.retrieve(
-                    externalKeyId: "external_key-1"
-                )
+            try await client.beta.organizations.externalKeys.retrieve(
+                externalKeyId: "external_key-1"
+            )
         }
     }
 
@@ -92,11 +92,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsExternalKeys")
         let actual = try await client.beta.organizations.externalKeys.update(
-                    externalKeyId: "external_key-1",
-                    displayName: "Example Name",
-                    geo: example.argument("geo"),
-                    providerConfig: example.argument("providerConfig")
-                )
+            externalKeyId: "external_key-1",
+            displayName: "Example Name",
+            geo: example.argument("geo"),
+            providerConfig: example.argument("providerConfig")
+        )
         try example.expect(actual)
     }
 
@@ -104,12 +104,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsExternalKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.externalKeys.update(
-                    externalKeyId: "external_key-1",
-                    displayName: "Example Name",
-                    geo: example.argument("geo"),
-                    providerConfig: example.argument("providerConfig")
-                )
+            try await client.beta.organizations.externalKeys.update(
+                externalKeyId: "external_key-1",
+                displayName: "Example Name",
+                geo: example.argument("geo"),
+                providerConfig: example.argument("providerConfig")
+            )
         }
     }
 
@@ -117,8 +117,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("validateBetaOrganizationsExternalKeys")
         let actual = try await client.beta.organizations.externalKeys.validate(
-                    externalKeyId: "external_key-1"
-                )
+            externalKeyId: "external_key-1"
+        )
         try example.expect(actual)
     }
 
@@ -126,9 +126,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("validateBetaOrganizationsExternalKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.externalKeys.validate(
-                    externalKeyId: "external_key-1"
-                )
+            try await client.beta.organizations.externalKeys.validate(
+                externalKeyId: "external_key-1"
+            )
         }
     }
 }

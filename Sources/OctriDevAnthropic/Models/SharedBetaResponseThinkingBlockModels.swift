@@ -27,17 +27,17 @@ public struct BetaResponseThinkingBlock: Codable {
         self.signature = signature
         self.thinking = thinking
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaResponseThinkingBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseThinkingBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseThinkingBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseThinkingBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.signature = try container.sdkDecodeRequired(.signature)
-        self.thinking = try container.sdkDecodeRequired(.thinking)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaResponseThinkingBlockType.allCases.map(\.rawValue))
+        signature = try container.sdkDecodeRequired(.signature)
+        thinking = try container.sdkDecodeRequired(.thinking)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaResponseThinkingBlockType.allCases.map(\.rawValue))
     }
 }
 

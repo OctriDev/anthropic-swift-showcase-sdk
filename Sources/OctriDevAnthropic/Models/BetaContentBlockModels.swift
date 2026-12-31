@@ -17,7 +17,6 @@ public indirect enum BetaContentBlockDeltaEventDelta {
 }
 
 extension BetaContentBlockDeltaEventDelta: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -49,19 +48,19 @@ extension BetaContentBlockDeltaEventDelta: Codable {
 extension BetaContentBlockDeltaEventDelta {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text_delta": return .betaTextContentBlockDelta(try BetaTextContentBlockDelta(from: decoder))
-        case "input_json_delta": return .betaInputJsonContentBlockDelta(
-            try BetaInputJsonContentBlockDelta(from: decoder)
-        )
-        case "citations_delta": return .betaCitationsDelta(try BetaCitationsDelta(from: decoder))
-        case "thinking_delta": return .betaThinkingContentBlockDelta(try BetaThinkingContentBlockDelta(from: decoder))
-        case "signature_delta": return .betaSignatureContentBlockDelta(
-            try BetaSignatureContentBlockDelta(from: decoder)
-        )
-        case "compaction_delta": return .betaCompactionContentBlockDelta(
-            try BetaCompactionContentBlockDelta(from: decoder)
-        )
-        default: return nil
+        case "text_delta": try .betaTextContentBlockDelta(BetaTextContentBlockDelta(from: decoder))
+        case "input_json_delta": try .betaInputJsonContentBlockDelta(
+                BetaInputJsonContentBlockDelta(from: decoder)
+            )
+        case "citations_delta": try .betaCitationsDelta(BetaCitationsDelta(from: decoder))
+        case "thinking_delta": try .betaThinkingContentBlockDelta(BetaThinkingContentBlockDelta(from: decoder))
+        case "signature_delta": try .betaSignatureContentBlockDelta(
+                BetaSignatureContentBlockDelta(from: decoder)
+            )
+        case "compaction_delta": try .betaCompactionContentBlockDelta(
+                BetaCompactionContentBlockDelta(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -89,7 +88,6 @@ public indirect enum BetaContentBlockStartEventContentBlock {
 }
 
 extension BetaContentBlockStartEventContentBlock: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -105,8 +103,12 @@ extension BetaContentBlockStartEventContentBlock: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromBetaResponseTextBlock(to: encoder) { return }
-        if try encodeBranchesFromBetaResponseMcpToolUseBlock(to: encoder) { return }
+        if try encodeBranchesFromBetaResponseTextBlock(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaResponseMcpToolUseBlock(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -117,46 +119,46 @@ extension BetaContentBlockStartEventContentBlock: Codable {
 extension BetaContentBlockStartEventContentBlock {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .betaResponseTextBlock(try BetaResponseTextBlock(from: decoder))
-        case "thinking": return .betaResponseThinkingBlock(try BetaResponseThinkingBlock(from: decoder))
-        case "redacted_thinking": return .betaResponseRedactedThinkingBlock(
-            try BetaResponseRedactedThinkingBlock(from: decoder)
-        )
-        case "tool_use": return .betaResponseToolUseBlock(try BetaResponseToolUseBlock(from: decoder))
-        case "server_tool_use": return .betaResponseServerToolUseBlock(
-            try BetaResponseServerToolUseBlock(from: decoder)
-        )
-        case "web_search_tool_result": return .betaResponseWebSearchToolResultBlock(
-            try BetaResponseWebSearchToolResultBlock(from: decoder)
-        )
-        case "web_fetch_tool_result": return .betaResponseWebFetchToolResultBlock(
-            try BetaResponseWebFetchToolResultBlock(from: decoder)
-        )
-        case "advisor_tool_result": return .betaResponseAdvisorToolResultBlock(
-            try BetaResponseAdvisorToolResultBlock(from: decoder)
-        )
+        case "text": try .betaResponseTextBlock(BetaResponseTextBlock(from: decoder))
+        case "thinking": try .betaResponseThinkingBlock(BetaResponseThinkingBlock(from: decoder))
+        case "redacted_thinking": try .betaResponseRedactedThinkingBlock(
+                BetaResponseRedactedThinkingBlock(from: decoder)
+            )
+        case "tool_use": try .betaResponseToolUseBlock(BetaResponseToolUseBlock(from: decoder))
+        case "server_tool_use": try .betaResponseServerToolUseBlock(
+                BetaResponseServerToolUseBlock(from: decoder)
+            )
+        case "web_search_tool_result": try .betaResponseWebSearchToolResultBlock(
+                BetaResponseWebSearchToolResultBlock(from: decoder)
+            )
+        case "web_fetch_tool_result": try .betaResponseWebFetchToolResultBlock(
+                BetaResponseWebFetchToolResultBlock(from: decoder)
+            )
+        case "advisor_tool_result": try .betaResponseAdvisorToolResultBlock(
+                BetaResponseAdvisorToolResultBlock(from: decoder)
+            )
         case "code_execution_tool_result":
-        return .betaResponseCodeExecutionToolResultBlock(try BetaResponseCodeExecutionToolResultBlock(from: decoder))
+            try .betaResponseCodeExecutionToolResultBlock(BetaResponseCodeExecutionToolResultBlock(from: decoder))
         case "bash_code_execution_tool_result":
-        return .betaResponseBashCodeExecutionToolResultBlock(
-            try BetaResponseBashCodeExecutionToolResultBlock(from: decoder)
-        )
+            try .betaResponseBashCodeExecutionToolResultBlock(
+                BetaResponseBashCodeExecutionToolResultBlock(from: decoder)
+            )
         case "text_editor_code_execution_tool_result":
-        return .betaResponseTextEditorCodeExecutionToolResultBlock(
-            try BetaResponseTextEditorCodeExecutionToolResultBlock(from: decoder)
-        )
+            try .betaResponseTextEditorCodeExecutionToolResultBlock(
+                BetaResponseTextEditorCodeExecutionToolResultBlock(from: decoder)
+            )
         case "tool_search_tool_result":
-        return .betaResponseToolSearchToolResultBlock(try BetaResponseToolSearchToolResultBlock(from: decoder))
-        case "mcp_tool_use": return .betaResponseMcpToolUseBlock(try BetaResponseMCPToolUseBlock(from: decoder))
-        case "mcp_tool_result": return .betaResponseMcpToolResultBlock(
-            try BetaResponseMCPToolResultBlock(from: decoder)
-        )
-        case "container_upload": return .betaResponseContainerUploadBlock(
-            try BetaResponseContainerUploadBlock(from: decoder)
-        )
-        case "compaction": return .betaResponseCompactionBlock(try BetaResponseCompactionBlock(from: decoder))
-        case "fallback": return .betaResponseFallbackBlock(try BetaResponseFallbackBlock(from: decoder))
-        default: return nil
+            try .betaResponseToolSearchToolResultBlock(BetaResponseToolSearchToolResultBlock(from: decoder))
+        case "mcp_tool_use": try .betaResponseMcpToolUseBlock(BetaResponseMCPToolUseBlock(from: decoder))
+        case "mcp_tool_result": try .betaResponseMcpToolResultBlock(
+                BetaResponseMCPToolResultBlock(from: decoder)
+            )
+        case "container_upload": try .betaResponseContainerUploadBlock(
+                BetaResponseContainerUploadBlock(from: decoder)
+            )
+        case "compaction": try .betaResponseCompactionBlock(BetaResponseCompactionBlock(from: decoder))
+        case "fallback": try .betaResponseFallbackBlock(BetaResponseFallbackBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -211,16 +213,16 @@ public struct BetaContentBlockStopEvent: Codable {
     public init(index: Int, type: BetaContentBlockStopEventType) throws {
         self.index = index
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaContentBlockStopEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaContentBlockStopEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaContentBlockStopEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaContentBlockStopEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaContentBlockStopEventType.allCases.map(\.rawValue))
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaContentBlockStopEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -247,17 +249,17 @@ public struct BetaContentBlockStartEvent: Codable {
         self.contentBlock = contentBlock
         self.index = index
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaContentBlockStartEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaContentBlockStartEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaContentBlockStartEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaContentBlockStartEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contentBlock = try container.sdkDecodeRequired(.contentBlock)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaContentBlockStartEventType.allCases.map(\.rawValue))
+        contentBlock = try container.sdkDecodeRequired(.contentBlock)
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaContentBlockStartEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -280,17 +282,17 @@ public struct BetaContentBlockDeltaEvent: Codable {
         self.delta = delta
         self.index = index
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaContentBlockDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaContentBlockDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaContentBlockDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaContentBlockDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaContentBlockDeltaEventType.allCases.map(\.rawValue))
+        delta = try container.sdkDecodeRequired(.delta)
+        index = try container.sdkDecodeRequired(.index)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaContentBlockDeltaEventType.allCases.map(\.rawValue))
     }
 }
 

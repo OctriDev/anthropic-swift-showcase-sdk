@@ -13,36 +13,39 @@ public class BetaMemoryStoresMemoryVersionsNamespace {
         self.config = config
     }
 
-/// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
-/// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the history.
-/// Set `view` to choose whether version content is populated.
+    /// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
+    /// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the
+    /// history.
+    /// Set `view` to choose whether version content is populated.
     public func list(
         options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListMemoryVersionsResult {
-        return try await BetaMemoryStoresMemoryVersionsMethods.listBetaMemoryStoresMemoryVersions(
+        try await BetaMemoryStoresMemoryVersionsMethods.listBetaMemoryStoresMemoryVersions(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
-/// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the history.
-/// Set `view` to choose whether version content is populated.
+    /// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
+    /// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the
+    /// history.
+    /// Set `view` to choose whether version content is populated.
     public func listPaginated(
         options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsMemoryVersion, Swift.Error> {
-        return BetaMemoryStoresMemoryVersionsMethods.listBetaMemoryStoresMemoryVersionsPaginated(
+        BetaMemoryStoresMemoryVersionsMethods.listBetaMemoryStoresMemoryVersionsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the response
-/// includes the version's content; deleted or redacted versions can have content and related fields set to null.
+    /// Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the
+    /// response
+    /// includes the version's content; deleted or redacted versions can have content and related fields set to null.
     public func retrieve(
         memoryStoreId: String,
         memoryVersionId: String,
@@ -51,7 +54,7 @@ public class BetaMemoryStoresMemoryVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsMemoryVersion {
-        return try await BetaMemoryStoresMemoryVersionsMethods.retrieveBetaMemoryStoresMemoryVersions(
+        try await BetaMemoryStoresMemoryVersionsMethods.retrieveBetaMemoryStoresMemoryVersions(
             config: config,
             memoryStoreId: memoryStoreId,
             memoryVersionId: memoryVersionId,
@@ -62,9 +65,10 @@ public class BetaMemoryStoresMemoryVersionsNamespace {
         )
     }
 
-/// Redacts a memory version in a memory store, removing its content and path-related data from the version record. Use
-/// this operation when you need to redact a specific historical version; the response returns the updated version
-/// record with redaction details.
+    /// Redacts a memory version in a memory store, removing its content and path-related data from the version record.
+    /// Use
+    /// this operation when you need to redact a specific historical version; the response returns the updated version
+    /// record with redaction details.
     public func redact(
         memoryStoreId: String,
         memoryVersionId: String,
@@ -72,7 +76,7 @@ public class BetaMemoryStoresMemoryVersionsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsMemoryVersion {
-        return try await BetaMemoryStoresMemoryVersionsMethods.redactBetaMemoryStoresMemoryVersions(
+        try await BetaMemoryStoresMemoryVersionsMethods.redactBetaMemoryStoresMemoryVersions(
             config: config,
             memoryStoreId: memoryStoreId,
             memoryVersionId: memoryVersionId,

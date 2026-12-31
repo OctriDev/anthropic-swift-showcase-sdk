@@ -10,22 +10,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaMemoryStoresMemoryVersions")
         let actual = try await client.beta.memoryStores.memoryVersions.list(
-                    options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions(
-                        memoryStoreId: "memory_store-1",
-                        memoryId: "memory-1",
-                        sessionId: "session-1",
-                        apiKeyId: "api_key-1",
-                        serviceAccountId: "service_account-1",
-                        operation: example.argument("operation"),
-                        createdAtGte: example.argument("createdAtGte"),
-                        createdAtLte: example.argument("createdAtGte"),
-                        limit: 1,
-                        page: "page",
-                        view: example.argument("view"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                    )
-                )
+            options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions(
+                memoryStoreId: "memory_store-1",
+                memoryId: "memory-1",
+                sessionId: "session-1",
+                apiKeyId: "api_key-1",
+                serviceAccountId: "service_account-1",
+                operation: example.argument("operation"),
+                createdAtGte: example.argument("createdAtGte"),
+                createdAtLte: example.argument("createdAtGte"),
+                limit: 1,
+                page: "page",
+                view: example.argument("view"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -33,23 +33,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaMemoryStoresMemoryVersions", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.memoryVersions.list(
-                    options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions(
-                        memoryStoreId: "memory_store-1",
-                        memoryId: "memory-1",
-                        sessionId: "session-1",
-                        apiKeyId: "api_key-1",
-                        serviceAccountId: "service_account-1",
-                        operation: example.argument("operation"),
-                        createdAtGte: example.argument("createdAtGte"),
-                        createdAtLte: example.argument("createdAtGte"),
-                        limit: 1,
-                        page: "page",
-                        view: example.argument("view"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                    )
+            try await client.beta.memoryStores.memoryVersions.list(
+                options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions(
+                    memoryStoreId: "memory_store-1",
+                    memoryId: "memory-1",
+                    sessionId: "session-1",
+                    apiKeyId: "api_key-1",
+                    serviceAccountId: "service_account-1",
+                    operation: example.argument("operation"),
+                    createdAtGte: example.argument("createdAtGte"),
+                    createdAtLte: example.argument("createdAtGte"),
+                    limit: 1,
+                    page: "page",
+                    view: example.argument("view"),
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
                 )
+            )
         }
     }
 
@@ -57,11 +57,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("redactBetaMemoryStoresMemoryVersions")
         let actual = try await client.beta.memoryStores.memoryVersions.redact(
-                    memoryStoreId: "memory_store-1",
-                    memoryVersionId: "memory_version-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            memoryStoreId: "memory_store-1",
+            memoryVersionId: "memory_version-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -69,12 +69,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("redactBetaMemoryStoresMemoryVersions", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.memoryVersions.redact(
-                    memoryStoreId: "memory_store-1",
-                    memoryVersionId: "memory_version-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.memoryStores.memoryVersions.redact(
+                memoryStoreId: "memory_store-1",
+                memoryVersionId: "memory_version-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -82,12 +82,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaMemoryStoresMemoryVersions")
         let actual = try await client.beta.memoryStores.memoryVersions.retrieve(
-                    memoryStoreId: "memory_store-1",
-                    memoryVersionId: "memory_version-1",
-                    view: example.argument("view"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            memoryStoreId: "memory_store-1",
+            memoryVersionId: "memory_version-1",
+            view: example.argument("view"),
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -95,13 +95,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaMemoryStoresMemoryVersions", "400")
         await example.expectError(400) {
-        try await client.beta.memoryStores.memoryVersions.retrieve(
-                    memoryStoreId: "memory_store-1",
-                    memoryVersionId: "memory_version-1",
-                    view: example.argument("view"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.memoryStores.memoryVersions.retrieve(
+                memoryStoreId: "memory_store-1",
+                memoryVersionId: "memory_version-1",
+                view: example.argument("view"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

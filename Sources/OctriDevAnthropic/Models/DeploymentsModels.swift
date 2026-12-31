@@ -91,30 +91,30 @@ public struct BetaManagedAgentsUpdateDeploymentParams: Codable {
     }
 }
 
-extension BetaManagedAgentsUpdateDeploymentParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUpdateDeploymentParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.environmentId = try container.sdkDecodeIfPresent(.environmentId)
-        self.vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
-        self.initialEvents = try container.sdkDecodeIfPresent(.initialEvents)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.schedule = try container.sdkDecodeIfPresent(.schedule)
-        self.budget = try container.sdkDecodeIfPresent(.budget)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        environmentId = try container.sdkDecodeIfPresent(.environmentId)
+        vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
+        initialEvents = try container.sdkDecodeIfPresent(.initialEvents)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        schedule = try container.sdkDecodeIfPresent(.schedule)
+        budget = try container.sdkDecodeIfPresent(.budget)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 256)
         }
-        if let value = self.environmentId {
+        if let value = environmentId {
             try validateLength("environment_id", value, min: nil, max: 128)
         }
     }
 }
 
-extension BetaManagedAgentsUpdateDeploymentParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUpdateDeploymentParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)

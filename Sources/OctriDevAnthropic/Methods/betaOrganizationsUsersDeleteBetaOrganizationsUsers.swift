@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsUsersMethods {
+public extension BetaOrganizationsUsersMethods {
     /// Removes a user from the organization. Supply the user's `user_id` and authenticate with an Admin API key in the
     /// `x-api-key` header. The response identifies the deleted user.
     ///
@@ -15,7 +15,7 @@ extension BetaOrganizationsUsersMethods {
     ///
     /// - Parameters:
     ///   - userId: ID of the User.
-    public static func deleteBetaOrganizationsUsers(
+    static func deleteBetaOrganizationsUsers(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -43,7 +43,7 @@ extension BetaOrganizationsUsersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

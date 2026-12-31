@@ -14,7 +14,6 @@ public indirect enum BetaFederationIssuerCreateParamsJwks {
 }
 
 extension BetaFederationIssuerCreateParamsJwks: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaFederationIssuerCreateParamsJwks: Codable {
 extension BetaFederationIssuerCreateParamsJwks {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "discovery": return .betaJwksDiscovery(try BetaJwksDiscovery(from: decoder))
-        case "explicit_url": return .betaJwksExplicitUrl(try BetaJwksExplicitUrl(from: decoder))
-        case "inline": return .betaJwksInline(try BetaJwksInline(from: decoder))
-        default: return nil
+        case "discovery": try .betaJwksDiscovery(BetaJwksDiscovery(from: decoder))
+        case "explicit_url": try .betaJwksExplicitUrl(BetaJwksExplicitUrl(from: decoder))
+        case "inline": try .betaJwksInline(BetaJwksInline(from: decoder))
+        default: nil
         }
     }
 }
@@ -70,11 +69,11 @@ public struct BetaFederationIssuerListResponse: Codable, SdkResource {
     }
 }
 
-extension BetaFederationIssuerListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationIssuerListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -124,26 +123,26 @@ public struct BetaFederationIssuerCreateParams: Codable {
         self.jwks = jwks
         self.maxJwtLifetimeSeconds = maxJwtLifetimeSeconds
         self.clear = clear
-            try validateLength("issuer_url", self.issuerUrl, min: 1, max: nil)
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("issuer_url", self.issuerUrl, min: 1, max: nil)
+        try validateLength("name", self.name, min: 1, max: 255)
     }
 }
 
-extension BetaFederationIssuerCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationIssuerCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issuerUrl = try container.sdkDecodeRequired(.issuerUrl)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.checkJti = try container.sdkDecodeIfPresent(.checkJti)
-        self.jwks = try container.sdkDecodeIfPresent(.jwks)
-        self.maxJwtLifetimeSeconds = try container.sdkDecodeIfPresent(.maxJwtLifetimeSeconds)
-            try validateLength("issuer_url", self.issuerUrl, min: 1, max: nil)
-            try validateLength("name", self.name, min: 1, max: 255)
+        issuerUrl = try container.sdkDecodeRequired(.issuerUrl)
+        name = try container.sdkDecodeRequired(.name)
+        checkJti = try container.sdkDecodeIfPresent(.checkJti)
+        jwks = try container.sdkDecodeIfPresent(.jwks)
+        maxJwtLifetimeSeconds = try container.sdkDecodeIfPresent(.maxJwtLifetimeSeconds)
+        try validateLength("issuer_url", issuerUrl, min: 1, max: nil)
+        try validateLength("name", name, min: 1, max: 255)
     }
 }
 
-extension BetaFederationIssuerCreateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFederationIssuerCreateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(issuerUrl, forKey: .issuerUrl)
         try container.encode(name, forKey: .name)

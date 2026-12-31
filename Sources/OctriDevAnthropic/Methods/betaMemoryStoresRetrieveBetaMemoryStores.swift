@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMethods {
+public extension BetaMemoryStoresMethods {
     /// Retrieves a memory store, including stores that have been archived. Use `memory_store_id` to identify the store
     /// and, when your credential can access multiple Workspaces, send `anthropic-workspace-id` to select the matching
     /// Workspace.
@@ -19,7 +19,7 @@ extension BetaMemoryStoresMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaMemoryStores(
+    static func retrieveBetaMemoryStores(
         config: ClientConfig,
         memoryStoreId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -52,8 +52,9 @@ extension BetaMemoryStoresMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsMethods {
+public extension BetaSessionsMethods {
     /// Deletes a session permanently. Supply the session identifier for the session you want to remove. A successful
     /// response confirms deletion and includes the deleted session's identifier.
     ///
@@ -18,7 +18,7 @@ extension BetaSessionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteBetaSessions(
+    static func deleteBetaSessions(
         config: ClientConfig,
         sessionId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -51,8 +51,9 @@ extension BetaSessionsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

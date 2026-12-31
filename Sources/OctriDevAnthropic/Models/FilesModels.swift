@@ -27,12 +27,12 @@ public struct FileDeleteResponse: Codable, SdkResource {
     }
 }
 
-extension FileDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension FileDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, FileDeleteResponseType.allCases.map(\.rawValue))
         }
     }
@@ -60,12 +60,12 @@ public struct BetaFileDeleteResponse: Codable, SdkResource {
     }
 }
 
-extension BetaFileDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, BetaFileDeleteResponseType.allCases.map(\.rawValue))
         }
     }
@@ -122,46 +122,46 @@ public struct FileMetadataSchema: Codable, SdkResource {
         self.type = type
         self.downloadable = downloadable
         self.expiresAt = expiresAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try validateLength("filename", self.filename, min: 1, max: 500)
-            try validateLength("mime_type", self.mimeType, min: 1, max: 255)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, FileMetadataSchemaType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try validateLength("filename", self.filename, min: 1, max: 500)
+        try validateLength("mime_type", self.mimeType, min: 1, max: 255)
+        try validateRange(
+            "size_bytes",
+            Double(self.sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, FileMetadataSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension FileMetadataSchema {
-    public init(from decoder: Decoder) throws {
+public extension FileMetadataSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.mimeType = try container.sdkDecodeRequired(.mimeType)
-        self.sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.downloadable = try container.sdkDecodeIfPresent(.downloadable)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try validateLength("filename", self.filename, min: 1, max: 500)
-            try validateLength("mime_type", self.mimeType, min: 1, max: 255)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, FileMetadataSchemaType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        filename = try container.sdkDecodeRequired(.filename)
+        id = try container.sdkDecodeRequired(.id)
+        mimeType = try container.sdkDecodeRequired(.mimeType)
+        sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
+        type = try container.sdkDecodeRequired(.type)
+        downloadable = try container.sdkDecodeIfPresent(.downloadable)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try validateLength("filename", filename, min: 1, max: 500)
+        try validateLength("mime_type", mimeType, min: 1, max: 255)
+        try validateRange(
+            "size_bytes",
+            Double(sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, FileMetadataSchemaType.allCases.map(\.rawValue))
     }
 }
 
@@ -185,11 +185,11 @@ public struct FileListResponse: Codable, SdkResource {
     }
 }
 
-extension FileListResponse {
-    public init(from decoder: Decoder) throws {
+public extension FileListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

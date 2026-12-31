@@ -24,17 +24,17 @@ public struct BetaContainer: Codable {
         self.expiresAt = expiresAt
         self.id = id
         self.skills = skills
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
     }
 }
 
-extension BetaContainer {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        try sdkValidateDateTime("expires_at", sdkWireString(expiresAt))
     }
 }
 
@@ -57,19 +57,19 @@ public struct BetaContainerSkill: Codable {
         self.skillId = skillId
         self.type = type
         self.version = version
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
-            try validateLength("version", self.version, min: 1, max: 64)
+        try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        try validateLength("version", self.version, min: 1, max: 64)
     }
 }
 
-extension BetaContainerSkill {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerSkill {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.version = try container.sdkDecodeRequired(.version)
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
-            try validateLength("version", self.version, min: 1, max: 64)
+        skillId = try container.sdkDecodeRequired(.skillId)
+        type = try container.sdkDecodeRequired(.type)
+        version = try container.sdkDecodeRequired(.version)
+        try validateLength("skill_id", skillId, min: 1, max: 64)
+        try validateLength("version", version, min: 1, max: 64)
     }
 }
 
@@ -103,19 +103,19 @@ public struct BetaContainerParams: Codable {
     }
 }
 
-extension BetaContainerParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaContainerParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        if let value = self.skills {
+        id = try container.sdkDecodeIfPresent(.id)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        if let value = skills {
             try validateItems("skills", value, min: nil, max: 20)
         }
     }
 }
 
-extension BetaContainerParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaContainerParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(skills, forKey: .skills)

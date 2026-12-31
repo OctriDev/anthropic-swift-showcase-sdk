@@ -33,16 +33,16 @@ public struct BrowserLeftClickConfig: Codable {
     }
 }
 
-extension BrowserLeftClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserLeftClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserLeftClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserLeftClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -78,16 +78,16 @@ public struct BrowserZoomConfig: Codable {
     }
 }
 
-extension BrowserZoomConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserZoomConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserZoomConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserZoomConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -130,22 +130,22 @@ public struct BrowserToolset20260801: Codable {
         self.cacheControl = cacheControl
         self.configs = configs
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BrowserToolset20260801Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BrowserToolset20260801Type.allCases.map(\.rawValue))
     }
 }
 
-extension BrowserToolset20260801 {
-    public init(from decoder: Decoder) throws {
+public extension BrowserToolset20260801 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.configs = try container.sdkDecodeIfPresent(.configs)
-            try sdkValidateRawEnum("type", self.type, BrowserToolset20260801Type.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        configs = try container.sdkDecodeIfPresent(.configs)
+        try sdkValidateRawEnum("type", type, BrowserToolset20260801Type.allCases.map(\.rawValue))
     }
 }
 
-extension BrowserToolset20260801 {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserToolset20260801 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(cacheControl, forKey: .cacheControl)
@@ -182,16 +182,16 @@ public struct BrowserNavigateConfig: Codable {
     }
 }
 
-extension BrowserNavigateConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserNavigateConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserNavigateConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserNavigateConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -227,16 +227,16 @@ public struct BrowserReadConsoleConfig: Codable {
     }
 }
 
-extension BrowserReadConsoleConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserReadConsoleConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserReadConsoleConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserReadConsoleConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -272,16 +272,16 @@ public struct BrowserLeftMouseDownConfig: Codable {
     }
 }
 
-extension BrowserLeftMouseDownConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserLeftMouseDownConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserLeftMouseDownConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserLeftMouseDownConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -317,16 +317,16 @@ public struct BrowserFileUploadConfig: Codable {
     }
 }
 
-extension BrowserFileUploadConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserFileUploadConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserFileUploadConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserFileUploadConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -362,16 +362,16 @@ public struct BrowserGetPageTextConfig: Codable {
     }
 }
 
-extension BrowserGetPageTextConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserGetPageTextConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserGetPageTextConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserGetPageTextConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -407,16 +407,16 @@ public struct BrowserListTabsConfig: Codable {
     }
 }
 
-extension BrowserListTabsConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserListTabsConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserListTabsConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserListTabsConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)

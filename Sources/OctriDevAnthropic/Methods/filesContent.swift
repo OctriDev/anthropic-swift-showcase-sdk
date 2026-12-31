@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content you want to download.
     /// The response contains the file content as an octet stream.
     ///
@@ -18,7 +18,7 @@ extension FilesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func downloadFiles(
+    static func downloadFiles(
         config: ClientConfig,
         fileId: String,
         anthropicWorkspaceId: String? = nil,
@@ -32,7 +32,8 @@ extension FilesMethods {
             operationId: "downloadFiles",
             extraHeaders: sdkHeaders([
                 ("anthropic-workspace-id", sdkHeaderValue(anthropicWorkspaceId)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

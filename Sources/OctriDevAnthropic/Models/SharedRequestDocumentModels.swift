@@ -16,7 +16,6 @@ public indirect enum RequestDocumentBlockSource {
 }
 
 extension RequestDocumentBlockSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,12 +46,12 @@ extension RequestDocumentBlockSource: Codable {
 extension RequestDocumentBlockSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "base64": return .base64PdfSource(try Base64PDFSource(from: decoder))
-        case "text": return .plainTextSource(try PlainTextSource(from: decoder))
-        case "content": return .contentBlockSource(try ContentBlockSource(from: decoder))
-        case "url": return .uRlpdfSource(try URLPDFSource(from: decoder))
-        case "file": return .fileDocumentSource(try FileDocumentSource(from: decoder))
-        default: return nil
+        case "base64": try .base64PdfSource(Base64PDFSource(from: decoder))
+        case "text": try .plainTextSource(PlainTextSource(from: decoder))
+        case "content": try .contentBlockSource(ContentBlockSource(from: decoder))
+        case "url": try .uRlpdfSource(URLPDFSource(from: decoder))
+        case "file": try .fileDocumentSource(FileDocumentSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -107,25 +106,25 @@ public struct RequestDocumentBlock: Codable {
         self.context = context
         self.title = title
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, RequestDocumentBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestDocumentBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestDocumentBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestDocumentBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-        self.context = try container.sdkDecodeIfPresent(.context)
-        self.title = try container.sdkDecodeIfPresent(.title)
-            try sdkValidateRawEnum("type", self.type, RequestDocumentBlockType.allCases.map(\.rawValue))
+        source = try container.sdkDecodeRequired(.source)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        citations = try container.sdkDecodeIfPresent(.citations)
+        context = try container.sdkDecodeIfPresent(.context)
+        title = try container.sdkDecodeIfPresent(.title)
+        try sdkValidateRawEnum("type", type, RequestDocumentBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestDocumentBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestDocumentBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(source, forKey: .source)
         try container.encode(type, forKey: .type)
@@ -144,7 +143,6 @@ public indirect enum RequestDocumentBlockCacheControl {
 }
 
 extension RequestDocumentBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -171,8 +169,8 @@ extension RequestDocumentBlockCacheControl: Codable {
 extension RequestDocumentBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

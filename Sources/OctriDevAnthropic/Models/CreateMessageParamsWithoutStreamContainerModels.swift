@@ -11,7 +11,6 @@ public indirect enum CreateMessageParamsWithoutStreamContainer {
 }
 
 extension CreateMessageParamsWithoutStreamContainer: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ContainerParams.self) {

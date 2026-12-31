@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsFederationIssuersMethods {
+public extension BetaOrganizationsFederationIssuersMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
     /// federation issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
@@ -19,7 +19,7 @@ extension BetaOrganizationsFederationIssuersMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaOrganizationsFederationIssuers(
+    static func listBetaOrganizationsFederationIssuers(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -27,7 +27,7 @@ extension BetaOrganizationsFederationIssuersMethods {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuerListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -59,8 +59,9 @@ extension BetaOrganizationsFederationIssuersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -75,7 +76,7 @@ extension BetaOrganizationsFederationIssuersMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaOrganizationsFederationIssuersPaginated(
+    static func listBetaOrganizationsFederationIssuersPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -95,13 +96,13 @@ extension BetaOrganizationsFederationIssuersMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsFederationIssuersPage {
+    struct ListBetaOrganizationsFederationIssuersPage {
         public let data: BetaFederationIssuerListResponse
         public let items: [BetaFederationIssuer]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsFederationIssuersPages(
+    static func listBetaOrganizationsFederationIssuersPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -109,7 +110,7 @@ extension BetaOrganizationsFederationIssuersMethods {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsFederationIssuersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsFederationIssuers(
@@ -121,13 +122,19 @@ extension BetaOrganizationsFederationIssuersMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsFederationIssuersPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

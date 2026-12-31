@@ -24,17 +24,17 @@ public struct BetaAnalyticsUser: Codable {
         self.emailAddress = emailAddress
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaAnalyticsUserType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAnalyticsUserType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAnalyticsUser {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaAnalyticsUserType.allCases.map(\.rawValue))
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaAnalyticsUserType.allCases.map(\.rawValue))
     }
 }
 
@@ -74,19 +74,19 @@ public struct BetaAnalyticsUserActor: Codable {
         self.name = name
         self.type = type
         self.userId = userId
-            try sdkValidateRawEnum("type", self.type, BetaAnalyticsUserActorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAnalyticsUserActorType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAnalyticsUserActor {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsUserActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userId = try container.sdkDecodeRequired(.userId)
-            try sdkValidateRawEnum("type", self.type, BetaAnalyticsUserActorType.allCases.map(\.rawValue))
+        deleted = try container.sdkDecodeRequired(.deleted)
+        email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeRequired(.type)
+        userId = try container.sdkDecodeRequired(.userId)
+        try sdkValidateRawEnum("type", type, BetaAnalyticsUserActorType.allCases.map(\.rawValue))
     }
 }
 

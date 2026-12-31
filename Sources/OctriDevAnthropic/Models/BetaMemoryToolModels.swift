@@ -17,7 +17,6 @@ public indirect enum BetaMemoryTool20250818Command {
 }
 
 extension BetaMemoryTool20250818Command: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "command"
     }
@@ -49,23 +48,23 @@ extension BetaMemoryTool20250818Command: Codable {
 extension BetaMemoryTool20250818Command {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "view": return .betaMemoryTool20250818ViewCommand(try BetaMemoryTool20250818ViewCommand(from: decoder))
-        case "create": return .betaMemoryTool20250818CreateCommand(
-            try BetaMemoryTool20250818CreateCommand(from: decoder)
-        )
-        case "str_replace": return .betaMemoryTool20250818StrReplaceCommand(
-            try BetaMemoryTool20250818StrReplaceCommand(from: decoder)
-        )
-        case "insert": return .betaMemoryTool20250818InsertCommand(
-            try BetaMemoryTool20250818InsertCommand(from: decoder)
-        )
-        case "delete": return .betaMemoryTool20250818DeleteCommand(
-            try BetaMemoryTool20250818DeleteCommand(from: decoder)
-        )
-        case "rename": return .betaMemoryTool20250818RenameCommand(
-            try BetaMemoryTool20250818RenameCommand(from: decoder)
-        )
-        default: return nil
+        case "view": try .betaMemoryTool20250818ViewCommand(BetaMemoryTool20250818ViewCommand(from: decoder))
+        case "create": try .betaMemoryTool20250818CreateCommand(
+                BetaMemoryTool20250818CreateCommand(from: decoder)
+            )
+        case "str_replace": try .betaMemoryTool20250818StrReplaceCommand(
+                BetaMemoryTool20250818StrReplaceCommand(from: decoder)
+            )
+        case "insert": try .betaMemoryTool20250818InsertCommand(
+                BetaMemoryTool20250818InsertCommand(from: decoder)
+            )
+        case "delete": try .betaMemoryTool20250818DeleteCommand(
+                BetaMemoryTool20250818DeleteCommand(from: decoder)
+            )
+        case "rename": try .betaMemoryTool20250818RenameCommand(
+                BetaMemoryTool20250818RenameCommand(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -91,29 +90,29 @@ public struct BetaMemoryTool20250818ViewCommand: Codable {
         self.command = command
         self.path = path
         self.viewRange = viewRange
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818ViewCommandCommand.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "command",
+            self.command,
+            BetaMemoryTool20250818ViewCommandCommand.allCases.map(\.rawValue)
+        )
         if let value = self.viewRange {
             try validateItems("view_range", value, min: 2, max: 2)
         }
     }
 }
 
-extension BetaMemoryTool20250818ViewCommand {
-    public init(from decoder: Decoder) throws {
+public extension BetaMemoryTool20250818ViewCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.viewRange = try container.sdkDecodeIfPresent(.viewRange)
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818ViewCommandCommand.allCases.map(\.rawValue)
-            )
-        if let value = self.viewRange {
+        command = try container.sdkDecodeRequired(.command)
+        path = try container.sdkDecodeRequired(.path)
+        viewRange = try container.sdkDecodeIfPresent(.viewRange)
+        try sdkValidateRawEnum(
+            "command",
+            command,
+            BetaMemoryTool20250818ViewCommandCommand.allCases.map(\.rawValue)
+        )
+        if let value = viewRange {
             try validateItems("view_range", value, min: 2, max: 2)
         }
     }
@@ -150,26 +149,26 @@ public struct BetaMemoryTool20250818StrReplaceCommand: Codable {
         self.path = path
         self.oldStr = oldStr
         self.newStr = newStr
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818StrReplaceCommandCommand.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "command",
+            self.command,
+            BetaMemoryTool20250818StrReplaceCommandCommand.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaMemoryTool20250818StrReplaceCommand {
-    public init(from decoder: Decoder) throws {
+public extension BetaMemoryTool20250818StrReplaceCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.oldStr = try container.sdkDecodeRequired(.oldStr)
-        self.newStr = try container.sdkDecodeRequired(.newStr)
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818StrReplaceCommandCommand.allCases.map(\.rawValue)
-            )
+        command = try container.sdkDecodeRequired(.command)
+        path = try container.sdkDecodeRequired(.path)
+        oldStr = try container.sdkDecodeRequired(.oldStr)
+        newStr = try container.sdkDecodeRequired(.newStr)
+        try sdkValidateRawEnum(
+            "command",
+            command,
+            BetaMemoryTool20250818StrReplaceCommandCommand.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -189,24 +188,24 @@ public struct BetaMemoryTool20250818DeleteCommand: Codable {
     public init(command: BetaMemoryTool20250818DeleteCommandCommand, path: String) throws {
         self.command = command
         self.path = path
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818DeleteCommandCommand.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "command",
+            self.command,
+            BetaMemoryTool20250818DeleteCommandCommand.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaMemoryTool20250818DeleteCommand {
-    public init(from decoder: Decoder) throws {
+public extension BetaMemoryTool20250818DeleteCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.path = try container.sdkDecodeRequired(.path)
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818DeleteCommandCommand.allCases.map(\.rawValue)
-            )
+        command = try container.sdkDecodeRequired(.command)
+        path = try container.sdkDecodeRequired(.path)
+        try sdkValidateRawEnum(
+            "command",
+            command,
+            BetaMemoryTool20250818DeleteCommandCommand.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -241,44 +240,44 @@ public struct BetaMemoryTool20250818InsertCommand: Codable {
         self.path = path
         self.insertLine = insertLine
         self.insertText = insertText
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818InsertCommandCommand.allCases.map(\.rawValue)
-            )
-            try validateRange(
-                "insert_line",
-                Double(self.insertLine),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum(
+            "command",
+            self.command,
+            BetaMemoryTool20250818InsertCommandCommand.allCases.map(\.rawValue)
+        )
+        try validateRange(
+            "insert_line",
+            Double(self.insertLine),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaMemoryTool20250818InsertCommand {
-    public init(from decoder: Decoder) throws {
+public extension BetaMemoryTool20250818InsertCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.insertLine = try container.sdkDecodeRequired(.insertLine)
-        self.insertText = try container.sdkDecodeRequired(.insertText)
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818InsertCommandCommand.allCases.map(\.rawValue)
-            )
-            try validateRange(
-                "insert_line",
-                Double(self.insertLine),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        command = try container.sdkDecodeRequired(.command)
+        path = try container.sdkDecodeRequired(.path)
+        insertLine = try container.sdkDecodeRequired(.insertLine)
+        insertText = try container.sdkDecodeRequired(.insertText)
+        try sdkValidateRawEnum(
+            "command",
+            command,
+            BetaMemoryTool20250818InsertCommandCommand.allCases.map(\.rawValue)
+        )
+        try validateRange(
+            "insert_line",
+            Double(insertLine),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -303,25 +302,25 @@ public struct BetaMemoryTool20250818CreateCommand: Codable {
         self.command = command
         self.path = path
         self.fileText = fileText
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818CreateCommandCommand.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "command",
+            self.command,
+            BetaMemoryTool20250818CreateCommandCommand.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaMemoryTool20250818CreateCommand {
-    public init(from decoder: Decoder) throws {
+public extension BetaMemoryTool20250818CreateCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.fileText = try container.sdkDecodeRequired(.fileText)
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818CreateCommandCommand.allCases.map(\.rawValue)
-            )
+        command = try container.sdkDecodeRequired(.command)
+        path = try container.sdkDecodeRequired(.path)
+        fileText = try container.sdkDecodeRequired(.fileText)
+        try sdkValidateRawEnum(
+            "command",
+            command,
+            BetaMemoryTool20250818CreateCommandCommand.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -346,25 +345,25 @@ public struct BetaMemoryTool20250818RenameCommand: Codable {
         self.command = command
         self.oldPath = oldPath
         self.newPath = newPath
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818RenameCommandCommand.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "command",
+            self.command,
+            BetaMemoryTool20250818RenameCommandCommand.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaMemoryTool20250818RenameCommand {
-    public init(from decoder: Decoder) throws {
+public extension BetaMemoryTool20250818RenameCommand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.command = try container.sdkDecodeRequired(.command)
-        self.oldPath = try container.sdkDecodeRequired(.oldPath)
-        self.newPath = try container.sdkDecodeRequired(.newPath)
-            try sdkValidateRawEnum(
-                "command",
-                self.command,
-                BetaMemoryTool20250818RenameCommandCommand.allCases.map(\.rawValue)
-            )
+        command = try container.sdkDecodeRequired(.command)
+        oldPath = try container.sdkDecodeRequired(.oldPath)
+        newPath = try container.sdkDecodeRequired(.newPath)
+        try sdkValidateRawEnum(
+            "command",
+            command,
+            BetaMemoryTool20250818RenameCommandCommand.allCases.map(\.rawValue)
+        )
     }
 }
 

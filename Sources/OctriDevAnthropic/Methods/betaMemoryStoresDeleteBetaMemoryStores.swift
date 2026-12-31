@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMethods {
+public extension BetaMemoryStoresMethods {
     /// Deletes a memory store. Use `memory_store_id` to identify the store you want to remove, then use the
     /// confirmation response to verify which store was deleted.
     ///
@@ -18,7 +18,7 @@ extension BetaMemoryStoresMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteBetaMemoryStores(
+    static func deleteBetaMemoryStores(
         config: ClientConfig,
         memoryStoreId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -51,8 +51,9 @@ extension BetaMemoryStoresMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

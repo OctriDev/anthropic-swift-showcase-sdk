@@ -9,20 +9,20 @@ import Foundation
 
 public enum BetaOrganizationsRbacRolesMethods {}
 
-extension BetaOrganizationsRbacRolesMethods {
+public extension BetaOrganizationsRbacRolesMethods {
     /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
     ///
     /// - Parameters:
     ///   - limit: Number of items to return per page. Defaults to `20`. Ranges from
     ///     `1` to `1000`.
     ///   - page: Optionally set to the `next_page` token from the previous response.
-    public static func listBetaOrganizationsRbacRoles(
+    static func listBetaOrganizationsRbacRoles(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRbacRoleList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -53,8 +53,9 @@ extension BetaOrganizationsRbacRolesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -64,7 +65,7 @@ extension BetaOrganizationsRbacRolesMethods {
     ///   - limit: Number of items to return per page. Defaults to `20`. Ranges from
     ///     `1` to `1000`.
     ///   - page: Optionally set to the `next_page` token from the previous response.
-    public static func listBetaOrganizationsRbacRolesPaginated(
+    static func listBetaOrganizationsRbacRolesPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -80,19 +81,19 @@ extension BetaOrganizationsRbacRolesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsRbacRolesPage {
+    struct ListBetaOrganizationsRbacRolesPage {
         public let data: BetaRbacRoleList
         public let items: [BetaRbacRole]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsRbacRolesPages(
+    static func listBetaOrganizationsRbacRolesPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsRbacRolesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsRbacRoles(
@@ -102,13 +103,19 @@ extension BetaOrganizationsRbacRolesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsRbacRolesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

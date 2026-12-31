@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaAgentsMethods {}
 
-extension BetaAgentsMethods {
-    public struct CreateBetaAgentsOptions: Codable {
+public extension BetaAgentsMethods {
+    struct CreateBetaAgentsOptions: Codable {
         public var name: String
         public var model: BetaManagedAgentsModelParams
         public var anthropicBeta: [AnthropicBeta]?
@@ -76,7 +76,7 @@ extension BetaAgentsMethods {
     ///     chars, values up to 512 chars.
     ///   - multiagent: Multiagent orchestration configuration. Currently supports the
     ///     `coordinator` topology with a roster of 1-20 agents.
-    public static func createBetaAgents(
+    static func createBetaAgents(
         config: ClientConfig,
         options: CreateBetaAgentsOptions,
         requestOptions: RequestOptions? = nil
@@ -112,8 +112,9 @@ extension BetaAgentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -136,27 +137,27 @@ extension BetaAgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.system, forKey: SdkCodingKey("system"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.mcpServers, forKey: SdkCodingKey("mcp_servers"))
-            try keyedContainer.encodeIfPresent(self.skills, forKey: SdkCodingKey("skills"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.multiagent, forKey: SdkCodingKey("multiagent"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(system, forKey: SdkCodingKey("system"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(mcpServers, forKey: SdkCodingKey("mcp_servers"))
+            try keyedContainer.encodeIfPresent(skills, forKey: SdkCodingKey("skills"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(multiagent, forKey: SdkCodingKey("multiagent"))
         }
 
         init(options: CreateBetaAgentsOptions) {
-            self.name = options.name
-            self.model = options.model
-            self.description = options.description
-            self.system = options.system
-            self.tools = options.tools
-            self.mcpServers = options.mcpServers
-            self.skills = options.skills
-            self.metadata = options.metadata
-            self.multiagent = options.multiagent
+            name = options.name
+            model = options.model
+            description = options.description
+            system = options.system
+            tools = options.tools
+            mcpServers = options.mcpServers
+            skills = options.skills
+            metadata = options.metadata
+            multiagent = options.multiagent
         }
     }
 }

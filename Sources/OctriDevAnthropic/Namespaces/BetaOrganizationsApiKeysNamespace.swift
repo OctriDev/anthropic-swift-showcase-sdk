@@ -13,26 +13,29 @@ public class BetaOrganizationsApiKeysNamespace {
         self.config = config
     }
 
-/// Retrieves a specific API key by its ID. Use `api_key_id` to identify the key whose metadata you need. The response
-/// includes its status, scope, creation and expiration details, and a partially redacted key hint.
+    /// Retrieves a specific API key by its ID. Use `api_key_id` to identify the key whose metadata you need. The
+    /// response
+    /// includes its status, scope, creation and expiration details, and a partially redacted key hint.
     public func retrieve(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> BetaApiKey {
-        return try await BetaOrganizationsApiKeysMethods.retrieveBetaOrganizationsApiKeys(
+        try await BetaOrganizationsApiKeysMethods.retrieveBetaOrganizationsApiKeys(
             config: config,
             apiKeyId: apiKeyId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates an API key's name, status, or both. Include the fields you want to change; `name` can be a string or `null`,
-/// and `status` can be active, archived, inactive, or `null`. The response returns the API key object with its current
-/// metadata.
+    /// Updates an API key's name, status, or both. Include the fields you want to change; `name` can be a string or
+    /// `null`,
+    /// and `status` can be active, archived, inactive, or `null`. The response returns the API key object with its
+    /// current
+    /// metadata.
     public func update(
         apiKeyId: String,
         name: String? = nil,
         status: BetaApiKeyUpdateParamsStatusPreset? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaApiKey {
-        return try await BetaOrganizationsApiKeysMethods.updateBetaOrganizationsApiKeys(
+        try await BetaOrganizationsApiKeysMethods.updateBetaOrganizationsApiKeys(
             config: config,
             apiKeyId: apiKeyId,
             name: name,
@@ -41,9 +44,9 @@ public class BetaOrganizationsApiKeysNamespace {
         )
     }
 
-/// Lists API keys in the organization, with optional filters for status, workspace, and creator. Use `before_id` or
-/// `after_id` to navigate pages and `limit` to set the page size. The response includes cursor IDs and a `has_more`
-/// flag.
+    /// Lists API keys in the organization, with optional filters for status, workspace, and creator. Use `before_id` or
+    /// `after_id` to navigate pages and `limit` to set the page size. The response includes cursor IDs and a `has_more`
+    /// flag.
     public func list(
         beforeId: String? = nil,
         afterId: String? = nil,
@@ -53,7 +56,7 @@ public class BetaOrganizationsApiKeysNamespace {
         createdByUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseApiKey {
-        return try await BetaOrganizationsApiKeysMethods.listBetaOrganizationsApiKeys(
+        try await BetaOrganizationsApiKeysMethods.listBetaOrganizationsApiKeys(
             config: config,
             beforeId: beforeId,
             afterId: afterId,

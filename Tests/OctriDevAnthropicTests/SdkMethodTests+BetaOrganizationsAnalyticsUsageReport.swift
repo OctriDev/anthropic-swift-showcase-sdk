@@ -10,23 +10,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsAnalyticsUsageReport")
         let actual = try await client.beta.organizations.analytics.usageReport.retrieve(
-                    options: BetaOrganizationsAnalyticsUsageReportMethods.RetrieveBetaOrganizationsAnalyticsUsageReportOptions(
-                        startingAt: example.argument("startingAt"),
-                        endingAt: example.argument("startingAt"),
-                        bucketWidth: example.argument("bucketWidth"),
-                        products: example.argument("products"),
-                        models: ["models[]"],
-                        contextWindows: example.argument("contextWindows"),
-                        inferenceGeos: example.argument("inferenceGeos"),
-                        speeds: example.argument("speeds"),
-                        slackChannelIds: ["C0123ABCDEF"],
-                        rbacGroupIds: ["rbac_group_012rppKaSVsmTo6NqRDXQXNF"],
-                        userIds: ["user_ids[]"],
-                        limit: 1,
-                        page: "page",
-                        groupBy: example.argument("groupBy")
-                    )
-                )
+            options: BetaOrganizationsAnalyticsUsageReportMethods.RetrieveBetaOrganizationsAnalyticsUsageReportOptions(
+                startingAt: example.argument("startingAt"),
+                endingAt: example.argument("startingAt"),
+                bucketWidth: example.argument("bucketWidth"),
+                products: example.argument("products"),
+                models: ["models[]"],
+                contextWindows: example.argument("contextWindows"),
+                inferenceGeos: example.argument("inferenceGeos"),
+                speeds: example.argument("speeds"),
+                slackChannelIds: ["C0123ABCDEF"],
+                rbacGroupIds: ["rbac_group_012rppKaSVsmTo6NqRDXQXNF"],
+                userIds: ["user_ids[]"],
+                limit: 1,
+                page: "page",
+                groupBy: example.argument("groupBy")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -34,8 +34,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsAnalyticsUsageReport", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.analytics.usageReport.retrieve(
-                    options: BetaOrganizationsAnalyticsUsageReportMethods.RetrieveBetaOrganizationsAnalyticsUsageReportOptions(
+            try await client.beta.organizations.analytics.usageReport.retrieve(
+                options: BetaOrganizationsAnalyticsUsageReportMethods
+                    .RetrieveBetaOrganizationsAnalyticsUsageReportOptions(
                         startingAt: example.argument("startingAt"),
                         endingAt: example.argument("startingAt"),
                         bucketWidth: example.argument("bucketWidth"),
@@ -51,7 +52,7 @@ extension SdkMethodTests {
                         page: "page",
                         groupBy: example.argument("groupBy")
                     )
-                )
+            )
         }
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaSessionsThreadsEventsMethods {}
 
-extension BetaSessionsThreadsEventsMethods {
+public extension BetaSessionsThreadsEventsMethods {
     /// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
     /// response's cursor and `limit` to control the number of events requested per page.
     ///
@@ -23,7 +23,7 @@ extension BetaSessionsThreadsEventsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSessionsThreadsEvents(
+    static func listBetaSessionsThreadsEvents(
         config: ClientConfig,
         sessionId: String,
         threadId: String,
@@ -40,7 +40,7 @@ extension BetaSessionsThreadsEventsMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
-                "/events?beta=true"
+                "/events?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -66,8 +66,9 @@ extension BetaSessionsThreadsEventsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -84,7 +85,7 @@ extension BetaSessionsThreadsEventsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSessionsThreadsEventsPaginated(
+    static func listBetaSessionsThreadsEventsPaginated(
         config: ClientConfig,
         sessionId: String,
         threadId: String,
@@ -108,13 +109,13 @@ extension BetaSessionsThreadsEventsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSessionsThreadsEventsPage {
+    struct ListBetaSessionsThreadsEventsPage {
         public let data: BetaManagedAgentsListSessionThreadEvents
         public let items: [BetaManagedAgentsSessionEvent]
         public let hasMore: Bool
     }
 
-    public static func listBetaSessionsThreadsEventsPages(
+    static func listBetaSessionsThreadsEventsPages(
         config: ClientConfig,
         sessionId: String,
         threadId: String,
@@ -124,7 +125,7 @@ extension BetaSessionsThreadsEventsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaSessionsThreadsEventsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaSessionsThreadsEvents(
@@ -138,13 +139,19 @@ extension BetaSessionsThreadsEventsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaSessionsThreadsEventsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -46,20 +46,20 @@ public struct BetaWorkspaceRateLimit: Codable {
         self.rateLimitId = rateLimitId
         self.type = type
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum("type", self.type, BetaWorkspaceRateLimitType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWorkspaceRateLimitType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWorkspaceRateLimit {
-    public init(from decoder: Decoder) throws {
+public extension BetaWorkspaceRateLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupType = try container.sdkDecodeRequired(.groupType)
-        self.limits = try container.sdkDecodeRequired(.limits)
-        self.models = try container.sdkDecodeIfPresent(.models)
-        self.rateLimitId = try container.sdkDecodeRequired(.rateLimitId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum("type", self.type, BetaWorkspaceRateLimitType.allCases.map(\.rawValue))
+        groupType = try container.sdkDecodeRequired(.groupType)
+        limits = try container.sdkDecodeRequired(.limits)
+        models = try container.sdkDecodeIfPresent(.models)
+        rateLimitId = try container.sdkDecodeRequired(.rateLimitId)
+        type = try container.sdkDecodeRequired(.type)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum("type", type, BetaWorkspaceRateLimitType.allCases.map(\.rawValue))
     }
 }
 
@@ -81,11 +81,11 @@ public struct BetaRateLimitValue: Codable {
     }
 }
 
-extension BetaRateLimitValue {
-    public init(from decoder: Decoder) throws {
+public extension BetaRateLimitValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -108,11 +108,11 @@ public struct BetaRateLimitListResponse: Codable, SdkResource {
     }
 }
 
-extension BetaRateLimitListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaRateLimitListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -135,11 +135,11 @@ public struct BetaWorkspaceRateLimitListResponse: Codable, SdkResource {
     }
 }
 
-extension BetaWorkspaceRateLimitListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaWorkspaceRateLimitListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -178,19 +178,19 @@ public struct BetaRateLimit: Codable {
         self.limits = limits
         self.models = models
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaRateLimitType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRateLimitType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRateLimit {
-    public init(from decoder: Decoder) throws {
+public extension BetaRateLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupType = try container.sdkDecodeRequired(.groupType)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.limits = try container.sdkDecodeRequired(.limits)
-        self.models = try container.sdkDecodeIfPresent(.models)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaRateLimitType.allCases.map(\.rawValue))
+        groupType = try container.sdkDecodeRequired(.groupType)
+        id = try container.sdkDecodeRequired(.id)
+        limits = try container.sdkDecodeRequired(.limits)
+        models = try container.sdkDecodeIfPresent(.models)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaRateLimitType.allCases.map(\.rawValue))
     }
 }
 
@@ -217,12 +217,12 @@ public struct BetaWorkspaceRateLimitValue: Codable {
     }
 }
 
-extension BetaWorkspaceRateLimitValue {
-    public init(from decoder: Decoder) throws {
+public extension BetaWorkspaceRateLimitValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.orgLimit = try container.sdkDecodeIfPresent(.orgLimit)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        orgLimit = try container.sdkDecodeIfPresent(.orgLimit)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 

@@ -11,7 +11,6 @@ public indirect enum BetaRequestMCPToolResultBlockContent {
 }
 
 extension BetaRequestMCPToolResultBlockContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -45,7 +44,6 @@ public indirect enum BetaRequestMCPToolResultBlockCacheControl {
 }
 
 extension BetaRequestMCPToolResultBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -72,8 +70,8 @@ extension BetaRequestMCPToolResultBlockCacheControl: Codable {
 extension BetaRequestMCPToolResultBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -120,26 +118,26 @@ public struct BetaRequestMCPToolResultBlock: Codable {
         self.content = content
         self.isError = isError
         self.clear = clear
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaRequestMCPToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaRequestMCPToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestMCPToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestMCPToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.isError = try container.sdkDecodeIfPresent(.isError)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaRequestMCPToolResultBlockType.allCases.map(\.rawValue))
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        content = try container.sdkDecodeIfPresent(.content)
+        isError = try container.sdkDecodeIfPresent(.isError)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", type, BetaRequestMCPToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestMCPToolResultBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestMCPToolResultBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(toolUseId, forKey: .toolUseId)
         try container.encode(type, forKey: .type)
@@ -197,27 +195,27 @@ public struct BetaRequestMCPToolUseBlock: Codable {
         self.type = type
         self.cacheControl = cacheControl
         self.clear = clear
-            try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaRequestMCPToolUseBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaRequestMCPToolUseBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestMCPToolUseBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestMCPToolUseBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.serverName = try container.sdkDecodeRequired(.serverName)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-            try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaRequestMCPToolUseBlockType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        input = try container.sdkDecodeRequired(.input)
+        name = try container.sdkDecodeRequired(.name)
+        serverName = try container.sdkDecodeRequired(.serverName)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        try sdkValidatePattern("id", id, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", type, BetaRequestMCPToolUseBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestMCPToolUseBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestMCPToolUseBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(input, forKey: .input)
@@ -236,7 +234,6 @@ public indirect enum BetaRequestMCPToolUseBlockCacheControl {
 }
 
 extension BetaRequestMCPToolUseBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -263,8 +260,8 @@ extension BetaRequestMCPToolUseBlockCacheControl: Codable {
 extension BetaRequestMCPToolUseBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

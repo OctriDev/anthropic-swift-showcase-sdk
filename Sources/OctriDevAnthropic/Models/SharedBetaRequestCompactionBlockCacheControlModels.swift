@@ -12,7 +12,6 @@ public indirect enum BetaRequestCompactionBlockCacheControl {
 }
 
 extension BetaRequestCompactionBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,8 +38,8 @@ extension BetaRequestCompactionBlockCacheControl: Codable {
 extension BetaRequestCompactionBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -86,23 +85,23 @@ public struct BetaRequestCompactionBlock: Codable {
         self.content = content
         self.encryptedContent = encryptedContent
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaRequestCompactionBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRequestCompactionBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestCompactionBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestCompactionBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.encryptedContent = try container.sdkDecodeIfPresent(.encryptedContent)
-            try sdkValidateRawEnum("type", self.type, BetaRequestCompactionBlockType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        content = try container.sdkDecodeIfPresent(.content)
+        encryptedContent = try container.sdkDecodeIfPresent(.encryptedContent)
+        try sdkValidateRawEnum("type", type, BetaRequestCompactionBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestCompactionBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestCompactionBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(cacheControl, forKey: .cacheControl)
@@ -126,10 +125,10 @@ public struct BetaRequestCitationsConfig: Codable {
     }
 }
 
-extension BetaRequestCitationsConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestCitationsConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 

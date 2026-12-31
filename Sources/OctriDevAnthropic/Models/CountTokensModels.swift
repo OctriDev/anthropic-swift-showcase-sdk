@@ -30,7 +30,6 @@ public indirect enum CountMessageTokensParamsToolsItem {
 }
 
 extension CountMessageTokensParamsToolsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -59,8 +58,12 @@ extension CountMessageTokensParamsToolsItem: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromTool(to: encoder) { return }
-        if try encodeBranchesFromWebSearchTool20250305(to: encoder) { return }
+        if try encodeBranchesFromTool(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromWebSearchTool20250305(to: encoder) {
+            return
+        }
     }
 }
 
@@ -153,8 +156,12 @@ extension CountMessageTokensParamsToolsItem {
 
 extension CountMessageTokensParamsToolsItem {
     static func decodeBranchesFromTool(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(Tool.self) { return .tool(value) }
-        if let value = try? container.decode(BashTool20250124.self) { return .bashTool20250124(value) }
+        if let value = try? container.decode(Tool.self) {
+            return .tool(value)
+        }
+        if let value = try? container.decode(BashTool20250124.self) {
+            return .bashTool20250124(value)
+        }
         if let value = try? container.decode(CodeExecutionTool20250522.self) {
             return .codeExecutionTool20250522(value)
         }
@@ -167,25 +174,51 @@ extension CountMessageTokensParamsToolsItem {
         if let value = try? container.decode(CodeExecutionTool20260521.self) {
             return .codeExecutionTool20260521(value)
         }
-        if let value = try? container.decode(BrowserToolset20260801.self) { return .browserToolset20260801(value) }
-        if let value = try? container.decode(MemoryTool20250818.self) { return .memoryTool20250818(value) }
-        if let value = try? container.decode(ComputerToolset20260801.self) { return .computerToolset20260801(value) }
-        if let value = try? container.decode(TextEditor20250124.self) { return .textEditor20250124(value) }
-        if let value = try? container.decode(TextEditor20250429.self) { return .textEditor20250429(value) }
-        if let value = try? container.decode(TextEditor20250728.self) { return .textEditor20250728(value) }
+        if let value = try? container.decode(BrowserToolset20260801.self) {
+            return .browserToolset20260801(value)
+        }
+        if let value = try? container.decode(MemoryTool20250818.self) {
+            return .memoryTool20250818(value)
+        }
+        if let value = try? container.decode(ComputerToolset20260801.self) {
+            return .computerToolset20260801(value)
+        }
+        if let value = try? container.decode(TextEditor20250124.self) {
+            return .textEditor20250124(value)
+        }
+        if let value = try? container.decode(TextEditor20250429.self) {
+            return .textEditor20250429(value)
+        }
+        if let value = try? container.decode(TextEditor20250728.self) {
+            return .textEditor20250728(value)
+        }
         return nil
     }
 }
 
 extension CountMessageTokensParamsToolsItem {
     static func decodeBranchesFromWebSearchTool20250305(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(WebSearchTool20250305.self) { return .webSearchTool20250305(value) }
-        if let value = try? container.decode(WebFetchTool20250910.self) { return .webFetchTool20250910(value) }
-        if let value = try? container.decode(WebSearchTool20260209.self) { return .webSearchTool20260209(value) }
-        if let value = try? container.decode(WebFetchTool20260209.self) { return .webFetchTool20260209(value) }
-        if let value = try? container.decode(WebFetchTool20260309.self) { return .webFetchTool20260309(value) }
-        if let value = try? container.decode(WebSearchTool20260318.self) { return .webSearchTool20260318(value) }
-        if let value = try? container.decode(WebFetchTool20260318.self) { return .webFetchTool20260318(value) }
+        if let value = try? container.decode(WebSearchTool20250305.self) {
+            return .webSearchTool20250305(value)
+        }
+        if let value = try? container.decode(WebFetchTool20250910.self) {
+            return .webFetchTool20250910(value)
+        }
+        if let value = try? container.decode(WebSearchTool20260209.self) {
+            return .webSearchTool20260209(value)
+        }
+        if let value = try? container.decode(WebFetchTool20260209.self) {
+            return .webFetchTool20260209(value)
+        }
+        if let value = try? container.decode(WebFetchTool20260309.self) {
+            return .webFetchTool20260309(value)
+        }
+        if let value = try? container.decode(WebSearchTool20260318.self) {
+            return .webSearchTool20260318(value)
+        }
+        if let value = try? container.decode(WebFetchTool20260318.self) {
+            return .webFetchTool20260318(value)
+        }
         if let value = try? container.decode(ToolSearchToolBM2520251119.self) {
             return .toolSearchToolBm2520251119(value)
         }
@@ -250,10 +283,10 @@ public struct CountMessageTokensResponse: Codable, SdkResource {
     }
 }
 
-extension CountMessageTokensResponse {
-    public init(from decoder: Decoder) throws {
+public extension CountMessageTokensResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
     }
 }
 
@@ -330,22 +363,22 @@ public struct CountMessageTokensParams: Codable {
     }
 }
 
-extension CountMessageTokensParams {
-    public init(from decoder: Decoder) throws {
+public extension CountMessageTokensParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messages = try container.sdkDecodeRequired(.messages)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.thinking = try container.sdkDecodeIfPresent(.thinking)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
+        messages = try container.sdkDecodeRequired(.messages)
+        model = try container.sdkDecodeRequired(.model)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
+        system = try container.sdkDecodeIfPresent(.system)
+        thinking = try container.sdkDecodeIfPresent(.thinking)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        tools = try container.sdkDecodeIfPresent(.tools)
     }
 }
 
-extension CountMessageTokensParams {
-    public func encode(to encoder: Encoder) throws {
+public extension CountMessageTokensParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(messages, forKey: .messages)
         try container.encode(model, forKey: .model)
@@ -365,7 +398,6 @@ public indirect enum CountMessageTokensParamsSystem {
 }
 
 extension CountMessageTokensParamsSystem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -399,7 +431,6 @@ public indirect enum CountMessageTokensParamsCacheControl {
 }
 
 extension CountMessageTokensParamsCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -426,8 +457,8 @@ extension CountMessageTokensParamsCacheControl: Codable {
 extension CountMessageTokensParamsCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

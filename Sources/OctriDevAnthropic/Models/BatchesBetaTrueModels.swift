@@ -23,18 +23,18 @@ public struct BetaMessageBatchIndividualRequestParams: Codable {
     public init(customId: String, params: BetaCreateMessageParams) throws {
         self.customId = customId
         self.params = params
-            try validateLength("custom_id", self.customId, min: 1, max: 64)
-            try sdkValidatePattern("custom_id", self.customId, #"^[a-zA-Z0-9_-]{1,64}$"#)
+        try validateLength("custom_id", self.customId, min: 1, max: 64)
+        try sdkValidatePattern("custom_id", self.customId, #"^[a-zA-Z0-9_-]{1,64}$"#)
     }
 }
 
-extension BetaMessageBatchIndividualRequestParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaMessageBatchIndividualRequestParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customId = try container.sdkDecodeRequired(.customId)
-        self.params = try container.sdkDecodeRequired(.params)
-            try validateLength("custom_id", self.customId, min: 1, max: 64)
-            try sdkValidatePattern("custom_id", self.customId, #"^[a-zA-Z0-9_-]{1,64}$"#)
+        customId = try container.sdkDecodeRequired(.customId)
+        params = try container.sdkDecodeRequired(.params)
+        try validateLength("custom_id", customId, min: 1, max: 64)
+        try sdkValidatePattern("custom_id", customId, #"^[a-zA-Z0-9_-]{1,64}$"#)
     }
 }
 
@@ -49,15 +49,15 @@ public struct BetaCreateMessageBatchParams: Codable {
 
     public init(requests: [BetaMessageBatchIndividualRequestParams]) throws {
         self.requests = requests
-            try validateItems("requests", self.requests, min: 1, max: 100000)
+        try validateItems("requests", self.requests, min: 1, max: 100_000)
     }
 }
 
-extension BetaCreateMessageBatchParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateMessageBatchParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requests = try container.sdkDecodeRequired(.requests)
-            try validateItems("requests", self.requests, min: 1, max: 100000)
+        requests = try container.sdkDecodeRequired(.requests)
+        try validateItems("requests", requests, min: 1, max: 100_000)
     }
 }
 
@@ -88,12 +88,12 @@ public struct BetaListResponseMessageBatch: Codable, SdkResource {
     }
 }
 
-extension BetaListResponseMessageBatch {
-    public init(from decoder: Decoder) throws {
+public extension BetaListResponseMessageBatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }

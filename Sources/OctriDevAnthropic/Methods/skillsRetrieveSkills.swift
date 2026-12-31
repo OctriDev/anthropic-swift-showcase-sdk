@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Retrieves a skill by its unique identifier. Use `skill_id` to identify the skill and inspect its display name,
     /// source, timestamps, and latest version identifier. The identifier's format and length may change over time.
     ///
@@ -19,7 +19,7 @@ extension SkillsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveSkills(
+    static func retrieveSkills(
         config: ClientConfig,
         skillId: String,
         anthropicWorkspaceId: String? = nil,
@@ -51,8 +51,9 @@ extension SkillsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -13,30 +13,36 @@ public class BetaOrganizationsAnalyticsSkillsNamespace {
         self.config = config
     }
 
-/// Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the organization,
-/// sorted by skill name. Use `group_by[]` to break usage out per member, per RBAC group, or per product surface, and
-/// `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to organizations on
-/// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the
+    /// organization,
+    /// sorted by skill name. Use `group_by[]` to break usage out per member, per RBAC group, or per product surface,
+    /// and
+    /// `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
+    /// organizations on
+    /// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func list(
         options: BetaOrganizationsAnalyticsSkillsMethods.ListBetaOrganizationsAnalyticsSkillsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsSkillsResponse {
-        return try await BetaOrganizationsAnalyticsSkillsMethods.listBetaOrganizationsAnalyticsSkills(
+        try await BetaOrganizationsAnalyticsSkillsMethods.listBetaOrganizationsAnalyticsSkills(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the organization,
-/// sorted by skill name. Use `group_by[]` to break usage out per member, per RBAC group, or per product surface, and
-/// `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to organizations on
-/// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get per-skill usage for a given day, with cursor-based pagination. Returns skill usage metrics for the
+    /// organization,
+    /// sorted by skill name. Use `group_by[]` to break usage out per member, per RBAC group, or per product surface,
+    /// and
+    /// `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
+    /// organizations on
+    /// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func listPaginated(
         options: BetaOrganizationsAnalyticsSkillsMethods.ListBetaOrganizationsAnalyticsSkillsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsSkillActivity, Swift.Error> {
-        return BetaOrganizationsAnalyticsSkillsMethods.listBetaOrganizationsAnalyticsSkillsPaginated(
+        BetaOrganizationsAnalyticsSkillsMethods.listBetaOrganizationsAnalyticsSkillsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaUserProfilesMethods {
+public extension BetaUserProfilesMethods {
     /// Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and
     /// pass the returned `next_page` value as `page` to retrieve the next page.
     ///
@@ -16,7 +16,7 @@ extension BetaUserProfilesMethods {
     ///   - page: Query parameter for page
     ///   - order: Query parameter for order
     ///   - orderBy: Query parameter for order_by
-    public static func listBetaUserProfiles(
+    static func listBetaUserProfiles(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -53,8 +53,9 @@ extension BetaUserProfilesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -66,7 +67,7 @@ extension BetaUserProfilesMethods {
     ///   - page: Query parameter for page
     ///   - order: Query parameter for order
     ///   - orderBy: Query parameter for order_by
-    public static func listBetaUserProfilesPaginated(
+    static func listBetaUserProfilesPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -88,13 +89,13 @@ extension BetaUserProfilesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaUserProfilesPage {
+    struct ListBetaUserProfilesPage {
         public let data: BetaListUserProfilesResponse
         public let items: [BetaUserProfile]
         public let hasMore: Bool
     }
 
-    public static func listBetaUserProfilesPages(
+    static func listBetaUserProfilesPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -103,7 +104,7 @@ extension BetaUserProfilesMethods {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaUserProfilesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaUserProfiles(
@@ -116,11 +117,17 @@ extension BetaUserProfilesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaUserProfilesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

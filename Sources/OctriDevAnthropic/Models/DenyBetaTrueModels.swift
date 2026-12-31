@@ -19,9 +19,9 @@ public struct BetaDenySpendLimitIncreaseRequestParams: Codable {
     }
 }
 
-extension BetaDenySpendLimitIncreaseRequestParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaDenySpendLimitIncreaseRequestParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.suppressNotification = try container.sdkDecodeIfPresent(.suppressNotification)
+        suppressNotification = try container.sdkDecodeIfPresent(.suppressNotification)
     }
 }

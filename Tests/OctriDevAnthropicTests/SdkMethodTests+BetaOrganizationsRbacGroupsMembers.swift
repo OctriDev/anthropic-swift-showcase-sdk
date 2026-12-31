@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsRbacGroupsMembers")
         let actual = try await client.beta.organizations.rbacGroups.members.create(
-                    groupId: "group-1",
-                    userId: "user_01WCz1FkmYMm4gnmykNKUu3Q"
-                )
+            groupId: "group-1",
+            userId: "user_01WCz1FkmYMm4gnmykNKUu3Q"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsRbacGroupsMembers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacGroups.members.create(
-                    groupId: "group-1",
-                    userId: "user_01WCz1FkmYMm4gnmykNKUu3Q"
-                )
+            try await client.beta.organizations.rbacGroups.members.create(
+                groupId: "group-1",
+                userId: "user_01WCz1FkmYMm4gnmykNKUu3Q"
+            )
         }
     }
 
@@ -31,9 +31,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsRbacGroupsMembers")
         let actual = try await client.beta.organizations.rbacGroups.members.delete(
-                    groupId: "group-1",
-                    userId: "user-1"
-                )
+            groupId: "group-1",
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -41,10 +41,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsRbacGroupsMembers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacGroups.members.delete(
-                    groupId: "group-1",
-                    userId: "user-1"
-                )
+            try await client.beta.organizations.rbacGroups.members.delete(
+                groupId: "group-1",
+                userId: "user-1"
+            )
         }
     }
 
@@ -52,10 +52,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsRbacGroupsMembers")
         let actual = try await client.beta.organizations.rbacGroups.members.list(
-                    groupId: "group-1",
-                    limit: 20,
-                    page: "eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9"
-                )
+            groupId: "group-1",
+            limit: 20,
+            page: "eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9"
+        )
         try example.expect(actual)
     }
 
@@ -63,11 +63,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsRbacGroupsMembers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacGroups.members.list(
-                    groupId: "group-1",
-                    limit: 20,
-                    page: "eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9"
-                )
+            try await client.beta.organizations.rbacGroups.members.list(
+                groupId: "group-1",
+                limit: 20,
+                page: "eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9"
+            )
         }
     }
 }

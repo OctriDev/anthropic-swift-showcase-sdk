@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need, including
     /// its filename, MIME type, size, and availability. The response also includes the file's expiration time when
     /// applicable.
@@ -19,7 +19,7 @@ extension FilesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveFiles(
+    static func retrieveFiles(
         config: ClientConfig,
         fileId: String,
         anthropicWorkspaceId: String? = nil,
@@ -51,8 +51,9 @@ extension FilesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

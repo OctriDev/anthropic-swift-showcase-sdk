@@ -17,9 +17,11 @@ public class BetaMemoryStoresNamespace {
         memoryVersions = BetaMemoryStoresMemoryVersionsNamespace(config: config)
     }
 
-/// Creates a memory store, a named container for memories scoped to a Workspace. Supply a `name`; you can also add a
-/// description and metadata for your own bookkeeping. Attach the created store to a session through its resources to
-/// make it available to an agent.
+    /// Creates a memory store, a named container for memories scoped to a Workspace. Supply a `name`; you can also add
+    /// a
+    /// description and metadata for your own bookkeeping. Attach the created store to a session through its resources
+    /// to
+    /// make it available to an agent.
     public func create(
         name: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -28,7 +30,7 @@ public class BetaMemoryStoresNamespace {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsCreateMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.createBetaMemoryStores(
+        try await BetaMemoryStoresMethods.createBetaMemoryStores(
             config: config,
             name: name,
             anthropicBeta: anthropicBeta,
@@ -39,9 +41,10 @@ public class BetaMemoryStoresNamespace {
         )
     }
 
-/// Lists memory stores, ordered from newest to oldest. Use the creation-time filters to narrow the results, and set
-/// `include_archived` to include archived stores. Pass `next_page` from the response as `page` to retrieve subsequent
-/// results.
+    /// Lists memory stores, ordered from newest to oldest. Use the creation-time filters to narrow the results, and set
+    /// `include_archived` to include archived stores. Pass `next_page` from the response as `page` to retrieve
+    /// subsequent
+    /// results.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -52,7 +55,7 @@ public class BetaMemoryStoresNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListMemoryStoresResponse {
-        return try await BetaMemoryStoresMethods.listBetaMemoryStores(
+        try await BetaMemoryStoresMethods.listBetaMemoryStores(
             config: config,
             limit: limit,
             page: page,
@@ -65,9 +68,10 @@ public class BetaMemoryStoresNamespace {
         )
     }
 
-/// Lists memory stores, ordered from newest to oldest. Use the creation-time filters to narrow the results, and set
-/// `include_archived` to include archived stores. Pass `next_page` from the response as `page` to retrieve subsequent
-/// results.
+    /// Lists memory stores, ordered from newest to oldest. Use the creation-time filters to narrow the results, and set
+    /// `include_archived` to include archived stores. Pass `next_page` from the response as `page` to retrieve
+    /// subsequent
+    /// results.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -78,7 +82,7 @@ public class BetaMemoryStoresNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsMemoryStore, Swift.Error> {
-        return BetaMemoryStoresMethods.listBetaMemoryStoresPaginated(
+        BetaMemoryStoresMethods.listBetaMemoryStoresPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -91,15 +95,17 @@ public class BetaMemoryStoresNamespace {
         )
     }
 
-/// Retrieves a memory store, including stores that have been archived. Use `memory_store_id` to identify the store and,
-/// when your credential can access multiple Workspaces, send `anthropic-workspace-id` to select the matching Workspace.
+    /// Retrieves a memory store, including stores that have been archived. Use `memory_store_id` to identify the store
+    /// and,
+    /// when your credential can access multiple Workspaces, send `anthropic-workspace-id` to select the matching
+    /// Workspace.
     public func retrieve(
         memoryStoreId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsGetMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.retrieveBetaMemoryStores(
+        try await BetaMemoryStoresMethods.retrieveBetaMemoryStores(
             config: config,
             memoryStoreId: memoryStoreId,
             anthropicBeta: anthropicBeta,
@@ -108,8 +114,9 @@ public class BetaMemoryStoresNamespace {
         )
     }
 
-/// Updates a memory store's name, description, or metadata. Include only the fields you want to change; use `null` for
-/// `name` or `description` to clear them, and use `null` metadata values to delete individual keys.
+    /// Updates a memory store's name, description, or metadata. Include only the fields you want to change; use `null`
+    /// for
+    /// `name` or `description` to clear them, and use `null` metadata values to delete individual keys.
     public func update(
         memoryStoreId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -119,7 +126,7 @@ public class BetaMemoryStoresNamespace {
         metadata: [String: String?]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsUpdateMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.updateBetaMemoryStores(
+        try await BetaMemoryStoresMethods.updateBetaMemoryStores(
             config: config,
             memoryStoreId: memoryStoreId,
             anthropicBeta: anthropicBeta,
@@ -131,15 +138,16 @@ public class BetaMemoryStoresNamespace {
         )
     }
 
-/// Deletes a memory store. Use `memory_store_id` to identify the store you want to remove, then use the confirmation
-/// response to verify which store was deleted.
+    /// Deletes a memory store. Use `memory_store_id` to identify the store you want to remove, then use the
+    /// confirmation
+    /// response to verify which store was deleted.
     public func delete(
         memoryStoreId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeleteMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.deleteBetaMemoryStores(
+        try await BetaMemoryStoresMethods.deleteBetaMemoryStores(
             config: config,
             memoryStoreId: memoryStoreId,
             anthropicBeta: anthropicBeta,
@@ -148,15 +156,16 @@ public class BetaMemoryStoresNamespace {
         )
     }
 
-/// Archives a memory store by setting its `archived_at` timestamp. Use `memory_store_id` to select the store; archiving
-/// is distinct from deleting it, and the archived store remains retrievable.
+    /// Archives a memory store by setting its `archived_at` timestamp. Use `memory_store_id` to select the store;
+    /// archiving
+    /// is distinct from deleting it, and the archived store remains retrievable.
     public func archive(
         memoryStoreId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsArchiveMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.archiveBetaMemoryStores(
+        try await BetaMemoryStoresMethods.archiveBetaMemoryStores(
             config: config,
             memoryStoreId: memoryStoreId,
             anthropicBeta: anthropicBeta,

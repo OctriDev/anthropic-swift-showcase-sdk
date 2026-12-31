@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsRbacGroupsMembersMethods {
+public extension BetaOrganizationsRbacGroupsMembersMethods {
     /// List members of an RBAC Group. The RBAC Groups API is available to Claude Enterprise organizations only.
     ///
     /// - Parameters:
@@ -15,14 +15,14 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
     ///   - limit: Number of items to return per page. Defaults to `20`. Ranges from
     ///     `1` to `1000`.
     ///   - page: Optionally set to the `next_page` token from the previous response.
-    public static func listBetaOrganizationsRbacGroupsMembers(
+    static func listBetaOrganizationsRbacGroupsMembers(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRbacGroupMemberList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -53,8 +53,9 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -65,7 +66,7 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
     ///   - limit: Number of items to return per page. Defaults to `20`. Ranges from
     ///     `1` to `1000`.
     ///   - page: Optionally set to the `next_page` token from the previous response.
-    public static func listBetaOrganizationsRbacGroupsMembersPaginated(
+    static func listBetaOrganizationsRbacGroupsMembersPaginated(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
@@ -83,20 +84,20 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsRbacGroupsMembersPage {
+    struct ListBetaOrganizationsRbacGroupsMembersPage {
         public let data: BetaRbacGroupMemberList
         public let items: [BetaRbacGroupMember]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsRbacGroupsMembersPages(
+    static func listBetaOrganizationsRbacGroupsMembersPages(
         config: ClientConfig,
         groupId: String,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsRbacGroupsMembersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsRbacGroupsMembers(
@@ -107,13 +108,19 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsRbacGroupsMembersPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

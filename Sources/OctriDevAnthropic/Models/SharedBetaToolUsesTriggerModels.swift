@@ -20,34 +20,34 @@ public struct BetaToolUsesTrigger: Codable {
     public init(type: BetaToolUsesTriggerType, value: Int) throws {
         self.type = type
         self.value = value
-            try sdkValidateRawEnum("type", self.type, BetaToolUsesTriggerType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, BetaToolUsesTriggerType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(self.value),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaToolUsesTrigger {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolUsesTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum("type", self.type, BetaToolUsesTriggerType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum("type", type, BetaToolUsesTriggerType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(value),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -58,7 +58,6 @@ public indirect enum BetaToolCacheControl {
 }
 
 extension BetaToolCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -85,8 +84,8 @@ extension BetaToolCacheControl: Codable {
 extension BetaToolCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -111,17 +110,17 @@ public struct BetaToolChoiceTool: Codable {
         self.name = name
         self.type = type
         self.disableParallelToolUse = disableParallelToolUse
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaToolChoiceToolType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaToolChoiceTool {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolChoiceTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.disableParallelToolUse = try container.sdkDecodeIfPresent(.disableParallelToolUse)
-            try sdkValidateRawEnum("type", self.type, BetaToolChoiceToolType.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        disableParallelToolUse = try container.sdkDecodeIfPresent(.disableParallelToolUse)
+        try sdkValidateRawEnum("type", type, BetaToolChoiceToolType.allCases.map(\.rawValue))
     }
 }
 
@@ -140,34 +139,34 @@ public struct BetaToolUsesKeep: Codable {
     public init(type: BetaToolUsesKeepType, value: Int) throws {
         self.type = type
         self.value = value
-            try sdkValidateRawEnum("type", self.type, BetaToolUsesKeepType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, BetaToolUsesKeepType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(self.value),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaToolUsesKeep {
-    public init(from decoder: Decoder) throws {
+public extension BetaToolUsesKeep {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum("type", self.type, BetaToolUsesKeepType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum("type", type, BetaToolUsesKeepType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(value),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

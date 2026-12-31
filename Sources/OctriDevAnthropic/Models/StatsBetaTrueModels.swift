@@ -41,19 +41,19 @@ public struct BetaSelfHostedWorkQueueStats: Codable, SdkResource {
         self.pending = pending
         self.type = type
         self.workersPolling = workersPolling
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkQueueStatsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkQueueStatsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSelfHostedWorkQueueStats {
-    public init(from decoder: Decoder) throws {
+public extension BetaSelfHostedWorkQueueStats {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.depth = try container.sdkDecodeRequired(.depth)
-        self.oldestQueuedAt = try container.sdkDecodeIfPresent(.oldestQueuedAt)
-        self.pending = try container.sdkDecodeRequired(.pending)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workersPolling = try container.sdkDecodeIfPresent(.workersPolling)
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkQueueStatsType.allCases.map(\.rawValue))
+        depth = try container.sdkDecodeRequired(.depth)
+        oldestQueuedAt = try container.sdkDecodeIfPresent(.oldestQueuedAt)
+        pending = try container.sdkDecodeRequired(.pending)
+        type = try container.sdkDecodeRequired(.type)
+        workersPolling = try container.sdkDecodeIfPresent(.workersPolling)
+        try sdkValidateRawEnum("type", type, BetaSelfHostedWorkQueueStatsType.allCases.map(\.rawValue))
     }
 }
 

@@ -7,9 +7,7 @@ import Foundation
 
 /// Typed representation of the `JsonValue` API schema.
 public struct JsonValue: Codable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 /// Typed representation of the `JsonOutputFormat` API schema.
@@ -27,16 +25,16 @@ public struct JsonOutputFormat: Codable {
     public init(schema: [String: JSONValue], type: JsonOutputFormatType) throws {
         self.schema = schema
         self.type = type
-            try sdkValidateRawEnum("type", self.type, JsonOutputFormatType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, JsonOutputFormatType.allCases.map(\.rawValue))
     }
 }
 
-extension JsonOutputFormat {
-    public init(from decoder: Decoder) throws {
+public extension JsonOutputFormat {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schema = try container.sdkDecodeRequired(.schema)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, JsonOutputFormatType.allCases.map(\.rawValue))
+        schema = try container.sdkDecodeRequired(.schema)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, JsonOutputFormatType.allCases.map(\.rawValue))
     }
 }
 

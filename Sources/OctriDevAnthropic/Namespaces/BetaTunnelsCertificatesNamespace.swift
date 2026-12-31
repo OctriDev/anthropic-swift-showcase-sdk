@@ -13,10 +13,10 @@ public class BetaTunnelsCertificatesNamespace {
         self.config = config
     }
 
-/// Creates a tunnel certificate by registering a public CA certificate that Anthropic uses to verify the gateway's
-/// server certificate during the inner TLS session. Supply one PEM-encoded X.509 CA certificate without private-key
-/// material; each tunnel can have at most two non-archived certificates. Send the `anthropic-beta` header with the
-/// research-preview value to use this operation.
+    /// Creates a tunnel certificate by registering a public CA certificate that Anthropic uses to verify the gateway's
+    /// server certificate during the inner TLS session. Supply one PEM-encoded X.509 CA certificate without private-key
+    /// material; each tunnel can have at most two non-archived certificates. Send the `anthropic-beta` header with the
+    /// research-preview value to use this operation.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -30,7 +30,7 @@ public class BetaTunnelsCertificatesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelCertificate {
-        return try await BetaTunnelsCertificatesMethods.createBetaTunnelsCertificates(
+        try await BetaTunnelsCertificatesMethods.createBetaTunnelsCertificates(
             config: config,
             tunnelId: tunnelId,
             caCertificatePem: caCertificatePem,
@@ -40,9 +40,10 @@ public class BetaTunnelsCertificatesNamespace {
         )
     }
 
-/// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page` to
-/// paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
-/// `anthropic-beta` header with the research-preview value to use the Tunnels API.
+    /// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and
+    /// `page` to
+    /// paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
+    /// `anthropic-beta` header with the research-preview value to use the Tunnels API.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -57,7 +58,7 @@ public class BetaTunnelsCertificatesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListTunnelCertificatesResponse {
-        return try await BetaTunnelsCertificatesMethods.listBetaTunnelsCertificates(
+        try await BetaTunnelsCertificatesMethods.listBetaTunnelsCertificates(
             config: config,
             tunnelId: tunnelId,
             limit: limit,
@@ -69,9 +70,10 @@ public class BetaTunnelsCertificatesNamespace {
         )
     }
 
-/// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page` to
-/// paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
-/// `anthropic-beta` header with the research-preview value to use the Tunnels API.
+    /// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and
+    /// `page` to
+    /// paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
+    /// `anthropic-beta` header with the research-preview value to use the Tunnels API.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -86,7 +88,7 @@ public class BetaTunnelsCertificatesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaTunnelCertificate, Swift.Error> {
-        return BetaTunnelsCertificatesMethods.listBetaTunnelsCertificatesPaginated(
+        BetaTunnelsCertificatesMethods.listBetaTunnelsCertificatesPaginated(
             config: config,
             tunnelId: tunnelId,
             limit: limit,
@@ -98,9 +100,11 @@ public class BetaTunnelsCertificatesNamespace {
         )
     }
 
-/// Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to identify the certificate and
-/// its tunnel, and send the `anthropic-beta` header with the research-preview value. The returned record includes the
-/// certificate fingerprint and its creation, expiration, and archive times.
+    /// Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to identify the certificate
+    /// and
+    /// its tunnel, and send the `anthropic-beta` header with the research-preview value. The returned record includes
+    /// the
+    /// certificate fingerprint and its creation, expiration, and archive times.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -112,7 +116,7 @@ public class BetaTunnelsCertificatesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelCertificate {
-        return try await BetaTunnelsCertificatesMethods.retrieveBetaTunnelsCertificates(
+        try await BetaTunnelsCertificatesMethods.retrieveBetaTunnelsCertificates(
             config: config,
             tunnelId: tunnelId,
             certificateId: certificateId,
@@ -122,9 +126,11 @@ public class BetaTunnelsCertificatesNamespace {
         )
     }
 
-/// Archives a tunnel certificate, removing it from the set of certificates trusted for the tunnel while retaining its
-/// record. You can archive the last active certificate, but the tunnel will reject MCP traffic until you add another
-/// certificate. Send the `anthropic-beta` header with the research-preview value to use this operation.
+    /// Archives a tunnel certificate, removing it from the set of certificates trusted for the tunnel while retaining
+    /// its
+    /// record. You can archive the last active certificate, but the tunnel will reject MCP traffic until you add
+    /// another
+    /// certificate. Send the `anthropic-beta` header with the research-preview value to use this operation.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -138,7 +144,7 @@ public class BetaTunnelsCertificatesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelCertificate {
-        return try await BetaTunnelsCertificatesMethods.archiveBetaTunnelsCertificates(
+        try await BetaTunnelsCertificatesMethods.archiveBetaTunnelsCertificates(
             config: config,
             tunnelId: tunnelId,
             certificateId: certificateId,

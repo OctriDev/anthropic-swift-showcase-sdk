@@ -14,7 +14,6 @@ public indirect enum RequestCodeExecutionToolResultBlockContent {
 }
 
 extension RequestCodeExecutionToolResultBlockContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -44,13 +43,13 @@ extension RequestCodeExecutionToolResultBlockContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "code_execution_tool_result_error":
-        return .requestCodeExecutionToolResultError(try RequestCodeExecutionToolResultError(from: decoder))
-        case "code_execution_result": return .requestCodeExecutionResultBlock(
-            try RequestCodeExecutionResultBlock(from: decoder)
-        )
+            try .requestCodeExecutionToolResultError(RequestCodeExecutionToolResultError(from: decoder))
+        case "code_execution_result": try .requestCodeExecutionResultBlock(
+                RequestCodeExecutionResultBlock(from: decoder)
+            )
         case "encrypted_code_execution_result":
-        return .requestEncryptedCodeExecutionResultBlock(try RequestEncryptedCodeExecutionResultBlock(from: decoder))
-        default: return nil
+            try .requestEncryptedCodeExecutionResultBlock(RequestEncryptedCodeExecutionResultBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -70,16 +69,16 @@ public struct RequestCodeExecutionOutputBlock: Codable {
     public init(fileId: String, type: RequestCodeExecutionOutputBlockType) throws {
         self.fileId = fileId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RequestCodeExecutionOutputBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestCodeExecutionOutputBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestCodeExecutionOutputBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestCodeExecutionOutputBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RequestCodeExecutionOutputBlockType.allCases.map(\.rawValue))
+        fileId = try container.sdkDecodeRequired(.fileId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RequestCodeExecutionOutputBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -116,19 +115,19 @@ public struct RequestCodeExecutionResultBlock: Codable {
         self.stderr = stderr
         self.stdout = stdout
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RequestCodeExecutionResultBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestCodeExecutionResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestCodeExecutionResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestCodeExecutionResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.returnCode = try container.sdkDecodeRequired(.returnCode)
-        self.stderr = try container.sdkDecodeRequired(.stderr)
-        self.stdout = try container.sdkDecodeRequired(.stdout)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RequestCodeExecutionResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        returnCode = try container.sdkDecodeRequired(.returnCode)
+        stderr = try container.sdkDecodeRequired(.stderr)
+        stdout = try container.sdkDecodeRequired(.stdout)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RequestCodeExecutionResultBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -139,7 +138,6 @@ public indirect enum RequestCodeExecutionToolResultBlockCacheControl {
 }
 
 extension RequestCodeExecutionToolResultBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -166,8 +164,8 @@ extension RequestCodeExecutionToolResultBlockCacheControl: Codable {
 extension RequestCodeExecutionToolResultBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -209,25 +207,25 @@ public struct RequestCodeExecutionToolResultBlock: Codable {
         self.type = type
         self.cacheControl = cacheControl
         self.clear = clear
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, RequestCodeExecutionToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, RequestCodeExecutionToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestCodeExecutionToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestCodeExecutionToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, RequestCodeExecutionToolResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, RequestCodeExecutionToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestCodeExecutionToolResultBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestCodeExecutionToolResultBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(content, forKey: .content)
         try container.encode(toolUseId, forKey: .toolUseId)
@@ -252,16 +250,16 @@ public struct RequestCodeExecutionToolResultError: Codable {
     public init(errorCode: CodeExecutionToolResultErrorCode, type: RequestCodeExecutionToolResultErrorType) throws {
         self.errorCode = errorCode
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RequestCodeExecutionToolResultErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestCodeExecutionToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestCodeExecutionToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension RequestCodeExecutionToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorCode = try container.sdkDecodeRequired(.errorCode)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RequestCodeExecutionToolResultErrorType.allCases.map(\.rawValue))
+        errorCode = try container.sdkDecodeRequired(.errorCode)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RequestCodeExecutionToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 

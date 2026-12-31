@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaTunnelsMethods {
+public extension BetaTunnelsMethods {
     /// Reveals the connector token for a tunnel and returns its stable identifier and token value. Use this operation
     /// when a connector needs the token; repeated calls return the same value until you rotate it, so treat the
     /// returned token as a credential. Send the `anthropic-beta` header with the research-preview value to use the
@@ -26,7 +26,7 @@ extension BetaTunnelsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func revealBetaTunnelsToken(
+    static func revealBetaTunnelsToken(
         config: ClientConfig,
         tunnelId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -59,8 +59,9 @@ extension BetaTunnelsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

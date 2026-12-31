@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSkillsVersionsMethods {
+public extension BetaSkillsVersionsMethods {
     /// Download a skill version's content as a zip archive.
     ///
     /// - Parameters:
@@ -24,7 +24,7 @@ extension BetaSkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func downloadBetaSkillsVersions(
+    static func downloadBetaSkillsVersions(
         config: ClientConfig,
         skillId: String,
         version: String,
@@ -39,7 +39,7 @@ extension BetaSkillsVersionsMethods {
                 sdkPathParameter("skill_id", skillId),
                 "/versions/",
                 sdkPathParameter("version", version),
-                "/content?beta=true"
+                "/content?beta=true",
             ].joined(),
             config: config,
             decoder: .bytes,
@@ -47,7 +47,8 @@ extension BetaSkillsVersionsMethods {
             extraHeaders: sdkHeaders([
                 ("anthropic-beta", sdkHeaderValue(anthropicBeta)),
                 ("anthropic-workspace-id", sdkHeaderValue(anthropicWorkspaceId)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsWorkMethods {
+public extension BetaEnvironmentsWorkMethods {
     /// Retrieves queue statistics for an environment's work queue. Use the metrics to inspect queued and pending work
     /// and, when workers send `Anthropic-Worker-ID` with poll requests, the number of workers polling recently.
     ///
@@ -22,7 +22,7 @@ extension BetaEnvironmentsWorkMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaEnvironmentsWorkStats(
+    static func retrieveBetaEnvironmentsWorkStats(
         config: ClientConfig,
         environmentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -58,8 +58,9 @@ extension BetaEnvironmentsWorkMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsMethods {
+public extension BetaEnvironmentsMethods {
     /// Archives an environment so it can no longer be used to create new sessions. Use this operation to retire an
     /// environment while retaining its resource record.
     ///
@@ -22,7 +22,7 @@ extension BetaEnvironmentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func archiveBetaEnvironments(
+    static func archiveBetaEnvironments(
         config: ClientConfig,
         environmentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -56,8 +56,9 @@ extension BetaEnvironmentsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

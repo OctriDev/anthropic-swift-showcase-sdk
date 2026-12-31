@@ -33,16 +33,16 @@ public struct BetaBodyCreateSkillV1SkillsPost: Codable {
     }
 }
 
-extension BetaBodyCreateSkillV1SkillsPost {
-    public init(from decoder: Decoder) throws {
+public extension BetaBodyCreateSkillV1SkillsPost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeRequired(.files)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
+        files = try container.sdkDecodeRequired(.files)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
     }
 }
 
-extension BetaBodyCreateSkillV1SkillsPost {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBodyCreateSkillV1SkillsPost {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(files, forKey: .files)
         try container.encodeIfPresent(displayName, forKey: .displayName)
@@ -68,10 +68,10 @@ public struct BetaAnalyticsSkillChatMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsSkillChatMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsSkillChatMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctConversationSkillUsedCount = try container.sdkDecodeIfPresent(.distinctConversationSkillUsedCount)
+        distinctConversationSkillUsedCount = try container.sdkDecodeIfPresent(.distinctConversationSkillUsedCount)
     }
 }
 
@@ -93,10 +93,10 @@ public struct BetaAnalyticsSkillOfficeProductMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsSkillOfficeProductMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsSkillOfficeProductMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctSessionSkillUsedCount = try container.sdkDecodeIfPresent(.distinctSessionSkillUsedCount)
+        distinctSessionSkillUsedCount = try container.sdkDecodeIfPresent(.distinctSessionSkillUsedCount)
     }
 }
 
@@ -120,11 +120,11 @@ public struct BetaListSkillsResponse: Codable, SdkResource {
     }
 }
 
-extension BetaListSkillsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaListSkillsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -257,26 +257,26 @@ public struct BetaAnalyticsSkillActivity: Codable {
     }
 }
 
-extension BetaAnalyticsSkillActivity {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsSkillActivity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.chatMetrics = try container.sdkDecodeRequired(.chatMetrics)
-        self.claudeCodeMetrics = try container.sdkDecodeRequired(.claudeCodeMetrics)
-        self.coworkMetrics = try container.sdkDecodeRequired(.coworkMetrics)
-        self.distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
-        self.officeMetrics = try container.sdkDecodeRequired(.officeMetrics)
-        self.skillName = try container.sdkDecodeRequired(.skillName)
-        self.attributedListPrice = try container.sdkDecodeIfPresent(.attributedListPrice)
-        self.currency = try container.sdkDecodeIfPresent(.currency)
-        self.enableCount = try container.sdkDecodeIfPresent(.enableCount)
-        self.estimatedOverageSpend = try container.sdkDecodeIfPresent(.estimatedOverageSpend)
-        self.invocationCount = try container.sdkDecodeIfPresent(.invocationCount)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
-        self.shareStatus = try container.sdkDecodeIfPresent(.shareStatus)
-        self.skillDisplayName = try container.sdkDecodeIfPresent(.skillDisplayName)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        chatMetrics = try container.sdkDecodeRequired(.chatMetrics)
+        claudeCodeMetrics = try container.sdkDecodeRequired(.claudeCodeMetrics)
+        coworkMetrics = try container.sdkDecodeRequired(.coworkMetrics)
+        distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
+        officeMetrics = try container.sdkDecodeRequired(.officeMetrics)
+        skillName = try container.sdkDecodeRequired(.skillName)
+        attributedListPrice = try container.sdkDecodeIfPresent(.attributedListPrice)
+        currency = try container.sdkDecodeIfPresent(.currency)
+        enableCount = try container.sdkDecodeIfPresent(.enableCount)
+        estimatedOverageSpend = try container.sdkDecodeIfPresent(.estimatedOverageSpend)
+        invocationCount = try container.sdkDecodeIfPresent(.invocationCount)
+        product = try container.sdkDecodeIfPresent(.product)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
+        shareStatus = try container.sdkDecodeIfPresent(.shareStatus)
+        skillDisplayName = try container.sdkDecodeIfPresent(.skillDisplayName)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -298,10 +298,10 @@ public struct BetaAnalyticsSkillCoworkMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsSkillCoworkMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsSkillCoworkMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctSessionSkillUsedCount = try container.sdkDecodeIfPresent(.distinctSessionSkillUsedCount)
+        distinctSessionSkillUsedCount = try container.sdkDecodeIfPresent(.distinctSessionSkillUsedCount)
     }
 }
 
@@ -324,11 +324,11 @@ public struct BetaAnalyticsSkillsResponse: Codable, SdkResource {
     }
 }
 
-extension BetaAnalyticsSkillsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsSkillsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -363,13 +363,13 @@ public struct BetaAnalyticsSkillOfficeMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsSkillOfficeMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsSkillOfficeMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.excel = try container.sdkDecodeRequired(.excel)
-        self.outlook = try container.sdkDecodeRequired(.outlook)
-        self.powerpoint = try container.sdkDecodeRequired(.powerpoint)
-        self.word = try container.sdkDecodeRequired(.word)
+        excel = try container.sdkDecodeRequired(.excel)
+        outlook = try container.sdkDecodeRequired(.outlook)
+        powerpoint = try container.sdkDecodeRequired(.powerpoint)
+        word = try container.sdkDecodeRequired(.word)
     }
 }
 
@@ -391,10 +391,10 @@ public struct BetaAnalyticsSkillClaudeCodeMetrics: Codable {
     }
 }
 
-extension BetaAnalyticsSkillClaudeCodeMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsSkillClaudeCodeMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctSessionSkillUsedCount = try container.sdkDecodeIfPresent(.distinctSessionSkillUsedCount)
+        distinctSessionSkillUsedCount = try container.sdkDecodeIfPresent(.distinctSessionSkillUsedCount)
     }
 }
 

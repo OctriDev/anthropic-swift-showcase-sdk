@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCompletions")
         let actual = try await client.completions.create(
-                    options: CompletionsMethods.CreateCompletionsOptions(
-                        model: example.argument("model"),
-                        prompt: "\n\nHuman: Hello, world!\n\nAssistant:",
-                        maxTokensToSample: 256,
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        stopSequences: example.argument("stopSequences"),
-                        temperature: example.argument("stopSequences"),
-                        topP: example.argument("stopSequences"),
-                        topK: example.argument("stopSequences"),
-                        metadata: example.argument("stopSequences"),
-                        stream: example.argument("stopSequences")
-                    )
-                )
+            options: CompletionsMethods.CreateCompletionsOptions(
+                model: example.argument("model"),
+                prompt: "\n\nHuman: Hello, world!\n\nAssistant:",
+                maxTokensToSample: 256,
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                stopSequences: example.argument("stopSequences"),
+                temperature: example.argument("stopSequences"),
+                topP: example.argument("stopSequences"),
+                topK: example.argument("stopSequences"),
+                metadata: example.argument("stopSequences"),
+                stream: example.argument("stopSequences")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createCompletions", "400")
         await example.expectError(400) {
-        try await client.completions.create(
-                    options: CompletionsMethods.CreateCompletionsOptions(
-                        model: example.argument("model"),
-                        prompt: "\n\nHuman: Hello, world!\n\nAssistant:",
-                        maxTokensToSample: 256,
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        stopSequences: example.argument("stopSequences"),
-                        temperature: example.argument("stopSequences"),
-                        topP: example.argument("stopSequences"),
-                        topK: example.argument("stopSequences"),
-                        metadata: example.argument("stopSequences"),
-                        stream: example.argument("stopSequences")
-                    )
+            try await client.completions.create(
+                options: CompletionsMethods.CreateCompletionsOptions(
+                    model: example.argument("model"),
+                    prompt: "\n\nHuman: Hello, world!\n\nAssistant:",
+                    maxTokensToSample: 256,
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                    stopSequences: example.argument("stopSequences"),
+                    temperature: example.argument("stopSequences"),
+                    topP: example.argument("stopSequences"),
+                    topK: example.argument("stopSequences"),
+                    metadata: example.argument("stopSequences"),
+                    stream: example.argument("stopSequences")
                 )
+            )
         }
     }
 }

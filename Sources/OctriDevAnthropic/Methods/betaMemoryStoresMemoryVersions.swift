@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaMemoryStoresMemoryVersionsMethods {}
 
-extension BetaMemoryStoresMemoryVersionsMethods {
-    public struct ListBetaMemoryStoresMemoryVersionsOptions: Codable {
+public extension BetaMemoryStoresMemoryVersionsMethods {
+    struct ListBetaMemoryStoresMemoryVersionsOptions: Codable {
         public var memoryStoreId: String
         public var memoryId: String?
         public var sessionId: String?
@@ -77,7 +77,7 @@ extension BetaMemoryStoresMemoryVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaMemoryStoresMemoryVersions(
+    static func listBetaMemoryStoresMemoryVersions(
         config: ClientConfig,
         options: ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,7 @@ extension BetaMemoryStoresMemoryVersionsMethods {
             [
                 "/v1/memory_stores/",
                 sdkPathParameter("memory_store_id", options.memoryStoreId),
-                "/memory_versions?beta=true"
+                "/memory_versions?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -129,8 +129,9 @@ extension BetaMemoryStoresMemoryVersionsMethods {
                 "500": BetaManagedAgentsErrorResponse.self,
                 "501": BetaManagedAgentsErrorResponse.self,
                 "503": BetaManagedAgentsErrorResponse.self,
-                "504": BetaManagedAgentsErrorResponse.self
-            ])
+                "504": BetaManagedAgentsErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -155,7 +156,7 @@ extension BetaMemoryStoresMemoryVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaMemoryStoresMemoryVersionsPaginated(
+    static func listBetaMemoryStoresMemoryVersionsPaginated(
         config: ClientConfig,
         options: ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
@@ -165,13 +166,13 @@ extension BetaMemoryStoresMemoryVersionsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaMemoryStoresMemoryVersionsPage {
+    struct ListBetaMemoryStoresMemoryVersionsPage {
         public let data: BetaManagedAgentsListMemoryVersionsResult
         public let items: [BetaManagedAgentsMemoryVersion]
         public let hasMore: Bool
     }
 
-    public static func listBetaMemoryStoresMemoryVersionsPages(
+    static func listBetaMemoryStoresMemoryVersionsPages(
         config: ClientConfig,
         options: ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
@@ -188,13 +189,19 @@ extension BetaMemoryStoresMemoryVersionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaMemoryStoresMemoryVersionsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

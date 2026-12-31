@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaSkillsMethods {}
 
-extension BetaSkillsMethods {
+public extension BetaSkillsMethods {
     /// Creates a skill by uploading its files. Include all skill files in the same top-level directory, with `SKILL.md`
     /// at that directory's root; you can also provide a display name. The response returns the created skill and its
     /// latest version identifier.
@@ -29,7 +29,7 @@ extension BetaSkillsMethods {
     ///   - displayName: Human-readable, single-line label for the Skill. Maximum 255
     ///     characters. Always set: derived from the SKILL.md frontmatter `name` when
     ///     omitted at creation. Not unique.
-    public static func createBetaSkills(
+    static func createBetaSkills(
         config: ClientConfig,
         files: [SdkUploadFile],
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -41,7 +41,7 @@ extension BetaSkillsMethods {
         for item in files {
             multipartParts.append(.file("files", item))
         }
-        if let displayName = displayName {
+        if let displayName {
             multipartParts.append(.scalar("display_name", displayName))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -75,8 +75,9 @@ extension BetaSkillsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

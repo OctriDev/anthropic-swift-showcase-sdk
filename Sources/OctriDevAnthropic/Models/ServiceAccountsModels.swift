@@ -37,16 +37,16 @@ public struct BetaServiceAccountUpdateParams: Codable {
     }
 }
 
-extension BetaServiceAccountUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.organizationRole = try container.sdkDecodeIfPresent(.organizationRole)
+        description = try container.sdkDecodeIfPresent(.description)
+        organizationRole = try container.sdkDecodeIfPresent(.organizationRole)
     }
 }
 
-extension BetaServiceAccountUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaServiceAccountUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(description, forKey: .description)
         try container.encodeIfPresent(organizationRole, forKey: .organizationRole)
@@ -68,10 +68,10 @@ public struct BetaServiceAccountWorkspaceMemberUpdateParams: Codable {
     }
 }
 
-extension BetaServiceAccountWorkspaceMemberUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountWorkspaceMemberUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
+        workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
     }
 }
 

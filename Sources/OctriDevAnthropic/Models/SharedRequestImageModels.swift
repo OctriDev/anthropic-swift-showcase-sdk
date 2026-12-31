@@ -14,7 +14,6 @@ public indirect enum RequestImageBlockSource {
 }
 
 extension RequestImageBlockSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension RequestImageBlockSource: Codable {
 extension RequestImageBlockSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "base64": return .base64ImageSource(try Base64ImageSource(from: decoder))
-        case "url": return .uRlImageSource(try URLImageSource(from: decoder))
-        case "file": return .fileImageSource(try FileImageSource(from: decoder))
-        default: return nil
+        case "base64": try .base64ImageSource(Base64ImageSource(from: decoder))
+        case "url": try .uRlImageSource(URLImageSource(from: decoder))
+        case "file": try .fileImageSource(FileImageSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -70,10 +69,10 @@ public struct RequestImageTransformations: Codable {
     }
 }
 
-extension RequestImageTransformations {
-    public init(from decoder: Decoder) throws {
+public extension RequestImageTransformations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.oversizedImage = try container.sdkDecodeIfPresent(.oversizedImage)
+        oversizedImage = try container.sdkDecodeIfPresent(.oversizedImage)
     }
 }
 
@@ -84,7 +83,6 @@ public indirect enum RequestImageBlockCacheControl {
 }
 
 extension RequestImageBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -111,8 +109,8 @@ extension RequestImageBlockCacheControl: Codable {
 extension RequestImageBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -157,23 +155,23 @@ public struct RequestImageBlock: Codable {
         self.cacheControl = cacheControl
         self.transformations = transformations
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, RequestImageBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestImageBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestImageBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestImageBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.transformations = try container.sdkDecodeIfPresent(.transformations)
-            try sdkValidateRawEnum("type", self.type, RequestImageBlockType.allCases.map(\.rawValue))
+        source = try container.sdkDecodeRequired(.source)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        transformations = try container.sdkDecodeIfPresent(.transformations)
+        try sdkValidateRawEnum("type", type, RequestImageBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestImageBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestImageBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(source, forKey: .source)
         try container.encode(type, forKey: .type)

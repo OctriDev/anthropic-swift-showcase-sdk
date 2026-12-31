@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsWorkspacesMembersMethods {
+public extension BetaOrganizationsWorkspacesMembersMethods {
     /// Creates a membership for a user in a specified workspace. Supply `user_id` and `workspace_role`; the role must
     /// be one of the supported non-billing workspace roles. The response contains the new workspace member and its
     /// assigned role.
@@ -17,7 +17,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
     ///   - userId: ID of the User.
     ///   - workspaceRole: Role of the new Workspace Member. Cannot be
     ///     `workspace_billing`.
-    public static func createBetaOrganizationsWorkspacesMembers(
+    static func createBetaOrganizationsWorkspacesMembers(
         config: ClientConfig,
         workspaceId: String,
         userId: String,
@@ -34,7 +34,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
             [
                 "/v1/organizations/workspaces/",
                 sdkPathParameter("workspace_id", workspaceId),
-                "/members?beta=true"
+                "/members?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -70,7 +70,7 @@ struct CreateBetaOrganizationsWorkspacesMembersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
-        try keyedContainer.encode(self.workspaceRole, forKey: SdkCodingKey("workspace_role"))
+        try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encode(workspaceRole, forKey: SdkCodingKey("workspace_role"))
     }
 }

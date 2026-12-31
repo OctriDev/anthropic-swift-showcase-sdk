@@ -18,7 +18,6 @@ public indirect enum BetaManagedAgentsEventParams {
 }
 
 extension BetaManagedAgentsEventParams: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -51,30 +50,30 @@ extension BetaManagedAgentsEventParams: Codable {
 extension BetaManagedAgentsEventParams {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user.message": return .betaManagedAgentsUserMessageEventParams(
-            try BetaManagedAgentsUserMessageEventParams(from: decoder)
-        )
+        case "user.message": try .betaManagedAgentsUserMessageEventParams(
+                BetaManagedAgentsUserMessageEventParams(from: decoder)
+            )
         case "user.interrupt":
-        return .betaManagedAgentsUserInterruptEventParams(try BetaManagedAgentsUserInterruptEventParams(from: decoder))
+            try .betaManagedAgentsUserInterruptEventParams(BetaManagedAgentsUserInterruptEventParams(from: decoder))
         case "user.tool_confirmation":
-        return .betaManagedAgentsUserToolConfirmationEventParams(
-            try BetaManagedAgentsUserToolConfirmationEventParams(from: decoder)
-        )
+            try .betaManagedAgentsUserToolConfirmationEventParams(
+                BetaManagedAgentsUserToolConfirmationEventParams(from: decoder)
+            )
         case "user.custom_tool_result":
-        return .betaManagedAgentsUserCustomToolResultEventParams(
-            try BetaManagedAgentsUserCustomToolResultEventParams(from: decoder)
-        )
+            try .betaManagedAgentsUserCustomToolResultEventParams(
+                BetaManagedAgentsUserCustomToolResultEventParams(from: decoder)
+            )
         case "user.define_outcome":
-        return .betaManagedAgentsUserDefineOutcomeEventParams(
-            try BetaManagedAgentsUserDefineOutcomeEventParams(from: decoder)
-        )
+            try .betaManagedAgentsUserDefineOutcomeEventParams(
+                BetaManagedAgentsUserDefineOutcomeEventParams(from: decoder)
+            )
         case "user.tool_result":
-        return .betaManagedAgentsUserToolResultEventParams(
-            try BetaManagedAgentsUserToolResultEventParams(from: decoder)
-        )
+            try .betaManagedAgentsUserToolResultEventParams(
+                BetaManagedAgentsUserToolResultEventParams(from: decoder)
+            )
         case "system.message":
-        return .betaManagedAgentsSystemMessageEventParams(try BetaManagedAgentsSystemMessageEventParams(from: decoder))
-        default: return nil
+            try .betaManagedAgentsSystemMessageEventParams(BetaManagedAgentsSystemMessageEventParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -92,7 +91,6 @@ public indirect enum BetaManagedAgentsInputEvent {
 }
 
 extension BetaManagedAgentsInputEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -125,29 +123,29 @@ extension BetaManagedAgentsInputEvent: Codable {
 extension BetaManagedAgentsInputEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user.message": return .betaManagedAgentsUserMessageEvent(
-            try BetaManagedAgentsUserMessageEvent(from: decoder)
-        )
-        case "user.interrupt": return .betaManagedAgentsUserInterruptEvent(
-            try BetaManagedAgentsUserInterruptEvent(from: decoder)
-        )
+        case "user.message": try .betaManagedAgentsUserMessageEvent(
+                BetaManagedAgentsUserMessageEvent(from: decoder)
+            )
+        case "user.interrupt": try .betaManagedAgentsUserInterruptEvent(
+                BetaManagedAgentsUserInterruptEvent(from: decoder)
+            )
         case "user.tool_confirmation":
-        return .betaManagedAgentsUserToolConfirmationEvent(
-            try BetaManagedAgentsUserToolConfirmationEvent(from: decoder)
-        )
+            try .betaManagedAgentsUserToolConfirmationEvent(
+                BetaManagedAgentsUserToolConfirmationEvent(from: decoder)
+            )
         case "user.custom_tool_result":
-        return .betaManagedAgentsUserCustomToolResultEvent(
-            try BetaManagedAgentsUserCustomToolResultEvent(from: decoder)
-        )
+            try .betaManagedAgentsUserCustomToolResultEvent(
+                BetaManagedAgentsUserCustomToolResultEvent(from: decoder)
+            )
         case "user.define_outcome":
-        return .betaManagedAgentsUserDefineOutcomeEvent(try BetaManagedAgentsUserDefineOutcomeEvent(from: decoder))
-        case "user.tool_result": return .betaManagedAgentsUserToolResultEvent(
-            try BetaManagedAgentsUserToolResultEvent(from: decoder)
-        )
-        case "system.message": return .betaManagedAgentsSystemMessageEvent(
-            try BetaManagedAgentsSystemMessageEvent(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsUserDefineOutcomeEvent(BetaManagedAgentsUserDefineOutcomeEvent(from: decoder))
+        case "user.tool_result": try .betaManagedAgentsUserToolResultEvent(
+                BetaManagedAgentsUserToolResultEvent(from: decoder)
+            )
+        case "system.message": try .betaManagedAgentsSystemMessageEvent(
+                BetaManagedAgentsSystemMessageEvent(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -190,33 +188,33 @@ public struct BetaManagedAgentsUserToolConfirmationEventParams: Codable {
         self.result = result
         self.denyMessage = denyMessage
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsUserToolConfirmationEventParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("tool_use_id", self.toolUseId, min: 1, max: 128)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsUserToolConfirmationEventParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("tool_use_id", self.toolUseId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsUserToolConfirmationEventParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUserToolConfirmationEventParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.denyMessage = try container.sdkDecodeIfPresent(.denyMessage)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsUserToolConfirmationEventParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("tool_use_id", self.toolUseId, min: 1, max: 128)
+        type = try container.sdkDecodeRequired(.type)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        result = try container.sdkDecodeRequired(.result)
+        denyMessage = try container.sdkDecodeIfPresent(.denyMessage)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsUserToolConfirmationEventParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("tool_use_id", toolUseId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsUserToolConfirmationEventParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUserToolConfirmationEventParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(toolUseId, forKey: .toolUseId)
@@ -265,33 +263,33 @@ public struct BetaManagedAgentsUserToolResultEventParams: Codable {
         self.content = content
         self.isError = isError
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsUserToolResultEventParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("tool_use_id", self.toolUseId, min: 1, max: 128)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsUserToolResultEventParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("tool_use_id", self.toolUseId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsUserToolResultEventParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUserToolResultEventParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.isError = try container.sdkDecodeIfPresent(.isError)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsUserToolResultEventParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("tool_use_id", self.toolUseId, min: 1, max: 128)
+        type = try container.sdkDecodeRequired(.type)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        content = try container.sdkDecodeIfPresent(.content)
+        isError = try container.sdkDecodeIfPresent(.isError)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsUserToolResultEventParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("tool_use_id", toolUseId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsUserToolResultEventParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUserToolResultEventParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(toolUseId, forKey: .toolUseId)
@@ -316,10 +314,10 @@ public struct BetaManagedAgentsSendSessionEvents: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsSendSessionEvents {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsSendSessionEvents {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -337,10 +335,10 @@ public struct BetaManagedAgentsSendSessionEventsParams: Codable {
     }
 }
 
-extension BetaManagedAgentsSendSessionEventsParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsSendSessionEventsParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.events = try container.sdkDecodeRequired(.events)
+        events = try container.sdkDecodeRequired(.events)
     }
 }
 
@@ -382,33 +380,33 @@ public struct BetaManagedAgentsUserCustomToolResultEventParams: Codable {
         self.content = content
         self.isError = isError
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsUserCustomToolResultEventParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("custom_tool_use_id", self.customToolUseId, min: 1, max: 128)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsUserCustomToolResultEventParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("custom_tool_use_id", self.customToolUseId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsUserCustomToolResultEventParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUserCustomToolResultEventParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.customToolUseId = try container.sdkDecodeRequired(.customToolUseId)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.isError = try container.sdkDecodeIfPresent(.isError)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsUserCustomToolResultEventParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("custom_tool_use_id", self.customToolUseId, min: 1, max: 128)
+        type = try container.sdkDecodeRequired(.type)
+        customToolUseId = try container.sdkDecodeRequired(.customToolUseId)
+        content = try container.sdkDecodeIfPresent(.content)
+        isError = try container.sdkDecodeIfPresent(.isError)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsUserCustomToolResultEventParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("custom_tool_use_id", customToolUseId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsUserCustomToolResultEventParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUserCustomToolResultEventParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(customToolUseId, forKey: .customToolUseId)
@@ -446,29 +444,29 @@ public struct BetaManagedAgentsUserInterruptEventParams: Codable {
         self.type = type
         self.sessionThreadId = sessionThreadId
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsUserInterruptEventParamsType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsUserInterruptEventParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsUserInterruptEventParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUserInterruptEventParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sessionThreadId = try container.sdkDecodeIfPresent(.sessionThreadId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsUserInterruptEventParamsType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        sessionThreadId = try container.sdkDecodeIfPresent(.sessionThreadId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsUserInterruptEventParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsUserInterruptEventParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUserInterruptEventParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(sessionThreadId, forKey: .sessionThreadId)

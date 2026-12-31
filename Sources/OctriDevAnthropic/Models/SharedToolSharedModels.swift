@@ -15,7 +15,6 @@ public indirect enum ToolChoice {
 }
 
 extension ToolChoice: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,11 +44,11 @@ extension ToolChoice: Codable {
 extension ToolChoice {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "auto": return .toolChoiceAuto(try ToolChoiceAuto(from: decoder))
-        case "any": return .toolChoiceAny(try ToolChoiceAny(from: decoder))
-        case "tool": return .toolChoiceTool(try ToolChoiceTool(from: decoder))
-        case "none": return .toolChoiceNone(try ToolChoiceNone(from: decoder))
-        default: return nil
+        case "auto": try .toolChoiceAuto(ToolChoiceAuto(from: decoder))
+        case "any": try .toolChoiceAny(ToolChoiceAny(from: decoder))
+        case "tool": try .toolChoiceTool(ToolChoiceTool(from: decoder))
+        case "none": try .toolChoiceNone(ToolChoiceNone(from: decoder))
+        default: nil
         }
     }
 }
@@ -130,31 +129,31 @@ public struct Tool: Codable {
         self.deferLoading = deferLoading
         self.inputExamples = inputExamples
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 128)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]{1,128}$"#)
+        try validateLength("name", self.name, min: 1, max: 128)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]{1,128}$"#)
     }
 }
 
-extension Tool {
-    public init(from decoder: Decoder) throws {
+public extension Tool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.inputSchema = try container.sdkDecodeRequired(.inputSchema)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.eagerInputStreaming = try container.sdkDecodeIfPresent(.eagerInputStreaming)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
-            try validateLength("name", self.name, min: 1, max: 128)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]{1,128}$"#)
+        name = try container.sdkDecodeRequired(.name)
+        inputSchema = try container.sdkDecodeRequired(.inputSchema)
+        type = try container.sdkDecodeIfPresent(.type)
+        description = try container.sdkDecodeIfPresent(.description)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        eagerInputStreaming = try container.sdkDecodeIfPresent(.eagerInputStreaming)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
+        try validateLength("name", name, min: 1, max: 128)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]{1,128}$"#)
     }
 }
 
-extension Tool {
-    public func encode(to encoder: Encoder) throws {
+public extension Tool {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(inputSchema, forKey: .inputSchema)
@@ -177,7 +176,6 @@ public indirect enum ToolSearchToolRegex20251119CacheControl {
 }
 
 extension ToolSearchToolRegex20251119CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -204,8 +202,8 @@ extension ToolSearchToolRegex20251119CacheControl: Codable {
 extension ToolSearchToolRegex20251119CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -226,16 +224,16 @@ public struct ToolChoiceAny: Codable {
     public init(type: ToolChoiceAnyType, disableParallelToolUse: Bool? = nil) throws {
         self.type = type
         self.disableParallelToolUse = disableParallelToolUse
-            try sdkValidateRawEnum("type", self.type, ToolChoiceAnyType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceAnyType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceAny {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceAny {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.disableParallelToolUse = try container.sdkDecodeIfPresent(.disableParallelToolUse)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceAnyType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        disableParallelToolUse = try container.sdkDecodeIfPresent(.disableParallelToolUse)
+        try sdkValidateRawEnum("type", type, ToolChoiceAnyType.allCases.map(\.rawValue))
     }
 }
 
@@ -250,15 +248,15 @@ public struct ToolChoiceNone: Codable {
 
     public init(type: ToolChoiceNoneType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ToolChoiceNoneType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceNoneType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceNone {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceNone {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceNoneType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ToolChoiceNoneType.allCases.map(\.rawValue))
     }
 }
 
@@ -310,25 +308,25 @@ public struct ToolSearchToolBM2520251119: Codable {
         self.deferLoading = deferLoading
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, ToolSearchToolBM2520251119Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, ToolSearchToolBM2520251119Name.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchToolBM2520251119 {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchToolBM2520251119 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, ToolSearchToolBM2520251119Name.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, ToolSearchToolBM2520251119Name.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchToolBM2520251119 {
-    public func encode(to encoder: Encoder) throws {
+public extension ToolSearchToolBM2520251119 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -347,7 +345,6 @@ public indirect enum ToolSearchToolBM2520251119CacheControl {
 }
 
 extension ToolSearchToolBM2520251119CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -374,8 +371,8 @@ extension ToolSearchToolBM2520251119CacheControl: Codable {
 extension ToolSearchToolBM2520251119CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -400,17 +397,17 @@ public struct ToolChoiceTool: Codable {
         self.name = name
         self.type = type
         self.disableParallelToolUse = disableParallelToolUse
-            try sdkValidateRawEnum("type", self.type, ToolChoiceToolType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceToolType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceTool {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.disableParallelToolUse = try container.sdkDecodeIfPresent(.disableParallelToolUse)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceToolType.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        disableParallelToolUse = try container.sdkDecodeIfPresent(.disableParallelToolUse)
+        try sdkValidateRawEnum("type", type, ToolChoiceToolType.allCases.map(\.rawValue))
     }
 }
 
@@ -430,16 +427,16 @@ public struct ToolChoiceAuto: Codable {
     public init(type: ToolChoiceAutoType, disableParallelToolUse: Bool? = nil) throws {
         self.type = type
         self.disableParallelToolUse = disableParallelToolUse
-            try sdkValidateRawEnum("type", self.type, ToolChoiceAutoType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ToolChoiceAutoType.allCases.map(\.rawValue))
     }
 }
 
-extension ToolChoiceAuto {
-    public init(from decoder: Decoder) throws {
+public extension ToolChoiceAuto {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.disableParallelToolUse = try container.sdkDecodeIfPresent(.disableParallelToolUse)
-            try sdkValidateRawEnum("type", self.type, ToolChoiceAutoType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        disableParallelToolUse = try container.sdkDecodeIfPresent(.disableParallelToolUse)
+        try sdkValidateRawEnum("type", type, ToolChoiceAutoType.allCases.map(\.rawValue))
     }
 }
 
@@ -491,25 +488,25 @@ public struct ToolSearchToolRegex20251119: Codable {
         self.deferLoading = deferLoading
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, ToolSearchToolRegex20251119Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, ToolSearchToolRegex20251119Name.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchToolRegex20251119 {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchToolRegex20251119 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, ToolSearchToolRegex20251119Name.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, ToolSearchToolRegex20251119Name.allCases.map(\.rawValue))
     }
 }
 
-extension ToolSearchToolRegex20251119 {
-    public func encode(to encoder: Encoder) throws {
+public extension ToolSearchToolRegex20251119 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -528,7 +525,6 @@ public indirect enum ToolCacheControl {
 }
 
 extension ToolCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -555,8 +551,8 @@ extension ToolCacheControl: Codable {
 extension ToolCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

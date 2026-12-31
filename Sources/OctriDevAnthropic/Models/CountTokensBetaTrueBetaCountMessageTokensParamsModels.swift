@@ -106,29 +106,29 @@ public struct BetaCountMessageTokensParams: Codable {
     }
 }
 
-extension BetaCountMessageTokensParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaCountMessageTokensParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messages = try container.sdkDecodeRequired(.messages)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
-        self.outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.thinking = try container.sdkDecodeIfPresent(.thinking)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        if let value = self.mcpServers {
+        messages = try container.sdkDecodeRequired(.messages)
+        model = try container.sdkDecodeRequired(.model)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        system = try container.sdkDecodeIfPresent(.system)
+        thinking = try container.sdkDecodeIfPresent(.thinking)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        if let value = mcpServers {
             try validateItems("mcp_servers", value, min: nil, max: 20)
         }
     }
 }
 
-extension BetaCountMessageTokensParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaCountMessageTokensParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(messages, forKey: .messages)
         try container.encode(model, forKey: .model)
@@ -165,10 +165,10 @@ public struct BetaCountMessageTokensResponse: Codable, SdkResource {
     }
 }
 
-extension BetaCountMessageTokensResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaCountMessageTokensResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
     }
 }

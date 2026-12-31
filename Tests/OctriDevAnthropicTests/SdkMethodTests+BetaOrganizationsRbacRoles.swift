@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsRbacRoles")
         let actual = try await client.beta.organizations.rbacRoles.list(
-                    limit: 20,
-                    page: "eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0"
-                )
+            limit: 20,
+            page: "eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsRbacRoles", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacRoles.list(
-                    limit: 20,
-                    page: "eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0"
-                )
+            try await client.beta.organizations.rbacRoles.list(
+                limit: 20,
+                page: "eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0"
+            )
         }
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("permissionsBetaOrganizationsRbacRoles")
         let actual = try await client.beta.organizations.rbacRoles.permissions(
-                    roleId: "role-1",
-                    limit: 20,
-                    page: "eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0"
-                )
+            roleId: "role-1",
+            limit: 20,
+            page: "eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0"
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("permissionsBetaOrganizationsRbacRoles", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacRoles.permissions(
-                    roleId: "role-1",
-                    limit: 20,
-                    page: "eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0"
-                )
+            try await client.beta.organizations.rbacRoles.permissions(
+                roleId: "role-1",
+                limit: 20,
+                page: "eyJjdXJzb3IiOiAicmJhY19yb2xlXzAxIn0"
+            )
         }
     }
 
@@ -54,8 +54,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsRbacRoles")
         let actual = try await client.beta.organizations.rbacRoles.retrieve(
-                    roleId: "role-1"
-                )
+            roleId: "role-1"
+        )
         try example.expect(actual)
     }
 
@@ -63,9 +63,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsRbacRoles", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacRoles.retrieve(
-                    roleId: "role-1"
-                )
+            try await client.beta.organizations.rbacRoles.retrieve(
+                roleId: "role-1"
+            )
         }
     }
 }

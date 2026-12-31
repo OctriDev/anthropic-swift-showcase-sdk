@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("approveBetaOrganizationsSpendLimitIncreaseRequests")
         let actual = try await client.beta.organizations.spendLimitIncreaseRequests.approve(
-                    spendLimitIncreaseRequestId: "spend_limit_increase_request-1",
-                    amount: "50000",
-                    period: example.argument("period"),
-                    suppressNotification: false
-                )
+            spendLimitIncreaseRequestId: "spend_limit_increase_request-1",
+            amount: "50000",
+            period: example.argument("period"),
+            suppressNotification: false
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("approveBetaOrganizationsSpendLimitIncreaseRequests", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.spendLimitIncreaseRequests.approve(
-                    spendLimitIncreaseRequestId: "spend_limit_increase_request-1",
-                    amount: "50000",
-                    period: example.argument("period"),
-                    suppressNotification: false
-                )
+            try await client.beta.organizations.spendLimitIncreaseRequests.approve(
+                spendLimitIncreaseRequestId: "spend_limit_increase_request-1",
+                amount: "50000",
+                period: example.argument("period"),
+                suppressNotification: false
+            )
         }
     }
 
@@ -35,9 +35,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("denyBetaOrganizationsSpendLimitIncreaseRequests")
         let actual = try await client.beta.organizations.spendLimitIncreaseRequests.deny(
-                    spendLimitIncreaseRequestId: "spend_limit_increase_request-1",
-                    suppressNotification: false
-                )
+            spendLimitIncreaseRequestId: "spend_limit_increase_request-1",
+            suppressNotification: false
+        )
         try example.expect(actual)
     }
 
@@ -45,10 +45,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("denyBetaOrganizationsSpendLimitIncreaseRequests", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.spendLimitIncreaseRequests.deny(
-                    spendLimitIncreaseRequestId: "spend_limit_increase_request-1",
-                    suppressNotification: false
-                )
+            try await client.beta.organizations.spendLimitIncreaseRequests.deny(
+                spendLimitIncreaseRequestId: "spend_limit_increase_request-1",
+                suppressNotification: false
+            )
         }
     }
 
@@ -56,11 +56,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsSpendLimitIncreaseRequests")
         let actual = try await client.beta.organizations.spendLimitIncreaseRequests.list(
-                    status: example.argument("status"),
-                    actorIds: ["actor_ids[]"],
-                    page: "page",
-                    limit: 20
-                )
+            status: example.argument("status"),
+            actorIds: ["actor_ids[]"],
+            page: "page",
+            limit: 20
+        )
         try example.expect(actual)
     }
 
@@ -68,12 +68,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsSpendLimitIncreaseRequests", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.spendLimitIncreaseRequests.list(
-                    status: example.argument("status"),
-                    actorIds: ["actor_ids[]"],
-                    page: "page",
-                    limit: 20
-                )
+            try await client.beta.organizations.spendLimitIncreaseRequests.list(
+                status: example.argument("status"),
+                actorIds: ["actor_ids[]"],
+                page: "page",
+                limit: 20
+            )
         }
     }
 
@@ -81,8 +81,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsSpendLimitIncreaseRequests")
         let actual = try await client.beta.organizations.spendLimitIncreaseRequests.retrieve(
-                    spendLimitIncreaseRequestId: "spend_limit_increase_request-1"
-                )
+            spendLimitIncreaseRequestId: "spend_limit_increase_request-1"
+        )
         try example.expect(actual)
     }
 
@@ -90,9 +90,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsSpendLimitIncreaseRequests", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.spendLimitIncreaseRequests.retrieve(
-                    spendLimitIncreaseRequestId: "spend_limit_increase_request-1"
-                )
+            try await client.beta.organizations.spendLimitIncreaseRequests.retrieve(
+                spendLimitIncreaseRequestId: "spend_limit_increase_request-1"
+            )
         }
     }
 }

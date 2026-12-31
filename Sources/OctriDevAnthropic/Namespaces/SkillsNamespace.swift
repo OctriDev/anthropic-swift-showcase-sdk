@@ -15,16 +15,16 @@ public class SkillsNamespace {
         versions = SkillsVersionsNamespace(config: config)
     }
 
-/// Creates a skill from uploaded files and creates its initial version. Provide the files in a single top-level
-/// directory with `SKILL.md` at that directory's root; optionally set `display_name` to a human-readable label. If
-/// omitted, the label is derived from the `SKILL.md` frontmatter name.
+    /// Creates a skill from uploaded files and creates its initial version. Provide the files in a single top-level
+    /// directory with `SKILL.md` at that directory's root; optionally set `display_name` to a human-readable label. If
+    /// omitted, the label is derived from the `SKILL.md` frontmatter name.
     public func create(
         files: [SdkUploadFile],
         anthropicWorkspaceId: String? = nil,
         displayName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Skill {
-        return try await SkillsMethods.createSkills(
+        try await SkillsMethods.createSkills(
             config: config,
             files: files,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -33,9 +33,10 @@ public class SkillsNamespace {
         )
     }
 
-/// Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source` to
-/// limit results to custom or Anthropic-created skills, and use `page` and `limit` to paginate the results. The
-/// response includes a `next_page` cursor when more results are available.
+    /// Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source`
+    /// to
+    /// limit results to custom or Anthropic-created skills, and use `page` and `limit` to paginate the results. The
+    /// response includes a `next_page` cursor when more results are available.
     public func list(
         page: String? = nil,
         limit: Int? = nil,
@@ -43,7 +44,7 @@ public class SkillsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSkillsResponse {
-        return try await SkillsMethods.listSkills(
+        try await SkillsMethods.listSkills(
             config: config,
             page: page,
             limit: limit,
@@ -53,9 +54,10 @@ public class SkillsNamespace {
         )
     }
 
-/// Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source` to
-/// limit results to custom or Anthropic-created skills, and use `page` and `limit` to paginate the results. The
-/// response includes a `next_page` cursor when more results are available.
+    /// Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source`
+    /// to
+    /// limit results to custom or Anthropic-created skills, and use `page` and `limit` to paginate the results. The
+    /// response includes a `next_page` cursor when more results are available.
     public func listPaginated(
         page: String? = nil,
         limit: Int? = nil,
@@ -63,7 +65,7 @@ public class SkillsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Skill, Swift.Error> {
-        return SkillsMethods.listSkillsPaginated(
+        SkillsMethods.listSkillsPaginated(
             config: config,
             page: page,
             limit: limit,
@@ -73,14 +75,14 @@ public class SkillsNamespace {
         )
     }
 
-/// Retrieves a skill by its unique identifier. Use `skill_id` to identify the skill and inspect its display name,
-/// source, timestamps, and latest version identifier. The identifier's format and length may change over time.
+    /// Retrieves a skill by its unique identifier. Use `skill_id` to identify the skill and inspect its display name,
+    /// source, timestamps, and latest version identifier. The identifier's format and length may change over time.
     public func retrieve(
         skillId: String,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Skill {
-        return try await SkillsMethods.retrieveSkills(
+        try await SkillsMethods.retrieveSkills(
             config: config,
             skillId: skillId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -88,14 +90,14 @@ public class SkillsNamespace {
         )
     }
 
-/// Deletes a skill identified by its unique identifier. Use `skill_id` to select the skill to remove. A successful
-/// response confirms the deletion and includes the skill's ID.
+    /// Deletes a skill identified by its unique identifier. Use `skill_id` to select the skill to remove. A successful
+    /// response confirms the deletion and includes the skill's ID.
     public func delete(
         skillId: String,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedSkill {
-        return try await SkillsMethods.deleteSkills(
+        try await SkillsMethods.deleteSkills(
             config: config,
             skillId: skillId,
             anthropicWorkspaceId: anthropicWorkspaceId,

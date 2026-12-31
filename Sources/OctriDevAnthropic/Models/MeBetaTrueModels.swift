@@ -25,19 +25,19 @@ public struct BetaOrganizationSchema: Codable, SdkResource {
         self.id = id
         self.name = name
         self.type = type
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationSchemaType.allCases.map(\.rawValue))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateRawEnum("type", self.type, BetaOrganizationSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOrganizationSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaOrganizationSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationSchemaType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateUuid("id", id)
+        try sdkValidateRawEnum("type", type, BetaOrganizationSchemaType.allCases.map(\.rawValue))
     }
 }
 

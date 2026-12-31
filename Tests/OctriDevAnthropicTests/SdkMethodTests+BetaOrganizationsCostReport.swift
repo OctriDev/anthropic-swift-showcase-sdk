@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsCostReport")
         let actual = try await client.beta.organizations.costReport.retrieve(
-                    startingAt: example.argument("startingAt"),
-                    limit: 7,
-                    page: "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
-                    endingAt: example.argument("startingAt"),
-                    groupBy: example.argument("groupBy"),
-                    bucketWidth: example.argument("bucketWidth"),
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            startingAt: example.argument("startingAt"),
+            limit: 7,
+            page: "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
+            endingAt: example.argument("startingAt"),
+            groupBy: example.argument("groupBy"),
+            bucketWidth: example.argument("bucketWidth"),
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsCostReport", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.costReport.retrieve(
-                    startingAt: example.argument("startingAt"),
-                    limit: 7,
-                    page: "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
-                    endingAt: example.argument("startingAt"),
-                    groupBy: example.argument("groupBy"),
-                    bucketWidth: example.argument("bucketWidth"),
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.costReport.retrieve(
+                startingAt: example.argument("startingAt"),
+                limit: 7,
+                page: "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
+                endingAt: example.argument("startingAt"),
+                groupBy: example.argument("groupBy"),
+                bucketWidth: example.argument("bucketWidth"),
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 }

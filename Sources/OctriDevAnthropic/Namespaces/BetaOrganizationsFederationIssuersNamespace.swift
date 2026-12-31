@@ -13,14 +13,20 @@ public class BetaOrganizationsFederationIssuersNamespace {
         self.config = config
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Register an OIDC
-/// issuer that Anthropic will trust for workload identity federation in your organization. The `jwks` field controls
-/// how the issuer's signing keys are obtained and takes one of three shapes selected by `type`: `discovery` (resolve
-/// keys through OIDC discovery), `explicit_url` (fetch keys from a fixed JWKS URL), or `inline` (provide a static key
-/// set). When `jwks.type` is `discovery` and no `discovery_base` is set, the issuer URL must be publicly reachable over
-/// HTTPS so Anthropic can fetch the discovery document; for `explicit_url` and `inline` modes the issuer URL is only
-/// matched as the JWT's `iss` claim and is not fetched.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload
+    /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Register an OIDC
+    /// issuer that Anthropic will trust for workload identity federation in your organization. The `jwks` field
+    /// controls
+    /// how the issuer's signing keys are obtained and takes one of three shapes selected by `type`: `discovery`
+    /// (resolve
+    /// keys through OIDC discovery), `explicit_url` (fetch keys from a fixed JWKS URL), or `inline` (provide a static
+    /// key
+    /// set). When `jwks.type` is `discovery` and no `discovery_base` is set, the issuer URL must be publicly reachable
+    /// over
+    /// HTTPS so Anthropic can fetch the discovery document; for `explicit_url` and `inline` modes the issuer URL is
+    /// only
+    /// matched as the JWT's `iss` claim and is not fetched.
     public func create(
         issuerUrl: String,
         name: String,
@@ -30,7 +36,7 @@ public class BetaOrganizationsFederationIssuersNamespace {
         maxJwtLifetimeSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuer {
-        return try await BetaOrganizationsFederationIssuersMethods.createBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.createBetaOrganizationsFederationIssuers(
             config: config,
             issuerUrl: issuerUrl,
             name: name,
@@ -42,9 +48,10 @@ public class BetaOrganizationsFederationIssuersNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation
-/// issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload
+    /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation
+    /// issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -52,7 +59,7 @@ public class BetaOrganizationsFederationIssuersNamespace {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuerListResponse {
-        return try await BetaOrganizationsFederationIssuersMethods.listBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.listBetaOrganizationsFederationIssuers(
             config: config,
             limit: limit,
             page: page,
@@ -62,9 +69,10 @@ public class BetaOrganizationsFederationIssuersNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation
-/// issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload
+    /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List federation
+    /// issuers in your organization. Archived issuers are excluded unless `include_archived=true`.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -72,7 +80,7 @@ public class BetaOrganizationsFederationIssuersNamespace {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaFederationIssuer, Swift.Error> {
-        return BetaOrganizationsFederationIssuersMethods.listBetaOrganizationsFederationIssuersPaginated(
+        BetaOrganizationsFederationIssuersMethods.listBetaOrganizationsFederationIssuersPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -82,15 +90,17 @@ public class BetaOrganizationsFederationIssuersNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a federation
-/// issuer by its ID (`fdis_...`).
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload
+    /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a
+    /// federation
+    /// issuer by its ID (`fdis_...`).
     public func retrieve(
         federationIssuerId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuer {
-        return try await BetaOrganizationsFederationIssuersMethods.retrieveBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.retrieveBetaOrganizationsFederationIssuers(
             config: config,
             federationIssuerId: federationIssuerId,
             anthropicBeta: anthropicBeta,
@@ -98,33 +108,37 @@ public class BetaOrganizationsFederationIssuersNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially update a
-/// federation issuer. Setting `jwks` replaces the full JWKS shape at once. Archived issuers cannot be updated; this
-/// returns 400. Create a new issuer instead. Updating an issuer that backs a rule with a scope outside
-/// `workspace:developer` or `workspace:inference` requires a Console session.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload
+    /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Partially update a
+    /// federation issuer. Setting `jwks` replaces the full JWKS shape at once. Archived issuers cannot be updated; this
+    /// returns 400. Create a new issuer instead. Updating an issuer that backs a rule with a scope outside
+    /// `workspace:developer` or `workspace:inference` requires a Console session.
     public func update(
         options: BetaOrganizationsFederationIssuersMethods.UpdateBetaOrganizationsFederationIssuersOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuer {
-        return try await BetaOrganizationsFederationIssuersMethods.updateBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.updateBetaOrganizationsFederationIssuers(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a federation
-/// issuer. Idempotent; re-archiving returns the issuer with its original `archived_at`. Rejected with 400 if any live
-/// (non-archived) federation rule still references the issuer; archive those rules first (a rule's issuer cannot be
-/// changed), or recreate them against another issuer.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload
+    /// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a
+    /// federation
+    /// issuer. Idempotent; re-archiving returns the issuer with its original `archived_at`. Rejected with 400 if any
+    /// live
+    /// (non-archived) federation rule still references the issuer; archive those rules first (a rule's issuer cannot be
+    /// changed), or recreate them against another issuer.
     public func archive(
         federationIssuerId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuer {
-        return try await BetaOrganizationsFederationIssuersMethods.archiveBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.archiveBetaOrganizationsFederationIssuers(
             config: config,
             federationIssuerId: federationIssuerId,
             anthropicBeta: anthropicBeta,

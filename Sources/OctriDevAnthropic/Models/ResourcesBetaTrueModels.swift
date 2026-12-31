@@ -12,7 +12,6 @@ public indirect enum BetaManagedAgentsAddSessionResource {
 }
 
 extension BetaManagedAgentsAddSessionResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,8 +38,8 @@ extension BetaManagedAgentsAddSessionResource: Codable {
 extension BetaManagedAgentsAddSessionResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file": return .betaManagedAgentsFileResource(try BetaManagedAgentsFileResource(from: decoder))
-        default: return nil
+        case "file": try .betaManagedAgentsFileResource(BetaManagedAgentsFileResource(from: decoder))
+        default: nil
         }
     }
 }
@@ -52,7 +51,6 @@ public indirect enum BetaManagedAgentsAddSessionResourceParams {
 }
 
 extension BetaManagedAgentsAddSessionResourceParams: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -79,8 +77,8 @@ extension BetaManagedAgentsAddSessionResourceParams: Codable {
 extension BetaManagedAgentsAddSessionResourceParams {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file": return .betaManagedAgentsFileResourceParams(try BetaManagedAgentsFileResourceParams(from: decoder))
-        default: return nil
+        case "file": try .betaManagedAgentsFileResourceParams(BetaManagedAgentsFileResourceParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -104,10 +102,10 @@ public struct BetaManagedAgentsListSessionResources: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsListSessionResources {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListSessionResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

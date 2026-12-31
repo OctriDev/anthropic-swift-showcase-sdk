@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsUsageReportClaudeCodeMethods {}
 
-extension BetaOrganizationsUsageReportClaudeCodeMethods {
+public extension BetaOrganizationsUsageReportClaudeCodeMethods {
     /// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
     /// productivity and build custom dashboards.
     ///
@@ -18,7 +18,7 @@ extension BetaOrganizationsUsageReportClaudeCodeMethods {
     ///     day only.
     ///   - limit: Number of records per page (default: 20, max: 1000).
     ///   - page: Opaque cursor token from previous response's `next_page` field.
-    public static func retrieveBetaOrganizationsUsageReportClaudeCode(
+    static func retrieveBetaOrganizationsUsageReportClaudeCode(
         config: ClientConfig,
         startingAt: String,
         limit: Int? = nil,
@@ -28,7 +28,7 @@ extension BetaOrganizationsUsageReportClaudeCodeMethods {
         try sdkValidatePattern("starting_at", startingAt, #"^\d{4}-\d{2}-\d{2}$"#)
         try sdkValidateDate("starting_at", startingAt)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -60,8 +60,9 @@ extension BetaOrganizationsUsageReportClaudeCodeMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -73,7 +74,7 @@ extension BetaOrganizationsUsageReportClaudeCodeMethods {
     ///     day only.
     ///   - limit: Number of records per page (default: 20, max: 1000).
     ///   - page: Opaque cursor token from previous response's `next_page` field.
-    public static func retrieveBetaOrganizationsUsageReportClaudeCodePaginated(
+    static func retrieveBetaOrganizationsUsageReportClaudeCodePaginated(
         config: ClientConfig,
         startingAt: String,
         limit: Int? = nil,
@@ -91,20 +92,20 @@ extension BetaOrganizationsUsageReportClaudeCodeMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsUsageReportClaudeCodePage {
+    struct RetrieveBetaOrganizationsUsageReportClaudeCodePage {
         public let data: BetaGetClaudeCodeUsageReportResponse
         public let items: [BetaClaudeCodeUsageReportItem]
         public let hasMore: Bool
     }
 
-    public static func retrieveBetaOrganizationsUsageReportClaudeCodePages(
+    static func retrieveBetaOrganizationsUsageReportClaudeCodePages(
         config: ClientConfig,
         startingAt: String,
         limit: Int? = nil,
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RetrieveBetaOrganizationsUsageReportClaudeCodePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await retrieveBetaOrganizationsUsageReportClaudeCode(
@@ -115,7 +116,9 @@ extension BetaOrganizationsUsageReportClaudeCodeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     RetrieveBetaOrganizationsUsageReportClaudeCodePage(
@@ -124,8 +127,12 @@ extension BetaOrganizationsUsageReportClaudeCodeMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

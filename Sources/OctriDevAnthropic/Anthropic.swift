@@ -9,12 +9,12 @@ import Foundation
 
 public class Anthropic {
     var config: ClientConfig
-    public internal(set) lazy var messages: MessagesNamespace = MessagesNamespace(config: config)
-    public internal(set) lazy var completions: CompletionsNamespace = CompletionsNamespace(config: config)
-    public internal(set) lazy var models: ModelsNamespace = ModelsNamespace(config: config)
-    public internal(set) lazy var files: FilesNamespace = FilesNamespace(config: config)
-    public internal(set) lazy var skills: SkillsNamespace = SkillsNamespace(config: config)
-    public internal(set) lazy var beta: BetaNamespace = BetaNamespace(config: config)
+    public internal(set) lazy var messages: MessagesNamespace = .init(config: config)
+    public internal(set) lazy var completions: CompletionsNamespace = .init(config: config)
+    public internal(set) lazy var models: ModelsNamespace = .init(config: config)
+    public internal(set) lazy var files: FilesNamespace = .init(config: config)
+    public internal(set) lazy var skills: SkillsNamespace = .init(config: config)
+    public internal(set) lazy var beta: BetaNamespace = .init(config: config)
     public init(config: ClientConfig) {
         self.config = config
         sdkRebuildNamespaces()
@@ -29,12 +29,24 @@ public class Anthropic {
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
         var current = config.logging ?? LoggingConfig()
         if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
+            if let endpoint = overrides.endpoint {
+                current.endpoint = endpoint
+            }
+            if let apiKey = overrides.apiKey {
+                current.apiKey = apiKey
+            }
+            if let environment = overrides.environment {
+                current.environment = environment
+            }
+            if let release = overrides.release {
+                current.release = release
+            }
+            if let user = overrides.user {
+                current.user = user
+            }
+            if let tags = overrides.tags {
+                current.tags = tags
+            }
             current.filterPii = overrides.filterPii
         }
         // Opting in IS the point of this call, so enabled flips to true unless the
@@ -46,11 +58,11 @@ public class Anthropic {
     }
 
     private func sdkRebuildNamespaces() {
-        self.messages = MessagesNamespace(config: self.config)
-        self.completions = CompletionsNamespace(config: self.config)
-        self.models = ModelsNamespace(config: self.config)
-        self.files = FilesNamespace(config: self.config)
-        self.skills = SkillsNamespace(config: self.config)
-        self.beta = BetaNamespace(config: self.config)
+        messages = MessagesNamespace(config: config)
+        completions = CompletionsNamespace(config: config)
+        models = ModelsNamespace(config: config)
+        files = FilesNamespace(config: config)
+        skills = SkillsNamespace(config: config)
+        beta = BetaNamespace(config: config)
     }
 }

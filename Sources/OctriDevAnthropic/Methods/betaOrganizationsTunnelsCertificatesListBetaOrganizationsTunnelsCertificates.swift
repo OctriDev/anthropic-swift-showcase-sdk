@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsTunnelsCertificatesMethods {
+public extension BetaOrganizationsTunnelsCertificatesMethods {
     /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
     /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
     /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
@@ -26,7 +26,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
     ///     certificates are excluded by default.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listBetaOrganizationsTunnelsCertificates(
+    static func listBetaOrganizationsTunnelsCertificates(
         config: ClientConfig,
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -35,7 +35,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelCertificateListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -67,8 +67,9 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -90,7 +91,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
     ///     certificates are excluded by default.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listBetaOrganizationsTunnelsCertificatesPaginated(
+    static func listBetaOrganizationsTunnelsCertificatesPaginated(
         config: ClientConfig,
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -112,13 +113,13 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsTunnelsCertificatesPage {
+    struct ListBetaOrganizationsTunnelsCertificatesPage {
         public let data: BetaTunnelCertificateListResponse
         public let items: [BetaOrganizationTunnelCertificate]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsTunnelsCertificatesPages(
+    static func listBetaOrganizationsTunnelsCertificatesPages(
         config: ClientConfig,
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -127,7 +128,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsTunnelsCertificatesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsTunnelsCertificates(
@@ -140,13 +141,19 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsTunnelsCertificatesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -13,37 +13,39 @@ public class BetaSessionsEventsNamespace {
         self.config = config
     }
 
-/// Lists events for a session in pages, ordered by their processing time. Filter by event type or creation-time bounds,
-/// and use `page` with the cursor returned as `next_page` to continue through results. The `created_at` filters are
-/// applied to each event's `processed_at` value.
+    /// Lists events for a session in pages, ordered by their processing time. Filter by event type or creation-time
+    /// bounds,
+    /// and use `page` with the cursor returned as `next_page` to continue through results. The `created_at` filters are
+    /// applied to each event's `processed_at` value.
     public func list(
         options: BetaSessionsEventsMethods.ListBetaSessionsEventsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListSessionEvents {
-        return try await BetaSessionsEventsMethods.listBetaSessionsEvents(
+        try await BetaSessionsEventsMethods.listBetaSessionsEvents(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists events for a session in pages, ordered by their processing time. Filter by event type or creation-time bounds,
-/// and use `page` with the cursor returned as `next_page` to continue through results. The `created_at` filters are
-/// applied to each event's `processed_at` value.
+    /// Lists events for a session in pages, ordered by their processing time. Filter by event type or creation-time
+    /// bounds,
+    /// and use `page` with the cursor returned as `next_page` to continue through results. The `created_at` filters are
+    /// applied to each event's `processed_at` value.
     public func listPaginated(
         options: BetaSessionsEventsMethods.ListBetaSessionsEventsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsSessionEvent, Swift.Error> {
-        return BetaSessionsEventsMethods.listBetaSessionsEventsPaginated(
+        BetaSessionsEventsMethods.listBetaSessionsEventsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Submits events to a session, including user messages, interrupts, and tool execution confirmations. Provide the
-/// required `events` array with the event payloads you want to send to the session. The response returns the events
-/// accepted for the session.
+    /// Submits events to a session, including user messages, interrupts, and tool execution confirmations. Provide the
+    /// required `events` array with the event payloads you want to send to the session. The response returns the events
+    /// accepted for the session.
     public func create(
         sessionId: String,
         events: [BetaManagedAgentsEventParams],
@@ -51,7 +53,7 @@ public class BetaSessionsEventsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSendSessionEvents {
-        return try await BetaSessionsEventsMethods.createBetaSessionsEvents(
+        try await BetaSessionsEventsMethods.createBetaSessionsEvents(
             config: config,
             sessionId: sessionId,
             events: events,
@@ -61,10 +63,11 @@ public class BetaSessionsEventsNamespace {
         )
     }
 
-/// Streams events from a session as server-sent events. Set `event_deltas[]` to preview supported agent message or
-/// thinking events before their complete events arrive; deltas are best-effort, and an interrupted or failed model
-/// request may end without a final event. Use this operation when you need session events as they are produced rather
-/// than retrieving them in pages.
+    /// Streams events from a session as server-sent events. Set `event_deltas[]` to preview supported agent message or
+    /// thinking events before their complete events arrive; deltas are best-effort, and an interrupted or failed model
+    /// request may end without a final event. Use this operation when you need session events as they are produced
+    /// rather
+    /// than retrieving them in pages.
     public func stream(
         sessionId: String,
         eventDeltas: [BetaManagedAgentsEventDeltaType]? = nil,
@@ -72,7 +75,7 @@ public class BetaSessionsEventsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsStreamSessionEvents {
-        return try await BetaSessionsEventsMethods.streamBetaSessionsEvents(
+        try await BetaSessionsEventsMethods.streamBetaSessionsEvents(
             config: config,
             sessionId: sessionId,
             eventDeltas: eventDeltas,

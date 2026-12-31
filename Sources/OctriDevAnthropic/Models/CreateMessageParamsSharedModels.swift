@@ -30,7 +30,6 @@ public indirect enum CreateMessageParamsWithoutStreamToolsItem {
 }
 
 extension CreateMessageParamsWithoutStreamToolsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let raw = try? container.decode(JSONValue.self) {
@@ -59,8 +58,12 @@ extension CreateMessageParamsWithoutStreamToolsItem: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromTool(to: encoder) { return }
-        if try encodeBranchesFromWebSearchTool20250305(to: encoder) { return }
+        if try encodeBranchesFromTool(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromWebSearchTool20250305(to: encoder) {
+            return
+        }
     }
 }
 
@@ -153,8 +156,12 @@ extension CreateMessageParamsWithoutStreamToolsItem {
 
 extension CreateMessageParamsWithoutStreamToolsItem {
     static func decodeBranchesFromTool(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(Tool.self) { return .tool(value) }
-        if let value = try? container.decode(BashTool20250124.self) { return .bashTool20250124(value) }
+        if let value = try? container.decode(Tool.self) {
+            return .tool(value)
+        }
+        if let value = try? container.decode(BashTool20250124.self) {
+            return .bashTool20250124(value)
+        }
         if let value = try? container.decode(CodeExecutionTool20250522.self) {
             return .codeExecutionTool20250522(value)
         }
@@ -167,25 +174,51 @@ extension CreateMessageParamsWithoutStreamToolsItem {
         if let value = try? container.decode(CodeExecutionTool20260521.self) {
             return .codeExecutionTool20260521(value)
         }
-        if let value = try? container.decode(BrowserToolset20260801.self) { return .browserToolset20260801(value) }
-        if let value = try? container.decode(MemoryTool20250818.self) { return .memoryTool20250818(value) }
-        if let value = try? container.decode(ComputerToolset20260801.self) { return .computerToolset20260801(value) }
-        if let value = try? container.decode(TextEditor20250124.self) { return .textEditor20250124(value) }
-        if let value = try? container.decode(TextEditor20250429.self) { return .textEditor20250429(value) }
-        if let value = try? container.decode(TextEditor20250728.self) { return .textEditor20250728(value) }
+        if let value = try? container.decode(BrowserToolset20260801.self) {
+            return .browserToolset20260801(value)
+        }
+        if let value = try? container.decode(MemoryTool20250818.self) {
+            return .memoryTool20250818(value)
+        }
+        if let value = try? container.decode(ComputerToolset20260801.self) {
+            return .computerToolset20260801(value)
+        }
+        if let value = try? container.decode(TextEditor20250124.self) {
+            return .textEditor20250124(value)
+        }
+        if let value = try? container.decode(TextEditor20250429.self) {
+            return .textEditor20250429(value)
+        }
+        if let value = try? container.decode(TextEditor20250728.self) {
+            return .textEditor20250728(value)
+        }
         return nil
     }
 }
 
 extension CreateMessageParamsWithoutStreamToolsItem {
     static func decodeBranchesFromWebSearchTool20250305(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(WebSearchTool20250305.self) { return .webSearchTool20250305(value) }
-        if let value = try? container.decode(WebFetchTool20250910.self) { return .webFetchTool20250910(value) }
-        if let value = try? container.decode(WebSearchTool20260209.self) { return .webSearchTool20260209(value) }
-        if let value = try? container.decode(WebFetchTool20260209.self) { return .webFetchTool20260209(value) }
-        if let value = try? container.decode(WebFetchTool20260309.self) { return .webFetchTool20260309(value) }
-        if let value = try? container.decode(WebSearchTool20260318.self) { return .webSearchTool20260318(value) }
-        if let value = try? container.decode(WebFetchTool20260318.self) { return .webFetchTool20260318(value) }
+        if let value = try? container.decode(WebSearchTool20250305.self) {
+            return .webSearchTool20250305(value)
+        }
+        if let value = try? container.decode(WebFetchTool20250910.self) {
+            return .webFetchTool20250910(value)
+        }
+        if let value = try? container.decode(WebSearchTool20260209.self) {
+            return .webSearchTool20260209(value)
+        }
+        if let value = try? container.decode(WebFetchTool20260209.self) {
+            return .webFetchTool20260209(value)
+        }
+        if let value = try? container.decode(WebFetchTool20260309.self) {
+            return .webFetchTool20260309(value)
+        }
+        if let value = try? container.decode(WebSearchTool20260318.self) {
+            return .webSearchTool20260318(value)
+        }
+        if let value = try? container.decode(WebFetchTool20260318.self) {
+            return .webFetchTool20260318(value)
+        }
         if let value = try? container.decode(ToolSearchToolBM2520251119.self) {
             return .toolSearchToolBm2520251119(value)
         }
@@ -241,7 +274,6 @@ public indirect enum CreateMessageParamsWithoutStreamSystem {
 }
 
 extension CreateMessageParamsWithoutStreamSystem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -375,7 +407,7 @@ public struct CreateMessageParamsWithoutStream: Codable {
         self.messages = messages
         self.maxTokens = maxTokens
         self.cacheControl = cacheControl
-        self.container = containerValue
+        container = containerValue
         self.inferenceGeo = inferenceGeo
         self.metadata = metadata
         self.outputConfig = outputConfig
@@ -388,16 +420,16 @@ public struct CreateMessageParamsWithoutStream: Codable {
         self.tools = tools
         self.topK = topK
         self.topP = topP
-            try validateLength("model", self.model, min: 1, max: 256)
-            try validateRange(
-                "max_tokens",
-                Double(self.maxTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateLength("model", self.model, min: 1, max: 256)
+        try validateRange(
+            "max_tokens",
+            Double(self.maxTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
         if let value = self.temperature {
             try validateRange(
                 "temperature",
@@ -434,37 +466,37 @@ public struct CreateMessageParamsWithoutStream: Codable {
     }
 }
 
-extension CreateMessageParamsWithoutStream {
-    public init(from decoder: Decoder) throws {
+public extension CreateMessageParamsWithoutStream {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.messages = try container.sdkDecodeRequired(.messages)
-        self.maxTokens = try container.sdkDecodeRequired(.maxTokens)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        model = try container.sdkDecodeRequired(.model)
+        messages = try container.sdkDecodeRequired(.messages)
+        maxTokens = try container.sdkDecodeRequired(.maxTokens)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
         self.container = try container.sdkDecodeIfPresent(.container)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.stopSequences = try container.sdkDecodeIfPresent(.stopSequences)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.thinking = try container.sdkDecodeIfPresent(.thinking)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.topK = try container.sdkDecodeIfPresent(.topK)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-            try validateLength("model", self.model, min: 1, max: 256)
-            try validateRange(
-                "max_tokens",
-                Double(self.maxTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-        if let value = self.temperature {
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        stopSequences = try container.sdkDecodeIfPresent(.stopSequences)
+        system = try container.sdkDecodeIfPresent(.system)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        thinking = try container.sdkDecodeIfPresent(.thinking)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        topK = try container.sdkDecodeIfPresent(.topK)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        try validateLength("model", model, min: 1, max: 256)
+        try validateRange(
+            "max_tokens",
+            Double(maxTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        if let value = temperature {
             try validateRange(
                 "temperature",
                 Double(value),
@@ -475,7 +507,7 @@ extension CreateMessageParamsWithoutStream {
                 multipleOf: nil
             )
         }
-        if let value = self.topK {
+        if let value = topK {
             try validateRange(
                 "top_k",
                 Double(value),
@@ -486,7 +518,7 @@ extension CreateMessageParamsWithoutStream {
                 multipleOf: nil
             )
         }
-        if let value = self.topP {
+        if let value = topP {
             try validateRange(
                 "top_p",
                 Double(value),
@@ -507,7 +539,6 @@ public indirect enum CreateMessageParamsWithoutStreamCacheControl {
 }
 
 extension CreateMessageParamsWithoutStreamCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -534,8 +565,8 @@ extension CreateMessageParamsWithoutStreamCacheControl: Codable {
 extension CreateMessageParamsWithoutStreamCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

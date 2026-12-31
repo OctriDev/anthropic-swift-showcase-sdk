@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsRateLimits")
         let actual = try await client.beta.organizations.rateLimits.list(
-                    model: "model",
-                    groupType: example.argument("groupType"),
-                    limit: 1,
-                    page: "page"
-                )
+            model: "model",
+            groupType: example.argument("groupType"),
+            limit: 1,
+            page: "page"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsRateLimits", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rateLimits.list(
-                    model: "model",
-                    groupType: example.argument("groupType"),
-                    limit: 1,
-                    page: "page"
-                )
+            try await client.beta.organizations.rateLimits.list(
+                model: "model",
+                groupType: example.argument("groupType"),
+                limit: 1,
+                page: "page"
+            )
         }
     }
 }

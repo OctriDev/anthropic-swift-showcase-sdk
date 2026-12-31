@@ -30,25 +30,25 @@ public struct BetaServiceAccountWorkspaceMemberDeleteResponse: Codable, SdkResou
         self.serviceAccountId = serviceAccountId
         self.type = type
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaServiceAccountWorkspaceMemberDeleteResponseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaServiceAccountWorkspaceMemberDeleteResponseType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaServiceAccountWorkspaceMemberDeleteResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountWorkspaceMemberDeleteResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaServiceAccountWorkspaceMemberDeleteResponseType.allCases.map(\.rawValue)
-            )
+        serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
+        type = try container.sdkDecodeRequired(.type)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaServiceAccountWorkspaceMemberDeleteResponseType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -92,20 +92,20 @@ public struct BetaServiceAccountWorkspaceMember: Codable, SdkResource {
         self.type = type
         self.workspaceId = workspaceId
         self.workspaceRole = workspaceRole
-            try sdkValidateRawEnum("type", self.type, BetaServiceAccountWorkspaceMemberType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaServiceAccountWorkspaceMemberType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaServiceAccountWorkspaceMember {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountWorkspaceMember {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
-        self.implicit = try container.sdkDecodeIfPresent(.implicit)
-        self.serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-        self.workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
-            try sdkValidateRawEnum("type", self.type, BetaServiceAccountWorkspaceMemberType.allCases.map(\.rawValue))
+        createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
+        implicit = try container.sdkDecodeIfPresent(.implicit)
+        serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
+        type = try container.sdkDecodeRequired(.type)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
+        try sdkValidateRawEnum("type", type, BetaServiceAccountWorkspaceMemberType.allCases.map(\.rawValue))
     }
 }
 
@@ -141,22 +141,22 @@ public struct BetaServiceAccountTarget: Codable {
         self.type = type
         self.serviceAccountName = serviceAccountName
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaServiceAccountTargetType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaServiceAccountTargetType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaServiceAccountTarget {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.serviceAccountName = try container.sdkDecodeIfPresent(.serviceAccountName)
-            try sdkValidateRawEnum("type", self.type, BetaServiceAccountTargetType.allCases.map(\.rawValue))
+        serviceAccountId = try container.sdkDecodeRequired(.serviceAccountId)
+        type = try container.sdkDecodeRequired(.type)
+        serviceAccountName = try container.sdkDecodeIfPresent(.serviceAccountName)
+        try sdkValidateRawEnum("type", type, BetaServiceAccountTargetType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaServiceAccountTarget {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaServiceAccountTarget {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(serviceAccountId, forKey: .serviceAccountId)
         try container.encode(type, forKey: .type)
@@ -232,29 +232,29 @@ public struct BetaServiceAccount: Codable, SdkResource {
         self.type = type
         self.updatedAt = updatedAt
         self.updatedByActorId = updatedByActorId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaServiceAccountType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaServiceAccountType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension BetaServiceAccount {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.archivedByActorId = try container.sdkDecodeIfPresent(.archivedByActorId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.organizationRole = try container.sdkDecodeRequired(.organizationRole)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.updatedByActorId = try container.sdkDecodeIfPresent(.updatedByActorId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaServiceAccountType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        archivedByActorId = try container.sdkDecodeIfPresent(.archivedByActorId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
+        description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        organizationRole = try container.sdkDecodeRequired(.organizationRole)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        updatedByActorId = try container.sdkDecodeIfPresent(.updatedByActorId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaServiceAccountType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -277,11 +277,11 @@ public struct BetaServiceAccountWorkspaceMemberListResponse: Codable, SdkResourc
     }
 }
 
-extension BetaServiceAccountWorkspaceMemberListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaServiceAccountWorkspaceMemberListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

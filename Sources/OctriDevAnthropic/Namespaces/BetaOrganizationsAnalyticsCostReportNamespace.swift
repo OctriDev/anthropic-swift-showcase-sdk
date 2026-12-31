@@ -13,28 +13,32 @@ public class BetaOrganizationsAnalyticsCostReportNamespace {
         self.config = config
     }
 
-/// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken down
-/// by product, model, context window, inference region, speed, cost type, or token type. Available to organizations on
-/// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
+    /// down
+    /// by product, model, context window, inference region, speed, cost type, or token type. Available to organizations
+    /// on
+    /// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func retrieve(
         options: BetaOrganizationsAnalyticsCostReportMethods.RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsCostBucketedResponse {
-        return try await BetaOrganizationsAnalyticsCostReportMethods.retrieveBetaOrganizationsAnalyticsCostReport(
+        try await BetaOrganizationsAnalyticsCostReportMethods.retrieveBetaOrganizationsAnalyticsCostReport(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken down
-/// by product, model, context window, inference region, speed, cost type, or token type. Available to organizations on
-/// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
+    /// down
+    /// by product, model, context window, inference region, speed, cost type, or token type. Available to organizations
+    /// on
+    /// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func retrievePaginated(
         options: BetaOrganizationsAnalyticsCostReportMethods.RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsCostReportTimeBucket, Swift.Error> {
-        return BetaOrganizationsAnalyticsCostReportMethods.retrieveBetaOrganizationsAnalyticsCostReportPaginated(
+        BetaOrganizationsAnalyticsCostReportMethods.retrieveBetaOrganizationsAnalyticsCostReportPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

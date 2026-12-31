@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaTunnelsCertificatesMethods {
+public extension BetaTunnelsCertificatesMethods {
     /// Archives a tunnel certificate, removing it from the set of certificates trusted for the tunnel while retaining
     /// its record. You can archive the last active certificate, but the tunnel will reject MCP traffic until you add
     /// another certificate. Send the `anthropic-beta` header with the research-preview value to use this operation.
@@ -26,7 +26,7 @@ extension BetaTunnelsCertificatesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func archiveBetaTunnelsCertificates(
+    static func archiveBetaTunnelsCertificates(
         config: ClientConfig,
         tunnelId: String,
         certificateId: String,
@@ -41,7 +41,7 @@ extension BetaTunnelsCertificatesMethods {
                 sdkPathParameter("tunnel_id", tunnelId),
                 "/certificates/",
                 sdkPathParameter("certificate_id", certificateId),
-                "/archive?beta=true"
+                "/archive?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -66,8 +66,9 @@ extension BetaTunnelsCertificatesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsApiKeys")
         let actual = try await client.beta.organizations.apiKeys.list(
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20,
-                    status: example.argument("status"),
-                    workspaceId: "workspace-1",
-                    createdByUserId: "created_by_user-1"
-                )
+            beforeId: "before-1",
+            afterId: "after-1",
+            limit: 20,
+            status: example.argument("status"),
+            workspaceId: "workspace-1",
+            createdByUserId: "created_by_user-1"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsApiKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.apiKeys.list(
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20,
-                    status: example.argument("status"),
-                    workspaceId: "workspace-1",
-                    createdByUserId: "created_by_user-1"
-                )
+            try await client.beta.organizations.apiKeys.list(
+                beforeId: "before-1",
+                afterId: "after-1",
+                limit: 20,
+                status: example.argument("status"),
+                workspaceId: "workspace-1",
+                createdByUserId: "created_by_user-1"
+            )
         }
     }
 
@@ -39,8 +39,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsApiKeys")
         let actual = try await client.beta.organizations.apiKeys.retrieve(
-                    apiKeyId: "api_key-1"
-                )
+            apiKeyId: "api_key-1"
+        )
         try example.expect(actual)
     }
 
@@ -48,9 +48,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsApiKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.apiKeys.retrieve(
-                    apiKeyId: "api_key-1"
-                )
+            try await client.beta.organizations.apiKeys.retrieve(
+                apiKeyId: "api_key-1"
+            )
         }
     }
 
@@ -58,10 +58,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsApiKeys")
         let actual = try await client.beta.organizations.apiKeys.update(
-                    apiKeyId: "api_key-1",
-                    name: "Example Name",
-                    status: example.argument("status")
-                )
+            apiKeyId: "api_key-1",
+            name: "Example Name",
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -69,11 +69,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsApiKeys", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.apiKeys.update(
-                    apiKeyId: "api_key-1",
-                    name: "Example Name",
-                    status: example.argument("status")
-                )
+            try await client.beta.organizations.apiKeys.update(
+                apiKeyId: "api_key-1",
+                name: "Example Name",
+                status: example.argument("status")
+            )
         }
     }
 }

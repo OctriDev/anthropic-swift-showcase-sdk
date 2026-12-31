@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaSessionsResourcesMethods {}
 
-extension BetaSessionsResourcesMethods {
+public extension BetaSessionsResourcesMethods {
     /// Lists resources attached to a session, ordered by creation time. Use `page` to continue from a previous
     /// response's cursor; omit `limit` to return all resources, or set it to request a bounded page of up to 1000
     /// resources.
@@ -24,7 +24,7 @@ extension BetaSessionsResourcesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSessionsResources(
+    static func listBetaSessionsResources(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -60,8 +60,9 @@ extension BetaSessionsResourcesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -79,7 +80,7 @@ extension BetaSessionsResourcesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSessionsResourcesPaginated(
+    static func listBetaSessionsResourcesPaginated(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -101,13 +102,13 @@ extension BetaSessionsResourcesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSessionsResourcesPage {
+    struct ListBetaSessionsResourcesPage {
         public let data: BetaManagedAgentsListSessionResources
         public let items: [BetaManagedAgentsSessionResource]
         public let hasMore: Bool
     }
 
-    public static func listBetaSessionsResourcesPages(
+    static func listBetaSessionsResourcesPages(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -116,7 +117,7 @@ extension BetaSessionsResourcesMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaSessionsResourcesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaSessionsResources(
@@ -129,13 +130,19 @@ extension BetaSessionsResourcesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaSessionsResourcesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

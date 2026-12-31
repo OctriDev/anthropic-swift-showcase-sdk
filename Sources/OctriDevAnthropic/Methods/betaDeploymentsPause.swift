@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDeploymentsMethods {
+public extension BetaDeploymentsMethods {
     /// Pauses a deployment to stop it from running until it is unpaused. Use `deployment_id` to select the deployment
     /// whose execution you want to pause. The response returns the deployment object with its computed status and pause
     /// reason.
@@ -19,7 +19,7 @@ extension BetaDeploymentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func pauseBetaDeployments(
+    static func pauseBetaDeployments(
         config: ClientConfig,
         deploymentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -52,8 +52,9 @@ extension BetaDeploymentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

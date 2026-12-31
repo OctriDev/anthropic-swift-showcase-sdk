@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMessagesBatchesMethods {
+public extension BetaMessagesBatchesMethods {
     /// This endpoint is idempotent and can be used to poll for Message Batch completion. To access the results of a
     /// Message Batch, make a request to the `results_url` field in the response. Learn more about the Message Batches
     /// API in our user guide
@@ -22,7 +22,7 @@ extension BetaMessagesBatchesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaMessagesBatches(
+    static func retrieveBetaMessagesBatches(
         config: ClientConfig,
         messageBatchId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -56,8 +56,9 @@ extension BetaMessagesBatchesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

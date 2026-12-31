@@ -48,93 +48,93 @@ public struct BetaAdvisorMessageIterationUsage: Codable {
         self.model = model
         self.outputTokens = outputTokens
         self.type = type
-            try validateRange(
-                "cache_creation_input_tokens",
-                Double(self.cacheCreationInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cache_read_input_tokens",
-                Double(self.cacheReadInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, BetaAdvisorMessageIterationUsageType.allCases.map(\.rawValue))
+        try validateRange(
+            "cache_creation_input_tokens",
+            Double(self.cacheCreationInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cache_read_input_tokens",
+            Double(self.cacheReadInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "input_tokens",
+            Double(self.inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(self.outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, BetaAdvisorMessageIterationUsageType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAdvisorMessageIterationUsage {
-    public init(from decoder: Decoder) throws {
+public extension BetaAdvisorMessageIterationUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheCreation = try container.sdkDecodeIfPresent(.cacheCreation)
-        self.cacheCreationInputTokens = try container.sdkDecodeRequired(.cacheCreationInputTokens)
-        self.cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateRange(
-                "cache_creation_input_tokens",
-                Double(self.cacheCreationInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cache_read_input_tokens",
-                Double(self.cacheReadInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, BetaAdvisorMessageIterationUsageType.allCases.map(\.rawValue))
+        cacheCreation = try container.sdkDecodeIfPresent(.cacheCreation)
+        cacheCreationInputTokens = try container.sdkDecodeRequired(.cacheCreationInputTokens)
+        cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        model = try container.sdkDecodeRequired(.model)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        type = try container.sdkDecodeRequired(.type)
+        try validateRange(
+            "cache_creation_input_tokens",
+            Double(cacheCreationInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cache_read_input_tokens",
+            Double(cacheReadInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "input_tokens",
+            Double(inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, BetaAdvisorMessageIterationUsageType.allCases.map(\.rawValue))
     }
 }
 
@@ -215,31 +215,31 @@ public struct BetaAdvisorTool20260301: Codable {
         self.maxUses = maxUses
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, BetaAdvisorTool20260301Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaAdvisorTool20260301Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, BetaAdvisorTool20260301Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAdvisorTool20260301Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAdvisorTool20260301 {
-    public init(from decoder: Decoder) throws {
+public extension BetaAdvisorTool20260301 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.caching = try container.sdkDecodeIfPresent(.caching)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.maxUses = try container.sdkDecodeIfPresent(.maxUses)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, BetaAdvisorTool20260301Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaAdvisorTool20260301Type.allCases.map(\.rawValue))
+        model = try container.sdkDecodeRequired(.model)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        caching = try container.sdkDecodeIfPresent(.caching)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        maxUses = try container.sdkDecodeIfPresent(.maxUses)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, BetaAdvisorTool20260301Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaAdvisorTool20260301Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAdvisorTool20260301 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaAdvisorTool20260301 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encode(name, forKey: .name)
@@ -262,7 +262,6 @@ public indirect enum BetaAdvisorTool20260301Caching {
 }
 
 extension BetaAdvisorTool20260301Caching: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -289,8 +288,8 @@ extension BetaAdvisorTool20260301Caching: Codable {
 extension BetaAdvisorTool20260301Caching {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -302,7 +301,6 @@ public indirect enum BetaAdvisorTool20260301CacheControl {
 }
 
 extension BetaAdvisorTool20260301CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -329,8 +327,8 @@ extension BetaAdvisorTool20260301CacheControl: Codable {
 extension BetaAdvisorTool20260301CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

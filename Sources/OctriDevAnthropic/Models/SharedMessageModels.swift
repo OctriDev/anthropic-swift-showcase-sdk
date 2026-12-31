@@ -73,28 +73,28 @@ public struct MessageBatch: Codable, SdkResource {
         self.requestCounts = requestCounts
         self.resultsUrl = resultsUrl
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
-            try sdkValidateRawEnum("type", self.type, MessageBatchType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        try sdkValidateRawEnum("type", self.type, MessageBatchType.allCases.map(\.rawValue))
     }
 }
 
-extension MessageBatch {
-    public init(from decoder: Decoder) throws {
+public extension MessageBatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.cancelInitiatedAt = try container.sdkDecodeIfPresent(.cancelInitiatedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.endedAt = try container.sdkDecodeIfPresent(.endedAt)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.processingStatus = try container.sdkDecodeRequired(.processingStatus)
-        self.requestCounts = try container.sdkDecodeRequired(.requestCounts)
-        self.resultsUrl = try container.sdkDecodeIfPresent(.resultsUrl)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
-            try sdkValidateRawEnum("type", self.type, MessageBatchType.allCases.map(\.rawValue))
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        cancelInitiatedAt = try container.sdkDecodeIfPresent(.cancelInitiatedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        endedAt = try container.sdkDecodeIfPresent(.endedAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        id = try container.sdkDecodeRequired(.id)
+        processingStatus = try container.sdkDecodeRequired(.processingStatus)
+        requestCounts = try container.sdkDecodeRequired(.requestCounts)
+        resultsUrl = try container.sdkDecodeIfPresent(.resultsUrl)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(expiresAt))
+        try sdkValidateRawEnum("type", type, MessageBatchType.allCases.map(\.rawValue))
     }
 }
 
@@ -170,27 +170,27 @@ public struct Message: Codable {
         self.stopSequence = stopSequence
         self.stopDetails = stopDetails
         self.usage = usage
-        self.container = containerValue
-            try sdkValidateRawEnum("type", self.type, MessageType.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("role", self.role, MessageRole.allCases.map(\.rawValue))
+        container = containerValue
+        try sdkValidateRawEnum("type", self.type, MessageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("role", self.role, MessageRole.allCases.map(\.rawValue))
     }
 }
 
-extension Message {
-    public init(from decoder: Decoder) throws {
+public extension Message {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.stopReason = try container.sdkDecodeIfPresent(.stopReason)
-        self.stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
-        self.stopDetails = try container.sdkDecodeIfPresent(.stopDetails)
-        self.usage = try container.sdkDecodeRequired(.usage)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        model = try container.sdkDecodeRequired(.model)
+        stopReason = try container.sdkDecodeIfPresent(.stopReason)
+        stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
+        stopDetails = try container.sdkDecodeIfPresent(.stopDetails)
+        usage = try container.sdkDecodeRequired(.usage)
         self.container = try container.sdkDecodeIfPresent(.container)
-            try sdkValidateRawEnum("type", self.type, MessageType.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("role", self.role, MessageRole.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, MessageType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("role", role, MessageRole.allCases.map(\.rawValue))
     }
 }
 

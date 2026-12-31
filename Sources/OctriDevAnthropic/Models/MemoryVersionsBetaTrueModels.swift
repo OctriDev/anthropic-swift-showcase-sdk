@@ -26,10 +26,10 @@ public struct BetaManagedAgentsListMemoryVersionsResult: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsListMemoryVersionsResult {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListMemoryVersionsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeIfPresent(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

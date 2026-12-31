@@ -53,27 +53,27 @@ public struct CodeExecutionTool20250825: Codable {
         self.deferLoading = deferLoading
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, CodeExecutionTool20250825Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, CodeExecutionTool20250825Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, CodeExecutionTool20250825Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CodeExecutionTool20250825Type.allCases.map(\.rawValue))
     }
 }
 
-extension CodeExecutionTool20250825 {
-    public init(from decoder: Decoder) throws {
+public extension CodeExecutionTool20250825 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, CodeExecutionTool20250825Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, CodeExecutionTool20250825Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, CodeExecutionTool20250825Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, CodeExecutionTool20250825Type.allCases.map(\.rawValue))
     }
 }
 
-extension CodeExecutionTool20250825 {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeExecutionTool20250825 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -92,7 +92,6 @@ public indirect enum CodeExecutionTool20260120CacheControl {
 }
 
 extension CodeExecutionTool20260120CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -119,8 +118,8 @@ extension CodeExecutionTool20260120CacheControl: Codable {
 extension CodeExecutionTool20260120CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -173,27 +172,27 @@ public struct CodeExecutionTool20260521: Codable {
         self.deferLoading = deferLoading
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, CodeExecutionTool20260521Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, CodeExecutionTool20260521Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, CodeExecutionTool20260521Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CodeExecutionTool20260521Type.allCases.map(\.rawValue))
     }
 }
 
-extension CodeExecutionTool20260521 {
-    public init(from decoder: Decoder) throws {
+public extension CodeExecutionTool20260521 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, CodeExecutionTool20260521Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, CodeExecutionTool20260521Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, CodeExecutionTool20260521Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, CodeExecutionTool20260521Type.allCases.map(\.rawValue))
     }
 }
 
-extension CodeExecutionTool20260521 {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeExecutionTool20260521 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -253,27 +252,27 @@ public struct CodeExecutionTool20260120: Codable {
         self.deferLoading = deferLoading
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, CodeExecutionTool20260120Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, CodeExecutionTool20260120Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, CodeExecutionTool20260120Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CodeExecutionTool20260120Type.allCases.map(\.rawValue))
     }
 }
 
-extension CodeExecutionTool20260120 {
-    public init(from decoder: Decoder) throws {
+public extension CodeExecutionTool20260120 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, CodeExecutionTool20260120Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, CodeExecutionTool20260120Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, CodeExecutionTool20260120Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, CodeExecutionTool20260120Type.allCases.map(\.rawValue))
     }
 }
 
-extension CodeExecutionTool20260120 {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeExecutionTool20260120 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -333,27 +332,27 @@ public struct CodeExecutionTool20250522: Codable {
         self.deferLoading = deferLoading
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, CodeExecutionTool20250522Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, CodeExecutionTool20250522Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, CodeExecutionTool20250522Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CodeExecutionTool20250522Type.allCases.map(\.rawValue))
     }
 }
 
-extension CodeExecutionTool20250522 {
-    public init(from decoder: Decoder) throws {
+public extension CodeExecutionTool20250522 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, CodeExecutionTool20250522Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, CodeExecutionTool20250522Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, CodeExecutionTool20250522Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, CodeExecutionTool20250522Type.allCases.map(\.rawValue))
     }
 }
 
-extension CodeExecutionTool20250522 {
-    public func encode(to encoder: Encoder) throws {
+public extension CodeExecutionTool20250522 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -372,7 +371,6 @@ public indirect enum CodeExecutionTool20260521CacheControl {
 }
 
 extension CodeExecutionTool20260521CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -399,8 +397,8 @@ extension CodeExecutionTool20260521CacheControl: Codable {
 extension CodeExecutionTool20260521CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -412,7 +410,6 @@ public indirect enum CodeExecutionTool20250825CacheControl {
 }
 
 extension CodeExecutionTool20250825CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -439,8 +436,8 @@ extension CodeExecutionTool20250825CacheControl: Codable {
 extension CodeExecutionTool20250825CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -452,7 +449,6 @@ public indirect enum CodeExecutionTool20250522CacheControl {
 }
 
 extension CodeExecutionTool20250522CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -479,8 +475,8 @@ extension CodeExecutionTool20250522CacheControl: Codable {
 extension CodeExecutionTool20250522CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

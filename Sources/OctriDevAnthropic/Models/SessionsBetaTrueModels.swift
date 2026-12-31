@@ -11,7 +11,6 @@ public indirect enum BetaManagedAgentsCreateSessionAgentUnionParams {
 }
 
 extension BetaManagedAgentsCreateSessionAgentUnionParams: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -46,7 +45,6 @@ public indirect enum BetaManagedAgentsSessionInitialEventParams {
 }
 
 extension BetaManagedAgentsSessionInitialEventParams: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -74,14 +72,14 @@ extension BetaManagedAgentsSessionInitialEventParams: Codable {
 extension BetaManagedAgentsSessionInitialEventParams {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user.message": return .betaManagedAgentsUserMessageEventParams(
-            try BetaManagedAgentsUserMessageEventParams(from: decoder)
-        )
+        case "user.message": try .betaManagedAgentsUserMessageEventParams(
+                BetaManagedAgentsUserMessageEventParams(from: decoder)
+            )
         case "user.define_outcome":
-        return .betaManagedAgentsUserDefineOutcomeEventParams(
-            try BetaManagedAgentsUserDefineOutcomeEventParams(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsUserDefineOutcomeEventParams(
+                BetaManagedAgentsUserDefineOutcomeEventParams(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -94,7 +92,6 @@ public indirect enum BetaManagedAgentsCreateSessionAgentUnionParamsChoice {
 }
 
 extension BetaManagedAgentsCreateSessionAgentUnionParamsChoice: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -122,10 +119,10 @@ extension BetaManagedAgentsCreateSessionAgentUnionParamsChoice: Codable {
 extension BetaManagedAgentsCreateSessionAgentUnionParamsChoice {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "agent": return .betaManagedAgentsAgentParams(try BetaManagedAgentsAgentParams(from: decoder))
+        case "agent": try .betaManagedAgentsAgentParams(BetaManagedAgentsAgentParams(from: decoder))
         case "agent_with_overrides":
-        return .betaManagedAgentsAgentWithOverridesParams(try BetaManagedAgentsAgentWithOverridesParams(from: decoder))
-        default: return nil
+            try .betaManagedAgentsAgentWithOverridesParams(BetaManagedAgentsAgentWithOverridesParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -193,37 +190,37 @@ public struct BetaManagedAgentsAgentWithOverridesParams: Codable {
         self.mcpServers = mcpServers
         self.skills = skills
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsAgentWithOverridesParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("id", self.id, min: 1, max: 128)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsAgentWithOverridesParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("id", self.id, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsAgentWithOverridesParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsAgentWithOverridesParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.system = try container.sdkDecodeIfPresent(.system)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsAgentWithOverridesParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("id", self.id, min: 1, max: 128)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        version = try container.sdkDecodeIfPresent(.version)
+        model = try container.sdkDecodeIfPresent(.model)
+        system = try container.sdkDecodeIfPresent(.system)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsAgentWithOverridesParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("id", id, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsAgentWithOverridesParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsAgentWithOverridesParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(id, forKey: .id)
@@ -261,12 +258,12 @@ public struct BetaManagedAgentsListSessions: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsListSessions {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListSessions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
-        self.prevPage = try container.sdkDecodeIfPresent(.prevPage)
+        data = try container.sdkDecodeIfPresent(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        prevPage = try container.sdkDecodeIfPresent(.prevPage)
     }
 }
 
@@ -332,27 +329,27 @@ public struct BetaManagedAgentsCreateSessionParams: Codable {
         self.initialEvents = initialEvents
         self.budget = budget
         self.clear = clear
-            try validateLength("environment_id", self.environmentId, min: 1, max: 128)
+        try validateLength("environment_id", self.environmentId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsCreateSessionParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsCreateSessionParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeRequired(.agent)
-        self.environmentId = try container.sdkDecodeRequired(.environmentId)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
-        self.initialEvents = try container.sdkDecodeIfPresent(.initialEvents)
-        self.budget = try container.sdkDecodeIfPresent(.budget)
-            try validateLength("environment_id", self.environmentId, min: 1, max: 128)
+        agent = try container.sdkDecodeRequired(.agent)
+        environmentId = try container.sdkDecodeRequired(.environmentId)
+        title = try container.sdkDecodeIfPresent(.title)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
+        initialEvents = try container.sdkDecodeIfPresent(.initialEvents)
+        budget = try container.sdkDecodeIfPresent(.budget)
+        try validateLength("environment_id", environmentId, min: 1, max: 128)
     }
 }
 
-extension BetaManagedAgentsCreateSessionParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsCreateSessionParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(agent, forKey: .agent)
         try container.encode(environmentId, forKey: .environmentId)

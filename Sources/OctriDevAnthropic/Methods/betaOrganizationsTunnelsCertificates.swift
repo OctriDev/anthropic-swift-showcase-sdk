@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsTunnelsCertificatesMethods {}
 
-extension BetaOrganizationsTunnelsCertificatesMethods {
+public extension BetaOrganizationsTunnelsCertificatesMethods {
     /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
     /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
     /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
@@ -26,7 +26,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
     ///     one certificate and no private-key material.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createBetaOrganizationsTunnelsCertificates(
+    static func createBetaOrganizationsTunnelsCertificates(
         config: ClientConfig,
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -64,8 +64,9 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -75,6 +76,6 @@ struct CreateBetaOrganizationsTunnelsCertificatesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.caCertificatePem, forKey: SdkCodingKey("ca_certificate_pem"))
+        try keyedContainer.encode(caCertificatePem, forKey: SdkCodingKey("ca_certificate_pem"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaTunnelsMethods {
+public extension BetaTunnelsMethods {
     /// Archives a tunnel and returns its updated record. Archiving is irreversible: it also archives every non-archived
     /// certificate, retires the hostname permanently, and invalidates the tunnel token; repeating the request for an
     /// archived tunnel leaves its record unchanged. Send the `anthropic-beta` header with the research-preview value to
@@ -27,7 +27,7 @@ extension BetaTunnelsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func archiveBetaTunnels(
+    static func archiveBetaTunnels(
         config: ClientConfig,
         tunnelId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -60,8 +60,9 @@ extension BetaTunnelsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

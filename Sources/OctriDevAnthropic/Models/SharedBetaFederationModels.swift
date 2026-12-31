@@ -14,7 +14,6 @@ public indirect enum BetaFederationIssuerJwks {
 }
 
 extension BetaFederationIssuerJwks: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension BetaFederationIssuerJwks: Codable {
 extension BetaFederationIssuerJwks {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "discovery": return .betaJwksDiscovery(try BetaJwksDiscovery(from: decoder))
-        case "explicit_url": return .betaJwksExplicitUrl(try BetaJwksExplicitUrl(from: decoder))
-        case "inline": return .betaJwksInline(try BetaJwksInline(from: decoder))
-        default: return nil
+        case "discovery": try .betaJwksDiscovery(BetaJwksDiscovery(from: decoder))
+        case "explicit_url": try .betaJwksExplicitUrl(BetaJwksExplicitUrl(from: decoder))
+        case "inline": try .betaJwksInline(BetaJwksInline(from: decoder))
+        default: nil
         }
     }
 }
@@ -169,38 +168,38 @@ public struct BetaFederationRule: Codable, SdkResource {
         self.updatedByActorId = updatedByActorId
         self.workspaceId = workspaceId
         self.workspaceIds = workspaceIds
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaFederationRuleType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaFederationRuleType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension BetaFederationRule {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appliesToAllWorkspaces = try container.sdkDecodeRequired(.appliesToAllWorkspaces)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.archivedByActorId = try container.sdkDecodeIfPresent(.archivedByActorId)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.issuerId = try container.sdkDecodeRequired(.issuerId)
-        self.issuerName = try container.sdkDecodeIfPresent(.issuerName)
-        self.match = try container.sdkDecodeRequired(.match)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.oauthScope = try container.sdkDecodeRequired(.oauthScope)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.tokenLifetimeSeconds = try container.sdkDecodeRequired(.tokenLifetimeSeconds)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.updatedByActorId = try container.sdkDecodeIfPresent(.updatedByActorId)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.workspaceIds = try container.sdkDecodeRequired(.workspaceIds)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaFederationRuleType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        appliesToAllWorkspaces = try container.sdkDecodeRequired(.appliesToAllWorkspaces)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        archivedByActorId = try container.sdkDecodeIfPresent(.archivedByActorId)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
+        description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        issuerId = try container.sdkDecodeRequired(.issuerId)
+        issuerName = try container.sdkDecodeIfPresent(.issuerName)
+        match = try container.sdkDecodeRequired(.match)
+        name = try container.sdkDecodeRequired(.name)
+        oauthScope = try container.sdkDecodeRequired(.oauthScope)
+        target = try container.sdkDecodeRequired(.target)
+        tokenLifetimeSeconds = try container.sdkDecodeRequired(.tokenLifetimeSeconds)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        updatedByActorId = try container.sdkDecodeIfPresent(.updatedByActorId)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        workspaceIds = try container.sdkDecodeRequired(.workspaceIds)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaFederationRuleType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -297,33 +296,33 @@ public struct BetaFederationIssuer: Codable, SdkResource {
         self.type = type
         self.updatedAt = updatedAt
         self.updatedByActorId = updatedByActorId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaFederationIssuerType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaFederationIssuerType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension BetaFederationIssuer {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationIssuer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.archivedByActorId = try container.sdkDecodeIfPresent(.archivedByActorId)
-        self.checkJti = try container.sdkDecodeRequired(.checkJti)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.issuerUrl = try container.sdkDecodeRequired(.issuerUrl)
-        self.jwks = try container.sdkDecodeRequired(.jwks)
-        self.jwksPollingDisabledAt = try container.sdkDecodeIfPresent(.jwksPollingDisabledAt)
-        self.maxJwtLifetimeSeconds = try container.sdkDecodeRequired(.maxJwtLifetimeSeconds)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.pollStatus = try container.sdkDecodeIfPresent(.pollStatus)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.updatedByActorId = try container.sdkDecodeIfPresent(.updatedByActorId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaFederationIssuerType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        archivedByActorId = try container.sdkDecodeIfPresent(.archivedByActorId)
+        checkJti = try container.sdkDecodeRequired(.checkJti)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdByActorId = try container.sdkDecodeIfPresent(.createdByActorId)
+        id = try container.sdkDecodeRequired(.id)
+        issuerUrl = try container.sdkDecodeRequired(.issuerUrl)
+        jwks = try container.sdkDecodeRequired(.jwks)
+        jwksPollingDisabledAt = try container.sdkDecodeIfPresent(.jwksPollingDisabledAt)
+        maxJwtLifetimeSeconds = try container.sdkDecodeRequired(.maxJwtLifetimeSeconds)
+        name = try container.sdkDecodeRequired(.name)
+        pollStatus = try container.sdkDecodeIfPresent(.pollStatus)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        updatedByActorId = try container.sdkDecodeIfPresent(.updatedByActorId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaFederationIssuerType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

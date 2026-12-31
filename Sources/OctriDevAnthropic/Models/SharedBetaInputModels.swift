@@ -34,7 +34,6 @@ public indirect enum BetaInputContentBlock {
 }
 
 extension BetaInputContentBlock: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -54,8 +53,12 @@ extension BetaInputContentBlock: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromBetaRequestTextBlock(to: encoder) { return }
-        if try encodeBranchesFromBetaRequestCodeExecutionToolResultBlock(to: encoder) { return }
+        if try encodeBranchesFromBetaRequestTextBlock(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaRequestCodeExecutionToolResultBlock(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -66,45 +69,45 @@ extension BetaInputContentBlock: Codable {
 extension BetaInputContentBlock {
     static func decodeBranchesFromBetaRequestTextBlock(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .betaRequestTextBlock(try BetaRequestTextBlock(from: decoder))
-        case "image": return .betaRequestImageBlock(try BetaRequestImageBlock(from: decoder))
-        case "document": return .betaRequestDocumentBlock(try BetaRequestDocumentBlock(from: decoder))
-        case "search_result": return .betaRequestSearchResultBlock(try BetaRequestSearchResultBlock(from: decoder))
-        case "thinking": return .betaRequestThinkingBlock(try BetaRequestThinkingBlock(from: decoder))
-        case "redacted_thinking": return .betaRequestRedactedThinkingBlock(
-            try BetaRequestRedactedThinkingBlock(from: decoder)
-        )
-        case "tool_use": return .betaRequestToolUseBlock(try BetaRequestToolUseBlock(from: decoder))
-        case "tool_result": return .betaRequestToolResultBlock(try BetaRequestToolResultBlock(from: decoder))
-        case "server_tool_use": return .betaRequestServerToolUseBlock(try BetaRequestServerToolUseBlock(from: decoder))
-        case "web_search_tool_result": return .betaRequestWebSearchToolResultBlock(
-            try BetaRequestWebSearchToolResultBlock(from: decoder)
-        )
-        case "web_fetch_tool_result": return .betaRequestWebFetchToolResultBlock(
-            try BetaRequestWebFetchToolResultBlock(from: decoder)
-        )
-        case "advisor_tool_result": return .betaRequestAdvisorToolResultBlock(
-            try BetaRequestAdvisorToolResultBlock(from: decoder)
-        )
+        case "text": try .betaRequestTextBlock(BetaRequestTextBlock(from: decoder))
+        case "image": try .betaRequestImageBlock(BetaRequestImageBlock(from: decoder))
+        case "document": try .betaRequestDocumentBlock(BetaRequestDocumentBlock(from: decoder))
+        case "search_result": try .betaRequestSearchResultBlock(BetaRequestSearchResultBlock(from: decoder))
+        case "thinking": try .betaRequestThinkingBlock(BetaRequestThinkingBlock(from: decoder))
+        case "redacted_thinking": try .betaRequestRedactedThinkingBlock(
+                BetaRequestRedactedThinkingBlock(from: decoder)
+            )
+        case "tool_use": try .betaRequestToolUseBlock(BetaRequestToolUseBlock(from: decoder))
+        case "tool_result": try .betaRequestToolResultBlock(BetaRequestToolResultBlock(from: decoder))
+        case "server_tool_use": try .betaRequestServerToolUseBlock(BetaRequestServerToolUseBlock(from: decoder))
+        case "web_search_tool_result": try .betaRequestWebSearchToolResultBlock(
+                BetaRequestWebSearchToolResultBlock(from: decoder)
+            )
+        case "web_fetch_tool_result": try .betaRequestWebFetchToolResultBlock(
+                BetaRequestWebFetchToolResultBlock(from: decoder)
+            )
+        case "advisor_tool_result": try .betaRequestAdvisorToolResultBlock(
+                BetaRequestAdvisorToolResultBlock(from: decoder)
+            )
         case "code_execution_tool_result":
-        return .betaRequestCodeExecutionToolResultBlock(try BetaRequestCodeExecutionToolResultBlock(from: decoder))
+            try .betaRequestCodeExecutionToolResultBlock(BetaRequestCodeExecutionToolResultBlock(from: decoder))
         case "bash_code_execution_tool_result":
-        return .betaRequestBashCodeExecutionToolResultBlock(
-            try BetaRequestBashCodeExecutionToolResultBlock(from: decoder)
-        )
+            try .betaRequestBashCodeExecutionToolResultBlock(
+                BetaRequestBashCodeExecutionToolResultBlock(from: decoder)
+            )
         case "text_editor_code_execution_tool_result":
-        return .betaRequestTextEditorCodeExecutionToolResultBlock(
-            try BetaRequestTextEditorCodeExecutionToolResultBlock(from: decoder)
-        )
+            try .betaRequestTextEditorCodeExecutionToolResultBlock(
+                BetaRequestTextEditorCodeExecutionToolResultBlock(from: decoder)
+            )
         case "tool_search_tool_result":
-        return .betaRequestToolSearchToolResultBlock(try BetaRequestToolSearchToolResultBlock(from: decoder))
-        case "mcp_tool_use": return .betaRequestMcpToolUseBlock(try BetaRequestMCPToolUseBlock(from: decoder))
-        case "mcp_tool_result": return .betaRequestMcpToolResultBlock(try BetaRequestMCPToolResultBlock(from: decoder))
-        case "container_upload": return .betaRequestContainerUploadBlock(
-            try BetaRequestContainerUploadBlock(from: decoder)
-        )
-        case "compaction": return .betaRequestCompactionBlock(try BetaRequestCompactionBlock(from: decoder))
-        default: return nil
+            try .betaRequestToolSearchToolResultBlock(BetaRequestToolSearchToolResultBlock(from: decoder))
+        case "mcp_tool_use": try .betaRequestMcpToolUseBlock(BetaRequestMCPToolUseBlock(from: decoder))
+        case "mcp_tool_result": try .betaRequestMcpToolResultBlock(BetaRequestMCPToolResultBlock(from: decoder))
+        case "container_upload": try .betaRequestContainerUploadBlock(
+                BetaRequestContainerUploadBlock(from: decoder)
+            )
+        case "compaction": try .betaRequestCompactionBlock(BetaRequestCompactionBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -115,10 +118,10 @@ extension BetaInputContentBlock {
         from decoder: Decoder
     ) throws -> Self? {
         switch discriminator {
-        case "tool_addition": return .betaRequestToolAdditionBlock(try BetaRequestToolAdditionBlock(from: decoder))
-        case "tool_removal": return .betaRequestToolRemovalBlock(try BetaRequestToolRemovalBlock(from: decoder))
-        case "fallback": return .betaRequestFallbackBlock(try BetaRequestFallbackBlock(from: decoder))
-        default: return nil
+        case "tool_addition": try .betaRequestToolAdditionBlock(BetaRequestToolAdditionBlock(from: decoder))
+        case "tool_removal": try .betaRequestToolRemovalBlock(BetaRequestToolRemovalBlock(from: decoder))
+        case "fallback": try .betaRequestFallbackBlock(BetaRequestFallbackBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -208,18 +211,18 @@ public struct BetaInputMessage: Codable {
     }
 }
 
-extension BetaInputMessage {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.clearAt = try container.sdkDecodeIfPresent(.clearAt)
-        self.outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
+        content = try container.sdkDecodeRequired(.content)
+        role = try container.sdkDecodeRequired(.role)
+        clearAt = try container.sdkDecodeIfPresent(.clearAt)
+        outputConfig = try container.sdkDecodeIfPresent(.outputConfig)
     }
 }
 
-extension BetaInputMessage {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaInputMessage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(content, forKey: .content)
         try container.encode(role, forKey: .role)
@@ -235,7 +238,6 @@ public indirect enum BetaInputMessageContent {
 }
 
 extension BetaInputMessageContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -277,34 +279,34 @@ public struct BetaInputTokensTrigger: Codable {
     public init(type: BetaInputTokensTriggerType, value: Int) throws {
         self.type = type
         self.value = value
-            try sdkValidateRawEnum("type", self.type, BetaInputTokensTriggerType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, BetaInputTokensTriggerType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(self.value),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaInputTokensTrigger {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputTokensTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum("type", self.type, BetaInputTokensTriggerType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum("type", type, BetaInputTokensTriggerType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(value),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -343,23 +345,23 @@ public struct BetaInputSchema: Codable {
         self.properties = properties
         self.required = required
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaInputSchemaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaInputSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaInputSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.properties = try container.sdkDecodeIfPresent(.properties)
-        self.required = try container.sdkDecodeIfPresent(.required)
+        type = try container.sdkDecodeRequired(.type)
+        properties = try container.sdkDecodeIfPresent(.properties)
+        required = try container.sdkDecodeIfPresent(.required)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
-            try sdkValidateRawEnum("type", self.type, BetaInputSchemaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaInputSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaInputSchema {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaInputSchema {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
@@ -384,34 +386,34 @@ public struct BetaInputTokensClearAtLeast: Codable {
     public init(type: BetaInputTokensClearAtLeastType, value: Int) throws {
         self.type = type
         self.value = value
-            try sdkValidateRawEnum("type", self.type, BetaInputTokensClearAtLeastType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, BetaInputTokensClearAtLeastType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(self.value),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaInputTokensClearAtLeast {
-    public init(from decoder: Decoder) throws {
+public extension BetaInputTokensClearAtLeast {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum("type", self.type, BetaInputTokensClearAtLeastType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum("type", type, BetaInputTokensClearAtLeastType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(value),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

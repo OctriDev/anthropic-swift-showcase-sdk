@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMethods {
-    public struct CreateMessagesStreamOptions {
+public extension MessagesMethods {
+    struct CreateMessagesStreamOptions {
         public var model: Model
         public var messages: [InputMessage]
         public var maxTokens: Int
@@ -190,13 +190,12 @@ extension MessagesMethods {
     ///     distribution over all the options for each subsequent token in decreasing
     ///     probability order and cut it off once it reaches a particular probability
     ///     specified by `top_p`. Recommended for advanced use cases only.
-    public static func createMessagesStream(
+    static func createMessagesStream(
         config: ClientConfig,
         options: CreateMessagesStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<MessageStreamEvent, Swift.Error> {
         let requestBody = CreateMessagesStreamStreamRequestBody(options: options)
-
 
         let upstream = try await sdkStream(
             "POST",
@@ -209,7 +208,7 @@ extension MessagesMethods {
             chunkDomain: "bytes",
             extraHeaders: sdkHeaders([
                 ("anthropic-user-profile-id", sdkHeaderValue(options.anthropicUserProfileId)),
-                ("anthropic-workspace-id", sdkHeaderValue(options.anthropicWorkspaceId))
+                ("anthropic-workspace-id", sdkHeaderValue(options.anthropicWorkspaceId)),
             ]),
             options: requestOptions,
             errors: [
@@ -228,7 +227,7 @@ extension MessagesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
+                "529": ErrorResponse.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in
@@ -263,43 +262,43 @@ extension MessagesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encode(self.messages, forKey: SdkCodingKey("messages"))
-            try keyedContainer.encode(self.maxTokens, forKey: SdkCodingKey("max_tokens"))
-            try keyedContainer.encodeIfPresent(self.cacheControl, forKey: SdkCodingKey("cache_control"))
-            try keyedContainer.encodeIfPresent(self.container, forKey: SdkCodingKey("container"))
-            try keyedContainer.encodeIfPresent(self.inferenceGeo, forKey: SdkCodingKey("inference_geo"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.outputConfig, forKey: SdkCodingKey("output_config"))
-            try keyedContainer.encodeIfPresent(self.serviceTier, forKey: SdkCodingKey("service_tier"))
-            try keyedContainer.encodeIfPresent(self.stopSequences, forKey: SdkCodingKey("stop_sequences"))
-            try keyedContainer.encodeIfPresent(self.system, forKey: SdkCodingKey("system"))
-            try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-            try keyedContainer.encodeIfPresent(self.thinking, forKey: SdkCodingKey("thinking"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.topK, forKey: SdkCodingKey("top_k"))
-            try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encode(messages, forKey: SdkCodingKey("messages"))
+            try keyedContainer.encode(maxTokens, forKey: SdkCodingKey("max_tokens"))
+            try keyedContainer.encodeIfPresent(cacheControl, forKey: SdkCodingKey("cache_control"))
+            try keyedContainer.encodeIfPresent(container, forKey: SdkCodingKey("container"))
+            try keyedContainer.encodeIfPresent(inferenceGeo, forKey: SdkCodingKey("inference_geo"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(outputConfig, forKey: SdkCodingKey("output_config"))
+            try keyedContainer.encodeIfPresent(serviceTier, forKey: SdkCodingKey("service_tier"))
+            try keyedContainer.encodeIfPresent(stopSequences, forKey: SdkCodingKey("stop_sequences"))
+            try keyedContainer.encodeIfPresent(system, forKey: SdkCodingKey("system"))
+            try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+            try keyedContainer.encodeIfPresent(thinking, forKey: SdkCodingKey("thinking"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(topK, forKey: SdkCodingKey("top_k"))
+            try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
         }
 
         init(options: CreateMessagesStreamOptions) {
-            self.model = options.model
-            self.messages = options.messages
-            self.maxTokens = options.maxTokens
-            self.cacheControl = options.cacheControl
-            self.container = options.container
-            self.inferenceGeo = options.inferenceGeo
-            self.metadata = options.metadata
-            self.outputConfig = options.outputConfig
-            self.serviceTier = options.serviceTier
-            self.stopSequences = options.stopSequences
-            self.system = options.system
-            self.temperature = options.temperature
-            self.thinking = options.thinking
-            self.toolChoice = options.toolChoice
-            self.tools = options.tools
-            self.topK = options.topK
-            self.topP = options.topP
+            model = options.model
+            messages = options.messages
+            maxTokens = options.maxTokens
+            cacheControl = options.cacheControl
+            container = options.container
+            inferenceGeo = options.inferenceGeo
+            metadata = options.metadata
+            outputConfig = options.outputConfig
+            serviceTier = options.serviceTier
+            stopSequences = options.stopSequences
+            system = options.system
+            temperature = options.temperature
+            thinking = options.thinking
+            toolChoice = options.toolChoice
+            tools = options.tools
+            topK = options.topK
+            topP = options.topP
         }
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum SkillsMethods {}
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Creates a skill from uploaded files and creates its initial version. Provide the files in a single top-level
     /// directory with `SKILL.md` at that directory's root; optionally set `display_name` to a human-readable label. If
     /// omitted, the label is derived from the `SKILL.md` frontmatter name.
@@ -26,7 +26,7 @@ extension SkillsMethods {
     ///   - displayName: Human-readable, single-line label for the Skill. Maximum 255
     ///     characters. Always set: derived from the SKILL.md frontmatter `name` when
     ///     omitted at creation. Not unique.
-    public static func createSkills(
+    static func createSkills(
         config: ClientConfig,
         files: [SdkUploadFile],
         anthropicWorkspaceId: String? = nil,
@@ -37,7 +37,7 @@ extension SkillsMethods {
         for item in files {
             multipartParts.append(.file("files", item))
         }
-        if let displayName = displayName {
+        if let displayName {
             multipartParts.append(.scalar("display_name", displayName))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -70,8 +70,9 @@ extension SkillsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

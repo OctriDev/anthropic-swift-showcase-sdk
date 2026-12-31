@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelMessagesBatches")
         let actual = try await client.messages.batches.cancel(
-                    messageBatchId: "message_batch-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            messageBatchId: "message_batch-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("cancelMessagesBatches", "400")
         await example.expectError(400) {
-        try await client.messages.batches.cancel(
-                    messageBatchId: "message_batch-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.messages.batches.cancel(
+                messageBatchId: "message_batch-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createMessagesBatches")
         let actual = try await client.messages.batches.create(
-                    requests: example.argument("requests"),
-                    anthropicUserProfileId: "anthropic-user-profile-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            requests: example.argument("requests"),
+            anthropicUserProfileId: "anthropic-user-profile-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createMessagesBatches", "400")
         await example.expectError(400) {
-        try await client.messages.batches.create(
-                    requests: example.argument("requests"),
-                    anthropicUserProfileId: "anthropic-user-profile-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.messages.batches.create(
+                requests: example.argument("requests"),
+                anthropicUserProfileId: "anthropic-user-profile-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -54,9 +54,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteMessagesBatches")
         let actual = try await client.messages.batches.delete(
-                    messageBatchId: "message_batch-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            messageBatchId: "message_batch-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -64,10 +64,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteMessagesBatches", "400")
         await example.expectError(400) {
-        try await client.messages.batches.delete(
-                    messageBatchId: "message_batch-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.messages.batches.delete(
+                messageBatchId: "message_batch-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -75,11 +75,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listMessagesBatches")
         let actual = try await client.messages.batches.list(
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20,
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            beforeId: "before-1",
+            afterId: "after-1",
+            limit: 20,
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -87,12 +87,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listMessagesBatches", "400")
         await example.expectError(400) {
-        try await client.messages.batches.list(
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20,
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.messages.batches.list(
+                beforeId: "before-1",
+                afterId: "after-1",
+                limit: 20,
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -100,9 +100,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("resultsMessagesBatches")
         let actual = try await client.messages.batches.results(
-                    messageBatchId: "message_batch-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            messageBatchId: "message_batch-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -110,10 +110,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("resultsMessagesBatches", "400")
         await example.expectError(400) {
-        try await client.messages.batches.results(
-                    messageBatchId: "message_batch-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.messages.batches.results(
+                messageBatchId: "message_batch-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -121,9 +121,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveMessagesBatches")
         let actual = try await client.messages.batches.retrieve(
-                    messageBatchId: "message_batch-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            messageBatchId: "message_batch-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -131,10 +131,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveMessagesBatches", "400")
         await example.expectError(400) {
-        try await client.messages.batches.retrieve(
-                    messageBatchId: "message_batch-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.messages.batches.retrieve(
+                messageBatchId: "message_batch-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsInvites")
         let actual = try await client.beta.organizations.invites.create(
-                    email: "user@emaildomain.com",
-                    role: example.argument("role"),
-                    rbacGroupIds: ["rbac_group_ids"]
-                )
+            email: "user@emaildomain.com",
+            role: example.argument("role"),
+            rbacGroupIds: ["rbac_group_ids"]
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsInvites", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.invites.create(
-                    email: "user@emaildomain.com",
-                    role: example.argument("role"),
-                    rbacGroupIds: ["rbac_group_ids"]
-                )
+            try await client.beta.organizations.invites.create(
+                email: "user@emaildomain.com",
+                role: example.argument("role"),
+                rbacGroupIds: ["rbac_group_ids"]
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsInvites")
         let actual = try await client.beta.organizations.invites.delete(
-                    inviteId: "invite-1"
-                )
+            inviteId: "invite-1"
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsInvites", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.invites.delete(
-                    inviteId: "invite-1"
-                )
+            try await client.beta.organizations.invites.delete(
+                inviteId: "invite-1"
+            )
         }
     }
 
@@ -52,13 +52,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsInvites")
         let actual = try await client.beta.organizations.invites.list(
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20,
-                    statuses: example.argument("statuses"),
-                    email: "user@example.com",
-                    roles: ["roles[]"]
-                )
+            beforeId: "before-1",
+            afterId: "after-1",
+            limit: 20,
+            statuses: example.argument("statuses"),
+            email: "user@example.com",
+            roles: ["roles[]"]
+        )
         try example.expect(actual)
     }
 
@@ -66,14 +66,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsInvites", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.invites.list(
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20,
-                    statuses: example.argument("statuses"),
-                    email: "user@example.com",
-                    roles: ["roles[]"]
-                )
+            try await client.beta.organizations.invites.list(
+                beforeId: "before-1",
+                afterId: "after-1",
+                limit: 20,
+                statuses: example.argument("statuses"),
+                email: "user@example.com",
+                roles: ["roles[]"]
+            )
         }
     }
 
@@ -81,8 +81,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsInvites")
         let actual = try await client.beta.organizations.invites.retrieve(
-                    inviteId: "invite-1"
-                )
+            inviteId: "invite-1"
+        )
         try example.expect(actual)
     }
 
@@ -90,9 +90,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsInvites", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.invites.retrieve(
-                    inviteId: "invite-1"
-                )
+            try await client.beta.organizations.invites.retrieve(
+                inviteId: "invite-1"
+            )
         }
     }
 }

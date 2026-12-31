@@ -14,7 +14,6 @@ public indirect enum ResponseWebFetchToolResultBlockCaller {
 }
 
 extension ResponseWebFetchToolResultBlockCaller: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,10 +42,10 @@ extension ResponseWebFetchToolResultBlockCaller: Codable {
 extension ResponseWebFetchToolResultBlockCaller {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "direct": return .directCaller(try DirectCaller(from: decoder))
-        case "code_execution_20250825": return .serverToolCaller(try ServerToolCaller(from: decoder))
-        case "code_execution_20260120": return .serverToolCaller20260120(try ServerToolCaller20260120(from: decoder))
-        default: return nil
+        case "direct": try .directCaller(DirectCaller(from: decoder))
+        case "code_execution_20250825": try .serverToolCaller(ServerToolCaller(from: decoder))
+        case "code_execution_20260120": try .serverToolCaller20260120(ServerToolCaller20260120(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum ResponseWebFetchToolResultBlockContent {
 }
 
 extension ResponseWebFetchToolResultBlockContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -87,11 +85,11 @@ extension ResponseWebFetchToolResultBlockContent: Codable {
 extension ResponseWebFetchToolResultBlockContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "web_fetch_tool_result_error": return .responseWebFetchToolResultError(
-            try ResponseWebFetchToolResultError(from: decoder)
-        )
-        case "web_fetch_result": return .responseWebFetchResultBlock(try ResponseWebFetchResultBlock(from: decoder))
-        default: return nil
+        case "web_fetch_tool_result_error": try .responseWebFetchToolResultError(
+                ResponseWebFetchToolResultError(from: decoder)
+            )
+        case "web_fetch_result": try .responseWebFetchResultBlock(ResponseWebFetchResultBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -105,7 +103,6 @@ public indirect enum ResponseWebSearchToolResultBlockCaller {
 }
 
 extension ResponseWebSearchToolResultBlockCaller: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -134,10 +131,10 @@ extension ResponseWebSearchToolResultBlockCaller: Codable {
 extension ResponseWebSearchToolResultBlockCaller {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "direct": return .directCaller(try DirectCaller(from: decoder))
-        case "code_execution_20250825": return .serverToolCaller(try ServerToolCaller(from: decoder))
-        case "code_execution_20260120": return .serverToolCaller20260120(try ServerToolCaller20260120(from: decoder))
-        default: return nil
+        case "direct": try .directCaller(DirectCaller(from: decoder))
+        case "code_execution_20250825": try .serverToolCaller(ServerToolCaller(from: decoder))
+        case "code_execution_20260120": try .serverToolCaller20260120(ServerToolCaller20260120(from: decoder))
+        default: nil
         }
     }
 }
@@ -175,27 +172,27 @@ public struct ResponseWebSearchResultLocationCitation: Codable {
         self.title = title
         self.type = type
         self.url = url
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseWebSearchResultLocationCitationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            ResponseWebSearchResultLocationCitationType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension ResponseWebSearchResultLocationCitation {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebSearchResultLocationCitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citedText = try container.sdkDecodeRequired(.citedText)
-        self.encryptedIndex = try container.sdkDecodeRequired(.encryptedIndex)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                ResponseWebSearchResultLocationCitationType.allCases.map(\.rawValue)
-            )
+        citedText = try container.sdkDecodeRequired(.citedText)
+        encryptedIndex = try container.sdkDecodeRequired(.encryptedIndex)
+        title = try container.sdkDecodeIfPresent(.title)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            ResponseWebSearchResultLocationCitationType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -214,16 +211,16 @@ public struct ResponseWebSearchToolResultError: Codable {
     public init(errorCode: WebSearchToolResultErrorCode, type: ResponseWebSearchToolResultErrorType) throws {
         self.errorCode = errorCode
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchToolResultErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseWebSearchToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebSearchToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebSearchToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorCode = try container.sdkDecodeRequired(.errorCode)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchToolResultErrorType.allCases.map(\.rawValue))
+        errorCode = try container.sdkDecodeRequired(.errorCode)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ResponseWebSearchToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -255,20 +252,20 @@ public struct ResponseWebSearchToolResultBlock: Codable {
         self.content = content
         self.toolUseId = toolUseId
         self.type = type
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, ResponseWebSearchToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebSearchToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebSearchToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.caller = try container.sdkDecodeRequired(.caller)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchToolResultBlockType.allCases.map(\.rawValue))
+        caller = try container.sdkDecodeRequired(.caller)
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, ResponseWebSearchToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -300,18 +297,18 @@ public struct ResponseWebFetchResultBlock: Codable {
         self.retrievedAt = retrievedAt
         self.type = type
         self.url = url
-            try sdkValidateRawEnum("type", self.type, ResponseWebFetchResultBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseWebFetchResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebFetchResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebFetchResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.retrievedAt = try container.sdkDecodeIfPresent(.retrievedAt)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum("type", self.type, ResponseWebFetchResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        retrievedAt = try container.sdkDecodeIfPresent(.retrievedAt)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum("type", type, ResponseWebFetchResultBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -321,7 +318,6 @@ public indirect enum ResponseWebSearchToolResultBlockContent {
 }
 
 extension ResponseWebSearchToolResultBlockContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ResponseWebSearchToolResultError.self) {
@@ -359,16 +355,16 @@ public struct ResponseWebFetchToolResultError: Codable {
     public init(errorCode: WebFetchToolResultErrorCode, type: ResponseWebFetchToolResultErrorType) throws {
         self.errorCode = errorCode
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ResponseWebFetchToolResultErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseWebFetchToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebFetchToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebFetchToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorCode = try container.sdkDecodeRequired(.errorCode)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ResponseWebFetchToolResultErrorType.allCases.map(\.rawValue))
+        errorCode = try container.sdkDecodeRequired(.errorCode)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ResponseWebFetchToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -405,19 +401,19 @@ public struct ResponseWebSearchResultBlock: Codable {
         self.title = title
         self.type = type
         self.url = url
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchResultBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseWebSearchResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebSearchResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebSearchResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-        self.pageAge = try container.sdkDecodeIfPresent(.pageAge)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum("type", self.type, ResponseWebSearchResultBlockType.allCases.map(\.rawValue))
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        pageAge = try container.sdkDecodeIfPresent(.pageAge)
+        title = try container.sdkDecodeRequired(.title)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum("type", type, ResponseWebSearchResultBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -449,20 +445,20 @@ public struct ResponseWebFetchToolResultBlock: Codable {
         self.content = content
         self.toolUseId = toolUseId
         self.type = type
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ResponseWebFetchToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, ResponseWebFetchToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseWebFetchToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseWebFetchToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.caller = try container.sdkDecodeRequired(.caller)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, ResponseWebFetchToolResultBlockType.allCases.map(\.rawValue))
+        caller = try container.sdkDecodeRequired(.caller)
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, ResponseWebFetchToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsFederationRulesWorkspacesMethods {
+public extension BetaOrganizationsFederationRulesWorkspacesMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Disable a
     /// federation rule for a workspace. Idempotent; succeeds even if the enablement was already removed. OAuth callers
@@ -20,7 +20,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func deleteBetaOrganizationsFederationRulesWorkspaces(
+    static func deleteBetaOrganizationsFederationRulesWorkspaces(
         config: ClientConfig,
         federationRuleId: String,
         workspaceId: String,
@@ -34,7 +34,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
                 sdkPathParameter("federation_rule_id", federationRuleId),
                 "/workspaces/",
                 sdkPathParameter("workspace_id", workspaceId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -59,8 +59,9 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

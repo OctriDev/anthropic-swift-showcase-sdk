@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaMemoryStoresMethods {}
 
-extension BetaMemoryStoresMethods {
+public extension BetaMemoryStoresMethods {
     /// Creates a memory store, a named container for memories scoped to a Workspace. Supply a `name`; you can also add
     /// a description and metadata for your own bookkeeping. Attach the created store to a session through its resources
     /// to make it available to an agent.
@@ -30,7 +30,7 @@ extension BetaMemoryStoresMethods {
     ///   - metadata: Arbitrary key-value tags for your own bookkeeping (such as the
     ///     end user a store belongs to). Up to 16 pairs; keys 1–64 characters; values
     ///     up to 512 characters. Not visible to the agent.
-    public static func createBetaMemoryStores(
+    static func createBetaMemoryStores(
         config: ClientConfig,
         name: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -41,7 +41,7 @@ extension BetaMemoryStoresMethods {
     ) async throws -> BetaManagedAgentsCreateMemoryStoreResponse {
         try validateLength("name", name, min: 1, max: 255)
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 1024)
         }
 
@@ -74,8 +74,9 @@ extension BetaMemoryStoresMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -87,8 +88,8 @@ struct CreateBetaMemoryStoresRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

@@ -13,10 +13,11 @@ public class BetaDreamsNamespace {
         self.config = config
     }
 
-/// Creates an asynchronous Dream job that reads memory-store data or session transcripts and writes consolidated
-/// memories to an output memory store. Supply `inputs` and `model`; use `output_behavior` to choose whether the job
-/// creates a new output store or writes to an existing one, and provide optional `instructions` to guide consolidation.
-/// Poll the returned Dream's status to follow the job through its lifecycle.
+    /// Creates an asynchronous Dream job that reads memory-store data or session transcripts and writes consolidated
+    /// memories to an output memory store. Supply `inputs` and `model`; use `output_behavior` to choose whether the job
+    /// creates a new output store or writes to an existing one, and provide optional `instructions` to guide
+    /// consolidation.
+    /// Poll the returned Dream's status to follow the job through its lifecycle.
     public func create(
         inputs: [BetaDreamInput],
         model: BetaDreamModelParams,
@@ -26,7 +27,7 @@ public class BetaDreamsNamespace {
         outputBehavior: BetaOutputBehavior? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDream {
-        return try await BetaDreamsMethods.createBetaDreams(
+        try await BetaDreamsMethods.createBetaDreams(
             config: config,
             inputs: inputs,
             model: model,
@@ -38,44 +39,46 @@ public class BetaDreamsNamespace {
         )
     }
 
-/// Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
-/// filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another page
-/// is available.
+    /// Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
+    /// filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another
+    /// page
+    /// is available.
     public func list(
         options: BetaDreamsMethods.ListBetaDreamsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListDreamsResponse {
-        return try await BetaDreamsMethods.listBetaDreams(
+        try await BetaDreamsMethods.listBetaDreams(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
-/// filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another page
-/// is available.
+    /// Lists Dreams, which are asynchronous memory-consolidation jobs. Use `statuses[]` and the `created_at` bounds to
+    /// filter results, and use `limit` and `page` to navigate the list. The response includes `next_page` when another
+    /// page
+    /// is available.
     public func listPaginated(
         options: BetaDreamsMethods.ListBetaDreamsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaDream, Swift.Error> {
-        return BetaDreamsMethods.listBetaDreamsPaginated(
+        BetaDreamsMethods.listBetaDreamsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to identify the Dream; the
-/// response includes its lifecycle status, inputs, outputs, and usage details. Supply `anthropic-workspace-id` when
-/// your credentials can act on more than one Workspace.
+    /// Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to identify the Dream; the
+    /// response includes its lifecycle status, inputs, outputs, and usage details. Supply `anthropic-workspace-id` when
+    /// your credentials can act on more than one Workspace.
     public func retrieve(
         dreamId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDream {
-        return try await BetaDreamsMethods.retrieveBetaDreams(
+        try await BetaDreamsMethods.retrieveBetaDreams(
             config: config,
             dreamId: dreamId,
             anthropicBeta: anthropicBeta,
@@ -84,15 +87,16 @@ public class BetaDreamsNamespace {
         )
     }
 
-/// Cancels a Dream that is running or pending. Identify the job with `dream_id` to request cancellation. The response
-/// returns the Dream object with its current lifecycle status.
+    /// Cancels a Dream that is running or pending. Identify the job with `dream_id` to request cancellation. The
+    /// response
+    /// returns the Dream object with its current lifecycle status.
     public func cancel(
         dreamId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDream {
-        return try await BetaDreamsMethods.cancelBetaDreams(
+        try await BetaDreamsMethods.cancelBetaDreams(
             config: config,
             dreamId: dreamId,
             anthropicBeta: anthropicBeta,
@@ -101,15 +105,16 @@ public class BetaDreamsNamespace {
         )
     }
 
-/// Archives a Dream, changing its archived state without deleting the job. Identify the job with `dream_id` to archive
-/// it. The response returns the Dream object with its current details.
+    /// Archives a Dream, changing its archived state without deleting the job. Identify the job with `dream_id` to
+    /// archive
+    /// it. The response returns the Dream object with its current details.
     public func archive(
         dreamId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDream {
-        return try await BetaDreamsMethods.archiveBetaDreams(
+        try await BetaDreamsMethods.archiveBetaDreams(
             config: config,
             dreamId: dreamId,
             anthropicBeta: anthropicBeta,

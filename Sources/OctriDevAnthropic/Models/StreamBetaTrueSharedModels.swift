@@ -12,7 +12,6 @@ public indirect enum BetaManagedAgentsEventDeltaEventDelta {
 }
 
 extension BetaManagedAgentsEventDeltaEventDelta: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -40,10 +39,10 @@ extension BetaManagedAgentsEventDeltaEventDelta {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "content_delta":
-        return .betaManagedAgentsEventDeltaEventContentDelta(
-            try BetaManagedAgentsEventDeltaEventContentDelta(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsEventDeltaEventContentDelta(
+                BetaManagedAgentsEventDeltaEventContentDelta(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -56,7 +55,6 @@ public indirect enum BetaManagedAgentsEventStartEventEvent {
 }
 
 extension BetaManagedAgentsEventStartEventEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -85,14 +83,14 @@ extension BetaManagedAgentsEventStartEventEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "agent.message":
-        return .betaManagedAgentsEventStartEventAgentMessagePreview(
-            try BetaManagedAgentsEventStartEventAgentMessagePreview(from: decoder)
-        )
+            try .betaManagedAgentsEventStartEventAgentMessagePreview(
+                BetaManagedAgentsEventStartEventAgentMessagePreview(from: decoder)
+            )
         case "agent.thinking":
-        return .betaManagedAgentsEventStartEventAgentThinkingPreview(
-            try BetaManagedAgentsEventStartEventAgentThinkingPreview(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsEventStartEventAgentThinkingPreview(
+                BetaManagedAgentsEventStartEventAgentThinkingPreview(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -125,17 +123,17 @@ public struct BetaManagedAgentsEventDeltaEvent: Codable {
         self.type = type
         self.eventId = eventId
         self.delta = delta
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEventDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEventDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaManagedAgentsEventDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsEventDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.eventId = try container.sdkDecodeRequired(.eventId)
-        self.delta = try container.sdkDecodeRequired(.delta)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEventDeltaEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        eventId = try container.sdkDecodeRequired(.eventId)
+        delta = try container.sdkDecodeRequired(.delta)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsEventDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -160,16 +158,16 @@ public struct BetaManagedAgentsEventStartEvent: Codable {
     public init(type: BetaManagedAgentsEventStartEventType, event: BetaManagedAgentsEventStartEventEvent) throws {
         self.type = type
         self.event = event
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEventStartEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEventStartEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaManagedAgentsEventStartEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsEventStartEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.event = try container.sdkDecodeRequired(.event)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsEventStartEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        event = try container.sdkDecodeRequired(.event)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsEventStartEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -188,24 +186,24 @@ public struct BetaManagedAgentsEventStartEventAgentThinkingPreview: Codable {
     public init(type: BetaManagedAgentsEventStartEventAgentThinkingPreviewType, id: String) throws {
         self.type = type
         self.id = id
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEventStartEventAgentThinkingPreviewType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsEventStartEventAgentThinkingPreviewType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsEventStartEventAgentThinkingPreview {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsEventStartEventAgentThinkingPreview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEventStartEventAgentThinkingPreviewType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsEventStartEventAgentThinkingPreviewType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -235,25 +233,25 @@ public struct BetaManagedAgentsEventDeltaEventContentDelta: Codable {
         self.type = type
         self.content = content
         self.index = index
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEventDeltaEventContentDeltaType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsEventDeltaEventContentDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsEventDeltaEventContentDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsEventDeltaEventContentDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.index = try container.sdkDecodeIfPresent(.index)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEventDeltaEventContentDeltaType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        content = try container.sdkDecodeRequired(.content)
+        index = try container.sdkDecodeIfPresent(.index)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsEventDeltaEventContentDeltaType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -273,24 +271,24 @@ public struct BetaManagedAgentsEventStartEventAgentMessagePreview: Codable {
     public init(type: BetaManagedAgentsEventStartEventAgentMessagePreviewType, id: String) throws {
         self.type = type
         self.id = id
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEventStartEventAgentMessagePreviewType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsEventStartEventAgentMessagePreviewType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsEventStartEventAgentMessagePreview {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsEventStartEventAgentMessagePreview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEventStartEventAgentMessagePreviewType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsEventStartEventAgentMessagePreviewType.allCases.map(\.rawValue)
+        )
     }
 }
 

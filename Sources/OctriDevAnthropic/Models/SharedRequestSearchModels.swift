@@ -54,62 +54,62 @@ public struct RequestSearchResultLocationCitation: Codable {
         self.startBlockIndex = startBlockIndex
         self.title = title
         self.type = type
-            try validateRange(
-                "search_result_index",
-                Double(self.searchResultIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "start_block_index",
-                Double(self.startBlockIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, RequestSearchResultLocationCitationType.allCases.map(\.rawValue))
+        try validateRange(
+            "search_result_index",
+            Double(self.searchResultIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "start_block_index",
+            Double(self.startBlockIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, RequestSearchResultLocationCitationType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestSearchResultLocationCitation {
-    public init(from decoder: Decoder) throws {
+public extension RequestSearchResultLocationCitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citedText = try container.sdkDecodeRequired(.citedText)
-        self.endBlockIndex = try container.sdkDecodeRequired(.endBlockIndex)
-        self.searchResultIndex = try container.sdkDecodeRequired(.searchResultIndex)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.startBlockIndex = try container.sdkDecodeRequired(.startBlockIndex)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateRange(
-                "search_result_index",
-                Double(self.searchResultIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "start_block_index",
-                Double(self.startBlockIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, RequestSearchResultLocationCitationType.allCases.map(\.rawValue))
+        citedText = try container.sdkDecodeRequired(.citedText)
+        endBlockIndex = try container.sdkDecodeRequired(.endBlockIndex)
+        searchResultIndex = try container.sdkDecodeRequired(.searchResultIndex)
+        source = try container.sdkDecodeRequired(.source)
+        startBlockIndex = try container.sdkDecodeRequired(.startBlockIndex)
+        title = try container.sdkDecodeIfPresent(.title)
+        type = try container.sdkDecodeRequired(.type)
+        try validateRange(
+            "search_result_index",
+            Double(searchResultIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "start_block_index",
+            Double(startBlockIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, RequestSearchResultLocationCitationType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestSearchResultLocationCitation {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestSearchResultLocationCitation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(citedText, forKey: .citedText)
         try container.encode(endBlockIndex, forKey: .endBlockIndex)
@@ -168,25 +168,25 @@ public struct RequestSearchResultBlock: Codable {
         self.cacheControl = cacheControl
         self.citations = citations
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, RequestSearchResultBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestSearchResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestSearchResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestSearchResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-            try sdkValidateRawEnum("type", self.type, RequestSearchResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        source = try container.sdkDecodeRequired(.source)
+        title = try container.sdkDecodeRequired(.title)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        citations = try container.sdkDecodeIfPresent(.citations)
+        try sdkValidateRawEnum("type", type, RequestSearchResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestSearchResultBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestSearchResultBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(content, forKey: .content)
         try container.encode(source, forKey: .source)
@@ -205,7 +205,6 @@ public indirect enum RequestSearchResultBlockCacheControl {
 }
 
 extension RequestSearchResultBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -232,8 +231,8 @@ extension RequestSearchResultBlockCacheControl: Codable {
 extension RequestSearchResultBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

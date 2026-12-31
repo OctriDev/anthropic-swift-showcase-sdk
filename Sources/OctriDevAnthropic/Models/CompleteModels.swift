@@ -69,16 +69,16 @@ public struct CompletionRequest: Codable {
         self.topK = topK
         self.metadata = metadata
         self.stream = stream
-            try validateLength("prompt", self.prompt, min: 1, max: nil)
-            try validateRange(
-                "max_tokens_to_sample",
-                Double(self.maxTokensToSample),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateLength("prompt", self.prompt, min: 1, max: nil)
+        try validateRange(
+            "max_tokens_to_sample",
+            Double(self.maxTokensToSample),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
         if let value = self.temperature {
             try validateRange(
                 "temperature",
@@ -115,29 +115,29 @@ public struct CompletionRequest: Codable {
     }
 }
 
-extension CompletionRequest {
-    public init(from decoder: Decoder) throws {
+public extension CompletionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.maxTokensToSample = try container.sdkDecodeRequired(.maxTokensToSample)
-        self.stopSequences = try container.sdkDecodeIfPresent(.stopSequences)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.topK = try container.sdkDecodeIfPresent(.topK)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-            try validateLength("prompt", self.prompt, min: 1, max: nil)
-            try validateRange(
-                "max_tokens_to_sample",
-                Double(self.maxTokensToSample),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-        if let value = self.temperature {
+        model = try container.sdkDecodeRequired(.model)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        maxTokensToSample = try container.sdkDecodeRequired(.maxTokensToSample)
+        stopSequences = try container.sdkDecodeIfPresent(.stopSequences)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        topK = try container.sdkDecodeIfPresent(.topK)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        try validateLength("prompt", prompt, min: 1, max: nil)
+        try validateRange(
+            "max_tokens_to_sample",
+            Double(maxTokensToSample),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        if let value = temperature {
             try validateRange(
                 "temperature",
                 Double(value),
@@ -148,7 +148,7 @@ extension CompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.topP {
+        if let value = topP {
             try validateRange(
                 "top_p",
                 Double(value),
@@ -159,7 +159,7 @@ extension CompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.topK {
+        if let value = topK {
             try validateRange(
                 "top_k",
                 Double(value),
@@ -209,19 +209,19 @@ public struct CompletionResponse: Codable, SdkResource {
         self.model = model
         self.stopReason = stopReason
         self.type = type
-            try sdkValidateRawEnum("type", self.type, CompletionResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CompletionResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension CompletionResponse {
-    public init(from decoder: Decoder) throws {
+public extension CompletionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.completion = try container.sdkDecodeRequired(.completion)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.stopReason = try container.sdkDecodeIfPresent(.stopReason)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, CompletionResponseType.allCases.map(\.rawValue))
+        completion = try container.sdkDecodeRequired(.completion)
+        id = try container.sdkDecodeRequired(.id)
+        model = try container.sdkDecodeRequired(.model)
+        stopReason = try container.sdkDecodeIfPresent(.stopReason)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, CompletionResponseType.allCases.map(\.rawValue))
     }
 }
 

@@ -32,16 +32,16 @@ public struct BetaManagedAgentsUpdateVaultRequestBody: Codable {
     }
 }
 
-extension BetaManagedAgentsUpdateVaultRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUpdateVaultRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension BetaManagedAgentsUpdateVaultRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUpdateVaultRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(displayName, forKey: .displayName)
         try container.encodeIfPresent(metadata, forKey: .metadata)
@@ -68,11 +68,11 @@ public struct BetaManagedAgentsDeletedVault: Codable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsDeletedVault {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsDeletedVault {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

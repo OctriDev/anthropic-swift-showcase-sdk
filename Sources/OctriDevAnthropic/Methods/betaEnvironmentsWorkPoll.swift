@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsWorkMethods {
+public extension BetaEnvironmentsWorkMethods {
     /// Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The
     /// SDK and CLI environment workers call this operation automatically; you generally do not need to invoke it
     /// directly.
@@ -27,7 +27,7 @@ extension BetaEnvironmentsWorkMethods {
     ///     specify the header multiple times for each beta.
     ///   - anthropicWorkerId: Unique identifier for the specific worker polling, used
     ///     to track aggregated environment-level work metrics in Console
-    public static func pollBetaEnvironmentsWork(
+    static func pollBetaEnvironmentsWork(
         config: ClientConfig,
         environmentId: String,
         blockMs: Int? = nil,
@@ -66,8 +66,9 @@ extension BetaEnvironmentsWorkMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

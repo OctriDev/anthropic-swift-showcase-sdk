@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaAgentsMethods {
+public extension BetaAgentsMethods {
     /// Lists agents in the selected Workspace, with optional filters for creation time and archived status. Use `page`
     /// to continue from a previous response and `limit` to set the page size; archived agents are excluded by default.
     ///
@@ -22,7 +22,7 @@ extension BetaAgentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaAgents(
+    static func listBetaAgents(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -33,11 +33,11 @@ extension BetaAgentsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListAgents {
-        if let createdAtGte = createdAtGte {
+        if let createdAtGte {
             try sdkValidateDateTime("created_at[gte]", createdAtGte)
         }
 
-        if let createdAtLte = createdAtLte {
+        if let createdAtLte {
             try sdkValidateDateTime("created_at[lte]", createdAtLte)
         }
 
@@ -71,8 +71,9 @@ extension BetaAgentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -90,7 +91,7 @@ extension BetaAgentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaAgentsPaginated(
+    static func listBetaAgentsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -116,13 +117,13 @@ extension BetaAgentsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaAgentsPage {
+    struct ListBetaAgentsPage {
         public let data: BetaManagedAgentsListAgents
         public let items: [BetaManagedAgentsAgent]
         public let hasMore: Bool
     }
 
-    public static func listBetaAgentsPages(
+    static func listBetaAgentsPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -133,7 +134,7 @@ extension BetaAgentsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaAgentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaAgents(
@@ -148,11 +149,17 @@ extension BetaAgentsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaAgentsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

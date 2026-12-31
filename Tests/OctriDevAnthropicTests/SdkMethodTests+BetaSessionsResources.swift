@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaSessionsResources")
         let actual = try await client.beta.sessions.resources.create(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    body: example.argument("body"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            body: example.argument("body"),
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaSessionsResources", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.resources.create(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    body: example.argument("body"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.resources.create(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                body: example.argument("body"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -35,11 +35,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaSessionsResources")
         let actual = try await client.beta.sessions.resources.delete(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -47,12 +47,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaSessionsResources", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.resources.delete(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.resources.delete(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -60,12 +60,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaSessionsResources")
         let actual = try await client.beta.sessions.resources.list(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    limit: 1,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            limit: 1,
+            page: "page",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -73,13 +73,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaSessionsResources", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.resources.list(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    limit: 1,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.resources.list(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                limit: 1,
+                page: "page",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -87,11 +87,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaSessionsResources")
         let actual = try await client.beta.sessions.resources.retrieve(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -99,12 +99,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaSessionsResources", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.resources.retrieve(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.resources.retrieve(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -112,12 +112,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaSessionsResources")
         let actual = try await client.beta.sessions.resources.update(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
-                    authorizationToken: "ghp_exampletoken",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+            authorizationToken: "ghp_exampletoken",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -125,13 +125,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaSessionsResources", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.resources.update(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
-                    authorizationToken: "ghp_exampletoken",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.resources.update(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                resourceId: "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+                authorizationToken: "ghp_exampletoken",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

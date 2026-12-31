@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaVaultsCredentials")
         let actual = try await client.beta.vaults.credentials.archive(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaVaultsCredentials", "400")
         await example.expectError(400) {
-        try await client.beta.vaults.credentials.archive(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.vaults.credentials.archive(
+                vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+                credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -35,13 +35,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaVaultsCredentials")
         let actual = try await client.beta.vaults.credentials.create(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    auth: example.argument("auth"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    displayName: "Example credential",
-                    metadata: example.argument("metadata")
-                )
+            vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            auth: example.argument("auth"),
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            displayName: "Example credential",
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -49,14 +49,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaVaultsCredentials", "400")
         await example.expectError(400) {
-        try await client.beta.vaults.credentials.create(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    auth: example.argument("auth"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    displayName: "Example credential",
-                    metadata: example.argument("metadata")
-                )
+            try await client.beta.vaults.credentials.create(
+                vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+                auth: example.argument("auth"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                displayName: "Example credential",
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -64,11 +64,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaVaultsCredentials")
         let actual = try await client.beta.vaults.credentials.delete(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -76,12 +76,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaVaultsCredentials", "400")
         await example.expectError(400) {
-        try await client.beta.vaults.credentials.delete(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.vaults.credentials.delete(
+                vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+                credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -89,13 +89,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaVaultsCredentials")
         let actual = try await client.beta.vaults.credentials.list(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    limit: 1,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            limit: 1,
+            page: "page",
+            includeArchived: false,
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -103,14 +103,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaVaultsCredentials", "400")
         await example.expectError(400) {
-        try await client.beta.vaults.credentials.list(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    limit: 1,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.vaults.credentials.list(
+                vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+                limit: 1,
+                page: "page",
+                includeArchived: false,
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -118,11 +118,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaVaultsCredentials")
         let actual = try await client.beta.vaults.credentials.retrieve(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -130,12 +130,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaVaultsCredentials", "400")
         await example.expectError(400) {
-        try await client.beta.vaults.credentials.retrieve(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.vaults.credentials.retrieve(
+                vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+                credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -143,14 +143,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaVaultsCredentials")
         let actual = try await client.beta.vaults.credentials.update(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    displayName: "Example credential",
-                    metadata: example.argument("metadata"),
-                    auth: example.argument("auth")
-                )
+            vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            displayName: "Example credential",
+            metadata: example.argument("metadata"),
+            auth: example.argument("auth")
+        )
         try example.expect(actual)
     }
 
@@ -158,15 +158,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaVaultsCredentials", "400")
         await example.expectError(400) {
-        try await client.beta.vaults.credentials.update(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    displayName: "Example credential",
-                    metadata: example.argument("metadata"),
-                    auth: example.argument("auth")
-                )
+            try await client.beta.vaults.credentials.update(
+                vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+                credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                displayName: "Example credential",
+                metadata: example.argument("metadata"),
+                auth: example.argument("auth")
+            )
         }
     }
 
@@ -174,11 +174,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("validateBetaVaultsCredentialsMcpOauth")
         let actual = try await client.beta.vaults.credentials.validateMcpOauth(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+            credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -186,12 +186,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("validateBetaVaultsCredentialsMcpOauth", "400")
         await example.expectError(400) {
-        try await client.beta.vaults.credentials.validateMcpOauth(
-                    vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-                    credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.vaults.credentials.validateMcpOauth(
+                vaultId: "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+                credentialId: "vcrd_011CZkZEMt8gZan2iYOQfSkw",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

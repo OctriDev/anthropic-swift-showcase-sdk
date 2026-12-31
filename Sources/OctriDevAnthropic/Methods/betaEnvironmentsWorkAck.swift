@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsWorkMethods {
+public extension BetaEnvironmentsWorkMethods {
     /// Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI
     /// environment workers call this operation automatically as part of handling work in self-hosted environments.
     ///
@@ -20,7 +20,7 @@ extension BetaEnvironmentsWorkMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func ackBetaEnvironmentsWork(
+    static func ackBetaEnvironmentsWork(
         config: ClientConfig,
         environmentId: String,
         workId: String,
@@ -35,7 +35,7 @@ extension BetaEnvironmentsWorkMethods {
                 sdkPathParameter("environment_id", environmentId),
                 "/work/",
                 sdkPathParameter("work_id", workId),
-                "/ack?beta=true"
+                "/ack?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -61,8 +61,9 @@ extension BetaEnvironmentsWorkMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

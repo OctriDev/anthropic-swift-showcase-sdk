@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsServiceAccountsWorkspacesMethods {}
 
-extension BetaOrganizationsServiceAccountsWorkspacesMethods {
+public extension BetaOrganizationsServiceAccountsWorkspacesMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List the
     /// workspaces a service account is a member of. Each entry includes the service account's `workspace_role` in that
@@ -29,7 +29,7 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaOrganizationsServiceAccountsWorkspaces(
+    static func listBetaOrganizationsServiceAccountsWorkspaces(
         config: ClientConfig,
         serviceAccountId: String,
         limit: Int? = nil,
@@ -37,7 +37,7 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMemberListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -46,7 +46,7 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
             [
                 "/v1/organizations/service_accounts/",
                 sdkPathParameter("service_account_id", serviceAccountId),
-                "/workspaces?beta=true"
+                "/workspaces?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -72,8 +72,9 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -96,7 +97,7 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaOrganizationsServiceAccountsWorkspacesPaginated(
+    static func listBetaOrganizationsServiceAccountsWorkspacesPaginated(
         config: ClientConfig,
         serviceAccountId: String,
         limit: Int? = nil,
@@ -116,13 +117,13 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsServiceAccountsWorkspacesPage {
+    struct ListBetaOrganizationsServiceAccountsWorkspacesPage {
         public let data: BetaServiceAccountWorkspaceMemberListResponse
         public let items: [BetaServiceAccountWorkspaceMember]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsServiceAccountsWorkspacesPages(
+    static func listBetaOrganizationsServiceAccountsWorkspacesPages(
         config: ClientConfig,
         serviceAccountId: String,
         limit: Int? = nil,
@@ -130,7 +131,7 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsServiceAccountsWorkspacesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsServiceAccountsWorkspaces(
@@ -142,7 +143,9 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsServiceAccountsWorkspacesPage(
@@ -151,8 +154,12 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -17,7 +17,6 @@ public indirect enum BetaDiagnosticsCacheMissReason {
 }
 
 extension BetaDiagnosticsCacheMissReason: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -49,14 +48,14 @@ extension BetaDiagnosticsCacheMissReason: Codable {
 extension BetaDiagnosticsCacheMissReason {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "model_changed": return .betaCacheMissModelChanged(try BetaCacheMissModelChanged(from: decoder))
-        case "system_changed": return .betaCacheMissSystemChanged(try BetaCacheMissSystemChanged(from: decoder))
-        case "tools_changed": return .betaCacheMissToolsChanged(try BetaCacheMissToolsChanged(from: decoder))
-        case "messages_changed": return .betaCacheMissMessagesChanged(try BetaCacheMissMessagesChanged(from: decoder))
+        case "model_changed": try .betaCacheMissModelChanged(BetaCacheMissModelChanged(from: decoder))
+        case "system_changed": try .betaCacheMissSystemChanged(BetaCacheMissSystemChanged(from: decoder))
+        case "tools_changed": try .betaCacheMissToolsChanged(BetaCacheMissToolsChanged(from: decoder))
+        case "messages_changed": try .betaCacheMissMessagesChanged(BetaCacheMissMessagesChanged(from: decoder))
         case "previous_message_not_found":
-        return .betaCacheMissPreviousMessageNotFound(try BetaCacheMissPreviousMessageNotFound(from: decoder))
-        case "unavailable": return .betaCacheMissUnavailable(try BetaCacheMissUnavailable(from: decoder))
-        default: return nil
+            try .betaCacheMissPreviousMessageNotFound(BetaCacheMissPreviousMessageNotFound(from: decoder))
+        case "unavailable": try .betaCacheMissUnavailable(BetaCacheMissUnavailable(from: decoder))
+        default: nil
         }
     }
 }
@@ -85,15 +84,15 @@ public struct BetaDiagnosticsParam: Codable {
     }
 }
 
-extension BetaDiagnosticsParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaDiagnosticsParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.previousMessageId = try container.sdkDecodeIfPresent(.previousMessageId)
+        previousMessageId = try container.sdkDecodeIfPresent(.previousMessageId)
     }
 }
 
-extension BetaDiagnosticsParam {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaDiagnosticsParam {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(previousMessageId, forKey: .previousMessageId)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -117,9 +116,9 @@ public struct BetaDiagnostics: Codable {
     }
 }
 
-extension BetaDiagnostics {
-    public init(from decoder: Decoder) throws {
+public extension BetaDiagnostics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheMissReason = try container.sdkDecodeIfPresent(.cacheMissReason)
+        cacheMissReason = try container.sdkDecodeIfPresent(.cacheMissReason)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsWorkMethods {
+public extension BetaEnvironmentsWorkMethods {
     /// Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings
     /// to add or replace values, or to null to delete them; omitting the `metadata` field is not supported. The SDK and
     /// CLI environment workers call this operation automatically, so you do not need to invoke it directly.
@@ -27,7 +27,7 @@ extension BetaEnvironmentsWorkMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func updateBetaEnvironmentsWork(
+    static func updateBetaEnvironmentsWork(
         config: ClientConfig,
         environmentId: String,
         workId: String,
@@ -45,7 +45,7 @@ extension BetaEnvironmentsWorkMethods {
                 sdkPathParameter("environment_id", environmentId),
                 "/work/",
                 sdkPathParameter("work_id", workId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -72,8 +72,9 @@ extension BetaEnvironmentsWorkMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -83,6 +84,6 @@ struct UpdateBetaEnvironmentsWorkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

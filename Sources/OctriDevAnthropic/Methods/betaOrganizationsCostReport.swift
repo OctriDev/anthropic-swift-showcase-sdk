@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsCostReportMethods {}
 
-extension BetaOrganizationsCostReportMethods {
+public extension BetaOrganizationsCostReportMethods {
     /// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
     /// RFC 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
     /// cursor in each response to retrieve additional buckets.
@@ -27,7 +27,7 @@ extension BetaOrganizationsCostReportMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func retrieveBetaOrganizationsCostReport(
+    static func retrieveBetaOrganizationsCostReport(
         config: ClientConfig,
         startingAt: Date,
         limit: Int? = nil,
@@ -40,7 +40,7 @@ extension BetaOrganizationsCostReportMethods {
     ) async throws -> BetaGetCostReportResponse {
         try sdkValidateDateTime("starting_at", startingAt)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 31)
         }
 
@@ -75,8 +75,9 @@ extension BetaOrganizationsCostReportMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -97,7 +98,7 @@ extension BetaOrganizationsCostReportMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func retrieveBetaOrganizationsCostReportPaginated(
+    static func retrieveBetaOrganizationsCostReportPaginated(
         config: ClientConfig,
         startingAt: Date,
         limit: Int? = nil,
@@ -123,13 +124,13 @@ extension BetaOrganizationsCostReportMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsCostReportPage {
+    struct RetrieveBetaOrganizationsCostReportPage {
         public let data: BetaGetCostReportResponse
         public let items: [BetaCostReportTimeBucket]
         public let hasMore: Bool
     }
 
-    public static func retrieveBetaOrganizationsCostReportPages(
+    static func retrieveBetaOrganizationsCostReportPages(
         config: ClientConfig,
         startingAt: Date,
         limit: Int? = nil,
@@ -140,7 +141,7 @@ extension BetaOrganizationsCostReportMethods {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RetrieveBetaOrganizationsCostReportPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await retrieveBetaOrganizationsCostReport(
@@ -155,13 +156,19 @@ extension BetaOrganizationsCostReportMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     RetrieveBetaOrganizationsCostReportPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

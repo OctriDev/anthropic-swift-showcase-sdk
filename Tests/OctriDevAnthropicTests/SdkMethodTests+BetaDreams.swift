@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaDreams")
         let actual = try await client.beta.dreams.archive(
-                    dreamId: "dream-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            dreamId: "dream-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaDreams", "400")
         await example.expectError(400) {
-        try await client.beta.dreams.archive(
-                    dreamId: "dream-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.dreams.archive(
+                dreamId: "dream-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -33,10 +33,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelBetaDreams")
         let actual = try await client.beta.dreams.cancel(
-                    dreamId: "dream-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            dreamId: "dream-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -44,11 +44,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("cancelBetaDreams", "400")
         await example.expectError(400) {
-        try await client.beta.dreams.cancel(
-                    dreamId: "dream-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.dreams.cancel(
+                dreamId: "dream-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -56,13 +56,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaDreams")
         let actual = try await client.beta.dreams.create(
-                    inputs: example.argument("inputs"),
-                    model: example.argument("model"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    instructions: "x",
-                    outputBehavior: example.argument("outputBehavior")
-                )
+            inputs: example.argument("inputs"),
+            model: example.argument("model"),
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            instructions: "x",
+            outputBehavior: example.argument("outputBehavior")
+        )
         try example.expect(actual)
     }
 
@@ -70,14 +70,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaDreams", "400")
         await example.expectError(400) {
-        try await client.beta.dreams.create(
-                    inputs: example.argument("inputs"),
-                    model: example.argument("model"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    instructions: "x",
-                    outputBehavior: example.argument("outputBehavior")
-                )
+            try await client.beta.dreams.create(
+                inputs: example.argument("inputs"),
+                model: example.argument("model"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                instructions: "x",
+                outputBehavior: example.argument("outputBehavior")
+            )
         }
     }
 
@@ -85,17 +85,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaDreams")
         let actual = try await client.beta.dreams.list(
-                    options: BetaDreamsMethods.ListBetaDreamsOptions(
-                        limit: 1,
-                        page: "page",
-                        includeArchived: false,
-                        statuses: example.argument("statuses"),
-                        createdAtGt: example.argument("createdAtGt"),
-                        createdAtLt: example.argument("createdAtGt"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                    )
-                )
+            options: BetaDreamsMethods.ListBetaDreamsOptions(
+                limit: 1,
+                page: "page",
+                includeArchived: false,
+                statuses: example.argument("statuses"),
+                createdAtGt: example.argument("createdAtGt"),
+                createdAtLt: example.argument("createdAtGt"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -103,18 +103,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaDreams", "400")
         await example.expectError(400) {
-        try await client.beta.dreams.list(
-                    options: BetaDreamsMethods.ListBetaDreamsOptions(
-                        limit: 1,
-                        page: "page",
-                        includeArchived: false,
-                        statuses: example.argument("statuses"),
-                        createdAtGt: example.argument("createdAtGt"),
-                        createdAtLt: example.argument("createdAtGt"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                    )
+            try await client.beta.dreams.list(
+                options: BetaDreamsMethods.ListBetaDreamsOptions(
+                    limit: 1,
+                    page: "page",
+                    includeArchived: false,
+                    statuses: example.argument("statuses"),
+                    createdAtGt: example.argument("createdAtGt"),
+                    createdAtLt: example.argument("createdAtGt"),
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
                 )
+            )
         }
     }
 
@@ -122,10 +122,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaDreams")
         let actual = try await client.beta.dreams.retrieve(
-                    dreamId: "dream-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            dreamId: "dream-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -133,11 +133,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaDreams", "400")
         await example.expectError(400) {
-        try await client.beta.dreams.retrieve(
-                    dreamId: "dream-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.dreams.retrieve(
+                dreamId: "dream-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

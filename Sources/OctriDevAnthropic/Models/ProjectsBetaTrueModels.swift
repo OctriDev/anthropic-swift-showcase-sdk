@@ -24,11 +24,11 @@ public struct BetaAnalyticsProjectsResponse: Codable, SdkResource {
     }
 }
 
-extension BetaAnalyticsProjectsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsProjectsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -109,20 +109,20 @@ public struct BetaAnalyticsProjectActivity: Codable {
     }
 }
 
-extension BetaAnalyticsProjectActivity {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsProjectActivity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
-        self.messageCount = try container.sdkDecodeRequired(.messageCount)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.projectName = try container.sdkDecodeRequired(.projectName)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.distinctConversationCount = try container.sdkDecodeIfPresent(.distinctConversationCount)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        distinctUserCount = try container.sdkDecodeRequired(.distinctUserCount)
+        messageCount = try container.sdkDecodeRequired(.messageCount)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        projectName = try container.sdkDecodeRequired(.projectName)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        distinctConversationCount = try container.sdkDecodeIfPresent(.distinctConversationCount)
+        product = try container.sdkDecodeIfPresent(.product)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 

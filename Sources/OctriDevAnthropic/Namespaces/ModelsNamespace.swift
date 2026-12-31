@@ -13,8 +13,9 @@ public class ModelsNamespace {
         self.config = config
     }
 
-/// List available models. The Models API response can be used to determine which models are available for use in the
-/// API. More recently released models are listed first.
+    /// List available models. The Models API response can be used to determine which models are available for use in
+    /// the
+    /// API. More recently released models are listed first.
     public func list(
         beforeId: String? = nil,
         afterId: String? = nil,
@@ -23,7 +24,7 @@ public class ModelsNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListResponseModelInfo {
-        return try await ModelsMethods.listModels(
+        try await ModelsMethods.listModels(
             config: config,
             beforeId: beforeId,
             afterId: afterId,
@@ -34,15 +35,16 @@ public class ModelsNamespace {
         )
     }
 
-/// Get a specific model. The Models API response can be used to determine information about a specific model or resolve
-/// a model alias to a model ID.
+    /// Get a specific model. The Models API response can be used to determine information about a specific model or
+    /// resolve
+    /// a model alias to a model ID.
     public func retrieve(
         modelId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ModelInfo {
-        return try await ModelsMethods.retrieveModels(
+        try await ModelsMethods.retrieveModels(
             config: config,
             modelId: modelId,
             anthropicBeta: anthropicBeta,

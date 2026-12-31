@@ -13,22 +13,24 @@ public class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
         self.config = config
     }
 
-/// Retrieve a spend limit increase request. While `pending`, the response includes a live `spend_summary` for the
-/// requester at the request's period.
+    /// Retrieve a spend limit increase request. While `pending`, the response includes a live `spend_summary` for the
+    /// requester at the request's period.
     public func retrieve(
         spendLimitIncreaseRequestId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSpendLimitIncreaseRequestSchema {
-        return try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.retrieveBetaOrganizationsSpendLimitIncreaseRequests(
-            config: config,
-            spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
-            requestOptions: requestOptions
-        )
+        try await BetaOrganizationsSpendLimitIncreaseRequestsMethods
+            .retrieveBetaOrganizationsSpendLimitIncreaseRequests(
+                config: config,
+                spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
+                requestOptions: requestOptions
+            )
     }
 
-/// Denies a pending spend limit increase request and records the request as denied. Denying an already-denied request
-/// is idempotent, while denying an approved request is rejected; the requester is emailed unless
-/// `suppress_notification` is set.
+    /// Denies a pending spend limit increase request and records the request as denied. Denying an already-denied
+    /// request
+    /// is idempotent, while denying an approved request is rejected; the requester is emailed unless
+    /// `suppress_notification` is set.
     ///
     /// Deny a pending spend limit increase request. Idempotent on `denied`; denying an already-`approved` request
     /// returns 400. Anthropic emails the requester unless `suppress_notification` is set.
@@ -37,7 +39,7 @@ public class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
         suppressNotification: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSpendLimitIncreaseRequestSchema {
-        return try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.denyBetaOrganizationsSpendLimitIncreaseRequests(
+        try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.denyBetaOrganizationsSpendLimitIncreaseRequests(
             config: config,
             spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
             suppressNotification: suppressNotification,
@@ -45,9 +47,9 @@ public class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
         )
     }
 
-/// Approves a pending spend limit increase request and creates a per-user spend limit for the requester. Supply
-/// `amount` as a non-negative integer decimal string in minor units; `period` defaults to the period the member was
-/// blocked on, and the requester is emailed unless `suppress_notification` is set.
+    /// Approves a pending spend limit increase request and creates a per-user spend limit for the requester. Supply
+    /// `amount` as a non-negative integer decimal string in minor units; `period` defaults to the period the member was
+    /// blocked on, and the requester is emailed unless `suppress_notification` is set.
     ///
     /// Approve a pending spend limit increase request. Writes a per-user spend limit at `amount` for the requester and
     /// transitions the request to `approved`. `period` defaults to the period the member was blocked on. Anthropic
@@ -59,7 +61,7 @@ public class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
         suppressNotification: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaApproveSpendLimitIncreaseRequestResponse {
-        return try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.approveBetaOrganizationsSpendLimitIncreaseRequests(
+        try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.approveBetaOrganizationsSpendLimitIncreaseRequests(
             config: config,
             spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
             amount: amount,
@@ -69,9 +71,10 @@ public class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
         )
     }
 
-/// Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester, and
-/// use the `page` cursor from a previous response to continue through the results; pending requests include a live
-/// `spend_summary`, while requests from former members are excluded.
+    /// Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
+    /// and
+    /// use the `page` cursor from a previous response to continue through the results; pending requests include a live
+    /// `spend_summary`, while requests from former members are excluded.
     ///
     /// List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for the
     /// requester. Requests whose requester is no longer a member are excluded.
@@ -82,7 +85,7 @@ public class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSpendLimitIncreaseRequestListResponse {
-        return try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.listBetaOrganizationsSpendLimitIncreaseRequests(
+        try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.listBetaOrganizationsSpendLimitIncreaseRequests(
             config: config,
             status: status,
             actorIds: actorIds,
@@ -92,9 +95,10 @@ public class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
         )
     }
 
-/// Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester, and
-/// use the `page` cursor from a previous response to continue through the results; pending requests include a live
-/// `spend_summary`, while requests from former members are excluded.
+    /// Lists spend limit increase requests, ordered from most recent to oldest. Filter by request status or requester,
+    /// and
+    /// use the `page` cursor from a previous response to continue through the results; pending requests include a live
+    /// `spend_summary`, while requests from former members are excluded.
     ///
     /// List spend limit increase requests, most recent first. Pending requests include a live `spend_summary` for the
     /// requester. Requests whose requester is no longer a member are excluded.
@@ -105,7 +109,7 @@ public class BetaOrganizationsSpendLimitIncreaseRequestsNamespace {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaSpendLimitIncreaseRequestSchema, Swift.Error> {
-        return BetaOrganizationsSpendLimitIncreaseRequestsMethods.listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
+        BetaOrganizationsSpendLimitIncreaseRequestsMethods.listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
             config: config,
             status: status,
             actorIds: actorIds,

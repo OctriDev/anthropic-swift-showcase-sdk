@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMemoriesMethods {
-    public struct UpdateBetaMemoryStoresMemoriesOptions: Codable {
+public extension BetaMemoryStoresMemoriesMethods {
+    struct UpdateBetaMemoryStoresMemoriesOptions: Codable {
         public var memoryStoreId: String
         public var memoryId: String
         public var view: BetaManagedAgentsMemoryView?
@@ -65,7 +65,7 @@ extension BetaMemoryStoresMemoriesMethods {
     ///     the update applies only if the memory's current state matches; on mismatch
     ///     the request returns `memory_precondition_failed_error` (HTTP 409). When
     ///     omitted, the update is unconditional.
-    public static func updateBetaMemoryStoresMemories(
+    static func updateBetaMemoryStoresMemories(
         config: ClientConfig,
         options: UpdateBetaMemoryStoresMemoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension BetaMemoryStoresMemoriesMethods {
                 sdkPathParameter("memory_store_id", options.memoryStoreId),
                 "/memories/",
                 sdkPathParameter("memory_id", options.memoryId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -108,8 +108,9 @@ extension BetaMemoryStoresMemoriesMethods {
                 "500": BetaManagedAgentsErrorResponse.self,
                 "501": BetaManagedAgentsErrorResponse.self,
                 "503": BetaManagedAgentsErrorResponse.self,
-                "504": BetaManagedAgentsErrorResponse.self
-            ])
+                "504": BetaManagedAgentsErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -125,15 +126,15 @@ extension BetaMemoryStoresMemoriesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.content, forKey: SdkCodingKey("content"))
-            try keyedContainer.encodeIfPresent(self.path, forKey: SdkCodingKey("path"))
-            try keyedContainer.encodeIfPresent(self.precondition, forKey: SdkCodingKey("precondition"))
+            try keyedContainer.encodeIfPresent(content, forKey: SdkCodingKey("content"))
+            try keyedContainer.encodeIfPresent(path, forKey: SdkCodingKey("path"))
+            try keyedContainer.encodeIfPresent(precondition, forKey: SdkCodingKey("precondition"))
         }
 
         init(options: UpdateBetaMemoryStoresMemoriesOptions) {
-            self.content = options.content
-            self.path = options.path
-            self.precondition = options.precondition
+            content = options.content
+            path = options.path
+            precondition = options.precondition
         }
     }
 }

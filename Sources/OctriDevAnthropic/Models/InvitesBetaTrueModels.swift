@@ -28,21 +28,21 @@ public struct BetaCreateInviteParams: Codable {
         self.email = email
         self.role = role
         self.rbacGroupIds = rbacGroupIds
-            try sdkValidateEmail("email", self.email)
+        try sdkValidateEmail("email", self.email)
         if let value = self.rbacGroupIds {
             try validateItems("rbac_group_ids", value, min: nil, max: 100)
         }
     }
 }
 
-extension BetaCreateInviteParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateInviteParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.rbacGroupIds = try container.sdkDecodeIfPresent(.rbacGroupIds)
-            try sdkValidateEmail("email", self.email)
-        if let value = self.rbacGroupIds {
+        email = try container.sdkDecodeRequired(.email)
+        role = try container.sdkDecodeRequired(.role)
+        rbacGroupIds = try container.sdkDecodeIfPresent(.rbacGroupIds)
+        try sdkValidateEmail("email", email)
+        if let value = rbacGroupIds {
             try validateItems("rbac_group_ids", value, min: nil, max: 100)
         }
     }
@@ -75,13 +75,13 @@ public struct BetaListResponseInviteSchema: Codable, SdkResource {
     }
 }
 
-extension BetaListResponseInviteSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaListResponseInviteSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 

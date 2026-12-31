@@ -92,35 +92,35 @@ public struct BetaAnalyticsCostBucketedResult: Codable {
         self.slackChannelId = slackChannelId
         self.speed = speed
         self.tokenType = tokenType
-            try sdkValidateRawEnum(
-                "currency",
-                self.currency,
-                BetaAnalyticsCostBucketedResultCurrency.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "currency",
+            self.currency,
+            BetaAnalyticsCostBucketedResultCurrency.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaAnalyticsCostBucketedResult {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsCostBucketedResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-        self.costType = try container.sdkDecodeIfPresent(.costType)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
-        self.listAmount = try container.sdkDecodeRequired(.listAmount)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.requests = try container.sdkDecodeIfPresent(.requests)
-        self.slackChannelId = try container.sdkDecodeIfPresent(.slackChannelId)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
-            try sdkValidateRawEnum(
-                "currency",
-                self.currency,
-                BetaAnalyticsCostBucketedResultCurrency.allCases.map(\.rawValue)
-            )
+        amount = try container.sdkDecodeRequired(.amount)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        costType = try container.sdkDecodeIfPresent(.costType)
+        currency = try container.sdkDecodeRequired(.currency)
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        listAmount = try container.sdkDecodeRequired(.listAmount)
+        model = try container.sdkDecodeIfPresent(.model)
+        product = try container.sdkDecodeIfPresent(.product)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        requests = try container.sdkDecodeIfPresent(.requests)
+        slackChannelId = try container.sdkDecodeIfPresent(.slackChannelId)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        try sdkValidateRawEnum(
+            "currency",
+            currency,
+            BetaAnalyticsCostBucketedResultCurrency.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -189,19 +189,19 @@ public struct BetaCostReportItem: Codable {
     }
 }
 
-extension BetaCostReportItem {
-    public init(from decoder: Decoder) throws {
+public extension BetaCostReportItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.costType = try container.sdkDecodeIfPresent(.costType)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        currency = try container.sdkDecodeRequired(.currency)
+        amount = try container.sdkDecodeRequired(.amount)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        description = try container.sdkDecodeIfPresent(.description)
+        costType = try container.sdkDecodeIfPresent(.costType)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        model = try container.sdkDecodeIfPresent(.model)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
     }
 }
 
@@ -249,14 +249,14 @@ public struct BetaAnalyticsCostBucketedResponse: Codable, SdkResource {
     }
 }
 
-extension BetaAnalyticsCostBucketedResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsCostBucketedResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.dataRefreshedAt = try container.sdkDecodeIfPresent(.dataRefreshedAt)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
+        data = try container.sdkDecodeRequired(.data)
+        dataRefreshedAt = try container.sdkDecodeIfPresent(.dataRefreshedAt)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
     }
 }
 
@@ -280,19 +280,19 @@ public struct BetaCostReportTimeBucket: Codable {
         self.startingAt = startingAt
         self.endingAt = endingAt
         self.results = results
-            try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
-            try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
+        try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
+        try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
     }
 }
 
-extension BetaCostReportTimeBucket {
-    public init(from decoder: Decoder) throws {
+public extension BetaCostReportTimeBucket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startingAt = try container.sdkDecodeRequired(.startingAt)
-        self.endingAt = try container.sdkDecodeRequired(.endingAt)
-        self.results = try container.sdkDecodeRequired(.results)
-            try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
-            try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
+        startingAt = try container.sdkDecodeRequired(.startingAt)
+        endingAt = try container.sdkDecodeRequired(.endingAt)
+        results = try container.sdkDecodeRequired(.results)
+        try sdkValidateDateTime("starting_at", sdkWireString(startingAt))
+        try sdkValidateDateTime("ending_at", sdkWireString(endingAt))
     }
 }
 
@@ -317,19 +317,19 @@ public struct BetaAnalyticsCostReportTimeBucket: Codable {
         self.endingAt = endingAt
         self.results = results
         self.startingAt = startingAt
-            try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
-            try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
+        try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
+        try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
     }
 }
 
-extension BetaAnalyticsCostReportTimeBucket {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsCostReportTimeBucket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endingAt = try container.sdkDecodeRequired(.endingAt)
-        self.results = try container.sdkDecodeRequired(.results)
-        self.startingAt = try container.sdkDecodeRequired(.startingAt)
-            try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
-            try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
+        endingAt = try container.sdkDecodeRequired(.endingAt)
+        results = try container.sdkDecodeRequired(.results)
+        startingAt = try container.sdkDecodeRequired(.startingAt)
+        try sdkValidateDateTime("ending_at", sdkWireString(endingAt))
+        try sdkValidateDateTime("starting_at", sdkWireString(startingAt))
     }
 }
 
@@ -358,12 +358,12 @@ public struct BetaGetCostReportResponse: Codable, SdkResource {
     }
 }
 
-extension BetaGetCostReportResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaGetCostReportResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaEnvironmentsMethods {
-    public struct UpdateBetaEnvironmentsOptions: Codable {
+public extension BetaEnvironmentsMethods {
+    struct UpdateBetaEnvironmentsOptions: Codable {
         public var environmentId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var anthropicWorkspaceId: String?
@@ -63,7 +63,7 @@ extension BetaEnvironmentsMethods {
     ///   - scope: The visibility scope for this environment. 'organization' makes the
     ///     environment visible to all accounts. 'account' restricts visibility to the
     ///     owning account only.
-    public static func updateBetaEnvironments(
+    static func updateBetaEnvironments(
         config: ClientConfig,
         options: UpdateBetaEnvironmentsOptions,
         requestOptions: RequestOptions? = nil
@@ -98,8 +98,9 @@ extension BetaEnvironmentsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -119,19 +120,19 @@ extension BetaEnvironmentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.config, forKey: SdkCodingKey("config"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.scope, forKey: SdkCodingKey("scope"))
+            try keyedContainer.encodeIfPresent(config, forKey: SdkCodingKey("config"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(scope, forKey: SdkCodingKey("scope"))
         }
 
         init(options: UpdateBetaEnvironmentsOptions) {
-            self.config = options.config
-            self.description = options.description
-            self.metadata = options.metadata
-            self.name = options.name
-            self.scope = options.scope
+            config = options.config
+            description = options.description
+            metadata = options.metadata
+            name = options.name
+            scope = options.scope
         }
     }
 }

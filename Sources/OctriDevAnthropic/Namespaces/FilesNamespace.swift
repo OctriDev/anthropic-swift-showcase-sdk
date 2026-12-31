@@ -13,16 +13,16 @@ public class FilesNamespace {
         self.config = config
     }
 
-/// Uploads a file for use through the Files API. Send the file as multipart form data and optionally set
-/// `expires_in_seconds` to control how long its bytes remain available. The response includes file metadata and the
-/// expiration time when one is set.
+    /// Uploads a file for use through the Files API. Send the file as multipart form data and optionally set
+    /// `expires_in_seconds` to control how long its bytes remain available. The response includes file metadata and the
+    /// expiration time when one is set.
     public func upload(
         file: SdkUploadFile,
         anthropicWorkspaceId: String? = nil,
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileMetadataSchema {
-        return try await FilesMethods.uploadFiles(
+        try await FilesMethods.uploadFiles(
             config: config,
             file: file,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -31,9 +31,10 @@ public class FilesNamespace {
         )
     }
 
-/// Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
-/// results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns a
-/// single page. IDs that do not resolve to visible files are omitted.
+    /// Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
+    /// results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns
+    /// a
+    /// single page. IDs that do not resolve to visible files are omitted.
     public func list(
         page: String? = nil,
         ids: [String]? = nil,
@@ -41,7 +42,7 @@ public class FilesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileListResponse {
-        return try await FilesMethods.listFiles(
+        try await FilesMethods.listFiles(
             config: config,
             page: page,
             ids: ids,
@@ -51,9 +52,10 @@ public class FilesNamespace {
         )
     }
 
-/// Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
-/// results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns a
-/// single page. IDs that do not resolve to visible files are omitted.
+    /// Lists file metadata for the authenticated user in the selected Workspace. Use `page` and `limit` to paginate the
+    /// results, or use `ids[]` to request specific files; `ids[]` cannot be combined with either parameter and returns
+    /// a
+    /// single page. IDs that do not resolve to visible files are omitted.
     public func listPaginated(
         page: String? = nil,
         ids: [String]? = nil,
@@ -61,7 +63,7 @@ public class FilesNamespace {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<FileMetadataSchema, Swift.Error> {
-        return FilesMethods.listFilesPaginated(
+        FilesMethods.listFilesPaginated(
             config: config,
             page: page,
             ids: ids,
@@ -71,14 +73,16 @@ public class FilesNamespace {
         )
     }
 
-/// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need, including its
-/// filename, MIME type, size, and availability. The response also includes the file's expiration time when applicable.
+    /// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need, including
+    /// its
+    /// filename, MIME type, size, and availability. The response also includes the file's expiration time when
+    /// applicable.
     public func retrieve(
         fileId: String,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileMetadataSchema {
-        return try await FilesMethods.retrieveFiles(
+        try await FilesMethods.retrieveFiles(
             config: config,
             fileId: fileId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -86,14 +90,14 @@ public class FilesNamespace {
         )
     }
 
-/// Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A successful response
-/// identifies the deleted file.
+    /// Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A successful response
+    /// identifies the deleted file.
     public func delete(
         fileId: String,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileDeleteResponse {
-        return try await FilesMethods.deleteFiles(
+        try await FilesMethods.deleteFiles(
             config: config,
             fileId: fileId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -101,14 +105,15 @@ public class FilesNamespace {
         )
     }
 
-/// Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content you want to download. The
-/// response contains the file content as an octet stream.
+    /// Retrieves the file bytes for a specific file. Supply `file_id` for the file whose content you want to download.
+    /// The
+    /// response contains the file content as an octet stream.
     public func download(
         fileId: String,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await FilesMethods.downloadFiles(
+        try await FilesMethods.downloadFiles(
             config: config,
             fileId: fileId,
             anthropicWorkspaceId: anthropicWorkspaceId,

@@ -13,7 +13,6 @@ public indirect enum BetaOutputBehavior {
 }
 
 extension BetaOutputBehavior: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,11 +40,11 @@ extension BetaOutputBehavior: Codable {
 extension BetaOutputBehavior {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "create_new": return .betaOutputBehaviorCreateNew(try BetaOutputBehaviorCreateNew(from: decoder))
-        case "update_existing": return .betaOutputBehaviorUpdateExisting(
-            try BetaOutputBehaviorUpdateExisting(from: decoder)
-        )
-        default: return nil
+        case "create_new": try .betaOutputBehaviorCreateNew(BetaOutputBehaviorCreateNew(from: decoder))
+        case "update_existing": try .betaOutputBehaviorUpdateExisting(
+                BetaOutputBehaviorUpdateExisting(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -62,15 +61,15 @@ public struct BetaOutputBehaviorCreateNew: Codable {
 
     public init(type: BetaOutputBehaviorCreateNewType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaOutputBehaviorCreateNewType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaOutputBehaviorCreateNewType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOutputBehaviorCreateNew {
-    public init(from decoder: Decoder) throws {
+public extension BetaOutputBehaviorCreateNew {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaOutputBehaviorCreateNewType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaOutputBehaviorCreateNewType.allCases.map(\.rawValue))
     }
 }
 
@@ -90,18 +89,18 @@ public struct BetaOutputBehaviorUpdateExisting: Codable {
     public init(type: BetaOutputBehaviorUpdateExistingType, memoryStoreId: String) throws {
         self.type = type
         self.memoryStoreId = memoryStoreId
-            try sdkValidateRawEnum("type", self.type, BetaOutputBehaviorUpdateExistingType.allCases.map(\.rawValue))
-            try validateLength("memory_store_id", self.memoryStoreId, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, BetaOutputBehaviorUpdateExistingType.allCases.map(\.rawValue))
+        try validateLength("memory_store_id", self.memoryStoreId, min: 1, max: nil)
     }
 }
 
-extension BetaOutputBehaviorUpdateExisting {
-    public init(from decoder: Decoder) throws {
+public extension BetaOutputBehaviorUpdateExisting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.memoryStoreId = try container.sdkDecodeRequired(.memoryStoreId)
-            try sdkValidateRawEnum("type", self.type, BetaOutputBehaviorUpdateExistingType.allCases.map(\.rawValue))
-            try validateLength("memory_store_id", self.memoryStoreId, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        memoryStoreId = try container.sdkDecodeRequired(.memoryStoreId)
+        try sdkValidateRawEnum("type", type, BetaOutputBehaviorUpdateExistingType.allCases.map(\.rawValue))
+        try validateLength("memory_store_id", memoryStoreId, min: 1, max: nil)
     }
 }
 
@@ -143,17 +142,17 @@ public struct BetaOutputConfig: Codable {
     }
 }
 
-extension BetaOutputConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaOutputConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
-        self.format = try container.sdkDecodeIfPresent(.format)
-        self.taskBudget = try container.sdkDecodeIfPresent(.taskBudget)
+        effort = try container.sdkDecodeIfPresent(.effort)
+        format = try container.sdkDecodeIfPresent(.format)
+        taskBudget = try container.sdkDecodeIfPresent(.taskBudget)
     }
 }
 
-extension BetaOutputConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaOutputConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(effort, forKey: .effort)
         try container.encodeIfPresent(format, forKey: .format)
@@ -177,31 +176,31 @@ public struct BetaOutputTokensDetails: Codable {
 
     public init(thinkingTokens: Int) throws {
         self.thinkingTokens = thinkingTokens
-            try validateRange(
-                "thinking_tokens",
-                Double(self.thinkingTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "thinking_tokens",
+            Double(self.thinkingTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaOutputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension BetaOutputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.thinkingTokens = try container.sdkDecodeRequired(.thinkingTokens)
-            try validateRange(
-                "thinking_tokens",
-                Double(self.thinkingTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        thinkingTokens = try container.sdkDecodeRequired(.thinkingTokens)
+        try validateRange(
+            "thinking_tokens",
+            Double(thinkingTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

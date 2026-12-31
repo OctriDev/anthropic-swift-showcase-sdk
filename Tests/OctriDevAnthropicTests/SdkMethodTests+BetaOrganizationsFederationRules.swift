@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaOrganizationsFederationRules")
         let actual = try await client.beta.organizations.federationRules.archive(
-                    federationRuleId: "federation_rule-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            federationRuleId: "federation_rule-1",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaOrganizationsFederationRules", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationRules.archive(
-                    federationRuleId: "federation_rule-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationRules.archive(
+                federationRuleId: "federation_rule-1",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -31,20 +31,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsFederationRules")
         let actual = try await client.beta.organizations.federationRules.create(
-                    options: BetaOrganizationsFederationRulesMethods.CreateBetaOrganizationsFederationRulesOptions(
-                        issuerId: "issuer-1",
-                        match: example.argument("match"),
-                        name: "Example Name",
-                        oauthScope: "x",
-                        target: example.argument("target"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        appliesToAllWorkspaces: false,
-                        attributes: example.argument("attributes"),
-                        description: "example text",
-                        tokenLifetimeSeconds: 60,
-                        workspaceId: "workspace-1"
-                    )
-                )
+            options: BetaOrganizationsFederationRulesMethods.CreateBetaOrganizationsFederationRulesOptions(
+                issuerId: "issuer-1",
+                match: example.argument("match"),
+                name: "Example Name",
+                oauthScope: "x",
+                target: example.argument("target"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                appliesToAllWorkspaces: false,
+                attributes: example.argument("attributes"),
+                description: "example text",
+                tokenLifetimeSeconds: 60,
+                workspaceId: "workspace-1"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -52,21 +52,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsFederationRules", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationRules.create(
-                    options: BetaOrganizationsFederationRulesMethods.CreateBetaOrganizationsFederationRulesOptions(
-                        issuerId: "issuer-1",
-                        match: example.argument("match"),
-                        name: "Example Name",
-                        oauthScope: "x",
-                        target: example.argument("target"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        appliesToAllWorkspaces: false,
-                        attributes: example.argument("attributes"),
-                        description: "example text",
-                        tokenLifetimeSeconds: 60,
-                        workspaceId: "workspace-1"
-                    )
+            try await client.beta.organizations.federationRules.create(
+                options: BetaOrganizationsFederationRulesMethods.CreateBetaOrganizationsFederationRulesOptions(
+                    issuerId: "issuer-1",
+                    match: example.argument("match"),
+                    name: "Example Name",
+                    oauthScope: "x",
+                    target: example.argument("target"),
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    appliesToAllWorkspaces: false,
+                    attributes: example.argument("attributes"),
+                    description: "example text",
+                    tokenLifetimeSeconds: 60,
+                    workspaceId: "workspace-1"
                 )
+            )
         }
     }
 
@@ -74,12 +74,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsFederationRules")
         let actual = try await client.beta.organizations.federationRules.list(
-                    limit: 20,
-                    page: "page",
-                    issuerId: "issuer-1",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            limit: 20,
+            page: "page",
+            issuerId: "issuer-1",
+            includeArchived: false,
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -87,13 +87,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsFederationRules", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationRules.list(
-                    limit: 20,
-                    page: "page",
-                    issuerId: "issuer-1",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationRules.list(
+                limit: 20,
+                page: "page",
+                issuerId: "issuer-1",
+                includeArchived: false,
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -101,9 +101,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsFederationRules")
         let actual = try await client.beta.organizations.federationRules.retrieve(
-                    federationRuleId: "federation_rule-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            federationRuleId: "federation_rule-1",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -111,10 +111,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsFederationRules", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationRules.retrieve(
-                    federationRuleId: "federation_rule-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationRules.retrieve(
+                federationRuleId: "federation_rule-1",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -122,20 +122,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsFederationRules")
         let actual = try await client.beta.organizations.federationRules.update(
-                    options: BetaOrganizationsFederationRulesMethods.UpdateBetaOrganizationsFederationRulesOptions(
-                        federationRuleId: "federation_rule-1",
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        appliesToAllWorkspaces: false,
-                        attributes: example.argument("attributes"),
-                        description: "example text",
-                        match: example.argument("match"),
-                        name: "Example Name",
-                        oauthScope: "x",
-                        target: example.argument("target"),
-                        tokenLifetimeSeconds: 60,
-                        workspaceId: "workspace-1"
-                    )
-                )
+            options: BetaOrganizationsFederationRulesMethods.UpdateBetaOrganizationsFederationRulesOptions(
+                federationRuleId: "federation_rule-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                appliesToAllWorkspaces: false,
+                attributes: example.argument("attributes"),
+                description: "example text",
+                match: example.argument("match"),
+                name: "Example Name",
+                oauthScope: "x",
+                target: example.argument("target"),
+                tokenLifetimeSeconds: 60,
+                workspaceId: "workspace-1"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -143,21 +143,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsFederationRules", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationRules.update(
-                    options: BetaOrganizationsFederationRulesMethods.UpdateBetaOrganizationsFederationRulesOptions(
-                        federationRuleId: "federation_rule-1",
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        appliesToAllWorkspaces: false,
-                        attributes: example.argument("attributes"),
-                        description: "example text",
-                        match: example.argument("match"),
-                        name: "Example Name",
-                        oauthScope: "x",
-                        target: example.argument("target"),
-                        tokenLifetimeSeconds: 60,
-                        workspaceId: "workspace-1"
-                    )
+            try await client.beta.organizations.federationRules.update(
+                options: BetaOrganizationsFederationRulesMethods.UpdateBetaOrganizationsFederationRulesOptions(
+                    federationRuleId: "federation_rule-1",
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    appliesToAllWorkspaces: false,
+                    attributes: example.argument("attributes"),
+                    description: "example text",
+                    match: example.argument("match"),
+                    name: "Example Name",
+                    oauthScope: "x",
+                    target: example.argument("target"),
+                    tokenLifetimeSeconds: 60,
+                    workspaceId: "workspace-1"
                 )
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMemoriesMethods {
+public extension BetaMemoryStoresMemoriesMethods {
     /// Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the response includes
     /// the memory content; the response also includes content size and hash values regardless of that choice.
     ///
@@ -20,7 +20,7 @@ extension BetaMemoryStoresMemoriesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaMemoryStoresMemories(
+    static func retrieveBetaMemoryStoresMemories(
         config: ClientConfig,
         memoryStoreId: String,
         memoryId: String,
@@ -36,7 +36,7 @@ extension BetaMemoryStoresMemoriesMethods {
                 sdkPathParameter("memory_store_id", memoryStoreId),
                 "/memories/",
                 sdkPathParameter("memory_id", memoryId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -61,8 +61,9 @@ extension BetaMemoryStoresMemoriesMethods {
                 "500": BetaManagedAgentsErrorResponse.self,
                 "501": BetaManagedAgentsErrorResponse.self,
                 "503": BetaManagedAgentsErrorResponse.self,
-                "504": BetaManagedAgentsErrorResponse.self
-            ])
+                "504": BetaManagedAgentsErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

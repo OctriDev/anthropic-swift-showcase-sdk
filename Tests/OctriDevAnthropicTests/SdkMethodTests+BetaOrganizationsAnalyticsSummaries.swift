@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsAnalyticsSummaries")
         let actual = try await client.beta.organizations.analytics.summaries.list(
-                    startingDate: "2024-01-01",
-                    endingDate: "2024-01-01",
-                    filter: ["filter[]"]
-                )
+            startingDate: "2024-01-01",
+            endingDate: "2024-01-01",
+            filter: ["filter[]"]
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsAnalyticsSummaries", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.analytics.summaries.list(
-                    startingDate: "2024-01-01",
-                    endingDate: "2024-01-01",
-                    filter: ["filter[]"]
-                )
+            try await client.beta.organizations.analytics.summaries.list(
+                startingDate: "2024-01-01",
+                endingDate: "2024-01-01",
+                filter: ["filter[]"]
+            )
         }
     }
 }

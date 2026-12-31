@@ -46,15 +46,15 @@ public struct BetaEffortCapability: Codable {
     }
 }
 
-extension BetaEffortCapability {
-    public init(from decoder: Decoder) throws {
+public extension BetaEffortCapability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.high = try container.sdkDecodeRequired(.high)
-        self.low = try container.sdkDecodeRequired(.low)
+        high = try container.sdkDecodeRequired(.high)
+        low = try container.sdkDecodeRequired(.low)
         self.max = try container.sdkDecodeRequired(.max)
-        self.medium = try container.sdkDecodeRequired(.medium)
-        self.supported = try container.sdkDecodeRequired(.supported)
-        self.xhigh = try container.sdkDecodeIfPresent(.xhigh)
+        medium = try container.sdkDecodeRequired(.medium)
+        supported = try container.sdkDecodeRequired(.supported)
+        xhigh = try container.sdkDecodeIfPresent(.xhigh)
     }
 }
 

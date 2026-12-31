@@ -13,7 +13,6 @@ public indirect enum BetaComplianceSettingsState {
 }
 
 extension BetaComplianceSettingsState: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,13 +40,13 @@ extension BetaComplianceSettingsState: Codable {
 extension BetaComplianceSettingsState {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "enabled": return .betaComplianceSettingsStateEnabled(
-            try BetaComplianceSettingsStateEnabled(from: decoder)
-        )
-        case "disabled": return .betaComplianceSettingsStateDisabled(
-            try BetaComplianceSettingsStateDisabled(from: decoder)
-        )
-        default: return nil
+        case "enabled": try .betaComplianceSettingsStateEnabled(
+                BetaComplianceSettingsStateEnabled(from: decoder)
+            )
+        case "disabled": try .betaComplianceSettingsStateDisabled(
+                BetaComplianceSettingsStateDisabled(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -60,7 +59,6 @@ public indirect enum BetaComplianceSettingsUpdateParamsState {
 }
 
 extension BetaComplianceSettingsUpdateParamsState: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,13 +86,13 @@ extension BetaComplianceSettingsUpdateParamsState: Codable {
 extension BetaComplianceSettingsUpdateParamsState {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "enabled": return .betaComplianceSettingsStateEnabledParams(
-            try BetaComplianceSettingsStateEnabledParams(from: decoder)
-        )
-        case "disabled": return .betaComplianceSettingsStateDisabledParams(
-            try BetaComplianceSettingsStateDisabledParams(from: decoder)
-        )
-        default: return nil
+        case "enabled": try .betaComplianceSettingsStateEnabledParams(
+                BetaComplianceSettingsStateEnabledParams(from: decoder)
+            )
+        case "disabled": try .betaComplianceSettingsStateDisabledParams(
+                BetaComplianceSettingsStateDisabledParams(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -110,23 +108,23 @@ public struct BetaComplianceSettingsStateEnabledParams: Codable {
 
     public init(type: BetaComplianceSettingsStateEnabledParamsType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaComplianceSettingsStateEnabledParamsType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaComplianceSettingsStateEnabledParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaComplianceSettingsStateEnabledParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaComplianceSettingsStateEnabledParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaComplianceSettingsStateEnabledParamsType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaComplianceSettingsStateEnabledParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -141,23 +139,23 @@ public struct BetaComplianceSettingsStateDisabledParams: Codable {
 
     public init(type: BetaComplianceSettingsStateDisabledParamsType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaComplianceSettingsStateDisabledParamsType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaComplianceSettingsStateDisabledParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaComplianceSettingsStateDisabledParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaComplianceSettingsStateDisabledParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaComplianceSettingsStateDisabledParamsType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaComplianceSettingsStateDisabledParamsType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -176,10 +174,10 @@ public struct BetaComplianceSettingsUpdateParams: Codable {
     }
 }
 
-extension BetaComplianceSettingsUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaComplianceSettingsUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
+        state = try container.sdkDecodeRequired(.state)
     }
 }
 
@@ -194,15 +192,15 @@ public struct BetaComplianceSettingsStateDisabled: Codable {
 
     public init(type: BetaComplianceSettingsStateDisabledType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsStateDisabledType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsStateDisabledType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComplianceSettingsStateDisabled {
-    public init(from decoder: Decoder) throws {
+public extension BetaComplianceSettingsStateDisabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsStateDisabledType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaComplianceSettingsStateDisabledType.allCases.map(\.rawValue))
     }
 }
 
@@ -222,16 +220,16 @@ public struct BetaComplianceSettings: Codable, SdkResource {
     public init(state: BetaComplianceSettingsState, type: BetaComplianceSettingsType) throws {
         self.state = state
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComplianceSettings {
-    public init(from decoder: Decoder) throws {
+public extension BetaComplianceSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsType.allCases.map(\.rawValue))
+        state = try container.sdkDecodeRequired(.state)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaComplianceSettingsType.allCases.map(\.rawValue))
     }
 }
 
@@ -246,15 +244,15 @@ public struct BetaComplianceSettingsStateEnabled: Codable {
 
     public init(type: BetaComplianceSettingsStateEnabledType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsStateEnabledType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsStateEnabledType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComplianceSettingsStateEnabled {
-    public init(from decoder: Decoder) throws {
+public extension BetaComplianceSettingsStateEnabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaComplianceSettingsStateEnabledType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaComplianceSettingsStateEnabledType.allCases.map(\.rawValue))
     }
 }
 

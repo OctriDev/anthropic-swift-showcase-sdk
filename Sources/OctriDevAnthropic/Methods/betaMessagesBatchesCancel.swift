@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMessagesBatchesMethods {
+public extension BetaMessagesBatchesMethods {
     /// Batches may be canceled any time before processing ends. Once cancellation is initiated, the batch enters a
     /// `canceling` state, at which time the system may complete any in-progress, non-interruptible requests before
     /// finalizing cancellation. The number of canceled requests is specified in `request_counts`. To determine which
@@ -24,7 +24,7 @@ extension BetaMessagesBatchesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func cancelBetaMessagesBatches(
+    static func cancelBetaMessagesBatches(
         config: ClientConfig,
         messageBatchId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -36,7 +36,7 @@ extension BetaMessagesBatchesMethods {
             [
                 "/v1/messages/batches/",
                 sdkPathParameter("message_batch_id", messageBatchId),
-                "/cancel?beta=true"
+                "/cancel?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -62,8 +62,9 @@ extension BetaMessagesBatchesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

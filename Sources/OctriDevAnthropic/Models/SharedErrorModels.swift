@@ -20,7 +20,6 @@ public indirect enum ErrorResponseError {
 }
 
 extension ErrorResponseError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -55,16 +54,16 @@ extension ErrorResponseError: Codable {
 extension ErrorResponseError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "invalid_request_error": return .invalidRequestError(try InvalidRequestError(from: decoder))
-        case "authentication_error": return .authenticationError(try AuthenticationError(from: decoder))
-        case "billing_error": return .billingError(try BillingError(from: decoder))
-        case "permission_error": return .permissionError(try PermissionError(from: decoder))
-        case "not_found_error": return .notFoundError(try NotFoundError(from: decoder))
-        case "rate_limit_error": return .rateLimitError(try RateLimitError(from: decoder))
-        case "timeout_error": return .gatewayTimeoutError(try GatewayTimeoutError(from: decoder))
-        case "api_error": return .aPiError(try APIError(from: decoder))
-        case "overloaded_error": return .overloadedError(try OverloadedError(from: decoder))
-        default: return nil
+        case "invalid_request_error": try .invalidRequestError(InvalidRequestError(from: decoder))
+        case "authentication_error": try .authenticationError(AuthenticationError(from: decoder))
+        case "billing_error": try .billingError(BillingError(from: decoder))
+        case "permission_error": try .permissionError(PermissionError(from: decoder))
+        case "not_found_error": try .notFoundError(NotFoundError(from: decoder))
+        case "rate_limit_error": try .rateLimitError(RateLimitError(from: decoder))
+        case "timeout_error": try .gatewayTimeoutError(GatewayTimeoutError(from: decoder))
+        case "api_error": try .aPiError(APIError(from: decoder))
+        case "overloaded_error": try .overloadedError(OverloadedError(from: decoder))
+        default: nil
         }
     }
 }
@@ -88,17 +87,17 @@ public struct ErrorResponse: Codable {
         self.error = error
         self.requestId = requestId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ErrorResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ErrorResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension ErrorResponse {
-    public init(from decoder: Decoder) throws {
+public extension ErrorResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
-        self.requestId = try container.sdkDecodeIfPresent(.requestId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ErrorResponseType.allCases.map(\.rawValue))
+        requestId = try container.sdkDecodeIfPresent(.requestId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ErrorResponseType.allCases.map(\.rawValue))
     }
 }
 

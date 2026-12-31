@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Deletes a skill identified by its unique identifier. Use `skill_id` to select the skill to remove. A successful
     /// response confirms the deletion and includes the skill's ID.
     ///
@@ -19,7 +19,7 @@ extension SkillsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteSkills(
+    static func deleteSkills(
         config: ClientConfig,
         skillId: String,
         anthropicWorkspaceId: String? = nil,
@@ -51,8 +51,9 @@ extension SkillsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

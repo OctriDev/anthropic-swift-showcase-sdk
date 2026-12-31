@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
+public extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
     /// Denies a pending spend limit increase request and records the request as denied. Denying an already-denied
     /// request is idempotent, while denying an approved request is rejected; the requester is emailed unless
     /// `suppress_notification` is set.
@@ -19,7 +19,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
     ///   - spendLimitIncreaseRequestId: ID of the spend limit increase request.
     ///   - suppressNotification: Optional `boolean` value serialized in the
     ///     `suppress_notification` wire field.
-    public static func denyBetaOrganizationsSpendLimitIncreaseRequests(
+    static func denyBetaOrganizationsSpendLimitIncreaseRequests(
         config: ClientConfig,
         spendLimitIncreaseRequestId: String,
         suppressNotification: Bool? = nil,
@@ -34,7 +34,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
             [
                 "/v1/organizations/spend_limit_increase_requests/",
                 sdkPathParameter("spend_limit_increase_request_id", spendLimitIncreaseRequestId),
-                "/deny?beta=true"
+                "/deny?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -69,6 +69,6 @@ struct DenyBetaOrganizationsSpendLimitIncreaseRequestsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.suppressNotification, forKey: SdkCodingKey("suppress_notification"))
+        try keyedContainer.encodeIfPresent(suppressNotification, forKey: SdkCodingKey("suppress_notification"))
     }
 }

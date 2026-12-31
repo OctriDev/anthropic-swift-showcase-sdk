@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMethods {
+public extension BetaMemoryStoresMethods {
     /// Lists memory stores, ordered from newest to oldest. Use the creation-time filters to narrow the results, and set
     /// `include_archived` to include archived stores. Pass `next_page` from the response as `page` to retrieve
     /// subsequent results.
@@ -29,7 +29,7 @@ extension BetaMemoryStoresMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaMemoryStores(
+    static func listBetaMemoryStores(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -40,11 +40,11 @@ extension BetaMemoryStoresMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListMemoryStoresResponse {
-        if let createdAtGte = createdAtGte {
+        if let createdAtGte {
             try sdkValidateDateTime("created_at[gte]", createdAtGte)
         }
 
-        if let createdAtLte = createdAtLte {
+        if let createdAtLte {
             try sdkValidateDateTime("created_at[lte]", createdAtLte)
         }
 
@@ -78,8 +78,9 @@ extension BetaMemoryStoresMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -104,7 +105,7 @@ extension BetaMemoryStoresMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaMemoryStoresPaginated(
+    static func listBetaMemoryStoresPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -130,13 +131,13 @@ extension BetaMemoryStoresMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaMemoryStoresPage {
+    struct ListBetaMemoryStoresPage {
         public let data: BetaManagedAgentsListMemoryStoresResponse
         public let items: [BetaManagedAgentsMemoryStore]
         public let hasMore: Bool
     }
 
-    public static func listBetaMemoryStoresPages(
+    static func listBetaMemoryStoresPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -147,7 +148,7 @@ extension BetaMemoryStoresMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaMemoryStoresPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaMemoryStores(
@@ -162,11 +163,17 @@ extension BetaMemoryStoresMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaMemoryStoresPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }
