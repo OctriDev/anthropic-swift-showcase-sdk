@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDreamsMethods {
+public extension BetaDreamsMethods {
     /// Cancels a Dream that is running or pending. Identify the job with `dream_id` to request cancellation. The
     /// response returns the Dream object with its current lifecycle status.
     ///
@@ -18,7 +18,7 @@ extension BetaDreamsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func cancelBetaDreams(
+    static func cancelBetaDreams(
         config: ClientConfig,
         dreamId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -51,8 +51,9 @@ extension BetaDreamsMethods {
                 "500": BetaDreamingErrorResponse.self,
                 "501": BetaDreamingErrorResponse.self,
                 "503": BetaDreamingErrorResponse.self,
-                "504": BetaDreamingErrorResponse.self
-            ])
+                "504": BetaDreamingErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

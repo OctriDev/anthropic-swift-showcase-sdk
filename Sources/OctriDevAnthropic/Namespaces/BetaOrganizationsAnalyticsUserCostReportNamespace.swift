@@ -19,10 +19,11 @@ public final class BetaOrganizationsAnalyticsUserCostReportNamespace: Sendable {
     /// endpoint. Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
     /// scope.
     public func retrieve(
-        options: BetaOrganizationsAnalyticsUserCostReportMethods.RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
+        options: BetaOrganizationsAnalyticsUserCostReportMethods
+            .RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsCostUsersResponse {
-        return try await BetaOrganizationsAnalyticsUserCostReportMethods.retrieveBetaOrganizationsAnalyticsUserCostReport(
+        try await BetaOrganizationsAnalyticsUserCostReportMethods.retrieveBetaOrganizationsAnalyticsUserCostReport(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -35,10 +36,11 @@ public final class BetaOrganizationsAnalyticsUserCostReportNamespace: Sendable {
     /// endpoint. Available to organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics`
     /// scope.
     public func retrievePaginated(
-        options: BetaOrganizationsAnalyticsUserCostReportMethods.RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
+        options: BetaOrganizationsAnalyticsUserCostReportMethods
+            .RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsCostUsersItem, Swift.Error> {
-        return BetaOrganizationsAnalyticsUserCostReportMethods.retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
+        BetaOrganizationsAnalyticsUserCostReportMethods.retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

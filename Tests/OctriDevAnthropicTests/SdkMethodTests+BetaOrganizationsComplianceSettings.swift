@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsComplianceSettings")
         let actual = try await client.beta.organizations.complianceSettings.create(
-                    state: example.argument("state")
-                )
+            state: example.argument("state")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsComplianceSettings", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.complianceSettings.create(
-                    state: example.argument("state")
-                )
+            try await client.beta.organizations.complianceSettings.create(
+                state: example.argument("state")
+            )
         }
     }
 
@@ -36,7 +36,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsComplianceSettings", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.complianceSettings.list()
+            try await client.beta.organizations.complianceSettings.list()
         }
     }
 }

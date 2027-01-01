@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaOrganizationsAnalyticsUsersMethods {}
 
-extension BetaOrganizationsAnalyticsUsersMethods {
-    public struct ListBetaOrganizationsAnalyticsUsersOptions: Codable, Sendable {
+public extension BetaOrganizationsAnalyticsUsersMethods {
+    struct ListBetaOrganizationsAnalyticsUsersOptions: Codable, Sendable {
         public var date: String?
         public var startingDate: String?
         public var endingDate: String?
@@ -102,7 +102,7 @@ extension BetaOrganizationsAnalyticsUsersMethods {
     ///     endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
     ///     ranking). Applies to `order_by`, or to the endpoint's default sort field
     ///     when `order_by` is omitted.
-    public static func listBetaOrganizationsAnalyticsUsers(
+    static func listBetaOrganizationsAnalyticsUsers(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsUsersOptions,
         requestOptions: RequestOptions? = nil
@@ -149,8 +149,9 @@ extension BetaOrganizationsAnalyticsUsersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -212,7 +213,7 @@ extension BetaOrganizationsAnalyticsUsersMethods {
     ///     endpoint's sort column and to `desc` when `order_by` names a metric (a top-N
     ///     ranking). Applies to `order_by`, or to the endpoint's default sort field
     ///     when `order_by` is omitted.
-    public static func listBetaOrganizationsAnalyticsUsersPaginated(
+    static func listBetaOrganizationsAnalyticsUsersPaginated(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsUsersOptions,
         requestOptions: RequestOptions? = nil
@@ -222,13 +223,13 @@ extension BetaOrganizationsAnalyticsUsersMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsAnalyticsUsersPage: Sendable {
+    struct ListBetaOrganizationsAnalyticsUsersPage: Sendable {
         public let data: BetaAnalyticsUsersResponse
         public let items: [BetaAnalyticsUserActivity]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsAnalyticsUsersPages(
+    static func listBetaOrganizationsAnalyticsUsersPages(
         config: ClientConfig,
         options: ListBetaOrganizationsAnalyticsUsersOptions,
         requestOptions: RequestOptions? = nil
@@ -245,13 +246,19 @@ extension BetaOrganizationsAnalyticsUsersMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsAnalyticsUsersPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

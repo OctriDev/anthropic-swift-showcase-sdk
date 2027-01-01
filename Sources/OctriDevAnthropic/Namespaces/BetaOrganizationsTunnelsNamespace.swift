@@ -33,7 +33,7 @@ public final class BetaOrganizationsTunnelsNamespace: Sendable {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelListResponse {
-        return try await BetaOrganizationsTunnelsMethods.listBetaOrganizationsTunnels(
+        try await BetaOrganizationsTunnelsMethods.listBetaOrganizationsTunnels(
             config: config,
             anthropicBeta: anthropicBeta,
             page: page,
@@ -62,7 +62,7 @@ public final class BetaOrganizationsTunnelsNamespace: Sendable {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaOrganizationTunnel, Swift.Error> {
-        return BetaOrganizationsTunnelsMethods.listBetaOrganizationsTunnelsPaginated(
+        BetaOrganizationsTunnelsMethods.listBetaOrganizationsTunnelsPaginated(
             config: config,
             anthropicBeta: anthropicBeta,
             page: page,
@@ -86,7 +86,7 @@ public final class BetaOrganizationsTunnelsNamespace: Sendable {
         anthropicBeta: [AnthropicBeta],
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaOrganizationTunnel {
-        return try await BetaOrganizationsTunnelsMethods.retrieveBetaOrganizationsTunnels(
+        try await BetaOrganizationsTunnelsMethods.retrieveBetaOrganizationsTunnels(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -109,7 +109,7 @@ public final class BetaOrganizationsTunnelsNamespace: Sendable {
         anthropicBeta: [AnthropicBeta],
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaOrganizationTunnel {
-        return try await BetaOrganizationsTunnelsMethods.archiveBetaOrganizationsTunnels(
+        try await BetaOrganizationsTunnelsMethods.archiveBetaOrganizationsTunnels(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -132,7 +132,7 @@ public final class BetaOrganizationsTunnelsNamespace: Sendable {
         anthropicBeta: [AnthropicBeta],
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaOrganizationTunnelToken {
-        return try await BetaOrganizationsTunnelsMethods.revealBetaOrganizationsTunnelsToken(
+        try await BetaOrganizationsTunnelsMethods.revealBetaOrganizationsTunnelsToken(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -162,7 +162,7 @@ public final class BetaOrganizationsTunnelsNamespace: Sendable {
         body: BetaRotateTunnelTokenParams? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaOrganizationTunnelToken {
-        return try await BetaOrganizationsTunnelsMethods.rotateBetaOrganizationsTunnelsToken(
+        try await BetaOrganizationsTunnelsMethods.rotateBetaOrganizationsTunnelsToken(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,

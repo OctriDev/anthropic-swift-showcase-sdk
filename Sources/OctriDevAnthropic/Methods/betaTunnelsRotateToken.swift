@@ -63,8 +63,9 @@ extension BetaTunnelsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -77,7 +78,7 @@ extension BetaTunnelsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.reason, forKey: SdkCodingKey("reason"))
+            try keyedContainer.encodeIfPresent(reason, forKey: SdkCodingKey("reason"))
         }
     }
 }

@@ -22,25 +22,25 @@ public struct BrowserStateChangeDownloadStarted: Codable, Sendable {
         self.downloadId = downloadId
         self.type = type
         self.url = url
-            try validateLength("download_id", self.downloadId, min: 1, max: 4096)
-            try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadStartedType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: nil, max: 4096)
-            try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("download_id", self.downloadId, min: 1, max: 4096)
+        try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadStartedType.allCases.map(\.rawValue))
+        try validateLength("url", self.url, min: nil, max: 4096)
+        try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
     }
 }
 
-extension BrowserStateChangeDownloadStarted {
-    public init(from decoder: Decoder) throws {
+public extension BrowserStateChangeDownloadStarted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.downloadId = try container.sdkDecodeRequired(.downloadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try validateLength("download_id", self.downloadId, min: 1, max: 4096)
-            try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadStartedType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: nil, max: 4096)
-            try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        downloadId = try container.sdkDecodeRequired(.downloadId)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try validateLength("download_id", downloadId, min: 1, max: 4096)
+        try sdkValidatePattern("download_id", downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try sdkValidateRawEnum("type", type, BrowserStateChangeDownloadStartedType.allCases.map(\.rawValue))
+        try validateLength("url", url, min: nil, max: 4096)
+        try sdkValidatePattern("url", url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
     }
 }
 
@@ -81,37 +81,37 @@ public struct BrowserStateChangeDownloadFailed: Codable, Sendable {
         self.url = url
         self.error = error
         self.clear = clear
-            try validateLength("download_id", self.downloadId, min: 1, max: 4096)
-            try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadFailedType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: nil, max: 4096)
-            try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("download_id", self.downloadId, min: 1, max: 4096)
+        try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadFailedType.allCases.map(\.rawValue))
+        try validateLength("url", self.url, min: nil, max: 4096)
+        try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
         if let value = self.error {
             try sdkValidatePattern("error", value, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
         }
     }
 }
 
-extension BrowserStateChangeDownloadFailed {
-    public init(from decoder: Decoder) throws {
+public extension BrowserStateChangeDownloadFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.downloadId = try container.sdkDecodeRequired(.downloadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
+        downloadId = try container.sdkDecodeRequired(.downloadId)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try validateLength("download_id", self.downloadId, min: 1, max: 4096)
-            try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadFailedType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: nil, max: 4096)
-            try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("download_id", downloadId, min: 1, max: 4096)
+        try sdkValidatePattern("download_id", downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try sdkValidateRawEnum("type", type, BrowserStateChangeDownloadFailedType.allCases.map(\.rawValue))
+        try validateLength("url", url, min: nil, max: 4096)
+        try sdkValidatePattern("url", url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
         if let value = self.error {
             try sdkValidatePattern("error", value, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
         }
     }
 }
 
-extension BrowserStateChangeDownloadFailed {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserStateChangeDownloadFailed {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(downloadId, forKey: .downloadId)
         try container.encode(type, forKey: .type)
@@ -167,38 +167,38 @@ public struct BrowserStateChangeDownloadCompleted: Codable, Sendable {
         self.path = path
         self.sizeBytes = sizeBytes
         self.clear = clear
-            try validateLength("download_id", self.downloadId, min: 1, max: 4096)
-            try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadCompletedType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: nil, max: 4096)
-            try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try validateLength("download_id", self.downloadId, min: 1, max: 4096)
+        try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadCompletedType.allCases.map(\.rawValue))
+        try validateLength("url", self.url, min: nil, max: 4096)
+        try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
         if let value = self.path {
             try sdkValidatePattern("path", value, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
         }
     }
 }
 
-extension BrowserStateChangeDownloadCompleted {
-    public init(from decoder: Decoder) throws {
+public extension BrowserStateChangeDownloadCompleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.downloadId = try container.sdkDecodeRequired(.downloadId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
-            try validateLength("download_id", self.downloadId, min: 1, max: 4096)
-            try sdkValidatePattern("download_id", self.downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-            try sdkValidateRawEnum("type", self.type, BrowserStateChangeDownloadCompletedType.allCases.map(\.rawValue))
-            try validateLength("url", self.url, min: nil, max: 4096)
-            try sdkValidatePattern("url", self.url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
-        if let value = self.path {
+        downloadId = try container.sdkDecodeRequired(.downloadId)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        path = try container.sdkDecodeIfPresent(.path)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        try validateLength("download_id", downloadId, min: 1, max: 4096)
+        try sdkValidatePattern("download_id", downloadId, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        try sdkValidateRawEnum("type", type, BrowserStateChangeDownloadCompletedType.allCases.map(\.rawValue))
+        try validateLength("url", url, min: nil, max: 4096)
+        try sdkValidatePattern("url", url, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
+        if let value = path {
             try sdkValidatePattern("path", value, #"^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$"#)
         }
     }
 }
 
-extension BrowserStateChangeDownloadCompleted {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserStateChangeDownloadCompleted {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(downloadId, forKey: .downloadId)
         try container.encode(type, forKey: .type)
@@ -237,16 +237,16 @@ public struct BrowserDoubleClickConfig: Codable, Sendable {
     }
 }
 
-extension BrowserDoubleClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserDoubleClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserDoubleClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserDoubleClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -282,16 +282,16 @@ public struct BrowserWaitConfig: Codable, Sendable {
     }
 }
 
-extension BrowserWaitConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserWaitConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserWaitConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserWaitConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -327,16 +327,16 @@ public struct BrowserMiddleClickConfig: Codable, Sendable {
     }
 }
 
-extension BrowserMiddleClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserMiddleClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserMiddleClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserMiddleClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -372,16 +372,16 @@ public struct BrowserReadPageConfig: Codable, Sendable {
     }
 }
 
-extension BrowserReadPageConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserReadPageConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserReadPageConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserReadPageConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -417,16 +417,16 @@ public struct BrowserNewTabConfig: Codable, Sendable {
     }
 }
 
-extension BrowserNewTabConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserNewTabConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserNewTabConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserNewTabConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -462,16 +462,16 @@ public struct BrowserReadNetworkConfig: Codable, Sendable {
     }
 }
 
-extension BrowserReadNetworkConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserReadNetworkConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserReadNetworkConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserReadNetworkConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -486,7 +486,6 @@ public indirect enum BrowserToolset20260801CacheControl: Sendable {
 }
 
 extension BrowserToolset20260801CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -513,8 +512,8 @@ extension BrowserToolset20260801CacheControl: Codable {
 extension BrowserToolset20260801CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -547,16 +546,16 @@ public struct BrowserJavascriptExecConfig: Codable, Sendable {
     }
 }
 
-extension BrowserJavascriptExecConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserJavascriptExecConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserJavascriptExecConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserJavascriptExecConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -592,16 +591,16 @@ public struct BrowserLeftMouseUpConfig: Codable, Sendable {
     }
 }
 
-extension BrowserLeftMouseUpConfig {
-    public init(from decoder: Decoder) throws {
+public extension BrowserLeftMouseUpConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BrowserLeftMouseUpConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BrowserLeftMouseUpConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)

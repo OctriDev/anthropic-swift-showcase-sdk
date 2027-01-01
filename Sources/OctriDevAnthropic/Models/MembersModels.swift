@@ -16,10 +16,10 @@ public struct BetaUpdateWorkspaceMemberParams: Codable, Sendable {
     }
 }
 
-extension BetaUpdateWorkspaceMemberParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaUpdateWorkspaceMemberParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
+        workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
     }
 }
 
@@ -42,17 +42,17 @@ public struct BetaDeleteWorkspaceMemberResponse: Codable, Sendable, SdkResource 
         self.type = type
         self.userId = userId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum("type", self.type, BetaDeleteWorkspaceMemberResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeleteWorkspaceMemberResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeleteWorkspaceMemberResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeleteWorkspaceMemberResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum("type", self.type, BetaDeleteWorkspaceMemberResponseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        userId = try container.sdkDecodeRequired(.userId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum("type", type, BetaDeleteWorkspaceMemberResponseType.allCases.map(\.rawValue))
     }
 }
 
@@ -75,17 +75,17 @@ public struct BetaDeleteRbacGroupMemberResponse: Codable, Sendable, SdkResource 
         self.groupId = groupId
         self.type = type
         self.userId = userId
-            try sdkValidateRawEnum("type", self.type, BetaDeleteRbacGroupMemberResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeleteRbacGroupMemberResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeleteRbacGroupMemberResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeleteRbacGroupMemberResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupId = try container.sdkDecodeRequired(.groupId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userId = try container.sdkDecodeRequired(.userId)
-            try sdkValidateRawEnum("type", self.type, BetaDeleteRbacGroupMemberResponseType.allCases.map(\.rawValue))
+        groupId = try container.sdkDecodeRequired(.groupId)
+        type = try container.sdkDecodeRequired(.type)
+        userId = try container.sdkDecodeRequired(.userId)
+        try sdkValidateRawEnum("type", type, BetaDeleteRbacGroupMemberResponseType.allCases.map(\.rawValue))
     }
 }
 

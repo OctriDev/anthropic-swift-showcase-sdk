@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsApiKeysMethods {
+public extension BetaOrganizationsApiKeysMethods {
     /// Lists API keys in the organization, with optional filters for status, workspace, and creator. Use `before_id` or
     /// `after_id` to navigate pages and `limit` to set the page size. The response includes cursor IDs and a `has_more`
     /// flag.
@@ -22,7 +22,7 @@ extension BetaOrganizationsApiKeysMethods {
     ///   - status: Filter by API key status.
     ///   - workspaceId: Filter by Workspace ID.
     ///   - createdByUserId: Filter by the ID of the User who created the object.
-    public static func listBetaOrganizationsApiKeys(
+    static func listBetaOrganizationsApiKeys(
         config: ClientConfig,
         beforeId: String? = nil,
         afterId: String? = nil,
@@ -32,7 +32,7 @@ extension BetaOrganizationsApiKeysMethods {
         createdByUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseApiKey {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -67,8 +67,9 @@ extension BetaOrganizationsApiKeysMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

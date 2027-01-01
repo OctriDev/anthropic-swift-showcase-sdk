@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsThreadsMethods {
+public extension BetaSessionsThreadsMethods {
     /// Streams server-sent events for a specific session thread. Use `event_deltas[]` to request best-effort previews
     /// for supported event types; a final event contains complete content, while an interrupted model request may end
     /// without a final event.
@@ -30,7 +30,7 @@ extension BetaSessionsThreadsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func streamBetaSessionsThreads(
+    static func streamBetaSessionsThreads(
         config: ClientConfig,
         sessionId: String,
         threadId: String,
@@ -46,7 +46,7 @@ extension BetaSessionsThreadsMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
-                "/stream?beta=true"
+                "/stream?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -71,8 +71,9 @@ extension BetaSessionsThreadsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

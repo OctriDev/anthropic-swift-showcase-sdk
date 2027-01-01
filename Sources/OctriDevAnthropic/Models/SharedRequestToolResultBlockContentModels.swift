@@ -9,7 +9,6 @@ public indirect enum RequestToolResultBlockContent: Sendable {
 }
 
 extension RequestToolResultBlockContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -43,7 +42,6 @@ public indirect enum RequestToolResultBlockCacheControl: Sendable {
 }
 
 extension RequestToolResultBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -70,8 +68,8 @@ extension RequestToolResultBlockCacheControl: Codable {
 extension RequestToolResultBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -108,26 +106,26 @@ public struct RequestToolReferenceBlock: Codable, Sendable {
         self.type = type
         self.cacheControl = cacheControl
         self.clear = clear
-            try validateLength("tool_name", self.toolName, min: 1, max: 256)
-            try sdkValidatePattern("tool_name", self.toolName, #"^[a-zA-Z0-9_-]{1,256}$"#)
-            try sdkValidateRawEnum("type", self.type, RequestToolReferenceBlockType.allCases.map(\.rawValue))
+        try validateLength("tool_name", self.toolName, min: 1, max: 256)
+        try sdkValidatePattern("tool_name", self.toolName, #"^[a-zA-Z0-9_-]{1,256}$"#)
+        try sdkValidateRawEnum("type", self.type, RequestToolReferenceBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestToolReferenceBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestToolReferenceBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolName = try container.sdkDecodeRequired(.toolName)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-            try validateLength("tool_name", self.toolName, min: 1, max: 256)
-            try sdkValidatePattern("tool_name", self.toolName, #"^[a-zA-Z0-9_-]{1,256}$"#)
-            try sdkValidateRawEnum("type", self.type, RequestToolReferenceBlockType.allCases.map(\.rawValue))
+        toolName = try container.sdkDecodeRequired(.toolName)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        try validateLength("tool_name", toolName, min: 1, max: 256)
+        try sdkValidatePattern("tool_name", toolName, #"^[a-zA-Z0-9_-]{1,256}$"#)
+        try sdkValidateRawEnum("type", type, RequestToolReferenceBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestToolReferenceBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestToolReferenceBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(toolName, forKey: .toolName)
         try container.encode(type, forKey: .type)

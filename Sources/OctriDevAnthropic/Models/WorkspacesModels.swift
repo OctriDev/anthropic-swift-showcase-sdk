@@ -9,7 +9,6 @@ public indirect enum BetaDataResidencyUpdateParamsAllowedInferenceGeos: Sendable
 }
 
 extension BetaDataResidencyUpdateParamsAllowedInferenceGeos: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([BetaAllowedInferenceGeo].self) {
@@ -93,26 +92,26 @@ public struct BetaWorkspaceUpdateParams: Codable, Sendable {
     }
 }
 
-extension BetaWorkspaceUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaWorkspaceUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataResidency = try container.sdkDecodeIfPresent(.dataResidency)
-        self.displayColor = try container.sdkDecodeIfPresent(.displayColor)
-        self.externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        if let value = self.displayColor {
+        dataResidency = try container.sdkDecodeIfPresent(.dataResidency)
+        displayColor = try container.sdkDecodeIfPresent(.displayColor)
+        externalKeyId = try container.sdkDecodeIfPresent(.externalKeyId)
+        name = try container.sdkDecodeIfPresent(.name)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        if let value = displayColor {
             try validateLength("display_color", value, min: nil, max: 7)
             try sdkValidatePattern("display_color", value, #"^#[0-9A-Fa-f]{6}$"#)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: 1, max: 40)
         }
     }
 }
 
-extension BetaWorkspaceUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWorkspaceUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(dataResidency, forKey: .dataResidency)
         try container.encodeIfPresent(displayColor, forKey: .displayColor)
@@ -146,25 +145,25 @@ public struct BetaRemoveFederationRuleWorkspaceResponse: Codable, Sendable, SdkR
         self.federationRuleId = federationRuleId
         self.type = type
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaRemoveFederationRuleWorkspaceResponseType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaRemoveFederationRuleWorkspaceResponseType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaRemoveFederationRuleWorkspaceResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaRemoveFederationRuleWorkspaceResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.federationRuleId = try container.sdkDecodeRequired(.federationRuleId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaRemoveFederationRuleWorkspaceResponseType.allCases.map(\.rawValue)
-            )
+        federationRuleId = try container.sdkDecodeRequired(.federationRuleId)
+        type = try container.sdkDecodeRequired(.type)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaRemoveFederationRuleWorkspaceResponseType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -199,16 +198,16 @@ public struct BetaDataResidencyUpdateParams: Codable, Sendable {
     }
 }
 
-extension BetaDataResidencyUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaDataResidencyUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedInferenceGeos = try container.sdkDecodeIfPresent(.allowedInferenceGeos)
-        self.defaultInferenceGeo = try container.sdkDecodeIfPresent(.defaultInferenceGeo)
+        allowedInferenceGeos = try container.sdkDecodeIfPresent(.allowedInferenceGeos)
+        defaultInferenceGeo = try container.sdkDecodeIfPresent(.defaultInferenceGeo)
     }
 }
 
-extension BetaDataResidencyUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaDataResidencyUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowedInferenceGeos, forKey: .allowedInferenceGeos)
         try container.encodeIfPresent(defaultInferenceGeo, forKey: .defaultInferenceGeo)

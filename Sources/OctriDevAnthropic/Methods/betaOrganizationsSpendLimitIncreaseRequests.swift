@@ -9,13 +9,13 @@ import Foundation
 
 public enum BetaOrganizationsSpendLimitIncreaseRequestsMethods {}
 
-extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
+public extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
     /// Retrieve a spend limit increase request. While `pending`, the response includes a live `spend_summary` for the
     /// requester at the request's period.
     ///
     /// - Parameters:
     ///   - spendLimitIncreaseRequestId: ID of the spend limit increase request.
-    public static func retrieveBetaOrganizationsSpendLimitIncreaseRequests(
+    static func retrieveBetaOrganizationsSpendLimitIncreaseRequests(
         config: ClientConfig,
         spendLimitIncreaseRequestId: String,
         requestOptions: RequestOptions? = nil
@@ -25,7 +25,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
             [
                 "/v1/organizations/spend_limit_increase_requests/",
                 sdkPathParameter("spend_limit_increase_request_id", spendLimitIncreaseRequestId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -47,7 +47,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

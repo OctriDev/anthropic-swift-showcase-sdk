@@ -26,7 +26,7 @@ public final class BetaSessionsThreadsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListSessionThreads {
-        return try await BetaSessionsThreadsMethods.listBetaSessionsThreads(
+        try await BetaSessionsThreadsMethods.listBetaSessionsThreads(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -48,7 +48,7 @@ public final class BetaSessionsThreadsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsSessionThread, Swift.Error> {
-        return BetaSessionsThreadsMethods.listBetaSessionsThreadsPaginated(
+        BetaSessionsThreadsMethods.listBetaSessionsThreadsPaginated(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -68,7 +68,7 @@ public final class BetaSessionsThreadsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSessionThread {
-        return try await BetaSessionsThreadsMethods.retrieveBetaSessionsThreads(
+        try await BetaSessionsThreadsMethods.retrieveBetaSessionsThreads(
             config: config,
             sessionId: sessionId,
             threadId: threadId,
@@ -89,7 +89,7 @@ public final class BetaSessionsThreadsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsStreamSessionThreadEvents {
-        return try await BetaSessionsThreadsMethods.streamBetaSessionsThreads(
+        try await BetaSessionsThreadsMethods.streamBetaSessionsThreads(
             config: config,
             sessionId: sessionId,
             threadId: threadId,
@@ -109,7 +109,7 @@ public final class BetaSessionsThreadsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSessionThread {
-        return try await BetaSessionsThreadsMethods.archiveBetaSessionsThreads(
+        try await BetaSessionsThreadsMethods.archiveBetaSessionsThreads(
             config: config,
             sessionId: sessionId,
             threadId: threadId,

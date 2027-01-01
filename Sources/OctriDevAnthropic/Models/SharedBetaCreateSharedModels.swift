@@ -35,7 +35,6 @@ public indirect enum BetaCreateMessageParamsToolsItem: Sendable {
 }
 
 extension BetaCreateMessageParamsToolsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -64,65 +63,77 @@ extension BetaCreateMessageParamsToolsItem: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromBetaTool(to: encoder) { return }
-        if try encodeBranchesFromBetaComputerUseTool20251124(to: encoder) { return }
-        if try encodeBranchesFromBetaAdvisorTool20260301(to: encoder) { return }
+        if try encodeBranchesFromBetaTool(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaComputerUseTool20251124(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaAdvisorTool20260301(to: encoder) {
+            return
+        }
     }
 }
 
 extension BetaCreateMessageParamsToolsItem {
     static func offerMembersFromBetaTool(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BetaTool.self, as: Self.betaTool)
-        closest.offer(BetaBashTool20241022.self, as: Self.betaBashTool20241022)
-        closest.offer(BetaBashTool20250124.self, as: Self.betaBashTool20250124)
-        closest.offer(BetaCodeExecutionTool20250522.self, as: Self.betaCodeExecutionTool20250522)
-        closest.offer(BetaCodeExecutionTool20250825.self, as: Self.betaCodeExecutionTool20250825)
-        closest.offer(BetaCodeExecutionTool20260120.self, as: Self.betaCodeExecutionTool20260120)
-        closest.offer(BetaCodeExecutionTool20260521.self, as: Self.betaCodeExecutionTool20260521)
-        closest.offer(BetaBrowserToolset20260801.self, as: Self.betaBrowserToolset20260801)
+        closest.offer(BetaTool.self, as: betaTool)
+        closest.offer(BetaBashTool20241022.self, as: betaBashTool20241022)
+        closest.offer(BetaBashTool20250124.self, as: betaBashTool20250124)
+        closest.offer(BetaCodeExecutionTool20250522.self, as: betaCodeExecutionTool20250522)
+        closest.offer(BetaCodeExecutionTool20250825.self, as: betaCodeExecutionTool20250825)
+        closest.offer(BetaCodeExecutionTool20260120.self, as: betaCodeExecutionTool20260120)
+        closest.offer(BetaCodeExecutionTool20260521.self, as: betaCodeExecutionTool20260521)
+        closest.offer(BetaBrowserToolset20260801.self, as: betaBrowserToolset20260801)
     }
 }
 
 extension BetaCreateMessageParamsToolsItem {
     static func offerMembersFromBetaComputerUseTool20241022(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BetaComputerUseTool20241022.self, as: Self.betaComputerUseTool20241022)
-        closest.offer(BetaMemoryTool20250818.self, as: Self.betaMemoryTool20250818)
-        closest.offer(BetaComputerUseTool20250124.self, as: Self.betaComputerUseTool20250124)
-        closest.offer(BetaTextEditor20241022.self, as: Self.betaTextEditor20241022)
-        closest.offer(BetaComputerUseTool20251124.self, as: Self.betaComputerUseTool20251124)
-        closest.offer(BetaComputerToolset20260801.self, as: Self.betaComputerToolset20260801)
-        closest.offer(BetaTextEditor20250124.self, as: Self.betaTextEditor20250124)
-        closest.offer(BetaTextEditor20250429.self, as: Self.betaTextEditor20250429)
+        closest.offer(BetaComputerUseTool20241022.self, as: betaComputerUseTool20241022)
+        closest.offer(BetaMemoryTool20250818.self, as: betaMemoryTool20250818)
+        closest.offer(BetaComputerUseTool20250124.self, as: betaComputerUseTool20250124)
+        closest.offer(BetaTextEditor20241022.self, as: betaTextEditor20241022)
+        closest.offer(BetaComputerUseTool20251124.self, as: betaComputerUseTool20251124)
+        closest.offer(BetaComputerToolset20260801.self, as: betaComputerToolset20260801)
+        closest.offer(BetaTextEditor20250124.self, as: betaTextEditor20250124)
+        closest.offer(BetaTextEditor20250429.self, as: betaTextEditor20250429)
     }
 }
 
 extension BetaCreateMessageParamsToolsItem {
     static func offerMembersFromBetaTextEditor20250728(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BetaTextEditor20250728.self, as: Self.betaTextEditor20250728)
-        closest.offer(BetaWebSearchTool20250305.self, as: Self.betaWebSearchTool20250305)
-        closest.offer(BetaWebFetchTool20250910.self, as: Self.betaWebFetchTool20250910)
-        closest.offer(BetaWebSearchTool20260209.self, as: Self.betaWebSearchTool20260209)
-        closest.offer(BetaWebFetchTool20260209.self, as: Self.betaWebFetchTool20260209)
-        closest.offer(BetaWebFetchTool20260309.self, as: Self.betaWebFetchTool20260309)
-        closest.offer(BetaWebSearchTool20260318.self, as: Self.betaWebSearchTool20260318)
-        closest.offer(BetaWebFetchTool20260318.self, as: Self.betaWebFetchTool20260318)
+        closest.offer(BetaTextEditor20250728.self, as: betaTextEditor20250728)
+        closest.offer(BetaWebSearchTool20250305.self, as: betaWebSearchTool20250305)
+        closest.offer(BetaWebFetchTool20250910.self, as: betaWebFetchTool20250910)
+        closest.offer(BetaWebSearchTool20260209.self, as: betaWebSearchTool20260209)
+        closest.offer(BetaWebFetchTool20260209.self, as: betaWebFetchTool20260209)
+        closest.offer(BetaWebFetchTool20260309.self, as: betaWebFetchTool20260309)
+        closest.offer(BetaWebSearchTool20260318.self, as: betaWebSearchTool20260318)
+        closest.offer(BetaWebFetchTool20260318.self, as: betaWebFetchTool20260318)
     }
 }
 
 extension BetaCreateMessageParamsToolsItem {
     static func offerMembersFromBetaAdvisorTool20260301(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BetaAdvisorTool20260301.self, as: Self.betaAdvisorTool20260301)
-        closest.offer(BetaToolSearchToolBM2520251119.self, as: Self.betaToolSearchToolBm2520251119)
-        closest.offer(BetaToolSearchToolRegex20251119.self, as: Self.betaToolSearchToolRegex20251119)
-        closest.offer(BetaMCPToolset.self, as: Self.betaMcpToolset)
+        closest.offer(BetaAdvisorTool20260301.self, as: betaAdvisorTool20260301)
+        closest.offer(BetaToolSearchToolBM2520251119.self, as: betaToolSearchToolBm2520251119)
+        closest.offer(BetaToolSearchToolRegex20251119.self, as: betaToolSearchToolRegex20251119)
+        closest.offer(BetaMCPToolset.self, as: betaMcpToolset)
     }
 }
 
 extension BetaCreateMessageParamsToolsItem {
     static func decodeBranchesFromBetaTool(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BetaTool.self) { return .betaTool(value) }
-        if let value = try? container.decode(BetaBashTool20241022.self) { return .betaBashTool20241022(value) }
-        if let value = try? container.decode(BetaBashTool20250124.self) { return .betaBashTool20250124(value) }
+        if let value = try? container.decode(BetaTool.self) {
+            return .betaTool(value)
+        }
+        if let value = try? container.decode(BetaBashTool20241022.self) {
+            return .betaBashTool20241022(value)
+        }
+        if let value = try? container.decode(BetaBashTool20250124.self) {
+            return .betaBashTool20250124(value)
+        }
         if let value = try? container.decode(BetaCodeExecutionTool20250522.self) {
             return .betaCodeExecutionTool20250522(value)
         }
@@ -141,11 +152,15 @@ extension BetaCreateMessageParamsToolsItem {
         if let value = try? container.decode(BetaComputerUseTool20241022.self) {
             return .betaComputerUseTool20241022(value)
         }
-        if let value = try? container.decode(BetaMemoryTool20250818.self) { return .betaMemoryTool20250818(value) }
+        if let value = try? container.decode(BetaMemoryTool20250818.self) {
+            return .betaMemoryTool20250818(value)
+        }
         if let value = try? container.decode(BetaComputerUseTool20250124.self) {
             return .betaComputerUseTool20250124(value)
         }
-        if let value = try? container.decode(BetaTextEditor20241022.self) { return .betaTextEditor20241022(value) }
+        if let value = try? container.decode(BetaTextEditor20241022.self) {
+            return .betaTextEditor20241022(value)
+        }
         return nil
     }
 }
@@ -158,36 +173,54 @@ extension BetaCreateMessageParamsToolsItem {
         if let value = try? container.decode(BetaComputerToolset20260801.self) {
             return .betaComputerToolset20260801(value)
         }
-        if let value = try? container.decode(BetaTextEditor20250124.self) { return .betaTextEditor20250124(value) }
-        if let value = try? container.decode(BetaTextEditor20250429.self) { return .betaTextEditor20250429(value) }
-        if let value = try? container.decode(BetaTextEditor20250728.self) { return .betaTextEditor20250728(value) }
+        if let value = try? container.decode(BetaTextEditor20250124.self) {
+            return .betaTextEditor20250124(value)
+        }
+        if let value = try? container.decode(BetaTextEditor20250429.self) {
+            return .betaTextEditor20250429(value)
+        }
+        if let value = try? container.decode(BetaTextEditor20250728.self) {
+            return .betaTextEditor20250728(value)
+        }
         if let value = try? container.decode(BetaWebSearchTool20250305.self) {
             return .betaWebSearchTool20250305(value)
         }
-        if let value = try? container.decode(BetaWebFetchTool20250910.self) { return .betaWebFetchTool20250910(value) }
+        if let value = try? container.decode(BetaWebFetchTool20250910.self) {
+            return .betaWebFetchTool20250910(value)
+        }
         if let value = try? container.decode(BetaWebSearchTool20260209.self) {
             return .betaWebSearchTool20260209(value)
         }
-        if let value = try? container.decode(BetaWebFetchTool20260209.self) { return .betaWebFetchTool20260209(value) }
-        if let value = try? container.decode(BetaWebFetchTool20260309.self) { return .betaWebFetchTool20260309(value) }
+        if let value = try? container.decode(BetaWebFetchTool20260209.self) {
+            return .betaWebFetchTool20260209(value)
+        }
+        if let value = try? container.decode(BetaWebFetchTool20260309.self) {
+            return .betaWebFetchTool20260309(value)
+        }
         if let value = try? container.decode(BetaWebSearchTool20260318.self) {
             return .betaWebSearchTool20260318(value)
         }
-        if let value = try? container.decode(BetaWebFetchTool20260318.self) { return .betaWebFetchTool20260318(value) }
+        if let value = try? container.decode(BetaWebFetchTool20260318.self) {
+            return .betaWebFetchTool20260318(value)
+        }
         return nil
     }
 }
 
 extension BetaCreateMessageParamsToolsItem {
     static func decodeBranchesFromBetaAdvisorTool20260301(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BetaAdvisorTool20260301.self) { return .betaAdvisorTool20260301(value) }
+        if let value = try? container.decode(BetaAdvisorTool20260301.self) {
+            return .betaAdvisorTool20260301(value)
+        }
         if let value = try? container.decode(BetaToolSearchToolBM2520251119.self) {
             return .betaToolSearchToolBm2520251119(value)
         }
         if let value = try? container.decode(BetaToolSearchToolRegex20251119.self) {
             return .betaToolSearchToolRegex20251119(value)
         }
-        if let value = try? container.decode(BetaMCPToolset.self) { return .betaMcpToolset(value) }
+        if let value = try? container.decode(BetaMCPToolset.self) {
+            return .betaMcpToolset(value)
+        }
         return nil
     }
 }
@@ -253,7 +286,6 @@ public indirect enum BetaCreateMessageParamsSystem: Sendable {
 }
 
 extension BetaCreateMessageParamsSystem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -286,7 +318,6 @@ public indirect enum BetaCreateMessageParamsContainer: Sendable {
 }
 
 extension BetaCreateMessageParamsContainer: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(BetaContainerParams.self) {
@@ -320,7 +351,6 @@ public indirect enum BetaCreateMessageParamsCacheControl: Sendable {
 }
 
 extension BetaCreateMessageParamsCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -347,8 +377,8 @@ extension BetaCreateMessageParamsCacheControl: Codable {
 extension BetaCreateMessageParamsCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -359,7 +389,6 @@ public indirect enum BetaCreateMessageParamsFallbackCreditToken: Sendable {
 }
 
 extension BetaCreateMessageParamsFallbackCreditToken: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

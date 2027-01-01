@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsEventsMethods {
+public extension BetaSessionsEventsMethods {
     /// Submits events to a session, including user messages, interrupts, and tool execution confirmations. Provide the
     /// required `events` array with the event payloads you want to send to the session. The response returns the events
     /// accepted for the session.
@@ -20,7 +20,7 @@ extension BetaSessionsEventsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func createBetaSessionsEvents(
+    static func createBetaSessionsEvents(
         config: ClientConfig,
         sessionId: String,
         events: [BetaManagedAgentsEventParams],
@@ -57,8 +57,9 @@ extension BetaSessionsEventsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -68,6 +69,6 @@ struct CreateBetaSessionsEventsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.events, forKey: SdkCodingKey("events"))
+        try keyedContainer.encode(events, forKey: SdkCodingKey("events"))
     }
 }

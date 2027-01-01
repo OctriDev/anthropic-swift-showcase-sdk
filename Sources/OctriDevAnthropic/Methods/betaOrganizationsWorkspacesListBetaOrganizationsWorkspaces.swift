@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsWorkspacesMethods {
+public extension BetaOrganizationsWorkspacesMethods {
     /// Lists workspaces in the organization, with cursor-based pagination. Set `include_archived` to include archived
     /// workspaces, and use `before_id` or `after_id` to navigate pages. The response includes cursors and a `has_more`
     /// flag.
@@ -21,7 +21,7 @@ extension BetaOrganizationsWorkspacesMethods {
     ///     provided, returns the page of results immediately after this object.
     ///   - limit: Number of items to return per page. Defaults to `20`. Ranges from
     ///     `1` to `1000`.
-    public static func listBetaOrganizationsWorkspaces(
+    static func listBetaOrganizationsWorkspaces(
         config: ClientConfig,
         includeArchived: Bool? = nil,
         beforeId: String? = nil,
@@ -29,7 +29,7 @@ extension BetaOrganizationsWorkspacesMethods {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseWorkspace {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -62,8 +62,9 @@ extension BetaOrganizationsWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

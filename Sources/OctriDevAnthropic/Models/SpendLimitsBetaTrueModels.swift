@@ -26,17 +26,17 @@ public struct BetaSetSpendLimitParams: Codable, Sendable {
     }
 }
 
-extension BetaSetSpendLimitParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaSetSpendLimitParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.period = try container.sdkDecodeIfPresent(.period)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        scope = try container.sdkDecodeRequired(.scope)
+        period = try container.sdkDecodeIfPresent(.period)
     }
 }
 
-extension BetaSetSpendLimitParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaSetSpendLimitParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(amount, forKey: .amount)
         try container.encode(scope, forKey: .scope)

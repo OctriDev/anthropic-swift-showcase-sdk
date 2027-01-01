@@ -22,7 +22,7 @@ public final class BetaOrganizationsInvitesNamespace: Sendable {
         rbacGroupIds: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaInviteSchema {
-        return try await BetaOrganizationsInvitesMethods.createBetaOrganizationsInvites(
+        try await BetaOrganizationsInvitesMethods.createBetaOrganizationsInvites(
             config: config,
             email: email,
             role: role,
@@ -45,7 +45,7 @@ public final class BetaOrganizationsInvitesNamespace: Sendable {
         roles: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseInviteSchema {
-        return try await BetaOrganizationsInvitesMethods.listBetaOrganizationsInvites(
+        try await BetaOrganizationsInvitesMethods.listBetaOrganizationsInvites(
             config: config,
             beforeId: beforeId,
             afterId: afterId,
@@ -63,7 +63,7 @@ public final class BetaOrganizationsInvitesNamespace: Sendable {
     ///
     /// Retrieve an invite by ID.
     public func retrieve(inviteId: String, requestOptions: RequestOptions? = nil) async throws -> BetaInviteSchema {
-        return try await BetaOrganizationsInvitesMethods.retrieveBetaOrganizationsInvites(
+        try await BetaOrganizationsInvitesMethods.retrieveBetaOrganizationsInvites(
             config: config,
             inviteId: inviteId,
             requestOptions: requestOptions
@@ -78,7 +78,7 @@ public final class BetaOrganizationsInvitesNamespace: Sendable {
         inviteId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteInviteResponse {
-        return try await BetaOrganizationsInvitesMethods.deleteBetaOrganizationsInvites(
+        try await BetaOrganizationsInvitesMethods.deleteBetaOrganizationsInvites(
             config: config,
             inviteId: inviteId,
             requestOptions: requestOptions

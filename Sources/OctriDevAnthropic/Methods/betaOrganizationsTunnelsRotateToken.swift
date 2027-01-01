@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsTunnelsMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension BetaOrganizationsTunnelsMethods {
     /// Rotates the token for an organization tunnel, invalidating its current value for new connections and returning a
     /// fresh token. Use `tunnel_id` to identify the tunnel and optionally provide `reason` for the audit record;
     /// established connections remain active, but restarted connectors must use the new token. This deprecated Admin
@@ -28,8 +29,7 @@ extension BetaOrganizationsTunnelsMethods {
     ///     `mcp-tunnels-2026-05-19` in this header.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func rotateBetaOrganizationsTunnelsToken(
+    static func rotateBetaOrganizationsTunnelsToken(
         config: ClientConfig,
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -40,7 +40,7 @@ extension BetaOrganizationsTunnelsMethods {
             "POST",
             ["/v1/organizations/tunnels/", sdkPathParameter("tunnel_id", tunnelId), "/rotate_token?beta=true"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "rotateBetaOrganizationsTunnelsToken",
             extraHeaders: sdkHeaders([
@@ -63,8 +63,9 @@ extension BetaOrganizationsTunnelsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

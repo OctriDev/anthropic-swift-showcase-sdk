@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsRbacGroupsMembersMethods {
+public extension BetaOrganizationsRbacGroupsMembersMethods {
     /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`)
     /// cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API
     /// is available to Claude Enterprise organizations only.
@@ -15,7 +15,7 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
     /// - Parameters:
     ///   - groupId: ID of the RBAC Group.
     ///   - userId: ID of the User.
-    public static func createBetaOrganizationsRbacGroupsMembers(
+    static func createBetaOrganizationsRbacGroupsMembers(
         config: ClientConfig,
         groupId: String,
         userId: String,
@@ -47,7 +47,7 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,6 +59,6 @@ struct CreateBetaOrganizationsRbacGroupsMembersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
     }
 }

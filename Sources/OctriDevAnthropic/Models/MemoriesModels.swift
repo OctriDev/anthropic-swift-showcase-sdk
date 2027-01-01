@@ -10,7 +10,6 @@ public indirect enum BetaManagedAgentsPrecondition: Sendable {
 }
 
 extension BetaManagedAgentsPrecondition: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -38,10 +37,10 @@ extension BetaManagedAgentsPrecondition {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "content_sha256":
-        return .betaManagedAgentsContentSha256Precondition(
-            try BetaManagedAgentsContentSha256Precondition(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsContentSha256Precondition(
+                BetaManagedAgentsContentSha256Precondition(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -91,17 +90,17 @@ public struct BetaManagedAgentsUpdateMemoryParams: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsUpdateMemoryParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUpdateMemoryParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.precondition = try container.sdkDecodeIfPresent(.precondition)
+        content = try container.sdkDecodeIfPresent(.content)
+        path = try container.sdkDecodeIfPresent(.path)
+        precondition = try container.sdkDecodeIfPresent(.precondition)
     }
 }
 
-extension BetaManagedAgentsUpdateMemoryParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUpdateMemoryParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(content, forKey: .content)
         try container.encodeIfPresent(path, forKey: .path)
@@ -129,24 +128,24 @@ public struct BetaManagedAgentsContentSha256Precondition: Codable, Sendable {
     public init(type: BetaManagedAgentsContentSha256PreconditionType, contentSha256: String? = nil) throws {
         self.type = type
         self.contentSha256 = contentSha256
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsContentSha256PreconditionType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsContentSha256PreconditionType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsContentSha256Precondition {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsContentSha256Precondition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.contentSha256 = try container.sdkDecodeIfPresent(.contentSha256)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsContentSha256PreconditionType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        contentSha256 = try container.sdkDecodeIfPresent(.contentSha256)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsContentSha256PreconditionType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -170,11 +169,11 @@ public struct BetaManagedAgentsDeletedMemory: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsDeletedMemory {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsDeletedMemory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

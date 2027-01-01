@@ -23,7 +23,7 @@ public final class BetaFilesNamespace: Sendable {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileMetadataSchema {
-        return try await BetaFilesMethods.uploadBetaFiles(
+        try await BetaFilesMethods.uploadBetaFiles(
             config: config,
             file: file,
             anthropicBeta: anthropicBeta,
@@ -45,7 +45,7 @@ public final class BetaFilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileListResponse {
-        return try await BetaFilesMethods.listBetaFiles(
+        try await BetaFilesMethods.listBetaFiles(
             config: config,
             page: page,
             ids: ids,
@@ -69,7 +69,7 @@ public final class BetaFilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaFileMetadataSchema, Swift.Error> {
-        return BetaFilesMethods.listBetaFilesPaginated(
+        BetaFilesMethods.listBetaFilesPaginated(
             config: config,
             page: page,
             ids: ids,
@@ -89,7 +89,7 @@ public final class BetaFilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileMetadataSchema {
-        return try await BetaFilesMethods.retrieveBetaFiles(
+        try await BetaFilesMethods.retrieveBetaFiles(
             config: config,
             fileId: fileId,
             anthropicBeta: anthropicBeta,
@@ -106,7 +106,7 @@ public final class BetaFilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileDeleteResponse {
-        return try await BetaFilesMethods.deleteBetaFiles(
+        try await BetaFilesMethods.deleteBetaFiles(
             config: config,
             fileId: fileId,
             anthropicBeta: anthropicBeta,
@@ -123,7 +123,7 @@ public final class BetaFilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await BetaFilesMethods.downloadBetaFiles(
+        try await BetaFilesMethods.downloadBetaFiles(
             config: config,
             fileId: fileId,
             anthropicBeta: anthropicBeta,

@@ -36,7 +36,7 @@ public enum BetaOrganizationsMeMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

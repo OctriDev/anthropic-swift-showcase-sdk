@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteFiles")
         let actual = try await client.files.delete(
-                    fileId: "file-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            fileId: "file-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -20,19 +20,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteFiles", "400")
         await example.expectError(400) {
-        try await client.files.delete(
-                    fileId: "file-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.files.delete(
+                fileId: "file-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
     func testDownloadFiles() async throws {
         let client = try mockClient()
         let actual = try await client.files.download(
-                    fileId: "file-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            fileId: "file-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -40,11 +40,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFiles")
         let actual = try await client.files.list(
-                    page: "page",
-                    ids: ["ids[]"],
-                    limit: 20,
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            page: "page",
+            ids: ["ids[]"],
+            limit: 20,
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -52,12 +52,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listFiles", "400")
         await example.expectError(400) {
-        try await client.files.list(
-                    page: "page",
-                    ids: ["ids[]"],
-                    limit: 20,
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.files.list(
+                page: "page",
+                ids: ["ids[]"],
+                limit: 20,
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -65,9 +65,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveFiles")
         let actual = try await client.files.retrieve(
-                    fileId: "file-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            fileId: "file-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -75,10 +75,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveFiles", "400")
         await example.expectError(400) {
-        try await client.files.retrieve(
-                    fileId: "file-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.files.retrieve(
+                fileId: "file-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -86,10 +86,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uploadFiles")
         let actual = try await client.files.upload(
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    expiresInSeconds: 3600
-                )
+            file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            expiresInSeconds: 3600
+        )
         try example.expect(actual)
     }
 
@@ -97,11 +97,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("uploadFiles", "400")
         await example.expectError(400) {
-        try await client.files.upload(
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    expiresInSeconds: 3600
-                )
+            try await client.files.upload(
+                file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                expiresInSeconds: 3600
+            )
         }
     }
 }

@@ -29,7 +29,7 @@ public final class BetaOrganizationsTunnelsCertificatesNamespace: Sendable {
         caCertificatePem: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaOrganizationTunnelCertificate {
-        return try await BetaOrganizationsTunnelsCertificatesMethods.createBetaOrganizationsTunnelsCertificates(
+        try await BetaOrganizationsTunnelsCertificatesMethods.createBetaOrganizationsTunnelsCertificates(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -55,7 +55,7 @@ public final class BetaOrganizationsTunnelsCertificatesNamespace: Sendable {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelCertificateListResponse {
-        return try await BetaOrganizationsTunnelsCertificatesMethods.listBetaOrganizationsTunnelsCertificates(
+        try await BetaOrganizationsTunnelsCertificatesMethods.listBetaOrganizationsTunnelsCertificates(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -83,7 +83,7 @@ public final class BetaOrganizationsTunnelsCertificatesNamespace: Sendable {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaOrganizationTunnelCertificate, Swift.Error> {
-        return BetaOrganizationsTunnelsCertificatesMethods.listBetaOrganizationsTunnelsCertificatesPaginated(
+        BetaOrganizationsTunnelsCertificatesMethods.listBetaOrganizationsTunnelsCertificatesPaginated(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -108,7 +108,7 @@ public final class BetaOrganizationsTunnelsCertificatesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta],
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaOrganizationTunnelCertificate {
-        return try await BetaOrganizationsTunnelsCertificatesMethods.retrieveBetaOrganizationsTunnelsCertificates(
+        try await BetaOrganizationsTunnelsCertificatesMethods.retrieveBetaOrganizationsTunnelsCertificates(
             config: config,
             tunnelId: tunnelId,
             certificateId: certificateId,
@@ -133,7 +133,7 @@ public final class BetaOrganizationsTunnelsCertificatesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta],
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaOrganizationTunnelCertificate {
-        return try await BetaOrganizationsTunnelsCertificatesMethods.archiveBetaOrganizationsTunnelsCertificates(
+        try await BetaOrganizationsTunnelsCertificatesMethods.archiveBetaOrganizationsTunnelsCertificates(
             config: config,
             tunnelId: tunnelId,
             certificateId: certificateId,

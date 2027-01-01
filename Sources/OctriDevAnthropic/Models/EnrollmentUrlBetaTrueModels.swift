@@ -25,12 +25,12 @@ public struct BetaEnrollmentUrl: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaEnrollmentUrl {
-    public init(from decoder: Decoder) throws {
+public extension BetaEnrollmentUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-        self.type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 

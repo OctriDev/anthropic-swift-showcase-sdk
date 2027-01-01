@@ -14,7 +14,6 @@ public indirect enum BetaRequestDocumentBlockSource: Sendable {
 }
 
 extension BetaRequestDocumentBlockSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,12 +44,12 @@ extension BetaRequestDocumentBlockSource: Codable {
 extension BetaRequestDocumentBlockSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "base64": return .betaBase64PdfSource(try BetaBase64PDFSource(from: decoder))
-        case "text": return .betaPlainTextSource(try BetaPlainTextSource(from: decoder))
-        case "content": return .betaContentBlockSource(try BetaContentBlockSource(from: decoder))
-        case "url": return .betaUrlpdfSource(try BetaURLPDFSource(from: decoder))
-        case "file": return .betaFileDocumentSource(try BetaFileDocumentSource(from: decoder))
-        default: return nil
+        case "base64": try .betaBase64PdfSource(BetaBase64PDFSource(from: decoder))
+        case "text": try .betaPlainTextSource(BetaPlainTextSource(from: decoder))
+        case "content": try .betaContentBlockSource(BetaContentBlockSource(from: decoder))
+        case "url": try .betaUrlpdfSource(BetaURLPDFSource(from: decoder))
+        case "file": try .betaFileDocumentSource(BetaFileDocumentSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -62,7 +61,6 @@ public indirect enum BetaRequestDocumentBlockCacheControl: Sendable {
 }
 
 extension BetaRequestDocumentBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -89,8 +87,8 @@ extension BetaRequestDocumentBlockCacheControl: Codable {
 extension BetaRequestDocumentBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -143,25 +141,25 @@ public struct BetaRequestDocumentBlock: Codable, Sendable {
         self.context = context
         self.title = title
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaRequestDocumentBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRequestDocumentBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestDocumentBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestDocumentBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-        self.context = try container.sdkDecodeIfPresent(.context)
-        self.title = try container.sdkDecodeIfPresent(.title)
-            try sdkValidateRawEnum("type", self.type, BetaRequestDocumentBlockType.allCases.map(\.rawValue))
+        source = try container.sdkDecodeRequired(.source)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        citations = try container.sdkDecodeIfPresent(.citations)
+        context = try container.sdkDecodeIfPresent(.context)
+        title = try container.sdkDecodeIfPresent(.title)
+        try sdkValidateRawEnum("type", type, BetaRequestDocumentBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestDocumentBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestDocumentBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(source, forKey: .source)
         try container.encode(type, forKey: .type)

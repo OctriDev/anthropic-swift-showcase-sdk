@@ -18,10 +18,10 @@ public struct BetaSkillSource: Codable, Sendable {
     }
 }
 
-extension BetaSkillSource {
-    public init(from decoder: Decoder) throws {
+public extension BetaSkillSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -65,22 +65,22 @@ public struct BetaSkillVersion: Codable, Sendable, SdkResource {
         self.name = name
         self.skillId = skillId
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaSkillVersionType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaSkillVersionType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSkillVersion {
-    public init(from decoder: Decoder) throws {
+public extension BetaSkillVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaSkillVersionType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeRequired(.description)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        skillId = try container.sdkDecodeRequired(.skillId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaSkillVersionType.allCases.map(\.rawValue))
     }
 }
 
@@ -131,25 +131,25 @@ public struct BetaSkill: Codable, Sendable, SdkResource {
         self.source = source
         self.type = type
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaSkillType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaSkillType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension BetaSkill {
-    public init(from decoder: Decoder) throws {
+public extension BetaSkill {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.latestVersionId = try container.sdkDecodeRequired(.latestVersionId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaSkillType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        id = try container.sdkDecodeRequired(.id)
+        latestVersionId = try container.sdkDecodeRequired(.latestVersionId)
+        source = try container.sdkDecodeRequired(.source)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaSkillType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -172,21 +172,21 @@ public struct BetaSkillParams: Codable, Sendable {
         self.skillId = skillId
         self.type = type
         self.version = version
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        try validateLength("skill_id", self.skillId, min: 1, max: 64)
         if let value = self.version {
             try validateLength("version", value, min: 1, max: 64)
         }
     }
 }
 
-extension BetaSkillParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaSkillParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.version = try container.sdkDecodeIfPresent(.version)
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
-        if let value = self.version {
+        skillId = try container.sdkDecodeRequired(.skillId)
+        type = try container.sdkDecodeRequired(.type)
+        version = try container.sdkDecodeIfPresent(.version)
+        try validateLength("skill_id", skillId, min: 1, max: 64)
+        if let value = version {
             try validateLength("version", value, min: 1, max: 64)
         }
     }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaUserProfilesMethods {
+public extension BetaUserProfilesMethods {
     /// Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and inspect its
     /// represented entity, metadata, trust grants, and timestamps.
     ///
     /// - Parameters:
     ///   - userProfileId: Path parameter user_profile_id
-    public static func retrieveBetaUserProfiles(
+    static func retrieveBetaUserProfiles(
         config: ClientConfig,
         userProfileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -44,8 +44,9 @@ extension BetaUserProfilesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

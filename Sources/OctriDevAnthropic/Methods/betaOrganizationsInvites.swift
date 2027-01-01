@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsInvitesMethods {}
 
-extension BetaOrganizationsInvitesMethods {
+public extension BetaOrganizationsInvitesMethods {
     /// Invite a user to join the organization by email. On plans that draw members from a finite pool of purchased
     /// seats, the invite automatically consumes a seat from the lowest tier with availability; there is no seat-tier
     /// parameter. When no seat is free the request fails with a 400 error rather than purchasing a seat.
@@ -24,7 +24,7 @@ extension BetaOrganizationsInvitesMethods {
     ///     accepted. A non-empty array is accepted only for a Claude Enterprise
     ///     organization with RBAC groups, and requires the key to carry the
     ///     `write:rbac_groups` scope.
-    public static func createBetaOrganizationsInvites(
+    static func createBetaOrganizationsInvites(
         config: ClientConfig,
         email: String,
         role: BetaCreateInviteParamsRole,
@@ -33,7 +33,7 @@ extension BetaOrganizationsInvitesMethods {
     ) async throws -> BetaInviteSchema {
         try sdkValidateEmail("email", email)
 
-        if let rbacGroupIds = rbacGroupIds {
+        if let rbacGroupIds {
             try validateItems("rbac_group_ids", rbacGroupIds, max: 100)
         }
 
@@ -67,7 +67,7 @@ extension BetaOrganizationsInvitesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -81,8 +81,8 @@ struct CreateBetaOrganizationsInvitesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
-        try keyedContainer.encodeIfPresent(self.rbacGroupIds, forKey: SdkCodingKey("rbac_group_ids"))
+        try keyedContainer.encode(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encodeIfPresent(rbacGroupIds, forKey: SdkCodingKey("rbac_group_ids"))
     }
 }

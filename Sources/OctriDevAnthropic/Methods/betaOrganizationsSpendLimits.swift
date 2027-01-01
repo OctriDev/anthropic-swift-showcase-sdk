@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsSpendLimitsMethods {}
 
-extension BetaOrganizationsSpendLimitsMethods {
+public extension BetaOrganizationsSpendLimitsMethods {
     /// Retrieves a configured spend limit by its unique identifier, including its amount, currency, scope, and reset
     /// period. Use `spend_limit_id` to look up a specific limit and inspect its current configuration and timestamps.
     ///
@@ -17,7 +17,7 @@ extension BetaOrganizationsSpendLimitsMethods {
     ///
     /// - Parameters:
     ///   - spendLimitId: ID of the Spend Limit.
-    public static func retrieveBetaOrganizationsSpendLimits(
+    static func retrieveBetaOrganizationsSpendLimits(
         config: ClientConfig,
         spendLimitId: String,
         requestOptions: RequestOptions? = nil
@@ -27,7 +27,7 @@ extension BetaOrganizationsSpendLimitsMethods {
             [
                 "/v1/organizations/spend_limits/",
                 sdkPathParameter("spend_limit_id", spendLimitId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension BetaOrganizationsSpendLimitsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -60,7 +60,7 @@ extension BetaOrganizationsSpendLimitsMethods {
     ///
     /// - Parameters:
     ///   - spendLimitId: ID of the Spend Limit.
-    public static func deleteBetaOrganizationsSpendLimits(
+    static func deleteBetaOrganizationsSpendLimits(
         config: ClientConfig,
         spendLimitId: String,
         requestOptions: RequestOptions? = nil
@@ -70,7 +70,7 @@ extension BetaOrganizationsSpendLimitsMethods {
             [
                 "/v1/organizations/spend_limits/",
                 sdkPathParameter("spend_limit_id", spendLimitId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -92,7 +92,7 @@ extension BetaOrganizationsSpendLimitsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

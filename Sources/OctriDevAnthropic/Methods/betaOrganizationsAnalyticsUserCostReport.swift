@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaOrganizationsAnalyticsUserCostReportMethods {}
 
-extension BetaOrganizationsAnalyticsUserCostReportMethods {
-    public struct RetrieveBetaOrganizationsAnalyticsUserCostReportOptions: Codable, Sendable {
+public extension BetaOrganizationsAnalyticsUserCostReportMethods {
+    struct RetrieveBetaOrganizationsAnalyticsUserCostReportOptions: Codable, Sendable {
         public var startingAt: Date
         public var endingAt: Date?
         public var products: [BetaAnalyticsProductFilter]?
@@ -123,7 +123,7 @@ extension BetaOrganizationsAnalyticsUserCostReportMethods {
     ///     rows plus the web-search and code-execution rows. A page can therefore
     ///     contain more rows than `limit` when `cost_type` or `token_type` is
     ///     requested.
-    public static func retrieveBetaOrganizationsAnalyticsUserCostReport(
+    static func retrieveBetaOrganizationsAnalyticsUserCostReport(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
         requestOptions: RequestOptions? = nil
@@ -212,8 +212,9 @@ extension BetaOrganizationsAnalyticsUserCostReportMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -272,7 +273,7 @@ extension BetaOrganizationsAnalyticsUserCostReportMethods {
     ///     rows plus the web-search and code-execution rows. A page can therefore
     ///     contain more rows than `limit` when `cost_type` or `token_type` is
     ///     requested.
-    public static func retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
+    static func retrieveBetaOrganizationsAnalyticsUserCostReportPaginated(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
         requestOptions: RequestOptions? = nil
@@ -286,13 +287,13 @@ extension BetaOrganizationsAnalyticsUserCostReportMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsAnalyticsUserCostReportPage: Sendable {
+    struct RetrieveBetaOrganizationsAnalyticsUserCostReportPage: Sendable {
         public let data: BetaAnalyticsCostUsersResponse
         public let items: [BetaAnalyticsCostUsersItem]
         public let hasMore: Bool
     }
 
-    public static func retrieveBetaOrganizationsAnalyticsUserCostReportPages(
+    static func retrieveBetaOrganizationsAnalyticsUserCostReportPages(
         config: ClientConfig,
         options: RetrieveBetaOrganizationsAnalyticsUserCostReportOptions,
         requestOptions: RequestOptions? = nil
@@ -309,7 +310,9 @@ extension BetaOrganizationsAnalyticsUserCostReportMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     RetrieveBetaOrganizationsAnalyticsUserCostReportPage(
@@ -318,8 +321,12 @@ extension BetaOrganizationsAnalyticsUserCostReportMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -410,7 +410,7 @@ public enum BetaManagedAgentsFileImageSourceType: String, CaseIterable, Codable,
 }
 
 public enum BetaManagedAgentsMultiagentSelfParamsType: String, CaseIterable, Codable, Sendable {
-    case `self` = "self"
+    case `self`
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

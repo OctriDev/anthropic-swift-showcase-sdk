@@ -21,11 +21,11 @@ public struct BetaTunnelListResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaTunnelListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaTunnelListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -51,15 +51,15 @@ public struct BetaCreateTunnelRequest: Codable, Sendable {
     }
 }
 
-extension BetaCreateTunnelRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateTunnelRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
     }
 }
 
-extension BetaCreateTunnelRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaCreateTunnelRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(displayName, forKey: .displayName)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -85,10 +85,10 @@ public struct BetaListTunnelsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaListTunnelsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaListTunnelsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

@@ -17,7 +17,7 @@ public final class BetaOrganizationsComplianceSettingsNamespace: Sendable {
     /// one per organization, addressed without an identifier. The `state` field reflects whether the Compliance API is
     /// enabled. An organization with a parent organization reads the state inherited from the parent's configuration.
     public func list(requestOptions: RequestOptions? = nil) async throws -> BetaComplianceSettings {
-        return try await BetaOrganizationsComplianceSettingsMethods.listBetaOrganizationsComplianceSettings(
+        try await BetaOrganizationsComplianceSettingsMethods.listBetaOrganizationsComplianceSettings(
             config: config,
             requestOptions: requestOptions
         )
@@ -34,7 +34,7 @@ public final class BetaOrganizationsComplianceSettingsNamespace: Sendable {
         state: BetaComplianceSettingsUpdateParamsState,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaComplianceSettings {
-        return try await BetaOrganizationsComplianceSettingsMethods.createBetaOrganizationsComplianceSettings(
+        try await BetaOrganizationsComplianceSettingsMethods.createBetaOrganizationsComplianceSettings(
             config: config,
             state: state,
             requestOptions: requestOptions

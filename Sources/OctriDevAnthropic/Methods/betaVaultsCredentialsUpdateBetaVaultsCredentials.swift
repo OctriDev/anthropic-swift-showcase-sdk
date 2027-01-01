@@ -50,7 +50,7 @@ extension BetaVaultsCredentialsMethods {
                 sdkPathParameter("vault_id", vaultId),
                 "/credentials/",
                 sdkPathParameter("credential_id", credentialId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -76,8 +76,9 @@ extension BetaVaultsCredentialsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -93,9 +94,9 @@ extension BetaVaultsCredentialsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.displayName, forKey: SdkCodingKey("display_name"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.auth, forKey: SdkCodingKey("auth"))
+            try keyedContainer.encodeIfPresent(displayName, forKey: SdkCodingKey("display_name"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(auth, forKey: SdkCodingKey("auth"))
         }
     }
 }

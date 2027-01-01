@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsRbacGroupsMethods {
+public extension BetaOrganizationsRbacGroupsMethods {
     /// Retrieve an RBAC Group by ID. The RBAC Groups API is available to Claude Enterprise organizations only.
     ///
     /// - Parameters:
     ///   - groupId: ID of the RBAC Group.
-    public static func retrieveBetaOrganizationsRbacGroups(
+    static func retrieveBetaOrganizationsRbacGroups(
         config: ClientConfig,
         groupId: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension BetaOrganizationsRbacGroupsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

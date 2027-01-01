@@ -24,7 +24,7 @@ public final class SkillsNamespace: Sendable {
         displayName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Skill {
-        return try await SkillsMethods.createSkills(
+        try await SkillsMethods.createSkills(
             config: config,
             files: files,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -43,7 +43,7 @@ public final class SkillsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSkillsResponse {
-        return try await SkillsMethods.listSkills(
+        try await SkillsMethods.listSkills(
             config: config,
             page: page,
             limit: limit,
@@ -63,7 +63,7 @@ public final class SkillsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Skill, Swift.Error> {
-        return SkillsMethods.listSkillsPaginated(
+        SkillsMethods.listSkillsPaginated(
             config: config,
             page: page,
             limit: limit,
@@ -80,7 +80,7 @@ public final class SkillsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Skill {
-        return try await SkillsMethods.retrieveSkills(
+        try await SkillsMethods.retrieveSkills(
             config: config,
             skillId: skillId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -95,7 +95,7 @@ public final class SkillsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedSkill {
-        return try await SkillsMethods.deleteSkills(
+        try await SkillsMethods.deleteSkills(
             config: config,
             skillId: skillId,
             anthropicWorkspaceId: anthropicWorkspaceId,

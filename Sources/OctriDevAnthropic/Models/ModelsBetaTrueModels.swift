@@ -29,12 +29,12 @@ public struct BetaListResponseModelInfo: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaListResponseModelInfo {
-    public init(from decoder: Decoder) throws {
+public extension BetaListResponseModelInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }

@@ -52,20 +52,20 @@ public struct BetaRefusalStopDetails: Codable, Sendable {
         self.fallbackHasPrefillClaim = fallbackHasPrefillClaim
         self.recommendedModel = recommendedModel
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaRefusalStopDetailsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRefusalStopDetailsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRefusalStopDetails {
-    public init(from decoder: Decoder) throws {
+public extension BetaRefusalStopDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.explanation = try container.sdkDecodeIfPresent(.explanation)
-        self.fallbackCreditToken = try container.sdkDecodeIfPresent(.fallbackCreditToken)
-        self.fallbackHasPrefillClaim = try container.sdkDecodeIfPresent(.fallbackHasPrefillClaim)
-        self.recommendedModel = try container.sdkDecodeIfPresent(.recommendedModel)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaRefusalStopDetailsType.allCases.map(\.rawValue))
+        category = try container.sdkDecodeIfPresent(.category)
+        explanation = try container.sdkDecodeIfPresent(.explanation)
+        fallbackCreditToken = try container.sdkDecodeIfPresent(.fallbackCreditToken)
+        fallbackHasPrefillClaim = try container.sdkDecodeIfPresent(.fallbackHasPrefillClaim)
+        recommendedModel = try container.sdkDecodeIfPresent(.recommendedModel)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaRefusalStopDetailsType.allCases.map(\.rawValue))
     }
 }
 

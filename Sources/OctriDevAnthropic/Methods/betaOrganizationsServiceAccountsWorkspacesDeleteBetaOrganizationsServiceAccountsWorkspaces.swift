@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsServiceAccountsWorkspacesMethods {
+public extension BetaOrganizationsServiceAccountsWorkspacesMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Remove a
     /// service account from a workspace. Mirror of `DELETE
@@ -22,7 +22,7 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func deleteBetaOrganizationsServiceAccountsWorkspaces(
+    static func deleteBetaOrganizationsServiceAccountsWorkspaces(
         config: ClientConfig,
         workspaceId: String,
         serviceAccountId: String,
@@ -36,7 +36,7 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
                 sdkPathParameter("service_account_id", serviceAccountId),
                 "/workspaces/",
                 sdkPathParameter("workspace_id", workspaceId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -61,8 +61,9 @@ extension BetaOrganizationsServiceAccountsWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

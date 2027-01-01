@@ -12,7 +12,6 @@ public indirect enum BetaManagedAgentsCredentialCreateAuth: Sendable {
 }
 
 extension BetaManagedAgentsCredentialCreateAuth: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,16 +40,16 @@ extension BetaManagedAgentsCredentialCreateAuth: Codable {
 extension BetaManagedAgentsCredentialCreateAuth {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "mcp_oauth": return .betaManagedAgentsMcpOauthCreateParams(
-            try BetaManagedAgentsMcpOauthCreateParams(from: decoder)
-        )
+        case "mcp_oauth": try .betaManagedAgentsMcpOauthCreateParams(
+                BetaManagedAgentsMcpOauthCreateParams(from: decoder)
+            )
         case "static_bearer":
-        return .betaManagedAgentsStaticBearerCreateParams(try BetaManagedAgentsStaticBearerCreateParams(from: decoder))
+            try .betaManagedAgentsStaticBearerCreateParams(BetaManagedAgentsStaticBearerCreateParams(from: decoder))
         case "environment_variable":
-        return .betaManagedAgentsEnvironmentVariableCreateParams(
-            try BetaManagedAgentsEnvironmentVariableCreateParams(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsEnvironmentVariableCreateParams(
+                BetaManagedAgentsEnvironmentVariableCreateParams(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -64,7 +63,6 @@ public indirect enum BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth: Se
 }
 
 extension BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -93,18 +91,18 @@ extension BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth: Codable {
 extension BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "none": return .betaManagedAgentsTokenEndpointAuthNoneParam(
-            try BetaManagedAgentsTokenEndpointAuthNoneParam(from: decoder)
-        )
+        case "none": try .betaManagedAgentsTokenEndpointAuthNoneParam(
+                BetaManagedAgentsTokenEndpointAuthNoneParam(from: decoder)
+            )
         case "client_secret_basic":
-        return .betaManagedAgentsTokenEndpointAuthBasicParam(
-            try BetaManagedAgentsTokenEndpointAuthBasicParam(from: decoder)
-        )
+            try .betaManagedAgentsTokenEndpointAuthBasicParam(
+                BetaManagedAgentsTokenEndpointAuthBasicParam(from: decoder)
+            )
         case "client_secret_post":
-        return .betaManagedAgentsTokenEndpointAuthPostParam(
-            try BetaManagedAgentsTokenEndpointAuthPostParam(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsTokenEndpointAuthPostParam(
+                BetaManagedAgentsTokenEndpointAuthPostParam(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -127,29 +125,29 @@ public struct BetaManagedAgentsStaticBearerCreateParams: Codable, Sendable {
         self.type = type
         self.token = token
         self.mcpServerUrl = mcpServerUrl
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsStaticBearerCreateParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("token", self.token, min: 1, max: 8192)
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 1, max: 2047)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsStaticBearerCreateParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("token", self.token, min: 1, max: 8192)
+        try validateLength("mcp_server_url", self.mcpServerUrl, min: 1, max: 2047)
     }
 }
 
-extension BetaManagedAgentsStaticBearerCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsStaticBearerCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsStaticBearerCreateParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("token", self.token, min: 1, max: 8192)
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 1, max: 2047)
+        type = try container.sdkDecodeRequired(.type)
+        token = try container.sdkDecodeRequired(.token)
+        mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsStaticBearerCreateParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("token", token, min: 1, max: 8192)
+        try validateLength("mcp_server_url", mcpServerUrl, min: 1, max: 2047)
     }
 }
 
@@ -171,11 +169,11 @@ public struct BetaManagedAgentsInjectionLocationParams: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsInjectionLocationParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsInjectionLocationParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.header = try container.sdkDecodeIfPresent(.header)
-        self.body = try container.sdkDecodeIfPresent(.body)
+        header = try container.sdkDecodeIfPresent(.header)
+        body = try container.sdkDecodeIfPresent(.body)
     }
 }
 
@@ -211,31 +209,31 @@ public struct BetaManagedAgentsEnvironmentVariableCreateParams: Codable, Sendabl
         self.secretValue = secretValue
         self.networking = networking
         self.injectionLocation = injectionLocation
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEnvironmentVariableCreateParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("secret_name", self.secretName, min: 1, max: 255)
-            try validateLength("secret_value", self.secretValue, min: 1, max: 4096)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsEnvironmentVariableCreateParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("secret_name", self.secretName, min: 1, max: 255)
+        try validateLength("secret_value", self.secretValue, min: 1, max: 4096)
     }
 }
 
-extension BetaManagedAgentsEnvironmentVariableCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsEnvironmentVariableCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.secretName = try container.sdkDecodeRequired(.secretName)
-        self.secretValue = try container.sdkDecodeRequired(.secretValue)
-        self.networking = try container.sdkDecodeRequired(.networking)
-        self.injectionLocation = try container.sdkDecodeIfPresent(.injectionLocation)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsEnvironmentVariableCreateParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("secret_name", self.secretName, min: 1, max: 255)
-            try validateLength("secret_value", self.secretValue, min: 1, max: 4096)
+        type = try container.sdkDecodeRequired(.type)
+        secretName = try container.sdkDecodeRequired(.secretName)
+        secretValue = try container.sdkDecodeRequired(.secretValue)
+        networking = try container.sdkDecodeRequired(.networking)
+        injectionLocation = try container.sdkDecodeIfPresent(.injectionLocation)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsEnvironmentVariableCreateParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("secret_name", secretName, min: 1, max: 255)
+        try validateLength("secret_value", secretValue, min: 1, max: 4096)
     }
 }
 
@@ -286,29 +284,29 @@ public struct BetaManagedAgentsMcpOauthRefreshParams: Codable, Sendable {
         self.scope = scope
         self.resource = resource
         self.clear = clear
-            try validateLength("refresh_token", self.refreshToken, min: 1, max: 8192)
-            try validateLength("token_endpoint", self.tokenEndpoint, min: 1, max: 2047)
-            try validateLength("client_id", self.clientId, min: 1, max: 1024)
+        try validateLength("refresh_token", self.refreshToken, min: 1, max: 8192)
+        try validateLength("token_endpoint", self.tokenEndpoint, min: 1, max: 2047)
+        try validateLength("client_id", self.clientId, min: 1, max: 1024)
     }
 }
 
-extension BetaManagedAgentsMcpOauthRefreshParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsMcpOauthRefreshParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.refreshToken = try container.sdkDecodeRequired(.refreshToken)
-        self.tokenEndpoint = try container.sdkDecodeRequired(.tokenEndpoint)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.tokenEndpointAuth = try container.sdkDecodeRequired(.tokenEndpointAuth)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-            try validateLength("refresh_token", self.refreshToken, min: 1, max: 8192)
-            try validateLength("token_endpoint", self.tokenEndpoint, min: 1, max: 2047)
-            try validateLength("client_id", self.clientId, min: 1, max: 1024)
+        refreshToken = try container.sdkDecodeRequired(.refreshToken)
+        tokenEndpoint = try container.sdkDecodeRequired(.tokenEndpoint)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        tokenEndpointAuth = try container.sdkDecodeRequired(.tokenEndpointAuth)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        try validateLength("refresh_token", refreshToken, min: 1, max: 8192)
+        try validateLength("token_endpoint", tokenEndpoint, min: 1, max: 2047)
+        try validateLength("client_id", clientId, min: 1, max: 1024)
     }
 }
 
-extension BetaManagedAgentsMcpOauthRefreshParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsMcpOauthRefreshParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(refreshToken, forKey: .refreshToken)
         try container.encode(tokenEndpoint, forKey: .tokenEndpoint)
@@ -334,26 +332,26 @@ public struct BetaManagedAgentsTokenEndpointAuthPostParam: Codable, Sendable {
     public init(type: BetaManagedAgentsTokenEndpointAuthPostParamType, clientSecret: String) throws {
         self.type = type
         self.clientSecret = clientSecret
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthPostParamType.allCases.map(\.rawValue)
-            )
-            try validateLength("client_secret", self.clientSecret, min: 1, max: 512)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsTokenEndpointAuthPostParamType.allCases.map(\.rawValue)
+        )
+        try validateLength("client_secret", self.clientSecret, min: 1, max: 512)
     }
 }
 
-extension BetaManagedAgentsTokenEndpointAuthPostParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsTokenEndpointAuthPostParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthPostParamType.allCases.map(\.rawValue)
-            )
-            try validateLength("client_secret", self.clientSecret, min: 1, max: 512)
+        type = try container.sdkDecodeRequired(.type)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsTokenEndpointAuthPostParamType.allCases.map(\.rawValue)
+        )
+        try validateLength("client_secret", clientSecret, min: 1, max: 512)
     }
 }
 
@@ -398,36 +396,36 @@ public struct BetaManagedAgentsMcpOauthCreateParams: Codable, Sendable {
         self.expiresAt = expiresAt
         self.refresh = refresh
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsMcpOauthCreateParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 1, max: 2047)
-            try validateLength("access_token", self.accessToken, min: 1, max: 8192)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsMcpOauthCreateParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("mcp_server_url", self.mcpServerUrl, min: 1, max: 2047)
+        try validateLength("access_token", self.accessToken, min: 1, max: 8192)
     }
 }
 
-extension BetaManagedAgentsMcpOauthCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsMcpOauthCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
-        self.accessToken = try container.sdkDecodeRequired(.accessToken)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.refresh = try container.sdkDecodeIfPresent(.refresh)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsMcpOauthCreateParamsType.allCases.map(\.rawValue)
-            )
-            try validateLength("mcp_server_url", self.mcpServerUrl, min: 1, max: 2047)
-            try validateLength("access_token", self.accessToken, min: 1, max: 8192)
+        type = try container.sdkDecodeRequired(.type)
+        mcpServerUrl = try container.sdkDecodeRequired(.mcpServerUrl)
+        accessToken = try container.sdkDecodeRequired(.accessToken)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        refresh = try container.sdkDecodeIfPresent(.refresh)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsMcpOauthCreateParamsType.allCases.map(\.rawValue)
+        )
+        try validateLength("mcp_server_url", mcpServerUrl, min: 1, max: 2047)
+        try validateLength("access_token", accessToken, min: 1, max: 8192)
     }
 }
 
-extension BetaManagedAgentsMcpOauthCreateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsMcpOauthCreateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(mcpServerUrl, forKey: .mcpServerUrl)
@@ -473,17 +471,17 @@ public struct BetaManagedAgentsCreateCredentialRequestBody: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsCreateCredentialRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsCreateCredentialRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.auth = try container.sdkDecodeRequired(.auth)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        auth = try container.sdkDecodeRequired(.auth)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension BetaManagedAgentsCreateCredentialRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsCreateCredentialRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(auth, forKey: .auth)
         try container.encodeIfPresent(displayName, forKey: .displayName)
@@ -506,26 +504,26 @@ public struct BetaManagedAgentsTokenEndpointAuthBasicParam: Codable, Sendable {
     public init(type: BetaManagedAgentsTokenEndpointAuthBasicParamType, clientSecret: String) throws {
         self.type = type
         self.clientSecret = clientSecret
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthBasicParamType.allCases.map(\.rawValue)
-            )
-            try validateLength("client_secret", self.clientSecret, min: 1, max: 512)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsTokenEndpointAuthBasicParamType.allCases.map(\.rawValue)
+        )
+        try validateLength("client_secret", self.clientSecret, min: 1, max: 512)
     }
 }
 
-extension BetaManagedAgentsTokenEndpointAuthBasicParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsTokenEndpointAuthBasicParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthBasicParamType.allCases.map(\.rawValue)
-            )
-            try validateLength("client_secret", self.clientSecret, min: 1, max: 512)
+        type = try container.sdkDecodeRequired(.type)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsTokenEndpointAuthBasicParamType.allCases.map(\.rawValue)
+        )
+        try validateLength("client_secret", clientSecret, min: 1, max: 512)
     }
 }
 
@@ -539,23 +537,23 @@ public struct BetaManagedAgentsTokenEndpointAuthNoneParam: Codable, Sendable {
 
     public init(type: BetaManagedAgentsTokenEndpointAuthNoneParamType) throws {
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthNoneParamType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaManagedAgentsTokenEndpointAuthNoneParamType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaManagedAgentsTokenEndpointAuthNoneParam {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsTokenEndpointAuthNoneParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaManagedAgentsTokenEndpointAuthNoneParamType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaManagedAgentsTokenEndpointAuthNoneParamType.allCases.map(\.rawValue)
+        )
     }
 }
 

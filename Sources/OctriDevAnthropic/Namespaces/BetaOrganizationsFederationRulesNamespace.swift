@@ -30,7 +30,7 @@ public final class BetaOrganizationsFederationRulesNamespace: Sendable {
         options: BetaOrganizationsFederationRulesMethods.CreateBetaOrganizationsFederationRulesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationRule {
-        return try await BetaOrganizationsFederationRulesMethods.createBetaOrganizationsFederationRules(
+        try await BetaOrganizationsFederationRulesMethods.createBetaOrganizationsFederationRules(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -49,7 +49,7 @@ public final class BetaOrganizationsFederationRulesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationRuleListResponse {
-        return try await BetaOrganizationsFederationRulesMethods.listBetaOrganizationsFederationRules(
+        try await BetaOrganizationsFederationRulesMethods.listBetaOrganizationsFederationRules(
             config: config,
             limit: limit,
             page: page,
@@ -72,7 +72,7 @@ public final class BetaOrganizationsFederationRulesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaFederationRule, Swift.Error> {
-        return BetaOrganizationsFederationRulesMethods.listBetaOrganizationsFederationRulesPaginated(
+        BetaOrganizationsFederationRulesMethods.listBetaOrganizationsFederationRulesPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -91,7 +91,7 @@ public final class BetaOrganizationsFederationRulesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationRule {
-        return try await BetaOrganizationsFederationRulesMethods.retrieveBetaOrganizationsFederationRules(
+        try await BetaOrganizationsFederationRulesMethods.retrieveBetaOrganizationsFederationRules(
             config: config,
             federationRuleId: federationRuleId,
             anthropicBeta: anthropicBeta,
@@ -115,7 +115,7 @@ public final class BetaOrganizationsFederationRulesNamespace: Sendable {
         options: BetaOrganizationsFederationRulesMethods.UpdateBetaOrganizationsFederationRulesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationRule {
-        return try await BetaOrganizationsFederationRulesMethods.updateBetaOrganizationsFederationRules(
+        try await BetaOrganizationsFederationRulesMethods.updateBetaOrganizationsFederationRules(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -134,7 +134,7 @@ public final class BetaOrganizationsFederationRulesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationRule {
-        return try await BetaOrganizationsFederationRulesMethods.archiveBetaOrganizationsFederationRules(
+        try await BetaOrganizationsFederationRulesMethods.archiveBetaOrganizationsFederationRules(
             config: config,
             federationRuleId: federationRuleId,
             anthropicBeta: anthropicBeta,

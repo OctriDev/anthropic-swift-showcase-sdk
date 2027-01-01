@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDeploymentRunsMethods {
+public extension BetaDeploymentRunsMethods {
     /// Retrieves the record for a specific deployment run. Use `deployment_run_id` to identify the run and inspect its
     /// trigger context, agent snapshot, and session-creation outcome. The run record is append-only and does not track
     /// the session lifecycle.
@@ -19,7 +19,7 @@ extension BetaDeploymentRunsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaDeploymentRuns(
+    static func retrieveBetaDeploymentRuns(
         config: ClientConfig,
         deploymentRunId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -52,8 +52,9 @@ extension BetaDeploymentRunsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

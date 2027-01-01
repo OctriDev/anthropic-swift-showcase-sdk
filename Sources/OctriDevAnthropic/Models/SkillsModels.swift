@@ -30,16 +30,16 @@ public struct BodyCreateSkillV1SkillsPost: Codable, Sendable {
     }
 }
 
-extension BodyCreateSkillV1SkillsPost {
-    public init(from decoder: Decoder) throws {
+public extension BodyCreateSkillV1SkillsPost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeRequired(.files)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
+        files = try container.sdkDecodeRequired(.files)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
     }
 }
 
-extension BodyCreateSkillV1SkillsPost {
-    public func encode(to encoder: Encoder) throws {
+public extension BodyCreateSkillV1SkillsPost {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(files, forKey: .files)
         try container.encodeIfPresent(displayName, forKey: .displayName)
@@ -66,11 +66,11 @@ public struct ListSkillsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListSkillsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListSkillsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -89,10 +89,10 @@ public struct SkillSource: Codable, Sendable {
     }
 }
 
-extension SkillSource {
-    public init(from decoder: Decoder) throws {
+public extension SkillSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -143,25 +143,25 @@ public struct Skill: Codable, Sendable, SdkResource {
         self.source = source
         self.type = type
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, SkillType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, SkillType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension Skill {
-    public init(from decoder: Decoder) throws {
+public extension Skill {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.latestVersionId = try container.sdkDecodeRequired(.latestVersionId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, SkillType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        id = try container.sdkDecodeRequired(.id)
+        latestVersionId = try container.sdkDecodeRequired(.latestVersionId)
+        source = try container.sdkDecodeRequired(.source)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, SkillType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -180,16 +180,16 @@ public struct DeletedSkill: Codable, Sendable, SdkResource {
     public init(id: String, type: DeletedSkillType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, DeletedSkillType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DeletedSkillType.allCases.map(\.rawValue))
     }
 }
 
-extension DeletedSkill {
-    public init(from decoder: Decoder) throws {
+public extension DeletedSkill {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, DeletedSkillType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, DeletedSkillType.allCases.map(\.rawValue))
     }
 }
 
@@ -208,16 +208,16 @@ public struct BetaDeletedSkill: Codable, Sendable, SdkResource {
     public init(id: String, type: BetaDeletedSkillType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDeletedSkillType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeletedSkillType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeletedSkill {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeletedSkill {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDeletedSkillType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDeletedSkillType.allCases.map(\.rawValue))
     }
 }
 

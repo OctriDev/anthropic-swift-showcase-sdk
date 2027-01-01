@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsVersionsMethods {
+public extension SkillsVersionsMethods {
     /// Deletes a specific version of a skill. Supply the skill and version identifiers to select the version to remove.
     /// The response confirms the deletion with the deleted version's ID.
     ///
@@ -22,7 +22,7 @@ extension SkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteSkillsVersions(
+    static func deleteSkillsVersions(
         config: ClientConfig,
         skillId: String,
         version: String,
@@ -35,7 +35,7 @@ extension SkillsVersionsMethods {
                 "/v1/skills/",
                 sdkPathParameter("skill_id", skillId),
                 "/versions/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .json,
@@ -60,8 +60,9 @@ extension SkillsVersionsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -10,7 +10,6 @@ public indirect enum BetaManagedAgentsArchiveMemoryStoreResponse: Sendable {
 }
 
 extension BetaManagedAgentsArchiveMemoryStoreResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -37,8 +36,8 @@ extension BetaManagedAgentsArchiveMemoryStoreResponse: Codable {
 extension BetaManagedAgentsArchiveMemoryStoreResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "memory_store": return .betaManagedAgentsMemoryStore(try BetaManagedAgentsMemoryStore(from: decoder))
-        default: return nil
+        case "memory_store": try .betaManagedAgentsMemoryStore(BetaManagedAgentsMemoryStore(from: decoder))
+        default: nil
         }
     }
 }

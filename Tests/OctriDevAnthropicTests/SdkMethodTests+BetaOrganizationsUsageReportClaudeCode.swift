@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsUsageReportClaudeCode")
         let actual = try await client.beta.organizations.usageReport.claudeCode.retrieve(
-                    startingAt: "2026-07-01",
-                    limit: 20,
-                    page: "page"
-                )
+            startingAt: "2026-07-01",
+            limit: 20,
+            page: "page"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsUsageReportClaudeCode", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.usageReport.claudeCode.retrieve(
-                    startingAt: "2026-07-01",
-                    limit: 20,
-                    page: "page"
-                )
+            try await client.beta.organizations.usageReport.claudeCode.retrieve(
+                startingAt: "2026-07-01",
+                limit: 20,
+                page: "page"
+            )
         }
     }
 }

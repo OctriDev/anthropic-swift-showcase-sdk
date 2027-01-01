@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsWorkspacesRateLimitsMethods {}
 
-extension BetaOrganizationsWorkspacesRateLimitsMethods {
+public extension BetaOrganizationsWorkspacesRateLimitsMethods {
     /// List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
     /// workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
     /// /v1/organizations/rate_limits` to see those. When `limit` is omitted, every matching entry is returned in a
@@ -22,7 +22,7 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
     ///     `1000`. When omitted, every remaining entry is returned in a single page and
     ///     `next_page` is `null`.
     ///   - page: Opaque cursor from a previous response's `next_page`.
-    public static func listBetaOrganizationsWorkspacesRateLimits(
+    static func listBetaOrganizationsWorkspacesRateLimits(
         config: ClientConfig,
         workspaceId: String,
         groupType: ListBetaOrganizationsWorkspacesRateLimitsParameterPreset? = nil,
@@ -35,7 +35,7 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
             [
                 "/v1/organizations/workspaces/",
                 sdkPathParameter("workspace_id", workspaceId),
-                "/rate_limits?beta=true"
+                "/rate_limits?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -62,8 +62,9 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -79,7 +80,7 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
     ///     `1000`. When omitted, every remaining entry is returned in a single page and
     ///     `next_page` is `null`.
     ///   - page: Opaque cursor from a previous response's `next_page`.
-    public static func listBetaOrganizationsWorkspacesRateLimitsPaginated(
+    static func listBetaOrganizationsWorkspacesRateLimitsPaginated(
         config: ClientConfig,
         workspaceId: String,
         groupType: ListBetaOrganizationsWorkspacesRateLimitsParameterPreset? = nil,
@@ -99,13 +100,13 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsWorkspacesRateLimitsPage: Sendable {
+    struct ListBetaOrganizationsWorkspacesRateLimitsPage: Sendable {
         public let data: BetaWorkspaceRateLimitListResponse
         public let items: [BetaWorkspaceRateLimit]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsWorkspacesRateLimitsPages(
+    static func listBetaOrganizationsWorkspacesRateLimitsPages(
         config: ClientConfig,
         workspaceId: String,
         groupType: ListBetaOrganizationsWorkspacesRateLimitsParameterPreset? = nil,
@@ -113,7 +114,7 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsWorkspacesRateLimitsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsWorkspacesRateLimits(
@@ -125,7 +126,9 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsWorkspacesRateLimitsPage(
@@ -134,8 +137,12 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

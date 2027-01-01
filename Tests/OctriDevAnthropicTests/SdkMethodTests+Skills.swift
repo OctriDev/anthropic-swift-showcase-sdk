@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSkills")
         let actual = try await client.skills.create(
-                    files: [SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")],
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    displayName: "Example Name"
-                )
+            files: [SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")],
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            displayName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createSkills", "400")
         await example.expectError(400) {
-        try await client.skills.create(
-                    files: [SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")],
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    displayName: "Example Name"
-                )
+            try await client.skills.create(
+                files: [SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")],
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                displayName: "Example Name"
+            )
         }
     }
 
@@ -33,9 +33,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteSkills")
         let actual = try await client.skills.delete(
-                    skillId: "skill-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            skillId: "skill-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteSkills", "400")
         await example.expectError(400) {
-        try await client.skills.delete(
-                    skillId: "skill-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.skills.delete(
+                skillId: "skill-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -54,11 +54,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSkills")
         let actual = try await client.skills.list(
-                    page: "page",
-                    limit: 20,
-                    source: "source",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            page: "page",
+            limit: 20,
+            source: "source",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -66,12 +66,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listSkills", "400")
         await example.expectError(400) {
-        try await client.skills.list(
-                    page: "page",
-                    limit: 20,
-                    source: "source",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.skills.list(
+                page: "page",
+                limit: 20,
+                source: "source",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -79,9 +79,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveSkills")
         let actual = try await client.skills.retrieve(
-                    skillId: "skill-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            skillId: "skill-1",
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -89,10 +89,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveSkills", "400")
         await example.expectError(400) {
-        try await client.skills.retrieve(
-                    skillId: "skill-1",
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.skills.retrieve(
+                skillId: "skill-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

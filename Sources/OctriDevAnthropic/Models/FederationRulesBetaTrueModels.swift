@@ -77,8 +77,8 @@ public struct BetaFederationRuleCreateParams: Codable, Sendable {
         self.tokenLifetimeSeconds = tokenLifetimeSeconds
         self.workspaceId = workspaceId
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 255)
-            try validateLength("oauth_scope", self.oauthScope, min: 1, max: nil)
+        try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("oauth_scope", self.oauthScope, min: 1, max: nil)
         if let value = self.tokenLifetimeSeconds {
             try validateRange(
                 "token_lifetime_seconds",
@@ -93,22 +93,22 @@ public struct BetaFederationRuleCreateParams: Codable, Sendable {
     }
 }
 
-extension BetaFederationRuleCreateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationRuleCreateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issuerId = try container.sdkDecodeRequired(.issuerId)
-        self.match = try container.sdkDecodeRequired(.match)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.oauthScope = try container.sdkDecodeRequired(.oauthScope)
-        self.target = try container.sdkDecodeRequired(.target)
-        self.appliesToAllWorkspaces = try container.sdkDecodeIfPresent(.appliesToAllWorkspaces)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.tokenLifetimeSeconds = try container.sdkDecodeIfPresent(.tokenLifetimeSeconds)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-            try validateLength("name", self.name, min: 1, max: 255)
-            try validateLength("oauth_scope", self.oauthScope, min: 1, max: nil)
-        if let value = self.tokenLifetimeSeconds {
+        issuerId = try container.sdkDecodeRequired(.issuerId)
+        match = try container.sdkDecodeRequired(.match)
+        name = try container.sdkDecodeRequired(.name)
+        oauthScope = try container.sdkDecodeRequired(.oauthScope)
+        target = try container.sdkDecodeRequired(.target)
+        appliesToAllWorkspaces = try container.sdkDecodeIfPresent(.appliesToAllWorkspaces)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        description = try container.sdkDecodeIfPresent(.description)
+        tokenLifetimeSeconds = try container.sdkDecodeIfPresent(.tokenLifetimeSeconds)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        try validateLength("name", name, min: 1, max: 255)
+        try validateLength("oauth_scope", oauthScope, min: 1, max: nil)
+        if let value = tokenLifetimeSeconds {
             try validateRange(
                 "token_lifetime_seconds",
                 Double(value),
@@ -122,8 +122,8 @@ extension BetaFederationRuleCreateParams {
     }
 }
 
-extension BetaFederationRuleCreateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFederationRuleCreateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(issuerId, forKey: .issuerId)
         try container.encode(match, forKey: .match)
@@ -157,10 +157,10 @@ public struct BetaFederationRuleListResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaFederationRuleListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationRuleListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

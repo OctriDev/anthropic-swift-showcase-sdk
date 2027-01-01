@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSkillsVersionsMethods {
+public extension BetaSkillsVersionsMethods {
     /// Retrieves a specific version of a skill. Use `skill_id` to select the skill and `version` to identify a version,
     /// or use `latest` to retrieve the most recent version.
     ///
@@ -26,7 +26,7 @@ extension BetaSkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaSkillsVersions(
+    static func retrieveBetaSkillsVersions(
         config: ClientConfig,
         skillId: String,
         version: String,
@@ -41,7 +41,7 @@ extension BetaSkillsVersionsMethods {
                 sdkPathParameter("skill_id", skillId),
                 "/versions/",
                 sdkPathParameter("version", version),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -67,8 +67,9 @@ extension BetaSkillsVersionsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

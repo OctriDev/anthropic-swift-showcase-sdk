@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsTunnelsMethods {}
 
-extension BetaOrganizationsTunnelsMethods {
+public extension BetaOrganizationsTunnelsMethods {
     /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
     /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
     /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
@@ -31,7 +31,7 @@ extension BetaOrganizationsTunnelsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func listBetaOrganizationsTunnels(
+    static func listBetaOrganizationsTunnels(
         config: ClientConfig,
         anthropicBeta: [AnthropicBeta],
         page: String? = nil,
@@ -40,7 +40,7 @@ extension BetaOrganizationsTunnelsMethods {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelListResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -73,8 +73,9 @@ extension BetaOrganizationsTunnelsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -99,7 +100,7 @@ extension BetaOrganizationsTunnelsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func listBetaOrganizationsTunnelsPaginated(
+    static func listBetaOrganizationsTunnelsPaginated(
         config: ClientConfig,
         anthropicBeta: [AnthropicBeta],
         page: String? = nil,
@@ -121,14 +122,14 @@ extension BetaOrganizationsTunnelsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsTunnelsPage: Sendable {
+    struct ListBetaOrganizationsTunnelsPage: Sendable {
         public let data: BetaTunnelListResponse
         public let items: [BetaOrganizationTunnel]
         public let hasMore: Bool
     }
 
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func listBetaOrganizationsTunnelsPages(
+    static func listBetaOrganizationsTunnelsPages(
         config: ClientConfig,
         anthropicBeta: [AnthropicBeta],
         page: String? = nil,
@@ -137,7 +138,7 @@ extension BetaOrganizationsTunnelsMethods {
         includeArchived: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaOrganizationsTunnelsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaOrganizationsTunnels(
@@ -150,13 +151,19 @@ extension BetaOrganizationsTunnelsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsTunnelsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -28,17 +28,17 @@ public struct BetaValidateExternalKeyResponse: Codable, Sendable, SdkResource {
         self.error = error
         self.status = status
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaValidateExternalKeyResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaValidateExternalKeyResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaValidateExternalKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaValidateExternalKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaValidateExternalKeyResponseType.allCases.map(\.rawValue))
+        status = try container.sdkDecodeRequired(.status)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaValidateExternalKeyResponseType.allCases.map(\.rawValue))
     }
 }
 

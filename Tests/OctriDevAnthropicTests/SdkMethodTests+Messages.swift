@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("countMessagesTokens")
         let actual = try await client.messages.countTokens(
-                    options: MessagesMethods.CountMessagesTokensOptions(
-                        messages: example.argument("messages"),
-                        model: example.argument("model"),
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl")
-                    )
-                )
+            options: MessagesMethods.CountMessagesTokensOptions(
+                messages: example.argument("messages"),
+                model: example.argument("model"),
+                anthropicUserProfileId: "anthropic-user-profile-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                cacheControl: example.argument("cacheControl"),
+                outputConfig: example.argument("cacheControl"),
+                system: example.argument("cacheControl"),
+                thinking: example.argument("cacheControl"),
+                toolChoice: example.argument("cacheControl"),
+                tools: example.argument("cacheControl")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("countMessagesTokens", "400")
         await example.expectError(400) {
-        try await client.messages.countTokens(
-                    options: MessagesMethods.CountMessagesTokensOptions(
-                        messages: example.argument("messages"),
-                        model: example.argument("model"),
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl")
-                    )
+            try await client.messages.countTokens(
+                options: MessagesMethods.CountMessagesTokensOptions(
+                    messages: example.argument("messages"),
+                    model: example.argument("model"),
+                    anthropicUserProfileId: "anthropic-user-profile-1",
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                    cacheControl: example.argument("cacheControl"),
+                    outputConfig: example.argument("cacheControl"),
+                    system: example.argument("cacheControl"),
+                    thinking: example.argument("cacheControl"),
+                    toolChoice: example.argument("cacheControl"),
+                    tools: example.argument("cacheControl")
                 )
+            )
         }
     }
 
@@ -51,29 +51,29 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createMessages")
         let actual = try await client.messages.create(
-                    options: MessagesMethods.CreateMessagesOptions(
-                        model: example.argument("model"),
-                        messages: example.argument("messages"),
-                        maxTokens: 1024,
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        container: example.argument("cacheControl"),
-                        inferenceGeo: example.argument("cacheControl"),
-                        metadata: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        serviceTier: example.argument("cacheControl"),
-                        stopSequences: example.argument("cacheControl"),
-                        stream: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        temperature: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl"),
-                        topK: example.argument("cacheControl"),
-                        topP: example.argument("cacheControl")
-                    )
-                )
+            options: MessagesMethods.CreateMessagesOptions(
+                model: example.argument("model"),
+                messages: example.argument("messages"),
+                maxTokens: 1024,
+                anthropicUserProfileId: "anthropic-user-profile-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                cacheControl: example.argument("cacheControl"),
+                container: example.argument("cacheControl"),
+                inferenceGeo: example.argument("cacheControl"),
+                metadata: example.argument("cacheControl"),
+                outputConfig: example.argument("cacheControl"),
+                serviceTier: example.argument("cacheControl"),
+                stopSequences: example.argument("cacheControl"),
+                stream: example.argument("cacheControl"),
+                system: example.argument("cacheControl"),
+                temperature: example.argument("cacheControl"),
+                thinking: example.argument("cacheControl"),
+                toolChoice: example.argument("cacheControl"),
+                tools: example.argument("cacheControl"),
+                topK: example.argument("cacheControl"),
+                topP: example.argument("cacheControl")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -81,30 +81,30 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createMessages", "400")
         await example.expectError(400) {
-        try await client.messages.create(
-                    options: MessagesMethods.CreateMessagesOptions(
-                        model: example.argument("model"),
-                        messages: example.argument("messages"),
-                        maxTokens: 1024,
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        container: example.argument("cacheControl"),
-                        inferenceGeo: example.argument("cacheControl"),
-                        metadata: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        serviceTier: example.argument("cacheControl"),
-                        stopSequences: example.argument("cacheControl"),
-                        stream: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        temperature: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl"),
-                        topK: example.argument("cacheControl"),
-                        topP: example.argument("cacheControl")
-                    )
+            try await client.messages.create(
+                options: MessagesMethods.CreateMessagesOptions(
+                    model: example.argument("model"),
+                    messages: example.argument("messages"),
+                    maxTokens: 1024,
+                    anthropicUserProfileId: "anthropic-user-profile-1",
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                    cacheControl: example.argument("cacheControl"),
+                    container: example.argument("cacheControl"),
+                    inferenceGeo: example.argument("cacheControl"),
+                    metadata: example.argument("cacheControl"),
+                    outputConfig: example.argument("cacheControl"),
+                    serviceTier: example.argument("cacheControl"),
+                    stopSequences: example.argument("cacheControl"),
+                    stream: example.argument("cacheControl"),
+                    system: example.argument("cacheControl"),
+                    temperature: example.argument("cacheControl"),
+                    thinking: example.argument("cacheControl"),
+                    toolChoice: example.argument("cacheControl"),
+                    tools: example.argument("cacheControl"),
+                    topK: example.argument("cacheControl"),
+                    topP: example.argument("cacheControl")
                 )
+            )
         }
     }
 
@@ -112,28 +112,28 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createMessages", "createMessagesStream")
         var events = try await client.messages.createStream(
-                    options: MessagesMethods.CreateMessagesStreamOptions(
-                        model: example.argument("model"),
-                        messages: example.argument("messages"),
-                        maxTokens: 1024,
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        container: example.argument("cacheControl"),
-                        inferenceGeo: example.argument("cacheControl"),
-                        metadata: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        serviceTier: example.argument("cacheControl"),
-                        stopSequences: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        temperature: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl"),
-                        topK: example.argument("cacheControl"),
-                        topP: example.argument("cacheControl")
-                    )
-                ).makeAsyncIterator()
+            options: MessagesMethods.CreateMessagesStreamOptions(
+                model: example.argument("model"),
+                messages: example.argument("messages"),
+                maxTokens: 1024,
+                anthropicUserProfileId: "anthropic-user-profile-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                cacheControl: example.argument("cacheControl"),
+                container: example.argument("cacheControl"),
+                inferenceGeo: example.argument("cacheControl"),
+                metadata: example.argument("cacheControl"),
+                outputConfig: example.argument("cacheControl"),
+                serviceTier: example.argument("cacheControl"),
+                stopSequences: example.argument("cacheControl"),
+                system: example.argument("cacheControl"),
+                temperature: example.argument("cacheControl"),
+                thinking: example.argument("cacheControl"),
+                toolChoice: example.argument("cacheControl"),
+                tools: example.argument("cacheControl"),
+                topK: example.argument("cacheControl"),
+                topP: example.argument("cacheControl")
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)

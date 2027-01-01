@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsUsersMethods {}
 
-extension BetaOrganizationsUsersMethods {
+public extension BetaOrganizationsUsersMethods {
     /// Retrieves an organization member by user ID. Use this endpoint to inspect the member's email address, name,
     /// organization role, and join timestamp. The returned role identifies the member's permissions within the
     /// organization.
@@ -18,7 +18,7 @@ extension BetaOrganizationsUsersMethods {
     ///
     /// - Parameters:
     ///   - userId: ID of the User.
-    public static func retrieveBetaOrganizationsUsers(
+    static func retrieveBetaOrganizationsUsers(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -46,7 +46,7 @@ extension BetaOrganizationsUsersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -64,7 +64,7 @@ extension BetaOrganizationsUsersMethods {
     ///     organization type. Console and API organizations accept `user`, `developer`,
     ///     `billing`, and `claude_code_user`; `admin` cannot be assigned through the
     ///     API. Claude Enterprise organizations accept `user` and `managed`.
-    public static func updateBetaOrganizationsUsers(
+    static func updateBetaOrganizationsUsers(
         config: ClientConfig,
         userId: String,
         role: BetaUpdateUserParamsRole,
@@ -96,7 +96,7 @@ extension BetaOrganizationsUsersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -108,6 +108,6 @@ struct UpdateBetaOrganizationsUsersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

@@ -19,11 +19,12 @@ public final class BetaOrganizationsSpendLimitIncreaseRequestsNamespace: Sendabl
         spendLimitIncreaseRequestId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSpendLimitIncreaseRequestSchema {
-        return try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.retrieveBetaOrganizationsSpendLimitIncreaseRequests(
-            config: config,
-            spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
-            requestOptions: requestOptions
-        )
+        try await BetaOrganizationsSpendLimitIncreaseRequestsMethods
+            .retrieveBetaOrganizationsSpendLimitIncreaseRequests(
+                config: config,
+                spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
+                requestOptions: requestOptions
+            )
     }
 
     /// Denies a pending spend limit increase request and records the request as denied. Denying an already-denied
@@ -37,7 +38,7 @@ public final class BetaOrganizationsSpendLimitIncreaseRequestsNamespace: Sendabl
         suppressNotification: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSpendLimitIncreaseRequestSchema {
-        return try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.denyBetaOrganizationsSpendLimitIncreaseRequests(
+        try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.denyBetaOrganizationsSpendLimitIncreaseRequests(
             config: config,
             spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
             suppressNotification: suppressNotification,
@@ -59,7 +60,7 @@ public final class BetaOrganizationsSpendLimitIncreaseRequestsNamespace: Sendabl
         suppressNotification: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaApproveSpendLimitIncreaseRequestResponse {
-        return try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.approveBetaOrganizationsSpendLimitIncreaseRequests(
+        try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.approveBetaOrganizationsSpendLimitIncreaseRequests(
             config: config,
             spendLimitIncreaseRequestId: spendLimitIncreaseRequestId,
             amount: amount,
@@ -82,7 +83,7 @@ public final class BetaOrganizationsSpendLimitIncreaseRequestsNamespace: Sendabl
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSpendLimitIncreaseRequestListResponse {
-        return try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.listBetaOrganizationsSpendLimitIncreaseRequests(
+        try await BetaOrganizationsSpendLimitIncreaseRequestsMethods.listBetaOrganizationsSpendLimitIncreaseRequests(
             config: config,
             status: status,
             actorIds: actorIds,
@@ -105,7 +106,7 @@ public final class BetaOrganizationsSpendLimitIncreaseRequestsNamespace: Sendabl
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaSpendLimitIncreaseRequestSchema, Swift.Error> {
-        return BetaOrganizationsSpendLimitIncreaseRequestsMethods.listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
+        BetaOrganizationsSpendLimitIncreaseRequestsMethods.listBetaOrganizationsSpendLimitIncreaseRequestsPaginated(
             config: config,
             status: status,
             actorIds: actorIds,

@@ -17,16 +17,16 @@ public struct BetaFileImageSource: Codable, Sendable {
     public init(fileId: String, type: BetaFileImageSourceType) throws {
         self.fileId = fileId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaFileImageSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFileImageSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileImageSource {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileImageSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaFileImageSourceType.allCases.map(\.rawValue))
+        fileId = try container.sdkDecodeRequired(.fileId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaFileImageSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -44,16 +44,16 @@ public struct BetaFileDocumentSource: Codable, Sendable {
     public init(fileId: String, type: BetaFileDocumentSourceType) throws {
         self.fileId = fileId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaFileDocumentSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFileDocumentSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileDocumentSource {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileDocumentSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaFileDocumentSourceType.allCases.map(\.rawValue))
+        fileId = try container.sdkDecodeRequired(.fileId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaFileDocumentSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -112,47 +112,47 @@ public struct BetaFileMetadataSchema: Codable, Sendable, SdkResource {
         self.downloadable = downloadable
         self.expiresAt = expiresAt
         self.scope = scope
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try validateLength("filename", self.filename, min: 1, max: 500)
-            try validateLength("mime_type", self.mimeType, min: 1, max: 255)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, BetaFileMetadataSchemaType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try validateLength("filename", self.filename, min: 1, max: 500)
+        try validateLength("mime_type", self.mimeType, min: 1, max: 255)
+        try validateRange(
+            "size_bytes",
+            Double(self.sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, BetaFileMetadataSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileMetadataSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileMetadataSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.filename = try container.sdkDecodeRequired(.filename)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.mimeType = try container.sdkDecodeRequired(.mimeType)
-        self.sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.downloadable = try container.sdkDecodeIfPresent(.downloadable)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try validateLength("filename", self.filename, min: 1, max: 500)
-            try validateLength("mime_type", self.mimeType, min: 1, max: 255)
-            try validateRange(
-                "size_bytes",
-                Double(self.sizeBytes),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, BetaFileMetadataSchemaType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        filename = try container.sdkDecodeRequired(.filename)
+        id = try container.sdkDecodeRequired(.id)
+        mimeType = try container.sdkDecodeRequired(.mimeType)
+        sizeBytes = try container.sdkDecodeRequired(.sizeBytes)
+        type = try container.sdkDecodeRequired(.type)
+        downloadable = try container.sdkDecodeIfPresent(.downloadable)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try validateLength("filename", filename, min: 1, max: 500)
+        try validateLength("mime_type", mimeType, min: 1, max: 255)
+        try validateRange(
+            "size_bytes",
+            Double(sizeBytes),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, BetaFileMetadataSchemaType.allCases.map(\.rawValue))
     }
 }
 
@@ -170,16 +170,16 @@ public struct BetaFileScope: Codable, Sendable {
     public init(id: String, type: BetaFileScopeType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaFileScopeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaFileScopeType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaFileScope {
-    public init(from decoder: Decoder) throws {
+public extension BetaFileScope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaFileScopeType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaFileScopeType.allCases.map(\.rawValue))
     }
 }
 

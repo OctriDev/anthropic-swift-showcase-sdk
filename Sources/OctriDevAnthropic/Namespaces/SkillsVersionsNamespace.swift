@@ -22,7 +22,7 @@ public final class SkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillVersion {
-        return try await SkillsVersionsMethods.createSkillsVersions(
+        try await SkillsVersionsMethods.createSkillsVersions(
             config: config,
             skillId: skillId,
             files: files,
@@ -40,7 +40,7 @@ public final class SkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSkillVersionsResponse {
-        return try await SkillsVersionsMethods.listSkillsVersions(
+        try await SkillsVersionsMethods.listSkillsVersions(
             config: config,
             skillId: skillId,
             page: page,
@@ -59,7 +59,7 @@ public final class SkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SkillVersion, Swift.Error> {
-        return SkillsVersionsMethods.listSkillsVersionsPaginated(
+        SkillsVersionsMethods.listSkillsVersionsPaginated(
             config: config,
             skillId: skillId,
             page: page,
@@ -78,7 +78,7 @@ public final class SkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SkillVersion {
-        return try await SkillsVersionsMethods.retrieveSkillsVersions(
+        try await SkillsVersionsMethods.retrieveSkillsVersions(
             config: config,
             skillId: skillId,
             version: version,
@@ -95,7 +95,7 @@ public final class SkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedSkillVersion {
-        return try await SkillsVersionsMethods.deleteSkillsVersions(
+        try await SkillsVersionsMethods.deleteSkillsVersions(
             config: config,
             skillId: skillId,
             version: version,

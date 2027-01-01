@@ -22,7 +22,7 @@ public final class BetaOrganizationsWorkspacesNamespace: Sendable {
     /// Retrieves a workspace by its identifier. Use `workspace_id` to select the workspace whose configuration and
     /// metadata you need. The response includes the workspace's data residency settings, tags, and archive state.
     public func retrieve(workspaceId: String, requestOptions: RequestOptions? = nil) async throws -> BetaWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.retrieveBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.retrieveBetaOrganizationsWorkspaces(
             config: config,
             workspaceId: workspaceId,
             requestOptions: requestOptions
@@ -40,7 +40,7 @@ public final class BetaOrganizationsWorkspacesNamespace: Sendable {
         tags: [String: String?]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.updateBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.updateBetaOrganizationsWorkspaces(
             config: config,
             workspaceId: workspaceId,
             dataResidency: dataResidency,
@@ -62,7 +62,7 @@ public final class BetaOrganizationsWorkspacesNamespace: Sendable {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.listBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.listBetaOrganizationsWorkspaces(
             config: config,
             includeArchived: includeArchived,
             beforeId: beforeId,
@@ -84,7 +84,7 @@ public final class BetaOrganizationsWorkspacesNamespace: Sendable {
         tags: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.createBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.createBetaOrganizationsWorkspaces(
             config: config,
             name: name,
             anthropicBeta: anthropicBeta,
@@ -99,7 +99,7 @@ public final class BetaOrganizationsWorkspacesNamespace: Sendable {
     /// Archives a workspace in the organization. Use `workspace_id` to identify the workspace to archive. The response
     /// returns the workspace object with its archive state.
     public func archive(workspaceId: String, requestOptions: RequestOptions? = nil) async throws -> BetaWorkspace {
-        return try await BetaOrganizationsWorkspacesMethods.archiveBetaOrganizationsWorkspaces(
+        try await BetaOrganizationsWorkspacesMethods.archiveBetaOrganizationsWorkspaces(
             config: config,
             workspaceId: workspaceId,
             requestOptions: requestOptions

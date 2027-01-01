@@ -26,7 +26,7 @@ public final class BetaEnvironmentsNamespace: Sendable {
         scope: BetaPublicEnvironmentCreateRequestScopePreset? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironment {
-        return try await BetaEnvironmentsMethods.createBetaEnvironments(
+        try await BetaEnvironmentsMethods.createBetaEnvironments(
             config: self.config,
             name: name,
             anthropicBeta: anthropicBeta,
@@ -51,7 +51,7 @@ public final class BetaEnvironmentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironmentListResponse {
-        return try await BetaEnvironmentsMethods.listBetaEnvironments(
+        try await BetaEnvironmentsMethods.listBetaEnvironments(
             config: config,
             limit: limit,
             page: page,
@@ -74,7 +74,7 @@ public final class BetaEnvironmentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaEnvironment, Swift.Error> {
-        return BetaEnvironmentsMethods.listBetaEnvironmentsPaginated(
+        BetaEnvironmentsMethods.listBetaEnvironmentsPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -95,7 +95,7 @@ public final class BetaEnvironmentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironment {
-        return try await BetaEnvironmentsMethods.retrieveBetaEnvironments(
+        try await BetaEnvironmentsMethods.retrieveBetaEnvironments(
             config: config,
             environmentId: environmentId,
             anthropicBeta: anthropicBeta,
@@ -113,7 +113,7 @@ public final class BetaEnvironmentsNamespace: Sendable {
         options: BetaEnvironmentsMethods.UpdateBetaEnvironmentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironment {
-        return try await BetaEnvironmentsMethods.updateBetaEnvironments(
+        try await BetaEnvironmentsMethods.updateBetaEnvironments(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -130,7 +130,7 @@ public final class BetaEnvironmentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironmentDeleteResponse {
-        return try await BetaEnvironmentsMethods.deleteBetaEnvironments(
+        try await BetaEnvironmentsMethods.deleteBetaEnvironments(
             config: config,
             environmentId: environmentId,
             anthropicBeta: anthropicBeta,
@@ -149,7 +149,7 @@ public final class BetaEnvironmentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnvironment {
-        return try await BetaEnvironmentsMethods.archiveBetaEnvironments(
+        try await BetaEnvironmentsMethods.archiveBetaEnvironments(
             config: config,
             environmentId: environmentId,
             anthropicBeta: anthropicBeta,

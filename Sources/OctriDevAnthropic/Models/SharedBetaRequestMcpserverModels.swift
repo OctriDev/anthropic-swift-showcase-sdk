@@ -29,16 +29,16 @@ public struct BetaRequestMCPServerToolConfiguration: Codable, Sendable {
     }
 }
 
-extension BetaRequestMCPServerToolConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestMCPServerToolConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaRequestMCPServerToolConfiguration {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestMCPServerToolConfiguration {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowedTools, forKey: .allowedTools)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -87,24 +87,24 @@ public struct BetaRequestMCPServerURLDefinition: Codable, Sendable {
         self.authorizationToken = authorizationToken
         self.toolConfiguration = toolConfiguration
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaRequestMCPServerURLDefinitionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaRequestMCPServerURLDefinitionType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestMCPServerURLDefinition {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestMCPServerURLDefinition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.authorizationToken = try container.sdkDecodeIfPresent(.authorizationToken)
-        self.toolConfiguration = try container.sdkDecodeIfPresent(.toolConfiguration)
-            try sdkValidateRawEnum("type", self.type, BetaRequestMCPServerURLDefinitionType.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        authorizationToken = try container.sdkDecodeIfPresent(.authorizationToken)
+        toolConfiguration = try container.sdkDecodeIfPresent(.toolConfiguration)
+        try sdkValidateRawEnum("type", type, BetaRequestMCPServerURLDefinitionType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRequestMCPServerURLDefinition {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestMCPServerURLDefinition {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)

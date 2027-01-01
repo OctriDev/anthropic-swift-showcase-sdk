@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaAgents")
         let actual = try await client.beta.agents.archive(
-                    agentId: "agent_011CZkYpogX7uDKUyvBTophP",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            agentId: "agent_011CZkYpogX7uDKUyvBTophP",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaAgents", "400")
         await example.expectError(400) {
-        try await client.beta.agents.archive(
-                    agentId: "agent_011CZkYpogX7uDKUyvBTophP",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.agents.archive(
+                agentId: "agent_011CZkYpogX7uDKUyvBTophP",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -33,20 +33,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaAgents")
         let actual = try await client.beta.agents.create(
-                    options: BetaAgentsMethods.CreateBetaAgentsOptions(
-                        name: "My First Agent",
-                        model: example.argument("model"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        description: "A general-purpose starter agent.",
-                        system: example.argument("system"),
-                        tools: example.argument("tools"),
-                        mcpServers: example.argument("mcpServers"),
-                        skills: example.argument("mcpServers"),
-                        metadata: example.argument("metadata"),
-                        multiagent: example.argument("mcpServers")
-                    )
-                )
+            options: BetaAgentsMethods.CreateBetaAgentsOptions(
+                name: "My First Agent",
+                model: example.argument("model"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                description: "A general-purpose starter agent.",
+                system: example.argument("system"),
+                tools: example.argument("tools"),
+                mcpServers: example.argument("mcpServers"),
+                skills: example.argument("mcpServers"),
+                metadata: example.argument("metadata"),
+                multiagent: example.argument("mcpServers")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -54,21 +54,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaAgents", "400")
         await example.expectError(400) {
-        try await client.beta.agents.create(
-                    options: BetaAgentsMethods.CreateBetaAgentsOptions(
-                        name: "My First Agent",
-                        model: example.argument("model"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        description: "A general-purpose starter agent.",
-                        system: example.argument("system"),
-                        tools: example.argument("tools"),
-                        mcpServers: example.argument("mcpServers"),
-                        skills: example.argument("mcpServers"),
-                        metadata: example.argument("metadata"),
-                        multiagent: example.argument("mcpServers")
-                    )
+            try await client.beta.agents.create(
+                options: BetaAgentsMethods.CreateBetaAgentsOptions(
+                    name: "My First Agent",
+                    model: example.argument("model"),
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                    description: "A general-purpose starter agent.",
+                    system: example.argument("system"),
+                    tools: example.argument("tools"),
+                    mcpServers: example.argument("mcpServers"),
+                    skills: example.argument("mcpServers"),
+                    metadata: example.argument("metadata"),
+                    multiagent: example.argument("mcpServers")
                 )
+            )
         }
     }
 
@@ -76,14 +76,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaAgents")
         let actual = try await client.beta.agents.list(
-                    limit: 1,
-                    page: "page",
-                    createdAtGte: example.argument("createdAtGte"),
-                    createdAtLte: example.argument("createdAtGte"),
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            limit: 1,
+            page: "page",
+            createdAtGte: example.argument("createdAtGte"),
+            createdAtLte: example.argument("createdAtGte"),
+            includeArchived: false,
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -91,15 +91,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaAgents", "400")
         await example.expectError(400) {
-        try await client.beta.agents.list(
-                    limit: 1,
-                    page: "page",
-                    createdAtGte: example.argument("createdAtGte"),
-                    createdAtLte: example.argument("createdAtGte"),
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.agents.list(
+                limit: 1,
+                page: "page",
+                createdAtGte: example.argument("createdAtGte"),
+                createdAtLte: example.argument("createdAtGte"),
+                includeArchived: false,
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -107,11 +107,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaAgents")
         let actual = try await client.beta.agents.retrieve(
-                    agentId: "agent_011CZkYpogX7uDKUyvBTophP",
-                    version: 1,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            agentId: "agent_011CZkYpogX7uDKUyvBTophP",
+            version: 1,
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -119,12 +119,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaAgents", "400")
         await example.expectError(400) {
-        try await client.beta.agents.retrieve(
-                    agentId: "agent_011CZkYpogX7uDKUyvBTophP",
-                    version: 1,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.agents.retrieve(
+                agentId: "agent_011CZkYpogX7uDKUyvBTophP",
+                version: 1,
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -132,22 +132,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaAgents")
         let actual = try await client.beta.agents.update(
-                    options: BetaAgentsMethods.UpdateBetaAgentsOptions(
-                        agentId: "agent_011CZkYpogX7uDKUyvBTophP",
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        version: example.argument("version"),
-                        name: example.argument("version"),
-                        description: "updated",
-                        model: example.argument("version"),
-                        system: example.argument("version"),
-                        tools: example.argument("version"),
-                        mcpServers: example.argument("version"),
-                        skills: example.argument("version"),
-                        metadata: example.argument("version"),
-                        multiagent: example.argument("version")
-                    )
-                )
+            options: BetaAgentsMethods.UpdateBetaAgentsOptions(
+                agentId: "agent_011CZkYpogX7uDKUyvBTophP",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                version: example.argument("version"),
+                name: example.argument("version"),
+                description: "updated",
+                model: example.argument("version"),
+                system: example.argument("version"),
+                tools: example.argument("version"),
+                mcpServers: example.argument("version"),
+                skills: example.argument("version"),
+                metadata: example.argument("version"),
+                multiagent: example.argument("version")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -155,23 +155,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaAgents", "400")
         await example.expectError(400) {
-        try await client.beta.agents.update(
-                    options: BetaAgentsMethods.UpdateBetaAgentsOptions(
-                        agentId: "agent_011CZkYpogX7uDKUyvBTophP",
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        version: example.argument("version"),
-                        name: example.argument("version"),
-                        description: "updated",
-                        model: example.argument("version"),
-                        system: example.argument("version"),
-                        tools: example.argument("version"),
-                        mcpServers: example.argument("version"),
-                        skills: example.argument("version"),
-                        metadata: example.argument("version"),
-                        multiagent: example.argument("version")
-                    )
+            try await client.beta.agents.update(
+                options: BetaAgentsMethods.UpdateBetaAgentsOptions(
+                    agentId: "agent_011CZkYpogX7uDKUyvBTophP",
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                    version: example.argument("version"),
+                    name: example.argument("version"),
+                    description: "updated",
+                    model: example.argument("version"),
+                    system: example.argument("version"),
+                    tools: example.argument("version"),
+                    mcpServers: example.argument("version"),
+                    skills: example.argument("version"),
+                    metadata: example.argument("version"),
+                    multiagent: example.argument("version")
                 )
+            )
         }
     }
 }

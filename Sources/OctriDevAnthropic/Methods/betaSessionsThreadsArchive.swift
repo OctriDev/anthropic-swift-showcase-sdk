@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsThreadsMethods {
+public extension BetaSessionsThreadsMethods {
     /// Archives a specific execution thread within a session. Use this operation when the thread should no longer
     /// remain active; the response returns the thread object with its archive timestamp.
     ///
@@ -19,7 +19,7 @@ extension BetaSessionsThreadsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func archiveBetaSessionsThreads(
+    static func archiveBetaSessionsThreads(
         config: ClientConfig,
         sessionId: String,
         threadId: String,
@@ -34,7 +34,7 @@ extension BetaSessionsThreadsMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/threads/",
                 sdkPathParameter("thread_id", threadId),
-                "/archive?beta=true"
+                "/archive?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -59,8 +59,9 @@ extension BetaSessionsThreadsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

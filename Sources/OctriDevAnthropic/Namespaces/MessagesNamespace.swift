@@ -23,7 +23,7 @@ public final class MessagesNamespace: Sendable {
         options: MessagesMethods.CreateMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Message {
-        return try await MessagesMethods.createMessages(
+        try await MessagesMethods.createMessages(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -38,7 +38,7 @@ public final class MessagesNamespace: Sendable {
         options: MessagesMethods.CreateMessagesStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<MessageStreamEvent, Swift.Error> {
-        return try await MessagesMethods.createMessagesStream(
+        try await MessagesMethods.createMessagesStream(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -52,7 +52,7 @@ public final class MessagesNamespace: Sendable {
         options: MessagesMethods.CountMessagesTokensOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CountMessageTokensResponse {
-        return try await MessagesMethods.countMessagesTokens(
+        try await MessagesMethods.countMessagesTokens(
             config: config,
             options: options,
             requestOptions: requestOptions

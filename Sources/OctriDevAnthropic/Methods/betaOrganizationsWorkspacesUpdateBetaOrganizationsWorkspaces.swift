@@ -39,12 +39,12 @@ extension BetaOrganizationsWorkspacesMethods {
         tags: [String: String?]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspace {
-        if let displayColor = displayColor {
+        if let displayColor {
             try validateLength("display_color", displayColor, max: 7)
             try sdkValidatePattern("display_color", displayColor, #"^#[0-9A-Fa-f]{6}$"#)
         }
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1, max: 40)
         }
 
@@ -80,7 +80,7 @@ extension BetaOrganizationsWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -100,11 +100,11 @@ extension BetaOrganizationsWorkspacesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.dataResidency, forKey: SdkCodingKey("data_residency"))
-            try keyedContainer.encodeIfPresent(self.displayColor, forKey: SdkCodingKey("display_color"))
-            try keyedContainer.encodeIfPresent(self.externalKeyId, forKey: SdkCodingKey("external_key_id"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+            try keyedContainer.encodeIfPresent(dataResidency, forKey: SdkCodingKey("data_residency"))
+            try keyedContainer.encodeIfPresent(displayColor, forKey: SdkCodingKey("display_color"))
+            try keyedContainer.encodeIfPresent(externalKeyId, forKey: SdkCodingKey("external_key_id"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
         }
     }
 }

@@ -10,7 +10,6 @@ public indirect enum BetaManagedAgentsDeleteMemoryStoreResponse: Sendable {
 }
 
 extension BetaManagedAgentsDeleteMemoryStoreResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -37,10 +36,10 @@ extension BetaManagedAgentsDeleteMemoryStoreResponse: Codable {
 extension BetaManagedAgentsDeleteMemoryStoreResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "memory_store_deleted": return .betaManagedAgentsDeletedMemoryStore(
-            try BetaManagedAgentsDeletedMemoryStore(from: decoder)
-        )
-        default: return nil
+        case "memory_store_deleted": try .betaManagedAgentsDeletedMemoryStore(
+                BetaManagedAgentsDeletedMemoryStore(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -52,7 +51,6 @@ public indirect enum BetaManagedAgentsGetMemoryStoreResponse: Sendable {
 }
 
 extension BetaManagedAgentsGetMemoryStoreResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -79,8 +77,8 @@ extension BetaManagedAgentsGetMemoryStoreResponse: Codable {
 extension BetaManagedAgentsGetMemoryStoreResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "memory_store": return .betaManagedAgentsMemoryStore(try BetaManagedAgentsMemoryStore(from: decoder))
-        default: return nil
+        case "memory_store": try .betaManagedAgentsMemoryStore(BetaManagedAgentsMemoryStore(from: decoder))
+        default: nil
         }
     }
 }
@@ -92,7 +90,6 @@ public indirect enum BetaManagedAgentsUpdateMemoryStoreResponse: Sendable {
 }
 
 extension BetaManagedAgentsUpdateMemoryStoreResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -119,8 +116,8 @@ extension BetaManagedAgentsUpdateMemoryStoreResponse: Codable {
 extension BetaManagedAgentsUpdateMemoryStoreResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "memory_store": return .betaManagedAgentsMemoryStore(try BetaManagedAgentsMemoryStore(from: decoder))
-        default: return nil
+        case "memory_store": try .betaManagedAgentsMemoryStore(BetaManagedAgentsMemoryStore(from: decoder))
+        default: nil
         }
     }
 }
@@ -163,17 +160,17 @@ public struct BetaManagedAgentsUpdateMemoryStoreRequestBody: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsUpdateMemoryStoreRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUpdateMemoryStoreRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension BetaManagedAgentsUpdateMemoryStoreRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUpdateMemoryStoreRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)
@@ -197,16 +194,16 @@ public struct BetaManagedAgentsDeletedMemoryStore: Codable, Sendable {
     public init(type: BetaManagedAgentsDeletedMemoryStoreType, id: String) throws {
         self.type = type
         self.id = id
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsDeletedMemoryStoreType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsDeletedMemoryStoreType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaManagedAgentsDeletedMemoryStore {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsDeletedMemoryStore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsDeletedMemoryStoreType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsDeletedMemoryStoreType.allCases.map(\.rawValue))
     }
 }
 

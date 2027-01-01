@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaOrganizationsWorkspaces")
         let actual = try await client.beta.organizations.workspaces.archive(
-                    workspaceId: "workspace-1"
-                )
+            workspaceId: "workspace-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaOrganizationsWorkspaces", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.archive(
-                    workspaceId: "workspace-1"
-                )
+            try await client.beta.organizations.workspaces.archive(
+                workspaceId: "workspace-1"
+            )
         }
     }
 
@@ -29,13 +29,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsWorkspaces")
         let actual = try await client.beta.organizations.workspaces.create(
-                    name: "Example Name",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    dataResidency: example.argument("dataResidency"),
-                    displayColor: "#6C5BB9",
-                    externalKeyId: "ekey_01SDCCSbTxrXDpWc1phhtcfK",
-                    tags: example.argument("tags")
-                )
+            name: "Example Name",
+            anthropicBeta: example.argument("anthropicBeta"),
+            dataResidency: example.argument("dataResidency"),
+            displayColor: "#6C5BB9",
+            externalKeyId: "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+            tags: example.argument("tags")
+        )
         try example.expect(actual)
     }
 
@@ -43,14 +43,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsWorkspaces", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.create(
-                    name: "Example Name",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    dataResidency: example.argument("dataResidency"),
-                    displayColor: "#6C5BB9",
-                    externalKeyId: "ekey_01SDCCSbTxrXDpWc1phhtcfK",
-                    tags: example.argument("tags")
-                )
+            try await client.beta.organizations.workspaces.create(
+                name: "Example Name",
+                anthropicBeta: example.argument("anthropicBeta"),
+                dataResidency: example.argument("dataResidency"),
+                displayColor: "#6C5BB9",
+                externalKeyId: "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+                tags: example.argument("tags")
+            )
         }
     }
 
@@ -58,11 +58,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsWorkspaces")
         let actual = try await client.beta.organizations.workspaces.list(
-                    includeArchived: false,
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20
-                )
+            includeArchived: false,
+            beforeId: "before-1",
+            afterId: "after-1",
+            limit: 20
+        )
         try example.expect(actual)
     }
 
@@ -70,12 +70,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsWorkspaces", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.list(
-                    includeArchived: false,
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20
-                )
+            try await client.beta.organizations.workspaces.list(
+                includeArchived: false,
+                beforeId: "before-1",
+                afterId: "after-1",
+                limit: 20
+            )
         }
     }
 
@@ -83,8 +83,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsWorkspaces")
         let actual = try await client.beta.organizations.workspaces.retrieve(
-                    workspaceId: "workspace-1"
-                )
+            workspaceId: "workspace-1"
+        )
         try example.expect(actual)
     }
 
@@ -92,9 +92,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsWorkspaces", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.retrieve(
-                    workspaceId: "workspace-1"
-                )
+            try await client.beta.organizations.workspaces.retrieve(
+                workspaceId: "workspace-1"
+            )
         }
     }
 
@@ -102,13 +102,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsWorkspaces")
         let actual = try await client.beta.organizations.workspaces.update(
-                    workspaceId: "workspace-1",
-                    dataResidency: example.argument("dataResidency"),
-                    displayColor: "#6C5BB9",
-                    externalKeyId: "ekey_01SDCCSbTxrXDpWc1phhtcfK",
-                    name: "Example Name",
-                    tags: example.argument("tags")
-                )
+            workspaceId: "workspace-1",
+            dataResidency: example.argument("dataResidency"),
+            displayColor: "#6C5BB9",
+            externalKeyId: "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+            name: "Example Name",
+            tags: example.argument("tags")
+        )
         try example.expect(actual)
     }
 
@@ -116,14 +116,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsWorkspaces", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.update(
-                    workspaceId: "workspace-1",
-                    dataResidency: example.argument("dataResidency"),
-                    displayColor: "#6C5BB9",
-                    externalKeyId: "ekey_01SDCCSbTxrXDpWc1phhtcfK",
-                    name: "Example Name",
-                    tags: example.argument("tags")
-                )
+            try await client.beta.organizations.workspaces.update(
+                workspaceId: "workspace-1",
+                dataResidency: example.argument("dataResidency"),
+                displayColor: "#6C5BB9",
+                externalKeyId: "ekey_01SDCCSbTxrXDpWc1phhtcfK",
+                name: "Example Name",
+                tags: example.argument("tags")
+            )
         }
     }
 }

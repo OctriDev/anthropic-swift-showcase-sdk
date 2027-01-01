@@ -39,7 +39,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
             [
                 "/v1/organizations/spend_limit_increase_requests/",
                 sdkPathParameter("spend_limit_increase_request_id", spendLimitIncreaseRequestId),
-                "/approve?beta=true"
+                "/approve?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,7 +62,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,9 +79,9 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.amount, forKey: SdkCodingKey("amount"))
-            try keyedContainer.encodeIfPresent(self.period, forKey: SdkCodingKey("period"))
-            try keyedContainer.encodeIfPresent(self.suppressNotification, forKey: SdkCodingKey("suppress_notification"))
+            try keyedContainer.encode(amount, forKey: SdkCodingKey("amount"))
+            try keyedContainer.encodeIfPresent(period, forKey: SdkCodingKey("period"))
+            try keyedContainer.encodeIfPresent(suppressNotification, forKey: SdkCodingKey("suppress_notification"))
         }
     }
 }

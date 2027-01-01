@@ -23,7 +23,7 @@ public final class ModelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListResponseModelInfo {
-        return try await ModelsMethods.listModels(
+        try await ModelsMethods.listModels(
             config: config,
             beforeId: beforeId,
             afterId: afterId,
@@ -42,7 +42,7 @@ public final class ModelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ModelInfo {
-        return try await ModelsMethods.retrieveModels(
+        try await ModelsMethods.retrieveModels(
             config: config,
             modelId: modelId,
             anthropicBeta: anthropicBeta,

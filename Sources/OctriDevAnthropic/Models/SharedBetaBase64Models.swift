@@ -21,17 +21,17 @@ public struct BetaBase64ImageSource: Codable, Sendable {
         self.data = data
         self.mediaType = mediaType
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaBase64ImageSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaBase64ImageSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaBase64ImageSource {
-    public init(from decoder: Decoder) throws {
+public extension BetaBase64ImageSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaBase64ImageSourceType.allCases.map(\.rawValue))
+        data = try container.sdkDecodeRequired(.data)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaBase64ImageSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -53,19 +53,19 @@ public struct BetaBase64PDFSource: Codable, Sendable {
         self.data = data
         self.mediaType = mediaType
         self.type = type
-            try sdkValidateRawEnum("media_type", self.mediaType, BetaBase64PDFSourceMediaType.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaBase64PDFSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("media_type", self.mediaType, BetaBase64PDFSourceMediaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaBase64PDFSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaBase64PDFSource {
-    public init(from decoder: Decoder) throws {
+public extension BetaBase64PDFSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("media_type", self.mediaType, BetaBase64PDFSourceMediaType.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaBase64PDFSourceType.allCases.map(\.rawValue))
+        data = try container.sdkDecodeRequired(.data)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("media_type", mediaType, BetaBase64PDFSourceMediaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaBase64PDFSourceType.allCases.map(\.rawValue))
     }
 }
 

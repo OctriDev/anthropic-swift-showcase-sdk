@@ -16,7 +16,7 @@ public final class BetaOrganizationsApiKeysNamespace: Sendable {
     /// Retrieves a specific API key by its ID. Use `api_key_id` to identify the key whose metadata you need. The
     /// response includes its status, scope, creation and expiration details, and a partially redacted key hint.
     public func retrieve(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> BetaApiKey {
-        return try await BetaOrganizationsApiKeysMethods.retrieveBetaOrganizationsApiKeys(
+        try await BetaOrganizationsApiKeysMethods.retrieveBetaOrganizationsApiKeys(
             config: config,
             apiKeyId: apiKeyId,
             requestOptions: requestOptions
@@ -32,7 +32,7 @@ public final class BetaOrganizationsApiKeysNamespace: Sendable {
         status: BetaApiKeyUpdateParamsStatusPreset? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaApiKey {
-        return try await BetaOrganizationsApiKeysMethods.updateBetaOrganizationsApiKeys(
+        try await BetaOrganizationsApiKeysMethods.updateBetaOrganizationsApiKeys(
             config: config,
             apiKeyId: apiKeyId,
             name: name,
@@ -53,7 +53,7 @@ public final class BetaOrganizationsApiKeysNamespace: Sendable {
         createdByUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseApiKey {
-        return try await BetaOrganizationsApiKeysMethods.listBetaOrganizationsApiKeys(
+        try await BetaOrganizationsApiKeysMethods.listBetaOrganizationsApiKeys(
             config: config,
             beforeId: beforeId,
             afterId: afterId,

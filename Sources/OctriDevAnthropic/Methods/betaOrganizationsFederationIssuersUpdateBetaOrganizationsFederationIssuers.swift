@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsFederationIssuersMethods {
-    public struct UpdateBetaOrganizationsFederationIssuersOptions: Codable, Sendable {
+public extension BetaOrganizationsFederationIssuersMethods {
+    struct UpdateBetaOrganizationsFederationIssuersOptions: Codable, Sendable {
         public var federationIssuerId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var checkJti: Bool?
@@ -69,7 +69,7 @@ extension BetaOrganizationsFederationIssuersMethods {
     ///     `iat` and `exp`; a missing `iat` is rejected.
     ///   - name: Replaces the slug identifier (lowercase, digits, hyphens). Unique
     ///     within the organization; a duplicate name returns 409.
-    public static func updateBetaOrganizationsFederationIssuers(
+    static func updateBetaOrganizationsFederationIssuers(
         config: ClientConfig,
         options: UpdateBetaOrganizationsFederationIssuersOptions,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,7 @@ extension BetaOrganizationsFederationIssuersMethods {
             [
                 "/v1/organizations/federation_issuers/",
                 sdkPathParameter("federation_issuer_id", options.federationIssuerId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -107,8 +107,9 @@ extension BetaOrganizationsFederationIssuersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -131,24 +132,24 @@ extension BetaOrganizationsFederationIssuersMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.checkJti, forKey: SdkCodingKey("check_jti"))
-            try keyedContainer.encodeIfPresent(self.issuerUrl, forKey: SdkCodingKey("issuer_url"))
-            try keyedContainer.encodeIfPresent(self.jwks, forKey: SdkCodingKey("jwks"))
-            try keyedContainer.encodeIfPresent(self.jwksPollingDisabled, forKey: SdkCodingKey("jwks_polling_disabled"))
+            try keyedContainer.encodeIfPresent(checkJti, forKey: SdkCodingKey("check_jti"))
+            try keyedContainer.encodeIfPresent(issuerUrl, forKey: SdkCodingKey("issuer_url"))
+            try keyedContainer.encodeIfPresent(jwks, forKey: SdkCodingKey("jwks"))
+            try keyedContainer.encodeIfPresent(jwksPollingDisabled, forKey: SdkCodingKey("jwks_polling_disabled"))
             try keyedContainer.encodeIfPresent(
-                self.maxJwtLifetimeSeconds,
+                maxJwtLifetimeSeconds,
                 forKey: SdkCodingKey("max_jwt_lifetime_seconds")
             )
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
         }
 
         init(options: UpdateBetaOrganizationsFederationIssuersOptions) {
-            self.checkJti = options.checkJti
-            self.issuerUrl = options.issuerUrl
-            self.jwks = options.jwks
-            self.jwksPollingDisabled = options.jwksPollingDisabled
-            self.maxJwtLifetimeSeconds = options.maxJwtLifetimeSeconds
-            self.name = options.name
+            checkJti = options.checkJti
+            issuerUrl = options.issuerUrl
+            jwks = options.jwks
+            jwksPollingDisabled = options.jwksPollingDisabled
+            maxJwtLifetimeSeconds = options.maxJwtLifetimeSeconds
+            name = options.name
         }
     }
 }

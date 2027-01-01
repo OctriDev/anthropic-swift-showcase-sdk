@@ -31,16 +31,16 @@ public struct BetaComputerMouseMoveConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerMouseMoveConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerMouseMoveConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerMouseMoveConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerMouseMoveConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -76,16 +76,16 @@ public struct BetaComputerTripleClickConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerTripleClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerTripleClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerTripleClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerTripleClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -161,67 +161,67 @@ public struct BetaComputerUseTool20250124: Codable, Sendable {
         self.inputExamples = inputExamples
         self.strict = strict
         self.clear = clear
-            try validateRange(
-                "display_height_px",
-                Double(self.displayHeightPx),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "display_width_px",
-                Double(self.displayWidthPx),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("name", self.name, BetaComputerUseTool20250124Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaComputerUseTool20250124Type.allCases.map(\.rawValue))
+        try validateRange(
+            "display_height_px",
+            Double(self.displayHeightPx),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "display_width_px",
+            Double(self.displayWidthPx),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("name", self.name, BetaComputerUseTool20250124Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaComputerUseTool20250124Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerUseTool20250124 {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerUseTool20250124 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.displayHeightPx = try container.sdkDecodeRequired(.displayHeightPx)
-        self.displayWidthPx = try container.sdkDecodeRequired(.displayWidthPx)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.displayNumber = try container.sdkDecodeIfPresent(.displayNumber)
-        self.inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try validateRange(
-                "display_height_px",
-                Double(self.displayHeightPx),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "display_width_px",
-                Double(self.displayWidthPx),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("name", self.name, BetaComputerUseTool20250124Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaComputerUseTool20250124Type.allCases.map(\.rawValue))
+        displayHeightPx = try container.sdkDecodeRequired(.displayHeightPx)
+        displayWidthPx = try container.sdkDecodeRequired(.displayWidthPx)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        displayNumber = try container.sdkDecodeIfPresent(.displayNumber)
+        inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try validateRange(
+            "display_height_px",
+            Double(displayHeightPx),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "display_width_px",
+            Double(displayWidthPx),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("name", name, BetaComputerUseTool20250124Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaComputerUseTool20250124Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaComputerUseTool20250124 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerUseTool20250124 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(displayHeightPx, forKey: .displayHeightPx)
         try container.encode(displayWidthPx, forKey: .displayWidthPx)
@@ -265,16 +265,16 @@ public struct BetaComputerHoldKeyConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerHoldKeyConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerHoldKeyConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerHoldKeyConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerHoldKeyConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -310,16 +310,16 @@ public struct BetaComputerDoubleClickConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerDoubleClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerDoubleClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerDoubleClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerDoubleClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -355,16 +355,16 @@ public struct BetaComputerScrollConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerScrollConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerScrollConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerScrollConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerScrollConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -400,16 +400,16 @@ public struct BetaComputerZoomConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerZoomConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerZoomConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerZoomConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerZoomConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -445,16 +445,16 @@ public struct BetaComputerLeftClickDragConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerLeftClickDragConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerLeftClickDragConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerLeftClickDragConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerLeftClickDragConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -490,16 +490,16 @@ public struct BetaComputerScreenshotConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerScreenshotConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerScreenshotConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerScreenshotConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerScreenshotConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -535,16 +535,16 @@ public struct BetaComputerLeftClickConfig: Codable, Sendable {
     }
 }
 
-extension BetaComputerLeftClickConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaComputerLeftClickConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
-extension BetaComputerLeftClickConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaComputerLeftClickConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(enabled, forKey: .enabled)
@@ -559,7 +559,6 @@ public indirect enum BetaComputerUseTool20241022CacheControl: Sendable {
 }
 
 extension BetaComputerUseTool20241022CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -586,8 +585,8 @@ extension BetaComputerUseTool20241022CacheControl: Codable {
 extension BetaComputerUseTool20241022CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

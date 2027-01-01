@@ -9,10 +9,11 @@ import Foundation
 
 public enum BetaOrganizationsAnalyticsSummariesMethods {}
 
-extension BetaOrganizationsAnalyticsSummariesMethods {
+public extension BetaOrganizationsAnalyticsSummariesMethods {
     /// Get organization-wide activity summaries for a date range. Returns one entry per day from `starting_date`
     /// (inclusive) to `ending_date` (exclusive). Data is typically available with a 1-day lag and may be revised by a
-    /// few percent over the following days: when `ending_date` is omitted it defaults to the most recent available day +
+    /// few percent over the following days: when `ending_date` is omitted it defaults to the most recent available day
+    /// +
     /// 1, so the last entry covers the most recent available day. The series can be scoped to an RBAC group via
     /// `filter[]=rbac_group_id:{id}`. Available to organizations on a Claude Enterprise plan. Requires an API key with
     /// the `read:analytics` scope.
@@ -37,7 +38,7 @@ extension BetaOrganizationsAnalyticsSummariesMethods {
     ///     responses and by the spend-limits API) or a bare group UUID, and matches
     ///     users who held the group at any point during each UTC day (time-of-usage
     ///     attribution). At most 100 entries.
-    public static func listBetaOrganizationsAnalyticsSummaries(
+    static func listBetaOrganizationsAnalyticsSummaries(
         config: ClientConfig,
         startingDate: String,
         endingDate: String? = nil,
@@ -46,7 +47,7 @@ extension BetaOrganizationsAnalyticsSummariesMethods {
     ) async throws -> BetaAnalyticsActivitySummaryResponse {
         try sdkValidateDate("starting_date", startingDate)
 
-        if let filter = filter {
+        if let filter {
             try validateItems("filter[]", filter, max: 100)
         }
 
@@ -78,8 +79,9 @@ extension BetaOrganizationsAnalyticsSummariesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

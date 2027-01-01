@@ -26,7 +26,7 @@ public final class BetaOrganizationsCostReportNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaGetCostReportResponse {
-        return try await BetaOrganizationsCostReportMethods.retrieveBetaOrganizationsCostReport(
+        try await BetaOrganizationsCostReportMethods.retrieveBetaOrganizationsCostReport(
             config: config,
             startingAt: startingAt,
             limit: limit,
@@ -52,7 +52,7 @@ public final class BetaOrganizationsCostReportNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaCostReportTimeBucket, Swift.Error> {
-        return BetaOrganizationsCostReportMethods.retrieveBetaOrganizationsCostReportPaginated(
+        BetaOrganizationsCostReportMethods.retrieveBetaOrganizationsCostReportPaginated(
             config: config,
             startingAt: startingAt,
             limit: limit,

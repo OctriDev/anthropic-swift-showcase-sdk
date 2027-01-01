@@ -20,7 +20,7 @@ public final class BetaOrganizationsWorkspacesMembersNamespace: Sendable {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspaceMemberSchema {
-        return try await BetaOrganizationsWorkspacesMembersMethods.retrieveBetaOrganizationsWorkspacesMembers(
+        try await BetaOrganizationsWorkspacesMembersMethods.retrieveBetaOrganizationsWorkspacesMembers(
             config: config,
             workspaceId: workspaceId,
             userId: userId,
@@ -36,7 +36,7 @@ public final class BetaOrganizationsWorkspacesMembersNamespace: Sendable {
         workspaceRole: BetaWorkspaceRoleSchema,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspaceMemberSchema {
-        return try await BetaOrganizationsWorkspacesMembersMethods.updateBetaOrganizationsWorkspacesMembers(
+        try await BetaOrganizationsWorkspacesMembersMethods.updateBetaOrganizationsWorkspacesMembers(
             config: config,
             userId: userId,
             workspaceId: workspaceId,
@@ -53,7 +53,7 @@ public final class BetaOrganizationsWorkspacesMembersNamespace: Sendable {
         workspaceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteWorkspaceMemberResponse {
-        return try await BetaOrganizationsWorkspacesMembersMethods.deleteBetaOrganizationsWorkspacesMembers(
+        try await BetaOrganizationsWorkspacesMembersMethods.deleteBetaOrganizationsWorkspacesMembers(
             config: config,
             userId: userId,
             workspaceId: workspaceId,
@@ -70,7 +70,7 @@ public final class BetaOrganizationsWorkspacesMembersNamespace: Sendable {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseWorkspaceMemberSchema {
-        return try await BetaOrganizationsWorkspacesMembersMethods.listBetaOrganizationsWorkspacesMembers(
+        try await BetaOrganizationsWorkspacesMembersMethods.listBetaOrganizationsWorkspacesMembers(
             config: config,
             workspaceId: workspaceId,
             beforeId: beforeId,
@@ -89,7 +89,7 @@ public final class BetaOrganizationsWorkspacesMembersNamespace: Sendable {
         workspaceRole: BetaNoBillingWorkspaceRoleSchema,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspaceMemberSchema {
-        return try await BetaOrganizationsWorkspacesMembersMethods.createBetaOrganizationsWorkspacesMembers(
+        try await BetaOrganizationsWorkspacesMembersMethods.createBetaOrganizationsWorkspacesMembers(
             config: config,
             workspaceId: workspaceId,
             userId: userId,

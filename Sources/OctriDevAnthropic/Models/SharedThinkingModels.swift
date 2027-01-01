@@ -12,7 +12,6 @@ public indirect enum ThinkingConfigParam: Sendable {
 }
 
 extension ThinkingConfigParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,10 +40,10 @@ extension ThinkingConfigParam: Codable {
 extension ThinkingConfigParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "enabled": return .thinkingConfigEnabled(try ThinkingConfigEnabled(from: decoder))
-        case "disabled": return .thinkingConfigDisabled(try ThinkingConfigDisabled(from: decoder))
-        case "adaptive": return .thinkingConfigAdaptive(try ThinkingConfigAdaptive(from: decoder))
-        default: return nil
+        case "enabled": try .thinkingConfigEnabled(ThinkingConfigEnabled(from: decoder))
+        case "disabled": try .thinkingConfigDisabled(ThinkingConfigDisabled(from: decoder))
+        case "adaptive": try .thinkingConfigAdaptive(ThinkingConfigAdaptive(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,15 +58,15 @@ public struct ThinkingConfigDisabled: Codable, Sendable {
 
     public init(type: ThinkingConfigDisabledType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ThinkingConfigDisabledType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ThinkingConfigDisabledType.allCases.map(\.rawValue))
     }
 }
 
-extension ThinkingConfigDisabled {
-    public init(from decoder: Decoder) throws {
+public extension ThinkingConfigDisabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ThinkingConfigDisabledType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ThinkingConfigDisabledType.allCases.map(\.rawValue))
     }
 }
 
@@ -99,21 +98,21 @@ public struct ThinkingConfigAdaptive: Codable, Sendable {
         self.type = type
         self.display = display
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, ThinkingConfigAdaptiveType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ThinkingConfigAdaptiveType.allCases.map(\.rawValue))
     }
 }
 
-extension ThinkingConfigAdaptive {
-    public init(from decoder: Decoder) throws {
+public extension ThinkingConfigAdaptive {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.display = try container.sdkDecodeIfPresent(.display)
-            try sdkValidateRawEnum("type", self.type, ThinkingConfigAdaptiveType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        display = try container.sdkDecodeIfPresent(.display)
+        try sdkValidateRawEnum("type", type, ThinkingConfigAdaptiveType.allCases.map(\.rawValue))
     }
 }
 
-extension ThinkingConfigAdaptive {
-    public func encode(to encoder: Encoder) throws {
+public extension ThinkingConfigAdaptive {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(display, forKey: .display)
@@ -156,40 +155,40 @@ public struct ThinkingConfigEnabled: Codable, Sendable {
         self.type = type
         self.display = display
         self.clear = clear
-            try validateRange(
-                "budget_tokens",
-                Double(self.budgetTokens),
-                min: 1024,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, ThinkingConfigEnabledType.allCases.map(\.rawValue))
+        try validateRange(
+            "budget_tokens",
+            Double(self.budgetTokens),
+            min: 1024,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, ThinkingConfigEnabledType.allCases.map(\.rawValue))
     }
 }
 
-extension ThinkingConfigEnabled {
-    public init(from decoder: Decoder) throws {
+public extension ThinkingConfigEnabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.budgetTokens = try container.sdkDecodeRequired(.budgetTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.display = try container.sdkDecodeIfPresent(.display)
-            try validateRange(
-                "budget_tokens",
-                Double(self.budgetTokens),
-                min: 1024,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, ThinkingConfigEnabledType.allCases.map(\.rawValue))
+        budgetTokens = try container.sdkDecodeRequired(.budgetTokens)
+        type = try container.sdkDecodeRequired(.type)
+        display = try container.sdkDecodeIfPresent(.display)
+        try validateRange(
+            "budget_tokens",
+            Double(budgetTokens),
+            min: 1024,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, ThinkingConfigEnabledType.allCases.map(\.rawValue))
     }
 }
 
-extension ThinkingConfigEnabled {
-    public func encode(to encoder: Encoder) throws {
+public extension ThinkingConfigEnabled {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(budgetTokens, forKey: .budgetTokens)
         try container.encode(type, forKey: .type)

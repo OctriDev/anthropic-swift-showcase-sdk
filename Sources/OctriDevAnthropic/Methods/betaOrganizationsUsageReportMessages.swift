@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaOrganizationsUsageReportMessagesMethods {}
 
-extension BetaOrganizationsUsageReportMessagesMethods {
-    public struct ListBetaOrganizationsUsageReportMessagesOptions: Codable, Sendable {
+public extension BetaOrganizationsUsageReportMessagesMethods {
+    struct ListBetaOrganizationsUsageReportMessagesOptions: Codable, Sendable {
         public var startingAt: Date
         public var limit: Int?
         public var page: String?
@@ -99,7 +99,7 @@ extension BetaOrganizationsUsageReportMessagesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaOrganizationsUsageReportMessages(
+    static func listBetaOrganizationsUsageReportMessages(
         config: ClientConfig,
         options: ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -151,8 +151,9 @@ extension BetaOrganizationsUsageReportMessagesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -190,7 +191,7 @@ extension BetaOrganizationsUsageReportMessagesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func listBetaOrganizationsUsageReportMessagesPaginated(
+    static func listBetaOrganizationsUsageReportMessagesPaginated(
         config: ClientConfig,
         options: ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -204,13 +205,13 @@ extension BetaOrganizationsUsageReportMessagesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsUsageReportMessagesPage: Sendable {
+    struct ListBetaOrganizationsUsageReportMessagesPage: Sendable {
         public let data: BetaGetMessagesUsageReportResponse
         public let items: [BetaMessagesUsageReportTimeBucket]
         public let hasMore: Bool
     }
 
-    public static func listBetaOrganizationsUsageReportMessagesPages(
+    static func listBetaOrganizationsUsageReportMessagesPages(
         config: ClientConfig,
         options: ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -227,13 +228,19 @@ extension BetaOrganizationsUsageReportMessagesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaOrganizationsUsageReportMessagesPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

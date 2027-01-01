@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsMethods {
-    public struct UpdateBetaSessionsOptions: Codable, Sendable {
+public extension BetaSessionsMethods {
+    struct UpdateBetaSessionsOptions: Codable, Sendable {
         public var sessionId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var anthropicWorkspaceId: String?
@@ -66,7 +66,7 @@ extension BetaSessionsMethods {
     ///     at or below the session's consumed list cost is rejected with reason
     ///     `budget_not_raised`, and every model the session can run must have a public
     ///     list price or the request is rejected with reason `model_not_budgetable`.
-    public static func updateBetaSessions(
+    static func updateBetaSessions(
         config: ClientConfig,
         options: UpdateBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
@@ -100,8 +100,9 @@ extension BetaSessionsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -120,19 +121,19 @@ extension BetaSessionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.vaultIds, forKey: SdkCodingKey("vault_ids"))
-            try keyedContainer.encodeIfPresent(self.agent, forKey: SdkCodingKey("agent"))
-            try keyedContainer.encodeIfPresent(self.budget, forKey: SdkCodingKey("budget"))
+            try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(vaultIds, forKey: SdkCodingKey("vault_ids"))
+            try keyedContainer.encodeIfPresent(agent, forKey: SdkCodingKey("agent"))
+            try keyedContainer.encodeIfPresent(budget, forKey: SdkCodingKey("budget"))
         }
 
         init(options: UpdateBetaSessionsOptions) {
-            self.title = options.title
-            self.metadata = options.metadata
-            self.vaultIds = options.vaultIds
-            self.agent = options.agent
-            self.budget = options.budget
+            title = options.title
+            metadata = options.metadata
+            vaultIds = options.vaultIds
+            agent = options.agent
+            budget = options.budget
         }
     }
 }

@@ -81,32 +81,32 @@ public struct WebFetchTool20250910: Codable, Sendable {
         self.maxUses = maxUses
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, WebFetchTool20250910Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, WebFetchTool20250910Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, WebFetchTool20250910Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebFetchTool20250910Type.allCases.map(\.rawValue))
     }
 }
 
-extension WebFetchTool20250910 {
-    public init(from decoder: Decoder) throws {
+public extension WebFetchTool20250910 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.maxContentTokens = try container.sdkDecodeIfPresent(.maxContentTokens)
-        self.maxUses = try container.sdkDecodeIfPresent(.maxUses)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, WebFetchTool20250910Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, WebFetchTool20250910Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        citations = try container.sdkDecodeIfPresent(.citations)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        maxContentTokens = try container.sdkDecodeIfPresent(.maxContentTokens)
+        maxUses = try container.sdkDecodeIfPresent(.maxUses)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, WebFetchTool20250910Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, WebFetchTool20250910Type.allCases.map(\.rawValue))
     }
 }
 
-extension WebFetchTool20250910 {
-    public func encode(to encoder: Encoder) throws {
+public extension WebFetchTool20250910 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -130,7 +130,6 @@ public indirect enum WebFetchTool20260318CacheControl: Sendable {
 }
 
 extension WebFetchTool20260318CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -157,8 +156,8 @@ extension WebFetchTool20260318CacheControl: Codable {
 extension WebFetchTool20260318CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -170,7 +169,6 @@ public indirect enum WebFetchTool20260309CacheControl: Sendable {
 }
 
 extension WebFetchTool20260309CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -197,8 +195,8 @@ extension WebFetchTool20260309CacheControl: Codable {
 extension WebFetchTool20260309CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -210,7 +208,6 @@ public indirect enum WebSearchTool20260318CacheControl: Sendable {
 }
 
 extension WebSearchTool20260318CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -237,8 +234,8 @@ extension WebSearchTool20260318CacheControl: Codable {
 extension WebSearchTool20260318CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -328,33 +325,33 @@ public struct WebFetchTool20260309: Codable, Sendable {
         self.strict = strict
         self.useCache = useCache
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, WebFetchTool20260309Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, WebFetchTool20260309Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, WebFetchTool20260309Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebFetchTool20260309Type.allCases.map(\.rawValue))
     }
 }
 
-extension WebFetchTool20260309 {
-    public init(from decoder: Decoder) throws {
+public extension WebFetchTool20260309 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.maxContentTokens = try container.sdkDecodeIfPresent(.maxContentTokens)
-        self.maxUses = try container.sdkDecodeIfPresent(.maxUses)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.useCache = try container.sdkDecodeIfPresent(.useCache)
-            try sdkValidateRawEnum("name", self.name, WebFetchTool20260309Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, WebFetchTool20260309Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        citations = try container.sdkDecodeIfPresent(.citations)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        maxContentTokens = try container.sdkDecodeIfPresent(.maxContentTokens)
+        maxUses = try container.sdkDecodeIfPresent(.maxUses)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        useCache = try container.sdkDecodeIfPresent(.useCache)
+        try sdkValidateRawEnum("name", name, WebFetchTool20260309Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, WebFetchTool20260309Type.allCases.map(\.rawValue))
     }
 }
 
-extension WebFetchTool20260309 {
-    public func encode(to encoder: Encoder) throws {
+public extension WebFetchTool20260309 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -464,34 +461,34 @@ public struct WebFetchTool20260318: Codable, Sendable {
         self.strict = strict
         self.useCache = useCache
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, WebFetchTool20260318Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, WebFetchTool20260318Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, WebFetchTool20260318Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, WebFetchTool20260318Type.allCases.map(\.rawValue))
     }
 }
 
-extension WebFetchTool20260318 {
-    public init(from decoder: Decoder) throws {
+public extension WebFetchTool20260318 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.maxContentTokens = try container.sdkDecodeIfPresent(.maxContentTokens)
-        self.maxUses = try container.sdkDecodeIfPresent(.maxUses)
-        self.responseInclusion = try container.sdkDecodeIfPresent(.responseInclusion)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.useCache = try container.sdkDecodeIfPresent(.useCache)
-            try sdkValidateRawEnum("name", self.name, WebFetchTool20260318Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, WebFetchTool20260318Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        citations = try container.sdkDecodeIfPresent(.citations)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        maxContentTokens = try container.sdkDecodeIfPresent(.maxContentTokens)
+        maxUses = try container.sdkDecodeIfPresent(.maxUses)
+        responseInclusion = try container.sdkDecodeIfPresent(.responseInclusion)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        useCache = try container.sdkDecodeIfPresent(.useCache)
+        try sdkValidateRawEnum("name", name, WebFetchTool20260318Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, WebFetchTool20260318Type.allCases.map(\.rawValue))
     }
 }
 
-extension WebFetchTool20260318 {
-    public func encode(to encoder: Encoder) throws {
+public extension WebFetchTool20260318 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -517,7 +514,6 @@ public indirect enum WebFetchTool20250910CacheControl: Sendable {
 }
 
 extension WebFetchTool20250910CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -544,8 +540,8 @@ extension WebFetchTool20250910CacheControl: Codable {
 extension WebFetchTool20250910CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

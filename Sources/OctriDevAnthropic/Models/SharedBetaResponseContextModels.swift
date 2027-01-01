@@ -11,7 +11,6 @@ public indirect enum BetaResponseContextManagementAppliedEditsItem: Sendable {
 }
 
 extension BetaResponseContextManagementAppliedEditsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -40,10 +39,10 @@ extension BetaResponseContextManagementAppliedEditsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "clear_tool_uses_20250919":
-        return .betaResponseClearToolUses20250919Edit(try BetaResponseClearToolUses20250919Edit(from: decoder))
+            try .betaResponseClearToolUses20250919Edit(BetaResponseClearToolUses20250919Edit(from: decoder))
         case "clear_thinking_20251015":
-        return .betaResponseClearThinking20251015Edit(try BetaResponseClearThinking20251015Edit(from: decoder))
-        default: return nil
+            try .betaResponseClearThinking20251015Edit(BetaResponseClearThinking20251015Edit(from: decoder))
+        default: nil
         }
     }
 }
@@ -61,9 +60,9 @@ public struct BetaResponseContextManagement: Codable, Sendable {
     }
 }
 
-extension BetaResponseContextManagement {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseContextManagement {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appliedEdits = try container.sdkDecodeRequired(.appliedEdits)
+        appliedEdits = try container.sdkDecodeRequired(.appliedEdits)
     }
 }

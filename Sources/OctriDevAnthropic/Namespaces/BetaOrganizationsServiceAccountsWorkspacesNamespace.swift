@@ -31,7 +31,7 @@ public final class BetaOrganizationsServiceAccountsWorkspacesNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMemberListResponse {
-        return try await BetaOrganizationsServiceAccountsWorkspacesMethods.listBetaOrganizationsServiceAccountsWorkspaces(
+        try await BetaOrganizationsServiceAccountsWorkspacesMethods.listBetaOrganizationsServiceAccountsWorkspaces(
             config: config,
             serviceAccountId: serviceAccountId,
             limit: limit,
@@ -59,7 +59,7 @@ public final class BetaOrganizationsServiceAccountsWorkspacesNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaServiceAccountWorkspaceMember, Swift.Error> {
-        return BetaOrganizationsServiceAccountsWorkspacesMethods.listBetaOrganizationsServiceAccountsWorkspacesPaginated(
+        BetaOrganizationsServiceAccountsWorkspacesMethods.listBetaOrganizationsServiceAccountsWorkspacesPaginated(
             config: config,
             serviceAccountId: serviceAccountId,
             limit: limit,
@@ -83,7 +83,7 @@ public final class BetaOrganizationsServiceAccountsWorkspacesNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMember {
-        return try await BetaOrganizationsServiceAccountsWorkspacesMethods.createBetaOrganizationsServiceAccountsWorkspaces(
+        try await BetaOrganizationsServiceAccountsWorkspacesMethods.createBetaOrganizationsServiceAccountsWorkspaces(
             config: config,
             serviceAccountId: serviceAccountId,
             workspaceId: workspaceId,
@@ -106,7 +106,7 @@ public final class BetaOrganizationsServiceAccountsWorkspacesNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMemberDeleteResponse {
-        return try await BetaOrganizationsServiceAccountsWorkspacesMethods.deleteBetaOrganizationsServiceAccountsWorkspaces(
+        try await BetaOrganizationsServiceAccountsWorkspacesMethods.deleteBetaOrganizationsServiceAccountsWorkspaces(
             config: config,
             workspaceId: workspaceId,
             serviceAccountId: serviceAccountId,

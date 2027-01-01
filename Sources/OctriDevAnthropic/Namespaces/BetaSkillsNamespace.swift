@@ -25,7 +25,7 @@ public final class BetaSkillsNamespace: Sendable {
         displayName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSkill {
-        return try await BetaSkillsMethods.createBetaSkills(
+        try await BetaSkillsMethods.createBetaSkills(
             config: config,
             files: files,
             anthropicBeta: anthropicBeta,
@@ -46,7 +46,7 @@ public final class BetaSkillsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListSkillsResponse {
-        return try await BetaSkillsMethods.listBetaSkills(
+        try await BetaSkillsMethods.listBetaSkills(
             config: config,
             page: page,
             limit: limit,
@@ -68,7 +68,7 @@ public final class BetaSkillsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaSkill, Swift.Error> {
-        return BetaSkillsMethods.listBetaSkillsPaginated(
+        BetaSkillsMethods.listBetaSkillsPaginated(
             config: config,
             page: page,
             limit: limit,
@@ -87,7 +87,7 @@ public final class BetaSkillsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSkill {
-        return try await BetaSkillsMethods.retrieveBetaSkills(
+        try await BetaSkillsMethods.retrieveBetaSkills(
             config: config,
             skillId: skillId,
             anthropicBeta: anthropicBeta,
@@ -104,7 +104,7 @@ public final class BetaSkillsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeletedSkill {
-        return try await BetaSkillsMethods.deleteBetaSkills(
+        try await BetaSkillsMethods.deleteBetaSkills(
             config: config,
             skillId: skillId,
             anthropicBeta: anthropicBeta,

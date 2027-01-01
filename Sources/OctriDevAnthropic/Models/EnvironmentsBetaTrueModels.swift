@@ -11,7 +11,6 @@ public indirect enum BetaPublicEnvironmentCreateRequestConfig: Sendable {
 }
 
 extension BetaPublicEnvironmentCreateRequestConfig: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension BetaPublicEnvironmentCreateRequestConfig: Codable {
 extension BetaPublicEnvironmentCreateRequestConfig {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "cloud": return .betaCloudConfigParams(try BetaCloudConfigParams(from: decoder))
-        case "self_hosted": return .betaSelfHostedConfigParams(try BetaSelfHostedConfigParams(from: decoder))
-        default: return nil
+        case "cloud": try .betaCloudConfigParams(BetaCloudConfigParams(from: decoder))
+        case "self_hosted": try .betaSelfHostedConfigParams(BetaSelfHostedConfigParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -67,11 +66,11 @@ public struct BetaEnvironmentListResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaEnvironmentListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaEnvironmentListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -121,24 +120,24 @@ public struct BetaPublicEnvironmentCreateRequest: Codable, Sendable {
         self.metadata = metadata
         self.scope = scope
         self.clear = clear
-            try validateLength("name", self.name, min: 1, max: 256)
+        try validateLength("name", self.name, min: 1, max: 256)
     }
 }
 
-extension BetaPublicEnvironmentCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaPublicEnvironmentCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-            try validateLength("name", self.name, min: 1, max: 256)
+        name = try container.sdkDecodeRequired(.name)
+        config = try container.sdkDecodeIfPresent(.config)
+        description = try container.sdkDecodeIfPresent(.description)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        try validateLength("name", name, min: 1, max: 256)
     }
 }
 
-extension BetaPublicEnvironmentCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaPublicEnvironmentCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(config, forKey: .config)

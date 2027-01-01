@@ -22,11 +22,11 @@ public struct BetaListSkillVersionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaListSkillVersionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaListSkillVersionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -44,10 +44,10 @@ public struct BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost: Codable, Se
     }
 }
 
-extension BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost {
-    public init(from decoder: Decoder) throws {
+public extension BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeRequired(.files)
+        files = try container.sdkDecodeRequired(.files)
     }
 }
 
@@ -70,10 +70,10 @@ public struct BetaManagedAgentsListAgentVersions: Codable, Sendable, SdkResource
     }
 }
 
-extension BetaManagedAgentsListAgentVersions {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListAgentVersions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }

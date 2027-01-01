@@ -18,16 +18,16 @@ public struct BetaDeleteSpendLimitResponse: Codable, Sendable, SdkResource {
     public init(id: String, type: BetaDeleteSpendLimitResponseType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDeleteSpendLimitResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeleteSpendLimitResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeleteSpendLimitResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeleteSpendLimitResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDeleteSpendLimitResponseType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDeleteSpendLimitResponseType.allCases.map(\.rawValue))
     }
 }
 

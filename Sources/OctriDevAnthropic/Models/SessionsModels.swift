@@ -56,19 +56,19 @@ public struct BetaManagedAgentsUpdateSessionParams: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsUpdateSessionParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUpdateSessionParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.budget = try container.sdkDecodeIfPresent(.budget)
+        title = try container.sdkDecodeIfPresent(.title)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        vaultIds = try container.sdkDecodeIfPresent(.vaultIds)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        budget = try container.sdkDecodeIfPresent(.budget)
     }
 }
 
-extension BetaManagedAgentsUpdateSessionParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsUpdateSessionParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(metadata, forKey: .metadata)
@@ -104,11 +104,11 @@ public struct BetaManagedAgentsSessionAgentUpdate: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsSessionAgentUpdate {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsSessionAgentUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
     }
 }
 
@@ -129,11 +129,11 @@ public struct BetaManagedAgentsDeletedSession: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaManagedAgentsDeletedSession {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsDeletedSession {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

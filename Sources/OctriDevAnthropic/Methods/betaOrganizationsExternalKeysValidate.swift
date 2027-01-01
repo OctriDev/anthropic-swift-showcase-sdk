@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsExternalKeysMethods {
+public extension BetaOrganizationsExternalKeysMethods {
     /// Validate an external key config against the customer's KMS. Anthropic performs an encrypt/decrypt roundtrip
     /// against the configured KMS key and waits up to 30 seconds for the result. The response status is `success` if
     /// the roundtrip succeeded, or `failure` with an error message if it failed or timed out.
     ///
     /// - Parameters:
     ///   - externalKeyId: ID of the External Key.
-    public static func validateBetaOrganizationsExternalKeys(
+    static func validateBetaOrganizationsExternalKeys(
         config: ClientConfig,
         externalKeyId: String,
         requestOptions: RequestOptions? = nil
@@ -26,7 +26,7 @@ extension BetaOrganizationsExternalKeysMethods {
             [
                 "/v1/organizations/external_keys/",
                 sdkPathParameter("external_key_id", externalKeyId),
-                "/validate?beta=true"
+                "/validate?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -48,7 +48,7 @@ extension BetaOrganizationsExternalKeysMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

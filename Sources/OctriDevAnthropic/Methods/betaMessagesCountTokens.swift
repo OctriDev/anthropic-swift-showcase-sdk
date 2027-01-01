@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMessagesMethods {
-    public struct CountBetaMessagesTokensOptions: Codable, Sendable {
+public extension BetaMessagesMethods {
+    struct CountBetaMessagesTokensOptions: Codable, Sendable {
         public var messages: [BetaInputMessage]
         public var model: Model
         public var anthropicBeta: [AnthropicBeta]?
@@ -153,7 +153,7 @@ extension BetaMessagesMethods {
     ///     model in a subsequent `user` message: ```json [ { "type": "tool_result",
     ///     "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ]
     ///     ``` Tools can be used for workflows that include running client-side tools…
-    public static func countBetaMessagesTokens(
+    static func countBetaMessagesTokens(
         config: ClientConfig,
         options: CountBetaMessagesTokensOptions,
         requestOptions: RequestOptions? = nil
@@ -193,8 +193,9 @@ extension BetaMessagesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -221,33 +222,33 @@ extension BetaMessagesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.messages, forKey: SdkCodingKey("messages"))
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.cacheControl, forKey: SdkCodingKey("cache_control"))
-            try keyedContainer.encodeIfPresent(self.contextManagement, forKey: SdkCodingKey("context_management"))
-            try keyedContainer.encodeIfPresent(self.mcpServers, forKey: SdkCodingKey("mcp_servers"))
-            try keyedContainer.encodeIfPresent(self.outputConfig, forKey: SdkCodingKey("output_config"))
-            try keyedContainer.encodeIfPresent(self.outputFormat, forKey: SdkCodingKey("output_format"))
-            try keyedContainer.encodeIfPresent(self.speed, forKey: SdkCodingKey("speed"))
-            try keyedContainer.encodeIfPresent(self.system, forKey: SdkCodingKey("system"))
-            try keyedContainer.encodeIfPresent(self.thinking, forKey: SdkCodingKey("thinking"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encode(messages, forKey: SdkCodingKey("messages"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(cacheControl, forKey: SdkCodingKey("cache_control"))
+            try keyedContainer.encodeIfPresent(contextManagement, forKey: SdkCodingKey("context_management"))
+            try keyedContainer.encodeIfPresent(mcpServers, forKey: SdkCodingKey("mcp_servers"))
+            try keyedContainer.encodeIfPresent(outputConfig, forKey: SdkCodingKey("output_config"))
+            try keyedContainer.encodeIfPresent(outputFormat, forKey: SdkCodingKey("output_format"))
+            try keyedContainer.encodeIfPresent(speed, forKey: SdkCodingKey("speed"))
+            try keyedContainer.encodeIfPresent(system, forKey: SdkCodingKey("system"))
+            try keyedContainer.encodeIfPresent(thinking, forKey: SdkCodingKey("thinking"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
         }
 
         init(options: CountBetaMessagesTokensOptions) {
-            self.messages = options.messages
-            self.model = options.model
-            self.cacheControl = options.cacheControl
-            self.contextManagement = options.contextManagement
-            self.mcpServers = options.mcpServers
-            self.outputConfig = options.outputConfig
-            self.outputFormat = options.outputFormat
-            self.speed = options.speed
-            self.system = options.system
-            self.thinking = options.thinking
-            self.toolChoice = options.toolChoice
-            self.tools = options.tools
+            messages = options.messages
+            model = options.model
+            cacheControl = options.cacheControl
+            contextManagement = options.contextManagement
+            mcpServers = options.mcpServers
+            outputConfig = options.outputConfig
+            outputFormat = options.outputFormat
+            speed = options.speed
+            system = options.system
+            thinking = options.thinking
+            toolChoice = options.toolChoice
+            tools = options.tools
         }
     }
 }

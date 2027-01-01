@@ -30,16 +30,16 @@ public struct OutputConfig: Codable, Sendable {
     }
 }
 
-extension OutputConfig {
-    public init(from decoder: Decoder) throws {
+public extension OutputConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.effort = try container.sdkDecodeIfPresent(.effort)
-        self.format = try container.sdkDecodeIfPresent(.format)
+        effort = try container.sdkDecodeIfPresent(.effort)
+        format = try container.sdkDecodeIfPresent(.format)
     }
 }
 
-extension OutputConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension OutputConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(effort, forKey: .effort)
         try container.encodeIfPresent(format, forKey: .format)
@@ -61,30 +61,30 @@ public struct OutputTokensDetails: Codable, Sendable {
 
     public init(thinkingTokens: Int) throws {
         self.thinkingTokens = thinkingTokens
-            try validateRange(
-                "thinking_tokens",
-                Double(self.thinkingTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "thinking_tokens",
+            Double(self.thinkingTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension OutputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension OutputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.thinkingTokens = try container.sdkDecodeRequired(.thinkingTokens)
-            try validateRange(
-                "thinking_tokens",
-                Double(self.thinkingTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        thinkingTokens = try container.sdkDecodeRequired(.thinkingTokens)
+        try validateRange(
+            "thinking_tokens",
+            Double(thinkingTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }

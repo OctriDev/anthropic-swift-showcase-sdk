@@ -52,17 +52,17 @@ public struct BetaPackages: Codable, Sendable {
     }
 }
 
-extension BetaPackages {
-    public init(from decoder: Decoder) throws {
+public extension BetaPackages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apt = try container.sdkDecodeRequired(.apt)
-        self.cargo = try container.sdkDecodeRequired(.cargo)
-        self.gem = try container.sdkDecodeRequired(.gem)
-        self.go = try container.sdkDecodeRequired(.go)
-        self.npm = try container.sdkDecodeRequired(.npm)
-        self.pip = try container.sdkDecodeRequired(.pip)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        apt = try container.sdkDecodeRequired(.apt)
+        cargo = try container.sdkDecodeRequired(.cargo)
+        gem = try container.sdkDecodeRequired(.gem)
+        go = try container.sdkDecodeRequired(.go)
+        npm = try container.sdkDecodeRequired(.npm)
+        pip = try container.sdkDecodeRequired(.pip)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, BetaPackagesType.allCases.map(\.rawValue))
         }
     }
@@ -134,24 +134,24 @@ public struct BetaPackagesParams: Codable, Sendable {
     }
 }
 
-extension BetaPackagesParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaPackagesParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apt = try container.sdkDecodeIfPresent(.apt)
-        self.cargo = try container.sdkDecodeIfPresent(.cargo)
-        self.gem = try container.sdkDecodeIfPresent(.gem)
-        self.go = try container.sdkDecodeIfPresent(.go)
-        self.npm = try container.sdkDecodeIfPresent(.npm)
-        self.pip = try container.sdkDecodeIfPresent(.pip)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        apt = try container.sdkDecodeIfPresent(.apt)
+        cargo = try container.sdkDecodeIfPresent(.cargo)
+        gem = try container.sdkDecodeIfPresent(.gem)
+        go = try container.sdkDecodeIfPresent(.go)
+        npm = try container.sdkDecodeIfPresent(.npm)
+        pip = try container.sdkDecodeIfPresent(.pip)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, BetaPackagesParamsType.allCases.map(\.rawValue))
         }
     }
 }
 
-extension BetaPackagesParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaPackagesParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(apt, forKey: .apt)
         try container.encodeIfPresent(cargo, forKey: .cargo)

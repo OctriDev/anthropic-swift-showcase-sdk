@@ -53,19 +53,19 @@ public struct BetaUpdateUserProfileRequestBody: Codable, Sendable {
     }
 }
 
-extension BetaUpdateUserProfileRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaUpdateUserProfileRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.accessType = try container.sdkDecodeIfPresent(.accessType)
-        self.externalUserOnboardedAt = try container.sdkDecodeIfPresent(.externalUserOnboardedAt)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        name = try container.sdkDecodeIfPresent(.name)
+        accessType = try container.sdkDecodeIfPresent(.accessType)
+        externalUserOnboardedAt = try container.sdkDecodeIfPresent(.externalUserOnboardedAt)
     }
 }
 
-extension BetaUpdateUserProfileRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaUpdateUserProfileRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(externalId, forKey: .externalId)
         try container.encodeIfPresent(metadata, forKey: .metadata)

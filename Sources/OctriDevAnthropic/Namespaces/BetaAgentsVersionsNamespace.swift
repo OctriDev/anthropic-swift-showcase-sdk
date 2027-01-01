@@ -23,7 +23,7 @@ public final class BetaAgentsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListAgentVersions {
-        return try await BetaAgentsVersionsMethods.listBetaAgentsVersions(
+        try await BetaAgentsVersionsMethods.listBetaAgentsVersions(
             config: config,
             agentId: agentId,
             limit: limit,
@@ -44,7 +44,7 @@ public final class BetaAgentsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsAgent, Swift.Error> {
-        return BetaAgentsVersionsMethods.listBetaAgentsVersionsPaginated(
+        BetaAgentsVersionsMethods.listBetaAgentsVersionsPaginated(
             config: config,
             agentId: agentId,
             limit: limit,

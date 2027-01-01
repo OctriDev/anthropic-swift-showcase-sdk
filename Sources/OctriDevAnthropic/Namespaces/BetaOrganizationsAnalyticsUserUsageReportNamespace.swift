@@ -19,10 +19,11 @@ public final class BetaOrganizationsAnalyticsUserUsageReportNamespace: Sendable 
     /// `/v1/organizations/analytics/usage_report` endpoint. Available to organizations on a Claude Enterprise plan.
     /// Requires an API key with the `read:analytics` scope.
     public func retrieve(
-        options: BetaOrganizationsAnalyticsUserUsageReportMethods.RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions,
+        options: BetaOrganizationsAnalyticsUserUsageReportMethods
+            .RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsUsageUsersResponse {
-        return try await BetaOrganizationsAnalyticsUserUsageReportMethods.retrieveBetaOrganizationsAnalyticsUserUsageReport(
+        try await BetaOrganizationsAnalyticsUserUsageReportMethods.retrieveBetaOrganizationsAnalyticsUserUsageReport(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -35,10 +36,11 @@ public final class BetaOrganizationsAnalyticsUserUsageReportNamespace: Sendable 
     /// `/v1/organizations/analytics/usage_report` endpoint. Available to organizations on a Claude Enterprise plan.
     /// Requires an API key with the `read:analytics` scope.
     public func retrievePaginated(
-        options: BetaOrganizationsAnalyticsUserUsageReportMethods.RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions,
+        options: BetaOrganizationsAnalyticsUserUsageReportMethods
+            .RetrieveBetaOrganizationsAnalyticsUserUsageReportOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsUsageUsersItem, Swift.Error> {
-        return BetaOrganizationsAnalyticsUserUsageReportMethods.retrieveBetaOrganizationsAnalyticsUserUsageReportPaginated(
+        BetaOrganizationsAnalyticsUserUsageReportMethods.retrieveBetaOrganizationsAnalyticsUserUsageReportPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

@@ -30,7 +30,7 @@ public final class BetaOrganizationsFederationIssuersNamespace: Sendable {
         maxJwtLifetimeSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuer {
-        return try await BetaOrganizationsFederationIssuersMethods.createBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.createBetaOrganizationsFederationIssuers(
             config: config,
             issuerUrl: issuerUrl,
             name: name,
@@ -52,7 +52,7 @@ public final class BetaOrganizationsFederationIssuersNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuerListResponse {
-        return try await BetaOrganizationsFederationIssuersMethods.listBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.listBetaOrganizationsFederationIssuers(
             config: config,
             limit: limit,
             page: page,
@@ -72,7 +72,7 @@ public final class BetaOrganizationsFederationIssuersNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaFederationIssuer, Swift.Error> {
-        return BetaOrganizationsFederationIssuersMethods.listBetaOrganizationsFederationIssuersPaginated(
+        BetaOrganizationsFederationIssuersMethods.listBetaOrganizationsFederationIssuersPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -90,7 +90,7 @@ public final class BetaOrganizationsFederationIssuersNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuer {
-        return try await BetaOrganizationsFederationIssuersMethods.retrieveBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.retrieveBetaOrganizationsFederationIssuers(
             config: config,
             federationIssuerId: federationIssuerId,
             anthropicBeta: anthropicBeta,
@@ -107,7 +107,7 @@ public final class BetaOrganizationsFederationIssuersNamespace: Sendable {
         options: BetaOrganizationsFederationIssuersMethods.UpdateBetaOrganizationsFederationIssuersOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuer {
-        return try await BetaOrganizationsFederationIssuersMethods.updateBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.updateBetaOrganizationsFederationIssuers(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -124,7 +124,7 @@ public final class BetaOrganizationsFederationIssuersNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationIssuer {
-        return try await BetaOrganizationsFederationIssuersMethods.archiveBetaOrganizationsFederationIssuers(
+        try await BetaOrganizationsFederationIssuersMethods.archiveBetaOrganizationsFederationIssuers(
             config: config,
             federationIssuerId: federationIssuerId,
             anthropicBeta: anthropicBeta,

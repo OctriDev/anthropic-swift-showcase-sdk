@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaOrganizationsFederationIssuers")
         let actual = try await client.beta.organizations.federationIssuers.archive(
-                    federationIssuerId: "federation_issuer-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            federationIssuerId: "federation_issuer-1",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaOrganizationsFederationIssuers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationIssuers.archive(
-                    federationIssuerId: "federation_issuer-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationIssuers.archive(
+                federationIssuerId: "federation_issuer-1",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -31,13 +31,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsFederationIssuers")
         let actual = try await client.beta.organizations.federationIssuers.create(
-                    issuerUrl: "https://example.com",
-                    name: "Example Name",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    checkJti: false,
-                    jwks: example.argument("jwks"),
-                    maxJwtLifetimeSeconds: 1
-                )
+            issuerUrl: "https://example.com",
+            name: "Example Name",
+            anthropicBeta: example.argument("anthropicBeta"),
+            checkJti: false,
+            jwks: example.argument("jwks"),
+            maxJwtLifetimeSeconds: 1
+        )
         try example.expect(actual)
     }
 
@@ -45,14 +45,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsFederationIssuers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationIssuers.create(
-                    issuerUrl: "https://example.com",
-                    name: "Example Name",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    checkJti: false,
-                    jwks: example.argument("jwks"),
-                    maxJwtLifetimeSeconds: 1
-                )
+            try await client.beta.organizations.federationIssuers.create(
+                issuerUrl: "https://example.com",
+                name: "Example Name",
+                anthropicBeta: example.argument("anthropicBeta"),
+                checkJti: false,
+                jwks: example.argument("jwks"),
+                maxJwtLifetimeSeconds: 1
+            )
         }
     }
 
@@ -60,11 +60,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsFederationIssuers")
         let actual = try await client.beta.organizations.federationIssuers.list(
-                    limit: 20,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            limit: 20,
+            page: "page",
+            includeArchived: false,
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -72,12 +72,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsFederationIssuers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationIssuers.list(
-                    limit: 20,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationIssuers.list(
+                limit: 20,
+                page: "page",
+                includeArchived: false,
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -85,9 +85,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsFederationIssuers")
         let actual = try await client.beta.organizations.federationIssuers.retrieve(
-                    federationIssuerId: "federation_issuer-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            federationIssuerId: "federation_issuer-1",
+            anthropicBeta: example.argument("anthropicBeta")
+        )
         try example.expect(actual)
     }
 
@@ -95,10 +95,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsFederationIssuers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationIssuers.retrieve(
-                    federationIssuerId: "federation_issuer-1",
-                    anthropicBeta: example.argument("anthropicBeta")
-                )
+            try await client.beta.organizations.federationIssuers.retrieve(
+                federationIssuerId: "federation_issuer-1",
+                anthropicBeta: example.argument("anthropicBeta")
+            )
         }
     }
 
@@ -106,17 +106,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsFederationIssuers")
         let actual = try await client.beta.organizations.federationIssuers.update(
-                    options: BetaOrganizationsFederationIssuersMethods.UpdateBetaOrganizationsFederationIssuersOptions(
-                        federationIssuerId: "federation_issuer-1",
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        checkJti: false,
-                        issuerUrl: "https://example.com",
-                        jwks: example.argument("jwks"),
-                        jwksPollingDisabled: false,
-                        maxJwtLifetimeSeconds: 1,
-                        name: "Example Name"
-                    )
-                )
+            options: BetaOrganizationsFederationIssuersMethods.UpdateBetaOrganizationsFederationIssuersOptions(
+                federationIssuerId: "federation_issuer-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                checkJti: false,
+                issuerUrl: "https://example.com",
+                jwks: example.argument("jwks"),
+                jwksPollingDisabled: false,
+                maxJwtLifetimeSeconds: 1,
+                name: "Example Name"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -124,18 +124,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsFederationIssuers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.federationIssuers.update(
-                    options: BetaOrganizationsFederationIssuersMethods.UpdateBetaOrganizationsFederationIssuersOptions(
-                        federationIssuerId: "federation_issuer-1",
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        checkJti: false,
-                        issuerUrl: "https://example.com",
-                        jwks: example.argument("jwks"),
-                        jwksPollingDisabled: false,
-                        maxJwtLifetimeSeconds: 1,
-                        name: "Example Name"
-                    )
+            try await client.beta.organizations.federationIssuers.update(
+                options: BetaOrganizationsFederationIssuersMethods.UpdateBetaOrganizationsFederationIssuersOptions(
+                    federationIssuerId: "federation_issuer-1",
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    checkJti: false,
+                    issuerUrl: "https://example.com",
+                    jwks: example.argument("jwks"),
+                    jwksPollingDisabled: false,
+                    maxJwtLifetimeSeconds: 1,
+                    name: "Example Name"
                 )
+            )
         }
     }
 }

@@ -21,11 +21,11 @@ public struct BetaManagedAgentsDeletedCredential: Codable, Sendable, SdkResource
     }
 }
 
-extension BetaManagedAgentsDeletedCredential {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsDeletedCredential {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

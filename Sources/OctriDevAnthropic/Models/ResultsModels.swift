@@ -13,7 +13,6 @@ public indirect enum MessageBatchIndividualResponseResult: Sendable {
 }
 
 extension MessageBatchIndividualResponseResult: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,11 +42,11 @@ extension MessageBatchIndividualResponseResult: Codable {
 extension MessageBatchIndividualResponseResult {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "succeeded": return .succeededResult(try SucceededResult(from: decoder))
-        case "errored": return .erroredResult(try ErroredResult(from: decoder))
-        case "canceled": return .canceledResult(try CanceledResult(from: decoder))
-        case "expired": return .expiredResult(try ExpiredResult(from: decoder))
-        default: return nil
+        case "succeeded": try .succeededResult(SucceededResult(from: decoder))
+        case "errored": try .erroredResult(ErroredResult(from: decoder))
+        case "canceled": try .canceledResult(CanceledResult(from: decoder))
+        case "expired": try .expiredResult(ExpiredResult(from: decoder))
+        default: nil
         }
     }
 }
@@ -66,16 +65,16 @@ public struct SucceededResult: Codable, Sendable {
     public init(message: Message, type: SucceededResultType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, SucceededResultType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, SucceededResultType.allCases.map(\.rawValue))
     }
 }
 
-extension SucceededResult {
-    public init(from decoder: Decoder) throws {
+public extension SucceededResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, SucceededResultType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, SucceededResultType.allCases.map(\.rawValue))
     }
 }
 
@@ -89,15 +88,15 @@ public struct CanceledResult: Codable, Sendable {
 
     public init(type: CanceledResultType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, CanceledResultType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, CanceledResultType.allCases.map(\.rawValue))
     }
 }
 
-extension CanceledResult {
-    public init(from decoder: Decoder) throws {
+public extension CanceledResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, CanceledResultType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, CanceledResultType.allCases.map(\.rawValue))
     }
 }
 
@@ -115,16 +114,16 @@ public struct ErroredResult: Codable, Sendable {
     public init(error: ErrorResponse, type: ErroredResultType) throws {
         self.error = error
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ErroredResultType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ErroredResultType.allCases.map(\.rawValue))
     }
 }
 
-extension ErroredResult {
-    public init(from decoder: Decoder) throws {
+public extension ErroredResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ErroredResultType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ErroredResultType.allCases.map(\.rawValue))
     }
 }
 
@@ -150,11 +149,11 @@ public struct MessageBatchIndividualResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension MessageBatchIndividualResponse {
-    public init(from decoder: Decoder) throws {
+public extension MessageBatchIndividualResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customId = try container.sdkDecodeRequired(.customId)
-        self.result = try container.sdkDecodeRequired(.result)
+        customId = try container.sdkDecodeRequired(.customId)
+        result = try container.sdkDecodeRequired(.result)
     }
 }
 
@@ -168,15 +167,15 @@ public struct ExpiredResult: Codable, Sendable {
 
     public init(type: ExpiredResultType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ExpiredResultType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ExpiredResultType.allCases.map(\.rawValue))
     }
 }
 
-extension ExpiredResult {
-    public init(from decoder: Decoder) throws {
+public extension ExpiredResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ExpiredResultType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ExpiredResultType.allCases.map(\.rawValue))
     }
 }
 

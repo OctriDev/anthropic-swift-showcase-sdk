@@ -22,7 +22,7 @@ public final class FilesNamespace: Sendable {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileMetadataSchema {
-        return try await FilesMethods.uploadFiles(
+        try await FilesMethods.uploadFiles(
             config: config,
             file: file,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -41,7 +41,7 @@ public final class FilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileListResponse {
-        return try await FilesMethods.listFiles(
+        try await FilesMethods.listFiles(
             config: config,
             page: page,
             ids: ids,
@@ -61,7 +61,7 @@ public final class FilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<FileMetadataSchema, Swift.Error> {
-        return FilesMethods.listFilesPaginated(
+        FilesMethods.listFilesPaginated(
             config: config,
             page: page,
             ids: ids,
@@ -79,7 +79,7 @@ public final class FilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileMetadataSchema {
-        return try await FilesMethods.retrieveFiles(
+        try await FilesMethods.retrieveFiles(
             config: config,
             fileId: fileId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -94,7 +94,7 @@ public final class FilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileDeleteResponse {
-        return try await FilesMethods.deleteFiles(
+        try await FilesMethods.deleteFiles(
             config: config,
             fileId: fileId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -109,7 +109,7 @@ public final class FilesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await FilesMethods.downloadFiles(
+        try await FilesMethods.downloadFiles(
             config: config,
             fileId: fileId,
             anthropicWorkspaceId: anthropicWorkspaceId,

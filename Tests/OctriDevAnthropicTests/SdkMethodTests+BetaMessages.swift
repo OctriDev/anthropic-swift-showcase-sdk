@@ -10,24 +10,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("countBetaMessagesTokens")
         let actual = try await client.beta.messages.countTokens(
-                    options: BetaMessagesMethods.CountBetaMessagesTokensOptions(
-                        messages: example.argument("messages"),
-                        model: example.argument("model"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        contextManagement: example.argument("cacheControl"),
-                        mcpServers: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        outputFormat: example.argument("cacheControl"),
-                        speed: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl")
-                    )
-                )
+            options: BetaMessagesMethods.CountBetaMessagesTokensOptions(
+                messages: example.argument("messages"),
+                model: example.argument("model"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicUserProfileId: "anthropic-user-profile-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                cacheControl: example.argument("cacheControl"),
+                contextManagement: example.argument("cacheControl"),
+                mcpServers: example.argument("cacheControl"),
+                outputConfig: example.argument("cacheControl"),
+                outputFormat: example.argument("cacheControl"),
+                speed: example.argument("cacheControl"),
+                system: example.argument("cacheControl"),
+                thinking: example.argument("cacheControl"),
+                toolChoice: example.argument("cacheControl"),
+                tools: example.argument("cacheControl")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -35,25 +35,25 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("countBetaMessagesTokens", "400")
         await example.expectError(400) {
-        try await client.beta.messages.countTokens(
-                    options: BetaMessagesMethods.CountBetaMessagesTokensOptions(
-                        messages: example.argument("messages"),
-                        model: example.argument("model"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        contextManagement: example.argument("cacheControl"),
-                        mcpServers: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        outputFormat: example.argument("cacheControl"),
-                        speed: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl")
-                    )
+            try await client.beta.messages.countTokens(
+                options: BetaMessagesMethods.CountBetaMessagesTokensOptions(
+                    messages: example.argument("messages"),
+                    model: example.argument("model"),
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicUserProfileId: "anthropic-user-profile-1",
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                    cacheControl: example.argument("cacheControl"),
+                    contextManagement: example.argument("cacheControl"),
+                    mcpServers: example.argument("cacheControl"),
+                    outputConfig: example.argument("cacheControl"),
+                    outputFormat: example.argument("cacheControl"),
+                    speed: example.argument("cacheControl"),
+                    system: example.argument("cacheControl"),
+                    thinking: example.argument("cacheControl"),
+                    toolChoice: example.argument("cacheControl"),
+                    tools: example.argument("cacheControl")
                 )
+            )
         }
     }
 
@@ -61,37 +61,37 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaMessages")
         let actual = try await client.beta.messages.create(
-                    options: BetaMessagesMethods.CreateBetaMessagesOptions(
-                        model: example.argument("model"),
-                        messages: example.argument("messages"),
-                        maxTokens: 1024,
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        container: example.argument("cacheControl"),
-                        contextManagement: example.argument("cacheControl"),
-                        diagnostics: example.argument("cacheControl"),
-                        fallbackCreditToken: example.argument("cacheControl"),
-                        fallbacks: example.argument("cacheControl"),
-                        inferenceGeo: example.argument("cacheControl"),
-                        mcpServers: example.argument("cacheControl"),
-                        metadata: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        outputFormat: example.argument("cacheControl"),
-                        serviceTier: example.argument("cacheControl"),
-                        speed: example.argument("cacheControl"),
-                        stopSequences: example.argument("cacheControl"),
-                        stream: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        temperature: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl"),
-                        topK: example.argument("cacheControl"),
-                        topP: example.argument("cacheControl")
-                    )
-                )
+            options: BetaMessagesMethods.CreateBetaMessagesOptions(
+                model: example.argument("model"),
+                messages: example.argument("messages"),
+                maxTokens: 1024,
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicUserProfileId: "anthropic-user-profile-1",
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                cacheControl: example.argument("cacheControl"),
+                container: example.argument("cacheControl"),
+                contextManagement: example.argument("cacheControl"),
+                diagnostics: example.argument("cacheControl"),
+                fallbackCreditToken: example.argument("cacheControl"),
+                fallbacks: example.argument("cacheControl"),
+                inferenceGeo: example.argument("cacheControl"),
+                mcpServers: example.argument("cacheControl"),
+                metadata: example.argument("cacheControl"),
+                outputConfig: example.argument("cacheControl"),
+                outputFormat: example.argument("cacheControl"),
+                serviceTier: example.argument("cacheControl"),
+                speed: example.argument("cacheControl"),
+                stopSequences: example.argument("cacheControl"),
+                stream: example.argument("cacheControl"),
+                system: example.argument("cacheControl"),
+                temperature: example.argument("cacheControl"),
+                thinking: example.argument("cacheControl"),
+                toolChoice: example.argument("cacheControl"),
+                tools: example.argument("cacheControl"),
+                topK: example.argument("cacheControl"),
+                topP: example.argument("cacheControl")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -99,38 +99,38 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaMessages", "400")
         await example.expectError(400) {
-        try await client.beta.messages.create(
-                    options: BetaMessagesMethods.CreateBetaMessagesOptions(
-                        model: example.argument("model"),
-                        messages: example.argument("messages"),
-                        maxTokens: 1024,
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicUserProfileId: "anthropic-user-profile-1",
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                        cacheControl: example.argument("cacheControl"),
-                        container: example.argument("cacheControl"),
-                        contextManagement: example.argument("cacheControl"),
-                        diagnostics: example.argument("cacheControl"),
-                        fallbackCreditToken: example.argument("cacheControl"),
-                        fallbacks: example.argument("cacheControl"),
-                        inferenceGeo: example.argument("cacheControl"),
-                        mcpServers: example.argument("cacheControl"),
-                        metadata: example.argument("cacheControl"),
-                        outputConfig: example.argument("cacheControl"),
-                        outputFormat: example.argument("cacheControl"),
-                        serviceTier: example.argument("cacheControl"),
-                        speed: example.argument("cacheControl"),
-                        stopSequences: example.argument("cacheControl"),
-                        stream: example.argument("cacheControl"),
-                        system: example.argument("cacheControl"),
-                        temperature: example.argument("cacheControl"),
-                        thinking: example.argument("cacheControl"),
-                        toolChoice: example.argument("cacheControl"),
-                        tools: example.argument("cacheControl"),
-                        topK: example.argument("cacheControl"),
-                        topP: example.argument("cacheControl")
-                    )
+            try await client.beta.messages.create(
+                options: BetaMessagesMethods.CreateBetaMessagesOptions(
+                    model: example.argument("model"),
+                    messages: example.argument("messages"),
+                    maxTokens: 1024,
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicUserProfileId: "anthropic-user-profile-1",
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                    cacheControl: example.argument("cacheControl"),
+                    container: example.argument("cacheControl"),
+                    contextManagement: example.argument("cacheControl"),
+                    diagnostics: example.argument("cacheControl"),
+                    fallbackCreditToken: example.argument("cacheControl"),
+                    fallbacks: example.argument("cacheControl"),
+                    inferenceGeo: example.argument("cacheControl"),
+                    mcpServers: example.argument("cacheControl"),
+                    metadata: example.argument("cacheControl"),
+                    outputConfig: example.argument("cacheControl"),
+                    outputFormat: example.argument("cacheControl"),
+                    serviceTier: example.argument("cacheControl"),
+                    speed: example.argument("cacheControl"),
+                    stopSequences: example.argument("cacheControl"),
+                    stream: example.argument("cacheControl"),
+                    system: example.argument("cacheControl"),
+                    temperature: example.argument("cacheControl"),
+                    thinking: example.argument("cacheControl"),
+                    toolChoice: example.argument("cacheControl"),
+                    tools: example.argument("cacheControl"),
+                    topK: example.argument("cacheControl"),
+                    topP: example.argument("cacheControl")
                 )
+            )
         }
     }
 }

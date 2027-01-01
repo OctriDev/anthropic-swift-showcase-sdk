@@ -20,7 +20,7 @@ public final class BetaDeploymentRunsNamespace: Sendable {
         options: BetaDeploymentRunsMethods.ListBetaDeploymentRunsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListDeploymentRunsData {
-        return try await BetaDeploymentRunsMethods.listBetaDeploymentRuns(
+        try await BetaDeploymentRunsMethods.listBetaDeploymentRuns(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class BetaDeploymentRunsNamespace: Sendable {
         options: BetaDeploymentRunsMethods.ListBetaDeploymentRunsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsDeploymentRun, Swift.Error> {
-        return BetaDeploymentRunsMethods.listBetaDeploymentRunsPaginated(
+        BetaDeploymentRunsMethods.listBetaDeploymentRunsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -50,7 +50,7 @@ public final class BetaDeploymentRunsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeploymentRun {
-        return try await BetaDeploymentRunsMethods.retrieveBetaDeploymentRuns(
+        try await BetaDeploymentRunsMethods.retrieveBetaDeploymentRuns(
             config: config,
             deploymentRunId: deploymentRunId,
             anthropicBeta: anthropicBeta,

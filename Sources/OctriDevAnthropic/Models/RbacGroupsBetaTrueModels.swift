@@ -25,12 +25,12 @@ public struct BetaRbacGroupList: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaRbacGroupList {
-    public init(from decoder: Decoder) throws {
+public extension BetaRbacGroupList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -44,14 +44,14 @@ public struct BetaCreateRbacGroupParams: Codable, Sendable {
 
     public init(name: String) throws {
         self.name = name
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
     }
 }
 
-extension BetaCreateRbacGroupParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateRbacGroupParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try validateLength("name", self.name, min: 1, max: 255)
+        name = try container.sdkDecodeRequired(.name)
+        try validateLength("name", name, min: 1, max: 255)
     }
 }

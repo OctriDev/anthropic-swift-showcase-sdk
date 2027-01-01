@@ -18,16 +18,16 @@ public struct BetaCacheMissModelChanged: Codable, Sendable {
     public init(cacheMissedInputTokens: Int, type: BetaCacheMissModelChangedType) throws {
         self.cacheMissedInputTokens = cacheMissedInputTokens
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissModelChangedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCacheMissModelChangedType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCacheMissModelChanged {
-    public init(from decoder: Decoder) throws {
+public extension BetaCacheMissModelChanged {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheMissedInputTokens = try container.sdkDecodeRequired(.cacheMissedInputTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissModelChangedType.allCases.map(\.rawValue))
+        cacheMissedInputTokens = try container.sdkDecodeRequired(.cacheMissedInputTokens)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCacheMissModelChangedType.allCases.map(\.rawValue))
     }
 }
 
@@ -46,16 +46,16 @@ public struct BetaCacheMissSystemChanged: Codable, Sendable {
     public init(cacheMissedInputTokens: Int, type: BetaCacheMissSystemChangedType) throws {
         self.cacheMissedInputTokens = cacheMissedInputTokens
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissSystemChangedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCacheMissSystemChangedType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCacheMissSystemChanged {
-    public init(from decoder: Decoder) throws {
+public extension BetaCacheMissSystemChanged {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheMissedInputTokens = try container.sdkDecodeRequired(.cacheMissedInputTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissSystemChangedType.allCases.map(\.rawValue))
+        cacheMissedInputTokens = try container.sdkDecodeRequired(.cacheMissedInputTokens)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCacheMissSystemChangedType.allCases.map(\.rawValue))
     }
 }
 
@@ -69,15 +69,15 @@ public struct BetaCacheMissUnavailable: Codable, Sendable {
 
     public init(type: BetaCacheMissUnavailableType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissUnavailableType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCacheMissUnavailableType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCacheMissUnavailable {
-    public init(from decoder: Decoder) throws {
+public extension BetaCacheMissUnavailable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissUnavailableType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCacheMissUnavailableType.allCases.map(\.rawValue))
     }
 }
 
@@ -96,16 +96,16 @@ public struct BetaCacheControlEphemeral: Codable, Sendable {
     public init(type: BetaCacheControlEphemeralType, ttl: BetaCacheControlEphemeralTtl? = nil) throws {
         self.type = type
         self.ttl = ttl
-            try sdkValidateRawEnum("type", self.type, BetaCacheControlEphemeralType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCacheControlEphemeralType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCacheControlEphemeral {
-    public init(from decoder: Decoder) throws {
+public extension BetaCacheControlEphemeral {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-            try sdkValidateRawEnum("type", self.type, BetaCacheControlEphemeralType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        try sdkValidateRawEnum("type", type, BetaCacheControlEphemeralType.allCases.map(\.rawValue))
     }
 }
 
@@ -123,50 +123,50 @@ public struct BetaCacheCreation: Codable, Sendable {
     public init(ephemeral1hInputTokens: Int, ephemeral5mInputTokens: Int) throws {
         self.ephemeral1hInputTokens = ephemeral1hInputTokens
         self.ephemeral5mInputTokens = ephemeral5mInputTokens
-            try validateRange(
-                "ephemeral_1h_input_tokens",
-                Double(self.ephemeral1hInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "ephemeral_5m_input_tokens",
-                Double(self.ephemeral5mInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "ephemeral_1h_input_tokens",
+            Double(self.ephemeral1hInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "ephemeral_5m_input_tokens",
+            Double(self.ephemeral5mInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaCacheCreation {
-    public init(from decoder: Decoder) throws {
+public extension BetaCacheCreation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ephemeral1hInputTokens = try container.sdkDecodeRequired(.ephemeral1hInputTokens)
-        self.ephemeral5mInputTokens = try container.sdkDecodeRequired(.ephemeral5mInputTokens)
-            try validateRange(
-                "ephemeral_1h_input_tokens",
-                Double(self.ephemeral1hInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "ephemeral_5m_input_tokens",
-                Double(self.ephemeral5mInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        ephemeral1hInputTokens = try container.sdkDecodeRequired(.ephemeral1hInputTokens)
+        ephemeral5mInputTokens = try container.sdkDecodeRequired(.ephemeral5mInputTokens)
+        try validateRange(
+            "ephemeral_1h_input_tokens",
+            Double(ephemeral1hInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "ephemeral_5m_input_tokens",
+            Double(ephemeral5mInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -180,15 +180,15 @@ public struct BetaCacheMissPreviousMessageNotFound: Codable, Sendable {
 
     public init(type: BetaCacheMissPreviousMessageNotFoundType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissPreviousMessageNotFoundType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCacheMissPreviousMessageNotFoundType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCacheMissPreviousMessageNotFound {
-    public init(from decoder: Decoder) throws {
+public extension BetaCacheMissPreviousMessageNotFound {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissPreviousMessageNotFoundType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCacheMissPreviousMessageNotFoundType.allCases.map(\.rawValue))
     }
 }
 
@@ -207,16 +207,16 @@ public struct BetaCacheMissMessagesChanged: Codable, Sendable {
     public init(cacheMissedInputTokens: Int, type: BetaCacheMissMessagesChangedType) throws {
         self.cacheMissedInputTokens = cacheMissedInputTokens
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissMessagesChangedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCacheMissMessagesChangedType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCacheMissMessagesChanged {
-    public init(from decoder: Decoder) throws {
+public extension BetaCacheMissMessagesChanged {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheMissedInputTokens = try container.sdkDecodeRequired(.cacheMissedInputTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissMessagesChangedType.allCases.map(\.rawValue))
+        cacheMissedInputTokens = try container.sdkDecodeRequired(.cacheMissedInputTokens)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCacheMissMessagesChangedType.allCases.map(\.rawValue))
     }
 }
 
@@ -235,16 +235,16 @@ public struct BetaCacheMissToolsChanged: Codable, Sendable {
     public init(cacheMissedInputTokens: Int, type: BetaCacheMissToolsChangedType) throws {
         self.cacheMissedInputTokens = cacheMissedInputTokens
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissToolsChangedType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCacheMissToolsChangedType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCacheMissToolsChanged {
-    public init(from decoder: Decoder) throws {
+public extension BetaCacheMissToolsChanged {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheMissedInputTokens = try container.sdkDecodeRequired(.cacheMissedInputTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCacheMissToolsChangedType.allCases.map(\.rawValue))
+        cacheMissedInputTokens = try container.sdkDecodeRequired(.cacheMissedInputTokens)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCacheMissToolsChangedType.allCases.map(\.rawValue))
     }
 }
 

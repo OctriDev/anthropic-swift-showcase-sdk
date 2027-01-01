@@ -9,14 +9,14 @@ import Foundation
 
 public enum BetaOrganizationsWorkspacesMembersMethods {}
 
-extension BetaOrganizationsWorkspacesMembersMethods {
+public extension BetaOrganizationsWorkspacesMembersMethods {
     /// Retrieves a user's membership in a workspace. Supply both `workspace_id` and `user_id` to identify the
     /// membership. The response includes the user's workspace role.
     ///
     /// - Parameters:
     ///   - workspaceId: ID of the Workspace.
     ///   - userId: ID of the User.
-    public static func retrieveBetaOrganizationsWorkspacesMembers(
+    static func retrieveBetaOrganizationsWorkspacesMembers(
         config: ClientConfig,
         workspaceId: String,
         userId: String,
@@ -29,7 +29,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
                 sdkPathParameter("workspace_id", workspaceId),
                 "/members/",
                 sdkPathParameter("user_id", userId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -51,7 +51,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -64,7 +64,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
     ///   - userId: ID of the User.
     ///   - workspaceId: ID of the Workspace.
     ///   - workspaceRole: New workspace role for the User.
-    public static func updateBetaOrganizationsWorkspacesMembers(
+    static func updateBetaOrganizationsWorkspacesMembers(
         config: ClientConfig,
         userId: String,
         workspaceId: String,
@@ -80,7 +80,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
                 sdkPathParameter("workspace_id", workspaceId),
                 "/members/",
                 sdkPathParameter("user_id", userId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -103,7 +103,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -115,6 +115,6 @@ struct UpdateBetaOrganizationsWorkspacesMembersRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.workspaceRole, forKey: SdkCodingKey("workspace_role"))
+        try keyedContainer.encode(workspaceRole, forKey: SdkCodingKey("workspace_role"))
     }
 }

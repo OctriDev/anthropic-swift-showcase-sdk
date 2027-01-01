@@ -17,9 +17,9 @@ public struct BetaSelfHostedWorkStopRequest: Codable, Sendable {
     }
 }
 
-extension BetaSelfHostedWorkStopRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaSelfHostedWorkStopRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.force = try container.sdkDecodeIfPresent(.force)
+        force = try container.sdkDecodeIfPresent(.force)
     }
 }

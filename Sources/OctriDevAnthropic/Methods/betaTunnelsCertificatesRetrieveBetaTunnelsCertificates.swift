@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaTunnelsCertificatesMethods {
+public extension BetaTunnelsCertificatesMethods {
     /// Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to identify the certificate
     /// and its tunnel, and send the `anthropic-beta` header with the research-preview value. The returned record
     /// includes the certificate fingerprint and its creation, expiration, and archive times.
@@ -24,7 +24,7 @@ extension BetaTunnelsCertificatesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaTunnelsCertificates(
+    static func retrieveBetaTunnelsCertificates(
         config: ClientConfig,
         tunnelId: String,
         certificateId: String,
@@ -39,7 +39,7 @@ extension BetaTunnelsCertificatesMethods {
                 sdkPathParameter("tunnel_id", tunnelId),
                 "/certificates/",
                 sdkPathParameter("certificate_id", certificateId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -64,8 +64,9 @@ extension BetaTunnelsCertificatesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

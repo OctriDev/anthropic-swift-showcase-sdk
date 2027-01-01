@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsRbacGroups")
         let actual = try await client.beta.organizations.rbacGroups.create(
-                    name: "Engineering"
-                )
+            name: "Engineering"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsRbacGroups", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacGroups.create(
-                    name: "Engineering"
-                )
+            try await client.beta.organizations.rbacGroups.create(
+                name: "Engineering"
+            )
         }
     }
 
@@ -29,8 +29,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsRbacGroups")
         let actual = try await client.beta.organizations.rbacGroups.delete(
-                    groupId: "group-1"
-                )
+            groupId: "group-1"
+        )
         try example.expect(actual)
     }
 
@@ -38,9 +38,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsRbacGroups", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacGroups.delete(
-                    groupId: "group-1"
-                )
+            try await client.beta.organizations.rbacGroups.delete(
+                groupId: "group-1"
+            )
         }
     }
 
@@ -48,9 +48,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsRbacGroups")
         let actual = try await client.beta.organizations.rbacGroups.list(
-                    limit: 20,
-                    page: "eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9"
-                )
+            limit: 20,
+            page: "eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9"
+        )
         try example.expect(actual)
     }
 
@@ -58,10 +58,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsRbacGroups", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacGroups.list(
-                    limit: 20,
-                    page: "eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9"
-                )
+            try await client.beta.organizations.rbacGroups.list(
+                limit: 20,
+                page: "eyJjdXJzb3IiOiAicmJhY19ncm91cF8wMSJ9"
+            )
         }
     }
 
@@ -69,8 +69,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsRbacGroups")
         let actual = try await client.beta.organizations.rbacGroups.retrieve(
-                    groupId: "group-1"
-                )
+            groupId: "group-1"
+        )
         try example.expect(actual)
     }
 
@@ -78,9 +78,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsRbacGroups", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacGroups.retrieve(
-                    groupId: "group-1"
-                )
+            try await client.beta.organizations.rbacGroups.retrieve(
+                groupId: "group-1"
+            )
         }
     }
 
@@ -88,9 +88,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsRbacGroups")
         let actual = try await client.beta.organizations.rbacGroups.update(
-                    groupId: "group-1",
-                    name: "Engineering"
-                )
+            groupId: "group-1",
+            name: "Engineering"
+        )
         try example.expect(actual)
     }
 
@@ -98,10 +98,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsRbacGroups", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.rbacGroups.update(
-                    groupId: "group-1",
-                    name: "Engineering"
-                )
+            try await client.beta.organizations.rbacGroups.update(
+                groupId: "group-1",
+                name: "Engineering"
+            )
         }
     }
 }

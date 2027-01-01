@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaDeploymentRuns")
         let actual = try await client.beta.deploymentRuns.list(
-                    options: BetaDeploymentRunsMethods.ListBetaDeploymentRunsOptions(
-                        limit: 1,
-                        page: "page",
-                        deploymentId: "deployment-1",
-                        triggerType: example.argument("triggerType"),
-                        hasError: false,
-                        createdAtGte: example.argument("createdAtGte"),
-                        createdAtLte: example.argument("createdAtGte"),
-                        createdAtGt: example.argument("createdAtGte"),
-                        createdAtLt: example.argument("createdAtGte"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                    )
-                )
+            options: BetaDeploymentRunsMethods.ListBetaDeploymentRunsOptions(
+                limit: 1,
+                page: "page",
+                deploymentId: "deployment-1",
+                triggerType: example.argument("triggerType"),
+                hasError: false,
+                createdAtGte: example.argument("createdAtGte"),
+                createdAtLte: example.argument("createdAtGte"),
+                createdAtGt: example.argument("createdAtGte"),
+                createdAtLt: example.argument("createdAtGte"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaDeploymentRuns", "400")
         await example.expectError(400) {
-        try await client.beta.deploymentRuns.list(
-                    options: BetaDeploymentRunsMethods.ListBetaDeploymentRunsOptions(
-                        limit: 1,
-                        page: "page",
-                        deploymentId: "deployment-1",
-                        triggerType: example.argument("triggerType"),
-                        hasError: false,
-                        createdAtGte: example.argument("createdAtGte"),
-                        createdAtLte: example.argument("createdAtGte"),
-                        createdAtGt: example.argument("createdAtGte"),
-                        createdAtLt: example.argument("createdAtGte"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                    )
+            try await client.beta.deploymentRuns.list(
+                options: BetaDeploymentRunsMethods.ListBetaDeploymentRunsOptions(
+                    limit: 1,
+                    page: "page",
+                    deploymentId: "deployment-1",
+                    triggerType: example.argument("triggerType"),
+                    hasError: false,
+                    createdAtGte: example.argument("createdAtGte"),
+                    createdAtLte: example.argument("createdAtGte"),
+                    createdAtGt: example.argument("createdAtGte"),
+                    createdAtLt: example.argument("createdAtGte"),
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
                 )
+            )
         }
     }
 
@@ -53,10 +53,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaDeploymentRuns")
         let actual = try await client.beta.deploymentRuns.retrieve(
-                    deploymentRunId: "deployment_run-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            deploymentRunId: "deployment_run-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -64,11 +64,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaDeploymentRuns", "400")
         await example.expectError(400) {
-        try await client.beta.deploymentRuns.retrieve(
-                    deploymentRunId: "deployment_run-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.deploymentRuns.retrieve(
+                deploymentRunId: "deployment_run-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

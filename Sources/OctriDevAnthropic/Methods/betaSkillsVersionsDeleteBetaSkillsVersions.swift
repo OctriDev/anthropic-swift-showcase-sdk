@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSkillsVersionsMethods {
+public extension BetaSkillsVersionsMethods {
     /// Deletes a specific version of a skill. Supply `skill_id` and the version's identifier, or its Unix epoch
     /// timestamp when using the `skills-2025-10-02` beta.
     ///
@@ -25,7 +25,7 @@ extension BetaSkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteBetaSkillsVersions(
+    static func deleteBetaSkillsVersions(
         config: ClientConfig,
         skillId: String,
         version: String,
@@ -40,7 +40,7 @@ extension BetaSkillsVersionsMethods {
                 sdkPathParameter("skill_id", skillId),
                 "/versions/",
                 sdkPathParameter("version", version),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -66,8 +66,9 @@ extension BetaSkillsVersionsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

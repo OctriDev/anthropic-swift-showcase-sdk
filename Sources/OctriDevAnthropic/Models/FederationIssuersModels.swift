@@ -12,7 +12,6 @@ public indirect enum BetaFederationIssuerUpdateParamsJwks: Sendable {
 }
 
 extension BetaFederationIssuerUpdateParamsJwks: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,10 +40,10 @@ extension BetaFederationIssuerUpdateParamsJwks: Codable {
 extension BetaFederationIssuerUpdateParamsJwks {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "discovery": return .betaJwksDiscovery(try BetaJwksDiscovery(from: decoder))
-        case "explicit_url": return .betaJwksExplicitUrl(try BetaJwksExplicitUrl(from: decoder))
-        case "inline": return .betaJwksInline(try BetaJwksInline(from: decoder))
-        default: return nil
+        case "discovery": try .betaJwksDiscovery(BetaJwksDiscovery(from: decoder))
+        case "explicit_url": try .betaJwksExplicitUrl(BetaJwksExplicitUrl(from: decoder))
+        case "inline": try .betaJwksInline(BetaJwksInline(from: decoder))
+        default: nil
         }
     }
 }
@@ -113,20 +112,20 @@ public struct BetaFederationIssuerUpdateParams: Codable, Sendable {
     }
 }
 
-extension BetaFederationIssuerUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaFederationIssuerUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkJti = try container.sdkDecodeIfPresent(.checkJti)
-        self.issuerUrl = try container.sdkDecodeIfPresent(.issuerUrl)
-        self.jwks = try container.sdkDecodeIfPresent(.jwks)
-        self.jwksPollingDisabled = try container.sdkDecodeIfPresent(.jwksPollingDisabled)
-        self.maxJwtLifetimeSeconds = try container.sdkDecodeIfPresent(.maxJwtLifetimeSeconds)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        checkJti = try container.sdkDecodeIfPresent(.checkJti)
+        issuerUrl = try container.sdkDecodeIfPresent(.issuerUrl)
+        jwks = try container.sdkDecodeIfPresent(.jwks)
+        jwksPollingDisabled = try container.sdkDecodeIfPresent(.jwksPollingDisabled)
+        maxJwtLifetimeSeconds = try container.sdkDecodeIfPresent(.maxJwtLifetimeSeconds)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
-extension BetaFederationIssuerUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaFederationIssuerUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(checkJti, forKey: .checkJti)
         try container.encodeIfPresent(issuerUrl, forKey: .issuerUrl)

@@ -11,7 +11,6 @@ public indirect enum BetaExternalKeyAttachment: Sendable {
 }
 
 extension BetaExternalKeyAttachment: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension BetaExternalKeyAttachment: Codable {
 extension BetaExternalKeyAttachment {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "attached": return .betaAttachedAttachment(try BetaAttachedAttachment(from: decoder))
-        case "unattached": return .betaUnattachedAttachment(try BetaUnattachedAttachment(from: decoder))
-        default: return nil
+        case "attached": try .betaAttachedAttachment(BetaAttachedAttachment(from: decoder))
+        case "unattached": try .betaUnattachedAttachment(BetaUnattachedAttachment(from: decoder))
+        default: nil
         }
     }
 }
@@ -55,7 +54,6 @@ public indirect enum BetaExternalKeyProviderConfig: Sendable {
 }
 
 extension BetaExternalKeyProviderConfig: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -84,10 +82,10 @@ extension BetaExternalKeyProviderConfig: Codable {
 extension BetaExternalKeyProviderConfig {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "aws": return .betaAwsExternalKeyConfig(try BetaAwsExternalKeyConfig(from: decoder))
-        case "gcp": return .betaGcpExternalKeyConfig(try BetaGcpExternalKeyConfig(from: decoder))
-        case "azure": return .betaAzureExternalKeyConfig(try BetaAzureExternalKeyConfig(from: decoder))
-        default: return nil
+        case "aws": try .betaAwsExternalKeyConfig(BetaAwsExternalKeyConfig(from: decoder))
+        case "gcp": try .betaGcpExternalKeyConfig(BetaGcpExternalKeyConfig(from: decoder))
+        case "azure": try .betaAzureExternalKeyConfig(BetaAzureExternalKeyConfig(from: decoder))
+        default: nil
         }
     }
 }
@@ -146,26 +144,26 @@ public struct BetaExternalKey: Codable, Sendable, SdkResource {
         self.providerConfig = providerConfig
         self.type = type
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaExternalKeyType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaExternalKeyType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension BetaExternalKey {
-    public init(from decoder: Decoder) throws {
+public extension BetaExternalKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attachment = try container.sdkDecodeRequired(.attachment)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.geo = try container.sdkDecodeRequired(.geo)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.providerConfig = try container.sdkDecodeRequired(.providerConfig)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaExternalKeyType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        attachment = try container.sdkDecodeRequired(.attachment)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        geo = try container.sdkDecodeRequired(.geo)
+        id = try container.sdkDecodeRequired(.id)
+        providerConfig = try container.sdkDecodeRequired(.providerConfig)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaExternalKeyType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

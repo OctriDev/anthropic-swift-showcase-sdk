@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Deletes a specific file. Supply the file's `file_id` to remove it from the Files API. A successful response
     /// identifies the deleted file.
     ///
@@ -18,7 +18,7 @@ extension FilesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteFiles(
+    static func deleteFiles(
         config: ClientConfig,
         fileId: String,
         anthropicWorkspaceId: String? = nil,
@@ -50,8 +50,9 @@ extension FilesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

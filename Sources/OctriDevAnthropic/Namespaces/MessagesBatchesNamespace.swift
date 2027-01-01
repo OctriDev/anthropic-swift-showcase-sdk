@@ -22,7 +22,7 @@ public final class MessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessageBatch {
-        return try await MessagesBatchesMethods.createMessagesBatches(
+        try await MessagesBatchesMethods.createMessagesBatches(
             config: config,
             requests: requests,
             anthropicUserProfileId: anthropicUserProfileId,
@@ -40,7 +40,7 @@ public final class MessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListResponseMessageBatch {
-        return try await MessagesBatchesMethods.listMessagesBatches(
+        try await MessagesBatchesMethods.listMessagesBatches(
             config: config,
             beforeId: beforeId,
             afterId: afterId,
@@ -58,7 +58,7 @@ public final class MessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessageBatch {
-        return try await MessagesBatchesMethods.retrieveMessagesBatches(
+        try await MessagesBatchesMethods.retrieveMessagesBatches(
             config: config,
             messageBatchId: messageBatchId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -74,7 +74,7 @@ public final class MessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteMessageBatchResponse {
-        return try await MessagesBatchesMethods.deleteMessagesBatches(
+        try await MessagesBatchesMethods.deleteMessagesBatches(
             config: config,
             messageBatchId: messageBatchId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -92,7 +92,7 @@ public final class MessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessageBatch {
-        return try await MessagesBatchesMethods.cancelMessagesBatches(
+        try await MessagesBatchesMethods.cancelMessagesBatches(
             config: config,
             messageBatchId: messageBatchId,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -109,7 +109,7 @@ public final class MessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessageBatchIndividualResponse {
-        return try await MessagesBatchesMethods.resultsMessagesBatches(
+        try await MessagesBatchesMethods.resultsMessagesBatches(
             config: config,
             messageBatchId: messageBatchId,
             anthropicWorkspaceId: anthropicWorkspaceId,

@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsAnalyticsConnectors")
         let actual = try await client.beta.organizations.analytics.connectors.list(
-                    options: BetaOrganizationsAnalyticsConnectorsMethods.ListBetaOrganizationsAnalyticsConnectorsOptions(
-                        date: "2024-01-01",
-                        startingDate: "2024-01-01",
-                        endingDate: "2024-01-01",
-                        limit: 1,
-                        page: "page",
-                        groupBy: example.argument("groupBy"),
-                        filter: ["filter[]"],
-                        orderBy: "order_by",
-                        order: example.argument("order")
-                    )
-                )
+            options: BetaOrganizationsAnalyticsConnectorsMethods.ListBetaOrganizationsAnalyticsConnectorsOptions(
+                date: "2024-01-01",
+                startingDate: "2024-01-01",
+                endingDate: "2024-01-01",
+                limit: 1,
+                page: "page",
+                groupBy: example.argument("groupBy"),
+                filter: ["filter[]"],
+                orderBy: "order_by",
+                order: example.argument("order")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsAnalyticsConnectors", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.analytics.connectors.list(
-                    options: BetaOrganizationsAnalyticsConnectorsMethods.ListBetaOrganizationsAnalyticsConnectorsOptions(
-                        date: "2024-01-01",
-                        startingDate: "2024-01-01",
-                        endingDate: "2024-01-01",
-                        limit: 1,
-                        page: "page",
-                        groupBy: example.argument("groupBy"),
-                        filter: ["filter[]"],
-                        orderBy: "order_by",
-                        order: example.argument("order")
-                    )
+            try await client.beta.organizations.analytics.connectors.list(
+                options: BetaOrganizationsAnalyticsConnectorsMethods.ListBetaOrganizationsAnalyticsConnectorsOptions(
+                    date: "2024-01-01",
+                    startingDate: "2024-01-01",
+                    endingDate: "2024-01-01",
+                    limit: 1,
+                    page: "page",
+                    groupBy: example.argument("groupBy"),
+                    filter: ["filter[]"],
+                    orderBy: "order_by",
+                    order: example.argument("order")
                 )
+            )
         }
     }
 }

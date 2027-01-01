@@ -17,10 +17,10 @@ public struct BetaResponseFallbackHopInfo: Codable, Sendable {
     }
 }
 
-extension BetaResponseFallbackHopInfo {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseFallbackHopInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
+        model = try container.sdkDecodeRequired(.model)
     }
 }
 
@@ -58,18 +58,18 @@ public struct BetaResponseFallbackBlock: Codable, Sendable {
         self.to = to
         self.trigger = trigger
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaResponseFallbackBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseFallbackBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseFallbackBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseFallbackBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
-        self.trigger = try container.sdkDecodeRequired(.trigger)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaResponseFallbackBlockType.allCases.map(\.rawValue))
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
+        trigger = try container.sdkDecodeRequired(.trigger)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaResponseFallbackBlockType.allCases.map(\.rawValue))
     }
 }
 

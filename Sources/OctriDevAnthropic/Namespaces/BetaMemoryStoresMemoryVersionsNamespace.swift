@@ -20,7 +20,7 @@ public final class BetaMemoryStoresMemoryVersionsNamespace: Sendable {
         options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListMemoryVersionsResult {
-        return try await BetaMemoryStoresMemoryVersionsMethods.listBetaMemoryStoresMemoryVersions(
+        try await BetaMemoryStoresMemoryVersionsMethods.listBetaMemoryStoresMemoryVersions(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class BetaMemoryStoresMemoryVersionsNamespace: Sendable {
         options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsMemoryVersion, Swift.Error> {
-        return BetaMemoryStoresMemoryVersionsMethods.listBetaMemoryStoresMemoryVersionsPaginated(
+        BetaMemoryStoresMemoryVersionsMethods.listBetaMemoryStoresMemoryVersionsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -52,7 +52,7 @@ public final class BetaMemoryStoresMemoryVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsMemoryVersion {
-        return try await BetaMemoryStoresMemoryVersionsMethods.retrieveBetaMemoryStoresMemoryVersions(
+        try await BetaMemoryStoresMemoryVersionsMethods.retrieveBetaMemoryStoresMemoryVersions(
             config: config,
             memoryStoreId: memoryStoreId,
             memoryVersionId: memoryVersionId,
@@ -73,7 +73,7 @@ public final class BetaMemoryStoresMemoryVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsMemoryVersion {
-        return try await BetaMemoryStoresMemoryVersionsMethods.redactBetaMemoryStoresMemoryVersions(
+        try await BetaMemoryStoresMemoryVersionsMethods.redactBetaMemoryStoresMemoryVersions(
             config: config,
             memoryStoreId: memoryStoreId,
             memoryVersionId: memoryVersionId,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsWorkspacesMembersMethods {
+public extension BetaOrganizationsWorkspacesMembersMethods {
     /// Removes a user's membership from a workspace. Identify the membership with `workspace_id` and `user_id`, and
     /// authenticate with an Admin API key in the `x-api-key` header. The response identifies the deleted workspace
     /// membership.
@@ -15,7 +15,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
     /// - Parameters:
     ///   - userId: ID of the User.
     ///   - workspaceId: ID of the Workspace.
-    public static func deleteBetaOrganizationsWorkspacesMembers(
+    static func deleteBetaOrganizationsWorkspacesMembers(
         config: ClientConfig,
         userId: String,
         workspaceId: String,
@@ -28,7 +28,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
                 sdkPathParameter("workspace_id", workspaceId),
                 "/members/",
                 sdkPathParameter("user_id", userId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -50,7 +50,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -67,7 +67,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
     ///     provided, returns the page of results immediately after this object.
     ///   - limit: Number of items to return per page. Defaults to `20`. Ranges from
     ///     `1` to `1000`.
-    public static func listBetaOrganizationsWorkspacesMembers(
+    static func listBetaOrganizationsWorkspacesMembers(
         config: ClientConfig,
         workspaceId: String,
         beforeId: String? = nil,
@@ -75,7 +75,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseWorkspaceMemberSchema {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -84,7 +84,7 @@ extension BetaOrganizationsWorkspacesMembersMethods {
             [
                 "/v1/organizations/workspaces/",
                 sdkPathParameter("workspace_id", workspaceId),
-                "/members?beta=true"
+                "/members?beta=true",
             ].joined(),
             config: config,
             query: [
@@ -111,8 +111,9 @@ extension BetaOrganizationsWorkspacesMembersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

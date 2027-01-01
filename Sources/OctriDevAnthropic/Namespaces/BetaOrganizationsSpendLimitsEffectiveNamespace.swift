@@ -23,7 +23,7 @@ public final class BetaOrganizationsSpendLimitsEffectiveNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListEffectiveSpendLimitsResponse {
-        return try await BetaOrganizationsSpendLimitsEffectiveMethods.retrieveBetaOrganizationsSpendLimitsEffective(
+        try await BetaOrganizationsSpendLimitsEffectiveMethods.retrieveBetaOrganizationsSpendLimitsEffective(
             config: config,
             userIds: userIds,
             period: period,
@@ -43,7 +43,7 @@ public final class BetaOrganizationsSpendLimitsEffectiveNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaSpendSummary, Swift.Error> {
-        return BetaOrganizationsSpendLimitsEffectiveMethods.retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
+        BetaOrganizationsSpendLimitsEffectiveMethods.retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
             config: config,
             userIds: userIds,
             period: period,

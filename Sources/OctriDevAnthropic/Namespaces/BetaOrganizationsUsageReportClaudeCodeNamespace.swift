@@ -21,7 +21,7 @@ public final class BetaOrganizationsUsageReportClaudeCodeNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaGetClaudeCodeUsageReportResponse {
-        return try await BetaOrganizationsUsageReportClaudeCodeMethods.retrieveBetaOrganizationsUsageReportClaudeCode(
+        try await BetaOrganizationsUsageReportClaudeCodeMethods.retrieveBetaOrganizationsUsageReportClaudeCode(
             config: config,
             startingAt: startingAt,
             limit: limit,
@@ -38,7 +38,7 @@ public final class BetaOrganizationsUsageReportClaudeCodeNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaClaudeCodeUsageReportItem, Swift.Error> {
-        return BetaOrganizationsUsageReportClaudeCodeMethods.retrieveBetaOrganizationsUsageReportClaudeCodePaginated(
+        BetaOrganizationsUsageReportClaudeCodeMethods.retrieveBetaOrganizationsUsageReportClaudeCodePaginated(
             config: config,
             startingAt: startingAt,
             limit: limit,

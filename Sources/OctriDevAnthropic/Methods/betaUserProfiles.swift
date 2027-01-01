@@ -77,8 +77,9 @@ extension BetaUserProfilesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -96,14 +97,14 @@ extension BetaUserProfilesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("external_id"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.accessType, forKey: SdkCodingKey("access_type"))
+            try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("external_id"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(accessType, forKey: SdkCodingKey("access_type"))
             try keyedContainer.encodeIfPresent(
-                self.externalUserOnboardedAt,
+                externalUserOnboardedAt,
                 forKey: SdkCodingKey("external_user_onboarded_at")
             )
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
     }
 }

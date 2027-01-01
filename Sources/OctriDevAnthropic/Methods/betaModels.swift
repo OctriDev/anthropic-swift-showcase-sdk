@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaModelsMethods {}
 
-extension BetaModelsMethods {
+public extension BetaModelsMethods {
     /// List available models. The Models API response can be used to determine which models are available for use in
     /// the API. More recently released models are listed first.
     ///
@@ -28,7 +28,7 @@ extension BetaModelsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaModels(
+    static func listBetaModels(
         config: ClientConfig,
         beforeId: String? = nil,
         afterId: String? = nil,
@@ -37,7 +37,7 @@ extension BetaModelsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseModelInfo {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -70,8 +70,9 @@ extension BetaModelsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

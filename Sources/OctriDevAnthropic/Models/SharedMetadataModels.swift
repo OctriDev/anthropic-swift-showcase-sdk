@@ -26,15 +26,15 @@ public struct Metadata: Codable, Sendable {
     }
 }
 
-extension Metadata {
-    public init(from decoder: Decoder) throws {
+public extension Metadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
-extension Metadata {
-    public func encode(to encoder: Encoder) throws {
+public extension Metadata {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(userId, forKey: .userId)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -55,16 +55,16 @@ public struct PermissionError: Codable, Sendable {
     public init(message: String, type: PermissionErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, PermissionErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, PermissionErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension PermissionError {
-    public init(from decoder: Decoder) throws {
+public extension PermissionError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, PermissionErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, PermissionErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -120,28 +120,28 @@ public struct MemoryTool20250818: Codable, Sendable {
         self.inputExamples = inputExamples
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, MemoryTool20250818Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, MemoryTool20250818Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, MemoryTool20250818Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MemoryTool20250818Type.allCases.map(\.rawValue))
     }
 }
 
-extension MemoryTool20250818 {
-    public init(from decoder: Decoder) throws {
+public extension MemoryTool20250818 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, MemoryTool20250818Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, MemoryTool20250818Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, MemoryTool20250818Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, MemoryTool20250818Type.allCases.map(\.rawValue))
     }
 }
 
-extension MemoryTool20250818 {
-    public func encode(to encoder: Encoder) throws {
+public extension MemoryTool20250818 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)

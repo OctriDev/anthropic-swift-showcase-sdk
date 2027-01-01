@@ -24,7 +24,7 @@ public final class BetaOrganizationsWorkspacesRateLimitsNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaWorkspaceRateLimitListResponse {
-        return try await BetaOrganizationsWorkspacesRateLimitsMethods.listBetaOrganizationsWorkspacesRateLimits(
+        try await BetaOrganizationsWorkspacesRateLimitsMethods.listBetaOrganizationsWorkspacesRateLimits(
             config: config,
             workspaceId: workspaceId,
             groupType: groupType,
@@ -45,7 +45,7 @@ public final class BetaOrganizationsWorkspacesRateLimitsNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaWorkspaceRateLimit, Swift.Error> {
-        return BetaOrganizationsWorkspacesRateLimitsMethods.listBetaOrganizationsWorkspacesRateLimitsPaginated(
+        BetaOrganizationsWorkspacesRateLimitsMethods.listBetaOrganizationsWorkspacesRateLimitsPaginated(
             config: config,
             workspaceId: workspaceId,
             groupType: groupType,

@@ -9,7 +9,7 @@ import Foundation
 
 public enum FilesMethods {}
 
-extension FilesMethods {
+public extension FilesMethods {
     /// Uploads a file for use through the Files API. Send the file as multipart form data and optionally set
     /// `expires_in_seconds` to control how long its bytes remain available. The response includes file metadata and the
     /// expiration time when one is set.
@@ -26,20 +26,20 @@ extension FilesMethods {
     ///   - expiresInSeconds: Seconds from upload until the file expires and its bytes
     ///     become permanently unavailable. Must be between 3600 (one hour) and 7776000
     ///     (ninety days).
-    public static func uploadFiles(
+    static func uploadFiles(
         config: ClientConfig,
         file: SdkUploadFile,
         anthropicWorkspaceId: String? = nil,
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FileMetadataSchema {
-        if let expiresInSeconds = expiresInSeconds {
-            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 3600, max: 7776000)
+        if let expiresInSeconds {
+            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 3600, max: 7_776_000)
         }
 
         var multipartParts: [SdkMultipartField] = []
         multipartParts.append(.file("file", file))
-        if let expiresInSeconds = expiresInSeconds {
+        if let expiresInSeconds {
             multipartParts.append(.scalar("expires_in_seconds", expiresInSeconds))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -72,8 +72,9 @@ extension FilesMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

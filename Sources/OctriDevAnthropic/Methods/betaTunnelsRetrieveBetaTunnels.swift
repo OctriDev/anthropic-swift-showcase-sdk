@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaTunnelsMethods {
+public extension BetaTunnelsMethods {
     /// Retrieves a tunnel by its ID. Use `tunnel_id` to identify the tunnel and send the `anthropic-beta` header with
     /// the research-preview value. The Tunnels API is in research preview and may change without a deprecation period.
     ///
@@ -22,7 +22,7 @@ extension BetaTunnelsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaTunnels(
+    static func retrieveBetaTunnels(
         config: ClientConfig,
         tunnelId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -55,8 +55,9 @@ extension BetaTunnelsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

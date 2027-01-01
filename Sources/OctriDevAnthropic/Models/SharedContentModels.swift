@@ -21,7 +21,6 @@ public indirect enum ContentBlock: Sendable {
 }
 
 extension ContentBlock: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -59,32 +58,32 @@ extension ContentBlock: Codable {
 extension ContentBlock {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .responseTextBlock(try ResponseTextBlock(from: decoder))
-        case "thinking": return .responseThinkingBlock(try ResponseThinkingBlock(from: decoder))
-        case "redacted_thinking": return .responseRedactedThinkingBlock(
-            try ResponseRedactedThinkingBlock(from: decoder)
-        )
-        case "tool_use": return .responseToolUseBlock(try ResponseToolUseBlock(from: decoder))
-        case "server_tool_use": return .responseServerToolUseBlock(try ResponseServerToolUseBlock(from: decoder))
-        case "web_search_tool_result": return .responseWebSearchToolResultBlock(
-            try ResponseWebSearchToolResultBlock(from: decoder)
-        )
-        case "web_fetch_tool_result": return .responseWebFetchToolResultBlock(
-            try ResponseWebFetchToolResultBlock(from: decoder)
-        )
+        case "text": try .responseTextBlock(ResponseTextBlock(from: decoder))
+        case "thinking": try .responseThinkingBlock(ResponseThinkingBlock(from: decoder))
+        case "redacted_thinking": try .responseRedactedThinkingBlock(
+                ResponseRedactedThinkingBlock(from: decoder)
+            )
+        case "tool_use": try .responseToolUseBlock(ResponseToolUseBlock(from: decoder))
+        case "server_tool_use": try .responseServerToolUseBlock(ResponseServerToolUseBlock(from: decoder))
+        case "web_search_tool_result": try .responseWebSearchToolResultBlock(
+                ResponseWebSearchToolResultBlock(from: decoder)
+            )
+        case "web_fetch_tool_result": try .responseWebFetchToolResultBlock(
+                ResponseWebFetchToolResultBlock(from: decoder)
+            )
         case "code_execution_tool_result":
-        return .responseCodeExecutionToolResultBlock(try ResponseCodeExecutionToolResultBlock(from: decoder))
+            try .responseCodeExecutionToolResultBlock(ResponseCodeExecutionToolResultBlock(from: decoder))
         case "bash_code_execution_tool_result":
-        return .responseBashCodeExecutionToolResultBlock(try ResponseBashCodeExecutionToolResultBlock(from: decoder))
+            try .responseBashCodeExecutionToolResultBlock(ResponseBashCodeExecutionToolResultBlock(from: decoder))
         case "text_editor_code_execution_tool_result":
-        return .responseTextEditorCodeExecutionToolResultBlock(
-            try ResponseTextEditorCodeExecutionToolResultBlock(from: decoder)
-        )
-        case "tool_search_tool_result": return .responseToolSearchToolResultBlock(
-            try ResponseToolSearchToolResultBlock(from: decoder)
-        )
-        case "container_upload": return .responseContainerUploadBlock(try ResponseContainerUploadBlock(from: decoder))
-        default: return nil
+            try .responseTextEditorCodeExecutionToolResultBlock(
+                ResponseTextEditorCodeExecutionToolResultBlock(from: decoder)
+            )
+        case "tool_search_tool_result": try .responseToolSearchToolResultBlock(
+                ResponseToolSearchToolResultBlock(from: decoder)
+            )
+        case "container_upload": try .responseContainerUploadBlock(ResponseContainerUploadBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -97,7 +96,6 @@ public indirect enum ContentBlockSourceContentItem: Sendable {
 }
 
 extension ContentBlockSourceContentItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -125,9 +123,9 @@ extension ContentBlockSourceContentItem: Codable {
 extension ContentBlockSourceContentItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .requestTextBlock(try RequestTextBlock(from: decoder))
-        case "image": return .requestImageBlock(try RequestImageBlock(from: decoder))
-        default: return nil
+        case "text": try .requestTextBlock(RequestTextBlock(from: decoder))
+        case "image": try .requestImageBlock(RequestImageBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -138,7 +136,6 @@ public indirect enum ContentBlockSourceContent: Sendable {
 }
 
 extension ContentBlockSourceContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -179,16 +176,16 @@ public struct ContentBlockSource: Codable, Sendable {
     public init(content: ContentBlockSourceContent, type: ContentBlockSourceType) throws {
         self.content = content
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ContentBlockSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ContentBlockSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension ContentBlockSource {
-    public init(from decoder: Decoder) throws {
+public extension ContentBlockSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ContentBlockSourceType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ContentBlockSourceType.allCases.map(\.rawValue))
     }
 }
 

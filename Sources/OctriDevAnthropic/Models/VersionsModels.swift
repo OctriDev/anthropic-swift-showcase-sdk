@@ -18,16 +18,16 @@ public struct DeletedSkillVersion: Codable, Sendable, SdkResource {
     public init(id: String, type: DeletedSkillVersionType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, DeletedSkillVersionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DeletedSkillVersionType.allCases.map(\.rawValue))
     }
 }
 
-extension DeletedSkillVersion {
-    public init(from decoder: Decoder) throws {
+public extension DeletedSkillVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, DeletedSkillVersionType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, DeletedSkillVersionType.allCases.map(\.rawValue))
     }
 }
 
@@ -45,10 +45,10 @@ public struct BodyCreateSkillVersionV1SkillsSkillIdVersionsPost: Codable, Sendab
     }
 }
 
-extension BodyCreateSkillVersionV1SkillsSkillIdVersionsPost {
-    public init(from decoder: Decoder) throws {
+public extension BodyCreateSkillVersionV1SkillsSkillIdVersionsPost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeRequired(.files)
+        files = try container.sdkDecodeRequired(.files)
     }
 }
 
@@ -67,16 +67,16 @@ public struct BetaDeletedSkillVersion: Codable, Sendable, SdkResource {
     public init(id: String, type: BetaDeletedSkillVersionType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDeletedSkillVersionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeletedSkillVersionType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeletedSkillVersion {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeletedSkillVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDeletedSkillVersionType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDeletedSkillVersionType.allCases.map(\.rawValue))
     }
 }
 
@@ -120,22 +120,22 @@ public struct SkillVersion: Codable, Sendable, SdkResource {
         self.name = name
         self.skillId = skillId
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, SkillVersionType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, SkillVersionType.allCases.map(\.rawValue))
     }
 }
 
-extension SkillVersion {
-    public init(from decoder: Decoder) throws {
+public extension SkillVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, SkillVersionType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeRequired(.description)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        skillId = try container.sdkDecodeRequired(.skillId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, SkillVersionType.allCases.map(\.rawValue))
     }
 }
 
@@ -158,11 +158,11 @@ public struct ListSkillVersionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListSkillVersionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListSkillVersionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

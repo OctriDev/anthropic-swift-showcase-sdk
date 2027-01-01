@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsRbacGroupsMembersMethods {}
 
-extension BetaOrganizationsRbacGroupsMembersMethods {
+public extension BetaOrganizationsRbacGroupsMembersMethods {
     /// Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type
     /// `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC
     /// Groups API is available to Claude Enterprise organizations only.
@@ -17,7 +17,7 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
     /// - Parameters:
     ///   - groupId: ID of the RBAC Group.
     ///   - userId: ID of the User.
-    public static func deleteBetaOrganizationsRbacGroupsMembers(
+    static func deleteBetaOrganizationsRbacGroupsMembers(
         config: ClientConfig,
         groupId: String,
         userId: String,
@@ -30,7 +30,7 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
                 sdkPathParameter("group_id", groupId),
                 "/members/",
                 sdkPathParameter("user_id", userId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension BetaOrganizationsRbacGroupsMembersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

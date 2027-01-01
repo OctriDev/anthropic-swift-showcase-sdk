@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsResourcesMethods {
+public extension BetaSessionsResourcesMethods {
     /// Deletes a resource attached to a session. Use `session_id` and `resource_id` to identify the resource to remove;
     /// the response confirms deletion with the resource identifier.
     ///
@@ -19,7 +19,7 @@ extension BetaSessionsResourcesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func deleteBetaSessionsResources(
+    static func deleteBetaSessionsResources(
         config: ClientConfig,
         sessionId: String,
         resourceId: String,
@@ -34,7 +34,7 @@ extension BetaSessionsResourcesMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/resources/",
                 sdkPathParameter("resource_id", resourceId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -59,8 +59,9 @@ extension BetaSessionsResourcesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

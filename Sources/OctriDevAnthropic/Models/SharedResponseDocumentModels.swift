@@ -11,7 +11,6 @@ public indirect enum ResponseDocumentBlockSource: Sendable {
 }
 
 extension ResponseDocumentBlockSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension ResponseDocumentBlockSource: Codable {
 extension ResponseDocumentBlockSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "base64": return .base64PdfSource(try Base64PDFSource(from: decoder))
-        case "text": return .plainTextSource(try PlainTextSource(from: decoder))
-        default: return nil
+        case "base64": try .base64PdfSource(Base64PDFSource(from: decoder))
+        case "text": try .plainTextSource(PlainTextSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -73,18 +72,18 @@ public struct ResponseDocumentBlock: Codable, Sendable {
         self.source = source
         self.title = title
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ResponseDocumentBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ResponseDocumentBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension ResponseDocumentBlock {
-    public init(from decoder: Decoder) throws {
+public extension ResponseDocumentBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ResponseDocumentBlockType.allCases.map(\.rawValue))
+        citations = try container.sdkDecodeIfPresent(.citations)
+        source = try container.sdkDecodeRequired(.source)
+        title = try container.sdkDecodeIfPresent(.title)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ResponseDocumentBlockType.allCases.map(\.rawValue))
     }
 }
 

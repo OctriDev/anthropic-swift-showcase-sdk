@@ -18,10 +18,10 @@ public struct BetaUpdateUserParams: Codable, Sendable {
     }
 }
 
-extension BetaUpdateUserParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaUpdateUserParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 
@@ -40,16 +40,16 @@ public struct BetaDeleteUserResponse: Codable, Sendable, SdkResource {
     public init(id: String, type: BetaDeleteUserResponseType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDeleteUserResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeleteUserResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeleteUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeleteUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDeleteUserResponseType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDeleteUserResponseType.allCases.map(\.rawValue))
     }
 }
 

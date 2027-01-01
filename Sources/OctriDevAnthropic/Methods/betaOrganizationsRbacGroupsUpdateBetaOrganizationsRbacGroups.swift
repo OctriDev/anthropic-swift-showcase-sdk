@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsRbacGroupsMethods {
+public extension BetaOrganizationsRbacGroupsMethods {
     /// Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be
     /// modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is
     /// available to Claude Enterprise organizations only.
@@ -15,7 +15,7 @@ extension BetaOrganizationsRbacGroupsMethods {
     /// - Parameters:
     ///   - groupId: ID of the RBAC Group.
     ///   - name: Name of the RBAC Group. Not uniqueness-enforced.
-    public static func updateBetaOrganizationsRbacGroups(
+    static func updateBetaOrganizationsRbacGroups(
         config: ClientConfig,
         groupId: String,
         name: String? = nil,
@@ -47,7 +47,7 @@ extension BetaOrganizationsRbacGroupsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -62,7 +62,7 @@ extension BetaOrganizationsRbacGroupsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
         }
     }
 
@@ -72,7 +72,7 @@ extension BetaOrganizationsRbacGroupsMethods {
     ///
     /// - Parameters:
     ///   - groupId: ID of the RBAC Group.
-    public static func deleteBetaOrganizationsRbacGroups(
+    static func deleteBetaOrganizationsRbacGroups(
         config: ClientConfig,
         groupId: String,
         requestOptions: RequestOptions? = nil
@@ -100,7 +100,7 @@ extension BetaOrganizationsRbacGroupsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

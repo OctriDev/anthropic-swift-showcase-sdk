@@ -25,7 +25,7 @@ public final class BetaVaultsNamespace: Sendable {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsVault {
-        return try await BetaVaultsMethods.createBetaVaults(
+        try await BetaVaultsMethods.createBetaVaults(
             config: config,
             displayName: displayName,
             anthropicBeta: anthropicBeta,
@@ -46,7 +46,7 @@ public final class BetaVaultsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListVaultsResponse {
-        return try await BetaVaultsMethods.listBetaVaults(
+        try await BetaVaultsMethods.listBetaVaults(
             config: config,
             limit: limit,
             page: page,
@@ -68,7 +68,7 @@ public final class BetaVaultsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsVault, Swift.Error> {
-        return BetaVaultsMethods.listBetaVaultsPaginated(
+        BetaVaultsMethods.listBetaVaultsPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -87,7 +87,7 @@ public final class BetaVaultsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsVault {
-        return try await BetaVaultsMethods.retrieveBetaVaults(
+        try await BetaVaultsMethods.retrieveBetaVaults(
             config: config,
             vaultId: vaultId,
             anthropicBeta: anthropicBeta,
@@ -107,7 +107,7 @@ public final class BetaVaultsNamespace: Sendable {
         metadata: [String: String?]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsVault {
-        return try await BetaVaultsMethods.updateBetaVaults(
+        try await BetaVaultsMethods.updateBetaVaults(
             config: config,
             vaultId: vaultId,
             anthropicBeta: anthropicBeta,
@@ -126,7 +126,7 @@ public final class BetaVaultsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeletedVault {
-        return try await BetaVaultsMethods.deleteBetaVaults(
+        try await BetaVaultsMethods.deleteBetaVaults(
             config: config,
             vaultId: vaultId,
             anthropicBeta: anthropicBeta,
@@ -143,7 +143,7 @@ public final class BetaVaultsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsVault {
-        return try await BetaVaultsMethods.archiveBetaVaults(
+        try await BetaVaultsMethods.archiveBetaVaults(
             config: config,
             vaultId: vaultId,
             anthropicBeta: anthropicBeta,

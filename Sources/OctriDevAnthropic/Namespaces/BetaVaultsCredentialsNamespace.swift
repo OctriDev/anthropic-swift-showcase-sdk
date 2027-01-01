@@ -25,7 +25,7 @@ public final class BetaVaultsCredentialsNamespace: Sendable {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsCredential {
-        return try await BetaVaultsCredentialsMethods.createBetaVaultsCredentials(
+        try await BetaVaultsCredentialsMethods.createBetaVaultsCredentials(
             config: config,
             vaultId: vaultId,
             auth: auth,
@@ -48,7 +48,7 @@ public final class BetaVaultsCredentialsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListCredentialsResponse {
-        return try await BetaVaultsCredentialsMethods.listBetaVaultsCredentials(
+        try await BetaVaultsCredentialsMethods.listBetaVaultsCredentials(
             config: config,
             vaultId: vaultId,
             limit: limit,
@@ -71,7 +71,7 @@ public final class BetaVaultsCredentialsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsCredential, Swift.Error> {
-        return BetaVaultsCredentialsMethods.listBetaVaultsCredentialsPaginated(
+        BetaVaultsCredentialsMethods.listBetaVaultsCredentialsPaginated(
             config: config,
             vaultId: vaultId,
             limit: limit,
@@ -92,7 +92,7 @@ public final class BetaVaultsCredentialsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsCredential {
-        return try await BetaVaultsCredentialsMethods.retrieveBetaVaultsCredentials(
+        try await BetaVaultsCredentialsMethods.retrieveBetaVaultsCredentials(
             config: config,
             vaultId: vaultId,
             credentialId: credentialId,
@@ -115,7 +115,7 @@ public final class BetaVaultsCredentialsNamespace: Sendable {
         auth: BetaManagedAgentsCredentialUpdateAuth? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsCredential {
-        return try await BetaVaultsCredentialsMethods.updateBetaVaultsCredentials(
+        try await BetaVaultsCredentialsMethods.updateBetaVaultsCredentials(
             config: config,
             vaultId: vaultId,
             credentialId: credentialId,
@@ -137,7 +137,7 @@ public final class BetaVaultsCredentialsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeletedCredential {
-        return try await BetaVaultsCredentialsMethods.deleteBetaVaultsCredentials(
+        try await BetaVaultsCredentialsMethods.deleteBetaVaultsCredentials(
             config: config,
             vaultId: vaultId,
             credentialId: credentialId,
@@ -156,7 +156,7 @@ public final class BetaVaultsCredentialsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsCredential {
-        return try await BetaVaultsCredentialsMethods.archiveBetaVaultsCredentials(
+        try await BetaVaultsCredentialsMethods.archiveBetaVaultsCredentials(
             config: config,
             vaultId: vaultId,
             credentialId: credentialId,
@@ -176,7 +176,7 @@ public final class BetaVaultsCredentialsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsCredentialValidation {
-        return try await BetaVaultsCredentialsMethods.validateBetaVaultsCredentialsMcpOauth(
+        try await BetaVaultsCredentialsMethods.validateBetaVaultsCredentialsMcpOauth(
             config: config,
             vaultId: vaultId,
             credentialId: credentialId,

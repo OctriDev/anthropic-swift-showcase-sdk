@@ -20,7 +20,7 @@ public final class BetaOrganizationsSpendLimitsNamespace: Sendable {
     ///
     /// Retrieve a spend limit by ID.
     public func retrieve(spendLimitId: String, requestOptions: RequestOptions? = nil) async throws -> BetaSpendLimit {
-        return try await BetaOrganizationsSpendLimitsMethods.retrieveBetaOrganizationsSpendLimits(
+        try await BetaOrganizationsSpendLimitsMethods.retrieveBetaOrganizationsSpendLimits(
             config: config,
             spendLimitId: spendLimitId,
             requestOptions: requestOptions
@@ -33,7 +33,7 @@ public final class BetaOrganizationsSpendLimitsNamespace: Sendable {
         spendLimitId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteSpendLimitResponse {
-        return try await BetaOrganizationsSpendLimitsMethods.deleteBetaOrganizationsSpendLimits(
+        try await BetaOrganizationsSpendLimitsMethods.deleteBetaOrganizationsSpendLimits(
             config: config,
             spendLimitId: spendLimitId,
             requestOptions: requestOptions
@@ -53,7 +53,7 @@ public final class BetaOrganizationsSpendLimitsNamespace: Sendable {
         period: BetaSetSpendLimitParamsPeriod? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSpendLimit {
-        return try await BetaOrganizationsSpendLimitsMethods.createBetaOrganizationsSpendLimits(
+        try await BetaOrganizationsSpendLimitsMethods.createBetaOrganizationsSpendLimits(
             config: config,
             amount: amount,
             scope: scope,

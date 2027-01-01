@@ -12,7 +12,6 @@ public indirect enum BetaThinkingConfigParam: Sendable {
 }
 
 extension BetaThinkingConfigParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,10 +40,10 @@ extension BetaThinkingConfigParam: Codable {
 extension BetaThinkingConfigParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "enabled": return .betaThinkingConfigEnabled(try BetaThinkingConfigEnabled(from: decoder))
-        case "disabled": return .betaThinkingConfigDisabled(try BetaThinkingConfigDisabled(from: decoder))
-        case "adaptive": return .betaThinkingConfigAdaptive(try BetaThinkingConfigAdaptive(from: decoder))
-        default: return nil
+        case "enabled": try .betaThinkingConfigEnabled(BetaThinkingConfigEnabled(from: decoder))
+        case "disabled": try .betaThinkingConfigDisabled(BetaThinkingConfigDisabled(from: decoder))
+        case "adaptive": try .betaThinkingConfigAdaptive(BetaThinkingConfigAdaptive(from: decoder))
+        default: nil
         }
     }
 }
@@ -84,22 +83,22 @@ public struct BetaThinkingConfigAdaptive: Codable, Sendable {
         self.blockBinding = blockBinding
         self.display = display
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaThinkingConfigAdaptiveType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaThinkingConfigAdaptiveType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaThinkingConfigAdaptive {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingConfigAdaptive {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.blockBinding = try container.sdkDecodeIfPresent(.blockBinding)
-        self.display = try container.sdkDecodeIfPresent(.display)
-            try sdkValidateRawEnum("type", self.type, BetaThinkingConfigAdaptiveType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        blockBinding = try container.sdkDecodeIfPresent(.blockBinding)
+        display = try container.sdkDecodeIfPresent(.display)
+        try sdkValidateRawEnum("type", type, BetaThinkingConfigAdaptiveType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaThinkingConfigAdaptive {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaThinkingConfigAdaptive {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(blockBinding, forKey: .blockBinding)
@@ -134,15 +133,15 @@ public struct BetaThinkingBlockBinding: Codable, Sendable {
     }
 }
 
-extension BetaThinkingBlockBinding {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingBlockBinding {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prefixMismatchBehavior = try container.sdkDecodeIfPresent(.prefixMismatchBehavior)
+        prefixMismatchBehavior = try container.sdkDecodeIfPresent(.prefixMismatchBehavior)
     }
 }
 
-extension BetaThinkingBlockBinding {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaThinkingBlockBinding {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(prefixMismatchBehavior, forKey: .prefixMismatchBehavior)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -191,41 +190,41 @@ public struct BetaThinkingConfigEnabled: Codable, Sendable {
         self.blockBinding = blockBinding
         self.display = display
         self.clear = clear
-            try validateRange(
-                "budget_tokens",
-                Double(self.budgetTokens),
-                min: 1024,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, BetaThinkingConfigEnabledType.allCases.map(\.rawValue))
+        try validateRange(
+            "budget_tokens",
+            Double(self.budgetTokens),
+            min: 1024,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, BetaThinkingConfigEnabledType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaThinkingConfigEnabled {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingConfigEnabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.budgetTokens = try container.sdkDecodeRequired(.budgetTokens)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.blockBinding = try container.sdkDecodeIfPresent(.blockBinding)
-        self.display = try container.sdkDecodeIfPresent(.display)
-            try validateRange(
-                "budget_tokens",
-                Double(self.budgetTokens),
-                min: 1024,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, BetaThinkingConfigEnabledType.allCases.map(\.rawValue))
+        budgetTokens = try container.sdkDecodeRequired(.budgetTokens)
+        type = try container.sdkDecodeRequired(.type)
+        blockBinding = try container.sdkDecodeIfPresent(.blockBinding)
+        display = try container.sdkDecodeIfPresent(.display)
+        try validateRange(
+            "budget_tokens",
+            Double(budgetTokens),
+            min: 1024,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, BetaThinkingConfigEnabledType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaThinkingConfigEnabled {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaThinkingConfigEnabled {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(budgetTokens, forKey: .budgetTokens)
         try container.encode(type, forKey: .type)
@@ -253,11 +252,11 @@ public struct BetaThinkingTypes: Codable, Sendable {
     }
 }
 
-extension BetaThinkingTypes {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingTypes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adaptive = try container.sdkDecodeRequired(.adaptive)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
+        adaptive = try container.sdkDecodeRequired(.adaptive)
+        enabled = try container.sdkDecodeRequired(.enabled)
     }
 }
 
@@ -279,11 +278,11 @@ public struct BetaThinkingCapability: Codable, Sendable {
     }
 }
 
-extension BetaThinkingCapability {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingCapability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.supported = try container.sdkDecodeRequired(.supported)
-        self.types = try container.sdkDecodeRequired(.types)
+        supported = try container.sdkDecodeRequired(.supported)
+        types = try container.sdkDecodeRequired(.types)
     }
 }
 
@@ -301,34 +300,34 @@ public struct BetaThinkingTurns: Codable, Sendable {
     public init(type: BetaThinkingTurnsType, value: Int) throws {
         self.type = type
         self.value = value
-            try sdkValidateRawEnum("type", self.type, BetaThinkingTurnsType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, BetaThinkingTurnsType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(self.value),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaThinkingTurns {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingTurns {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try sdkValidateRawEnum("type", self.type, BetaThinkingTurnsType.allCases.map(\.rawValue))
-            try validateRange(
-                "value",
-                Double(self.value),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try sdkValidateRawEnum("type", type, BetaThinkingTurnsType.allCases.map(\.rawValue))
+        try validateRange(
+            "value",
+            Double(value),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -359,25 +358,25 @@ public struct BetaThinkingDroppedInputTransformation: Codable, Sendable {
         self.path = path
         self.reason = reason
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaThinkingDroppedInputTransformationType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaThinkingDroppedInputTransformationType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaThinkingDroppedInputTransformation {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingDroppedInputTransformation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaThinkingDroppedInputTransformationType.allCases.map(\.rawValue)
-            )
+        path = try container.sdkDecodeRequired(.path)
+        reason = try container.sdkDecodeRequired(.reason)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaThinkingDroppedInputTransformationType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -391,15 +390,15 @@ public struct BetaThinkingConfigDisabled: Codable, Sendable {
 
     public init(type: BetaThinkingConfigDisabledType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaThinkingConfigDisabledType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaThinkingConfigDisabledType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaThinkingConfigDisabled {
-    public init(from decoder: Decoder) throws {
+public extension BetaThinkingConfigDisabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaThinkingConfigDisabledType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaThinkingConfigDisabledType.allCases.map(\.rawValue))
     }
 }
 

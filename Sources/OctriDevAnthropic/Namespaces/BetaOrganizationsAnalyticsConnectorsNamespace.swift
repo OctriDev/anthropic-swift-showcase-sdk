@@ -23,7 +23,7 @@ public final class BetaOrganizationsAnalyticsConnectorsNamespace: Sendable {
         options: BetaOrganizationsAnalyticsConnectorsMethods.ListBetaOrganizationsAnalyticsConnectorsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsConnectorsResponse {
-        return try await BetaOrganizationsAnalyticsConnectorsMethods.listBetaOrganizationsAnalyticsConnectors(
+        try await BetaOrganizationsAnalyticsConnectorsMethods.listBetaOrganizationsAnalyticsConnectors(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -40,7 +40,7 @@ public final class BetaOrganizationsAnalyticsConnectorsNamespace: Sendable {
         options: BetaOrganizationsAnalyticsConnectorsMethods.ListBetaOrganizationsAnalyticsConnectorsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsConnectorActivity, Swift.Error> {
-        return BetaOrganizationsAnalyticsConnectorsMethods.listBetaOrganizationsAnalyticsConnectorsPaginated(
+        BetaOrganizationsAnalyticsConnectorsMethods.listBetaOrganizationsAnalyticsConnectorsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

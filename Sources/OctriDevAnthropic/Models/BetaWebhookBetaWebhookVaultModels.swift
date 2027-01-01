@@ -32,27 +32,27 @@ public struct BetaWebhookVaultCredentialRefreshFailedEventData: Codable, Sendabl
         self.organizationId = organizationId
         self.workspaceId = workspaceId
         self.vaultId = vaultId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookVaultCredentialRefreshFailedEventDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaWebhookVaultCredentialRefreshFailedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaWebhookVaultCredentialRefreshFailedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookVaultCredentialRefreshFailedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-        self.vaultId = try container.sdkDecodeRequired(.vaultId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookVaultCredentialRefreshFailedEventDataType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        vaultId = try container.sdkDecodeRequired(.vaultId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaWebhookVaultCredentialRefreshFailedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -85,27 +85,27 @@ public struct BetaWebhookVaultCredentialArchivedEventData: Codable, Sendable {
         self.organizationId = organizationId
         self.workspaceId = workspaceId
         self.vaultId = vaultId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookVaultCredentialArchivedEventDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaWebhookVaultCredentialArchivedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaWebhookVaultCredentialArchivedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookVaultCredentialArchivedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-        self.vaultId = try container.sdkDecodeRequired(.vaultId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookVaultCredentialArchivedEventDataType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        vaultId = try container.sdkDecodeRequired(.vaultId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaWebhookVaultCredentialArchivedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -133,18 +133,18 @@ public struct BetaWebhookVaultArchivedEventData: Codable, Sendable {
         self.id = id
         self.organizationId = organizationId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum("type", self.type, BetaWebhookVaultArchivedEventDataType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebhookVaultArchivedEventDataType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebhookVaultArchivedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookVaultArchivedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum("type", self.type, BetaWebhookVaultArchivedEventDataType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum("type", type, BetaWebhookVaultArchivedEventDataType.allCases.map(\.rawValue))
     }
 }
 
@@ -172,18 +172,18 @@ public struct BetaWebhookVaultCreatedEventData: Codable, Sendable {
         self.id = id
         self.organizationId = organizationId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum("type", self.type, BetaWebhookVaultCreatedEventDataType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebhookVaultCreatedEventDataType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebhookVaultCreatedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookVaultCreatedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum("type", self.type, BetaWebhookVaultCreatedEventDataType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum("type", type, BetaWebhookVaultCreatedEventDataType.allCases.map(\.rawValue))
     }
 }
 
@@ -216,27 +216,27 @@ public struct BetaWebhookVaultCredentialDeletedEventData: Codable, Sendable {
         self.organizationId = organizationId
         self.workspaceId = workspaceId
         self.vaultId = vaultId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookVaultCredentialDeletedEventDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaWebhookVaultCredentialDeletedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaWebhookVaultCredentialDeletedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookVaultCredentialDeletedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-        self.vaultId = try container.sdkDecodeRequired(.vaultId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookVaultCredentialDeletedEventDataType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        vaultId = try container.sdkDecodeRequired(.vaultId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaWebhookVaultCredentialDeletedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -264,18 +264,18 @@ public struct BetaWebhookVaultDeletedEventData: Codable, Sendable {
         self.id = id
         self.organizationId = organizationId
         self.workspaceId = workspaceId
-            try sdkValidateRawEnum("type", self.type, BetaWebhookVaultDeletedEventDataType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebhookVaultDeletedEventDataType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebhookVaultDeletedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookVaultDeletedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-            try sdkValidateRawEnum("type", self.type, BetaWebhookVaultDeletedEventDataType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        try sdkValidateRawEnum("type", type, BetaWebhookVaultDeletedEventDataType.allCases.map(\.rawValue))
     }
 }
 
@@ -308,27 +308,27 @@ public struct BetaWebhookVaultCredentialCreatedEventData: Codable, Sendable {
         self.organizationId = organizationId
         self.workspaceId = workspaceId
         self.vaultId = vaultId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookVaultCredentialCreatedEventDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaWebhookVaultCredentialCreatedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaWebhookVaultCredentialCreatedEventData {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebhookVaultCredentialCreatedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
-        self.vaultId = try container.sdkDecodeRequired(.vaultId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaWebhookVaultCredentialCreatedEventDataType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        workspaceId = try container.sdkDecodeRequired(.workspaceId)
+        vaultId = try container.sdkDecodeRequired(.vaultId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaWebhookVaultCredentialCreatedEventDataType.allCases.map(\.rawValue)
+        )
     }
 }
 

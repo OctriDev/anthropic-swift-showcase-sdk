@@ -23,22 +23,22 @@ public struct SdkAuthError: SdkError, LocalizedError {
     public var errorDescription: String? { message }
 }
 
-internal func isApiKeyScheme(_ name: String) -> Bool {
+func isApiKeyScheme(_ name: String) -> Bool {
     switch name {
     case "ApiKeyAuth":
-        return true
+        true
     default:
-        return false
+        false
     }
 }
 
 /// Whether the caller configured the credential this scheme reads.
-internal func hasCredential(_ auth: ClientAuthConfig, _ name: String) -> Bool {
+func hasCredential(_ auth: ClientAuthConfig, _ name: String) -> Bool {
     switch name {
     case "ApiKeyAuth":
-        return !(auth.apiKeyAuth?.isEmpty ?? true)
+        !(auth.apiKeyAuth?.isEmpty ?? true)
     default:
-        return false
+        false
     }
 }
 
@@ -46,7 +46,7 @@ internal func hasCredential(_ auth: ClientAuthConfig, _ name: String) -> Bool {
 /// credentials for several schemes usually has only some of them configured,
 /// so a configured alternative wins over the first supported one; with none
 /// configured the first supported alternative still applies.
-internal func selectApiKeyRequirement(_ requirements: [[String]], _ auth: ClientAuthConfig?) -> [String]? {
+func selectApiKeyRequirement(_ requirements: [[String]], _ auth: ClientAuthConfig?) -> [String]? {
     let supported = requirements.filter { $0.allSatisfy { isApiKeyScheme($0) } }
     if let auth, let configured = supported.first(where: { $0.allSatisfy { hasCredential(auth, $0) } }) {
         return configured
@@ -60,13 +60,12 @@ struct AuthResolved {
 }
 
 func resolveAuth(_ config: ClientConfig, operationId: String) async throws -> AuthResolved {
-
     var headers: [String: String] = [:]
     let query: [(String, String?)] = []
     guard let security = apiKeyOperationSecurity(operationId) else {
         return AuthResolved(headers: headers, query: query)
     }
-    if security.isEmpty || security.contains(where: { $0.isEmpty }) {
+    if security.isEmpty || security.contains(where: \.isEmpty) {
         return AuthResolved(headers: headers, query: query)
     }
     guard let selected = selectApiKeyRequirement(security, config.auth) else {
@@ -81,9 +80,10 @@ func resolveAuth(_ config: ClientConfig, operationId: String) async throws -> Au
     }
 
     if selected.contains("ApiKeyAuth") {
-        if let v = auth.apiKeyAuth { headers["x-api-key"] = v }
+        if let v = auth.apiKeyAuth {
+            headers["x-api-key"] = v
+        }
     }
 
     return AuthResolved(headers: headers, query: query)
-
 }

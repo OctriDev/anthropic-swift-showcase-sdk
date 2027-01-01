@@ -83,8 +83,9 @@ extension BetaOrganizationsFederationIssuersMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -102,12 +103,12 @@ extension BetaOrganizationsFederationIssuersMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.issuerUrl, forKey: SdkCodingKey("issuer_url"))
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.checkJti, forKey: SdkCodingKey("check_jti"))
-            try keyedContainer.encodeIfPresent(self.jwks, forKey: SdkCodingKey("jwks"))
+            try keyedContainer.encode(issuerUrl, forKey: SdkCodingKey("issuer_url"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(checkJti, forKey: SdkCodingKey("check_jti"))
+            try keyedContainer.encodeIfPresent(jwks, forKey: SdkCodingKey("jwks"))
             try keyedContainer.encodeIfPresent(
-                self.maxJwtLifetimeSeconds,
+                maxJwtLifetimeSeconds,
                 forKey: SdkCodingKey("max_jwt_lifetime_seconds")
             )
         }

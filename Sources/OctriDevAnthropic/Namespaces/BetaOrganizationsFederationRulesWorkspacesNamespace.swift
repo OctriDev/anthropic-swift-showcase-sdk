@@ -27,7 +27,7 @@ public final class BetaOrganizationsFederationRulesWorkspacesNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationRuleWorkspace {
-        return try await BetaOrganizationsFederationRulesWorkspacesMethods.createBetaOrganizationsFederationRulesWorkspaces(
+        try await BetaOrganizationsFederationRulesWorkspacesMethods.createBetaOrganizationsFederationRulesWorkspaces(
             config: config,
             federationRuleId: federationRuleId,
             workspaceId: workspaceId,
@@ -49,7 +49,7 @@ public final class BetaOrganizationsFederationRulesWorkspacesNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFederationRuleWorkspaceListResponse {
-        return try await BetaOrganizationsFederationRulesWorkspacesMethods.listBetaOrganizationsFederationRulesWorkspaces(
+        try await BetaOrganizationsFederationRulesWorkspacesMethods.listBetaOrganizationsFederationRulesWorkspaces(
             config: config,
             federationRuleId: federationRuleId,
             limit: limit,
@@ -72,7 +72,7 @@ public final class BetaOrganizationsFederationRulesWorkspacesNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaFederationRuleWorkspace, Swift.Error> {
-        return BetaOrganizationsFederationRulesWorkspacesMethods.listBetaOrganizationsFederationRulesWorkspacesPaginated(
+        BetaOrganizationsFederationRulesWorkspacesMethods.listBetaOrganizationsFederationRulesWorkspacesPaginated(
             config: config,
             federationRuleId: federationRuleId,
             limit: limit,
@@ -93,7 +93,7 @@ public final class BetaOrganizationsFederationRulesWorkspacesNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRemoveFederationRuleWorkspaceResponse {
-        return try await BetaOrganizationsFederationRulesWorkspacesMethods.deleteBetaOrganizationsFederationRulesWorkspaces(
+        try await BetaOrganizationsFederationRulesWorkspacesMethods.deleteBetaOrganizationsFederationRulesWorkspaces(
             config: config,
             federationRuleId: federationRuleId,
             workspaceId: workspaceId,

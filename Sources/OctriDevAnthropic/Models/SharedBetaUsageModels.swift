@@ -13,7 +13,6 @@ public indirect enum BetaUsageIterationsItem: Sendable {
 }
 
 extension BetaUsageIterationsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,15 +42,15 @@ extension BetaUsageIterationsItem: Codable {
 extension BetaUsageIterationsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message": return .betaMessageIterationUsage(try BetaMessageIterationUsage(from: decoder))
-        case "compaction": return .betaCompactionIterationUsage(try BetaCompactionIterationUsage(from: decoder))
-        case "advisor_message": return .betaAdvisorMessageIterationUsage(
-            try BetaAdvisorMessageIterationUsage(from: decoder)
-        )
-        case "fallback_message": return .betaFallbackMessageIterationUsage(
-            try BetaFallbackMessageIterationUsage(from: decoder)
-        )
-        default: return nil
+        case "message": try .betaMessageIterationUsage(BetaMessageIterationUsage(from: decoder))
+        case "compaction": try .betaCompactionIterationUsage(BetaCompactionIterationUsage(from: decoder))
+        case "advisor_message": try .betaAdvisorMessageIterationUsage(
+                BetaAdvisorMessageIterationUsage(from: decoder)
+            )
+        case "fallback_message": try .betaFallbackMessageIterationUsage(
+                BetaFallbackMessageIterationUsage(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -132,60 +131,60 @@ public struct BetaUsage: Codable, Sendable {
         self.serverToolUse = serverToolUse
         self.serviceTier = serviceTier
         self.speed = speed
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "input_tokens",
+            Double(self.inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(self.outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension BetaUsage {
-    public init(from decoder: Decoder) throws {
+public extension BetaUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheCreation = try container.sdkDecodeIfPresent(.cacheCreation)
-        self.cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
-        self.cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
-        self.fallbackCredit = try container.sdkDecodeIfPresent(.fallbackCredit)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.iterations = try container.sdkDecodeIfPresent(.iterations)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
-        self.serverToolUse = try container.sdkDecodeIfPresent(.serverToolUse)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        cacheCreation = try container.sdkDecodeIfPresent(.cacheCreation)
+        cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
+        cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
+        fallbackCredit = try container.sdkDecodeIfPresent(.fallbackCredit)
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        iterations = try container.sdkDecodeIfPresent(.iterations)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
+        serverToolUse = try container.sdkDecodeIfPresent(.serverToolUse)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        try validateRange(
+            "input_tokens",
+            Double(inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 

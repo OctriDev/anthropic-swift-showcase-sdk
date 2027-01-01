@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsFederationRulesWorkspacesMethods {}
 
-extension BetaOrganizationsFederationRulesWorkspacesMethods {
+public extension BetaOrganizationsFederationRulesWorkspacesMethods {
     /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
     /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Enable a
     /// federation rule for a workspace. Idempotent; re-enabling returns the existing enablement. The rule and workspace
@@ -25,7 +25,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
     ///   - anthropicBeta: Optional header to specify the beta version(s) you want to
     ///     use. To use multiple betas, use a comma separated list like `beta1,beta2` or
     ///     specify the header multiple times for each beta.
-    public static func createBetaOrganizationsFederationRulesWorkspaces(
+    static func createBetaOrganizationsFederationRulesWorkspaces(
         config: ClientConfig,
         federationRuleId: String,
         workspaceId: String,
@@ -39,7 +39,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
             [
                 "/v1/organizations/federation_rules/",
                 sdkPathParameter("federation_rule_id", federationRuleId),
-                "/workspaces?beta=true"
+                "/workspaces?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,8 +65,9 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -76,6 +77,6 @@ struct CreateBetaOrganizationsFederationRulesWorkspacesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.workspaceId, forKey: SdkCodingKey("workspace_id"))
+        try keyedContainer.encode(workspaceId, forKey: SdkCodingKey("workspace_id"))
     }
 }

@@ -22,19 +22,19 @@ public struct BetaMessagesUsageReportTimeBucket: Codable, Sendable {
         self.startingAt = startingAt
         self.endingAt = endingAt
         self.results = results
-            try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
-            try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
+        try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
+        try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
     }
 }
 
-extension BetaMessagesUsageReportTimeBucket {
-    public init(from decoder: Decoder) throws {
+public extension BetaMessagesUsageReportTimeBucket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startingAt = try container.sdkDecodeRequired(.startingAt)
-        self.endingAt = try container.sdkDecodeRequired(.endingAt)
-        self.results = try container.sdkDecodeRequired(.results)
-            try sdkValidateDateTime("starting_at", sdkWireString(self.startingAt))
-            try sdkValidateDateTime("ending_at", sdkWireString(self.endingAt))
+        startingAt = try container.sdkDecodeRequired(.startingAt)
+        endingAt = try container.sdkDecodeRequired(.endingAt)
+        results = try container.sdkDecodeRequired(.results)
+        try sdkValidateDateTime("starting_at", sdkWireString(startingAt))
+        try sdkValidateDateTime("ending_at", sdkWireString(endingAt))
     }
 }
 
@@ -62,12 +62,12 @@ public struct BetaGetMessagesUsageReportResponse: Codable, Sendable, SdkResource
     }
 }
 
-extension BetaGetMessagesUsageReportResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaGetMessagesUsageReportResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -149,22 +149,22 @@ public struct BetaMessagesUsageReportItem: Codable, Sendable {
     }
 }
 
-extension BetaMessagesUsageReportItem {
-    public init(from decoder: Decoder) throws {
+public extension BetaMessagesUsageReportItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uncachedInputTokens = try container.sdkDecodeRequired(.uncachedInputTokens)
-        self.cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
-        self.cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.serverToolUse = try container.sdkDecodeRequired(.serverToolUse)
-        self.apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.accountId = try container.sdkDecodeIfPresent(.accountId)
-        self.serviceAccountId = try container.sdkDecodeIfPresent(.serviceAccountId)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        uncachedInputTokens = try container.sdkDecodeRequired(.uncachedInputTokens)
+        cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
+        cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        serverToolUse = try container.sdkDecodeRequired(.serverToolUse)
+        apiKeyId = try container.sdkDecodeIfPresent(.apiKeyId)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        accountId = try container.sdkDecodeIfPresent(.accountId)
+        serviceAccountId = try container.sdkDecodeIfPresent(.serviceAccountId)
+        model = try container.sdkDecodeIfPresent(.model)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
     }
 }
 

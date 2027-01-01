@@ -13,7 +13,6 @@ public indirect enum BetaRequestBrowserStateBlockStateChangesItem: Sendable {
 }
 
 extension BetaRequestBrowserStateBlockStateChangesItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,16 +42,16 @@ extension BetaRequestBrowserStateBlockStateChangesItem: Codable {
 extension BetaRequestBrowserStateBlockStateChangesItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "tab_opened": return .betaBrowserStateChangeTabOpened(try BetaBrowserStateChangeTabOpened(from: decoder))
-        case "download_started": return .betaBrowserStateChangeDownloadStarted(
-            try BetaBrowserStateChangeDownloadStarted(from: decoder)
-        )
+        case "tab_opened": try .betaBrowserStateChangeTabOpened(BetaBrowserStateChangeTabOpened(from: decoder))
+        case "download_started": try .betaBrowserStateChangeDownloadStarted(
+                BetaBrowserStateChangeDownloadStarted(from: decoder)
+            )
         case "download_completed":
-        return .betaBrowserStateChangeDownloadCompleted(try BetaBrowserStateChangeDownloadCompleted(from: decoder))
-        case "download_failed": return .betaBrowserStateChangeDownloadFailed(
-            try BetaBrowserStateChangeDownloadFailed(from: decoder)
-        )
-        default: return nil
+            try .betaBrowserStateChangeDownloadCompleted(BetaBrowserStateChangeDownloadCompleted(from: decoder))
+        case "download_failed": try .betaBrowserStateChangeDownloadFailed(
+                BetaBrowserStateChangeDownloadFailed(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -64,7 +63,6 @@ public indirect enum BetaRequestBrowserStateBlockCacheControl: Sendable {
 }
 
 extension BetaRequestBrowserStateBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -91,8 +89,8 @@ extension BetaRequestBrowserStateBlockCacheControl: Codable {
 extension BetaRequestBrowserStateBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -140,31 +138,31 @@ public struct BetaRequestBrowserStateBlock: Codable, Sendable {
         self.cacheControl = cacheControl
         self.stateChanges = stateChanges
         self.clear = clear
-            try validateItems("tabs", self.tabs, min: nil, max: 100)
-            try sdkValidateRawEnum("type", self.type, BetaRequestBrowserStateBlockType.allCases.map(\.rawValue))
+        try validateItems("tabs", self.tabs, min: nil, max: 100)
+        try sdkValidateRawEnum("type", self.type, BetaRequestBrowserStateBlockType.allCases.map(\.rawValue))
         if let value = self.stateChanges {
             try validateItems("state_changes", value, min: 1, max: 200)
         }
     }
 }
 
-extension BetaRequestBrowserStateBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaRequestBrowserStateBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tabs = try container.sdkDecodeRequired(.tabs)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.stateChanges = try container.sdkDecodeIfPresent(.stateChanges)
-            try validateItems("tabs", self.tabs, min: nil, max: 100)
-            try sdkValidateRawEnum("type", self.type, BetaRequestBrowserStateBlockType.allCases.map(\.rawValue))
-        if let value = self.stateChanges {
+        tabs = try container.sdkDecodeRequired(.tabs)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        stateChanges = try container.sdkDecodeIfPresent(.stateChanges)
+        try validateItems("tabs", tabs, min: nil, max: 100)
+        try sdkValidateRawEnum("type", type, BetaRequestBrowserStateBlockType.allCases.map(\.rawValue))
+        if let value = stateChanges {
             try validateItems("state_changes", value, min: 1, max: 200)
         }
     }
 }
 
-extension BetaRequestBrowserStateBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRequestBrowserStateBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(tabs, forKey: .tabs)
         try container.encode(type, forKey: .type)

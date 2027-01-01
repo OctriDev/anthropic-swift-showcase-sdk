@@ -46,14 +46,14 @@ public struct BetaAnalyticsCostUsersResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaAnalyticsCostUsersResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsCostUsersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.dataRefreshedAt = try container.sdkDecodeIfPresent(.dataRefreshedAt)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
+        data = try container.sdkDecodeRequired(.data)
+        dataRefreshedAt = try container.sdkDecodeIfPresent(.dataRefreshedAt)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
     }
 }
 
@@ -160,38 +160,38 @@ public struct BetaAnalyticsCostUsersItem: Codable, Sendable {
         self.speed = speed
         self.startingAt = startingAt
         self.tokenType = tokenType
-            try sdkValidateRawEnum(
-                "currency",
-                self.currency,
-                BetaAnalyticsCostUsersItemCurrency.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "currency",
+            self.currency,
+            BetaAnalyticsCostUsersItemCurrency.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaAnalyticsCostUsersItem {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsCostUsersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-        self.costType = try container.sdkDecodeIfPresent(.costType)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.endingAt = try container.sdkDecodeIfPresent(.endingAt)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
-        self.listAmount = try container.sdkDecodeRequired(.listAmount)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.requests = try container.sdkDecodeIfPresent(.requests)
-        self.slackChannelId = try container.sdkDecodeIfPresent(.slackChannelId)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-        self.startingAt = try container.sdkDecodeIfPresent(.startingAt)
-        self.tokenType = try container.sdkDecodeIfPresent(.tokenType)
-            try sdkValidateRawEnum(
-                "currency",
-                self.currency,
-                BetaAnalyticsCostUsersItemCurrency.allCases.map(\.rawValue)
-            )
+        actor = try container.sdkDecodeRequired(.actor)
+        amount = try container.sdkDecodeRequired(.amount)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        costType = try container.sdkDecodeIfPresent(.costType)
+        currency = try container.sdkDecodeRequired(.currency)
+        endingAt = try container.sdkDecodeIfPresent(.endingAt)
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        listAmount = try container.sdkDecodeRequired(.listAmount)
+        model = try container.sdkDecodeIfPresent(.model)
+        product = try container.sdkDecodeIfPresent(.product)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        requests = try container.sdkDecodeIfPresent(.requests)
+        slackChannelId = try container.sdkDecodeIfPresent(.slackChannelId)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        startingAt = try container.sdkDecodeIfPresent(.startingAt)
+        tokenType = try container.sdkDecodeIfPresent(.tokenType)
+        try sdkValidateRawEnum(
+            "currency",
+            currency,
+            BetaAnalyticsCostUsersItemCurrency.allCases.map(\.rawValue)
+        )
     }
 }
 

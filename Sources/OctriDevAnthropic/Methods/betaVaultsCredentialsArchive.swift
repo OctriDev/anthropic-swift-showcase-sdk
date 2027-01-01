@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaVaultsCredentialsMethods {
+public extension BetaVaultsCredentialsMethods {
     /// Archives a credential stored in a vault. Use the vault and credential identifiers to select the credential; the
     /// response returns the credential record with its archive state.
     ///
@@ -19,7 +19,7 @@ extension BetaVaultsCredentialsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func archiveBetaVaultsCredentials(
+    static func archiveBetaVaultsCredentials(
         config: ClientConfig,
         vaultId: String,
         credentialId: String,
@@ -34,7 +34,7 @@ extension BetaVaultsCredentialsMethods {
                 sdkPathParameter("vault_id", vaultId),
                 "/credentials/",
                 sdkPathParameter("credential_id", credentialId),
-                "/archive?beta=true"
+                "/archive?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -59,8 +59,9 @@ extension BetaVaultsCredentialsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

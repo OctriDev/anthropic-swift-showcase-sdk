@@ -26,7 +26,7 @@ public final class BetaDreamsNamespace: Sendable {
         outputBehavior: BetaOutputBehavior? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDream {
-        return try await BetaDreamsMethods.createBetaDreams(
+        try await BetaDreamsMethods.createBetaDreams(
             config: config,
             inputs: inputs,
             model: model,
@@ -45,7 +45,7 @@ public final class BetaDreamsNamespace: Sendable {
         options: BetaDreamsMethods.ListBetaDreamsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListDreamsResponse {
-        return try await BetaDreamsMethods.listBetaDreams(
+        try await BetaDreamsMethods.listBetaDreams(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -59,7 +59,7 @@ public final class BetaDreamsNamespace: Sendable {
         options: BetaDreamsMethods.ListBetaDreamsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaDream, Swift.Error> {
-        return BetaDreamsMethods.listBetaDreamsPaginated(
+        BetaDreamsMethods.listBetaDreamsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -75,7 +75,7 @@ public final class BetaDreamsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDream {
-        return try await BetaDreamsMethods.retrieveBetaDreams(
+        try await BetaDreamsMethods.retrieveBetaDreams(
             config: config,
             dreamId: dreamId,
             anthropicBeta: anthropicBeta,
@@ -92,7 +92,7 @@ public final class BetaDreamsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDream {
-        return try await BetaDreamsMethods.cancelBetaDreams(
+        try await BetaDreamsMethods.cancelBetaDreams(
             config: config,
             dreamId: dreamId,
             anthropicBeta: anthropicBeta,
@@ -109,7 +109,7 @@ public final class BetaDreamsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDream {
-        return try await BetaDreamsMethods.archiveBetaDreams(
+        try await BetaDreamsMethods.archiveBetaDreams(
             config: config,
             dreamId: dreamId,
             anthropicBeta: anthropicBeta,

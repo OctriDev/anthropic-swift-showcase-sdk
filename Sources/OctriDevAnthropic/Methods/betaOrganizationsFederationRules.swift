@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaOrganizationsFederationRulesMethods {}
 
-extension BetaOrganizationsFederationRulesMethods {
-    public struct CreateBetaOrganizationsFederationRulesOptions: Codable, Sendable {
+public extension BetaOrganizationsFederationRulesMethods {
+    struct CreateBetaOrganizationsFederationRulesOptions: Codable, Sendable {
         public var issuerId: String
         public var match: BetaRuleMatch
         public var name: String
@@ -89,7 +89,7 @@ extension BetaOrganizationsFederationRulesMethods {
     ///     unless `applies_to_all_workspaces` is true. Additional workspaces can be
     ///     added via the `/federation_rules/{federation_rule_id}/workspaces`
     ///     sub-resource.
-    public static func createBetaOrganizationsFederationRules(
+    static func createBetaOrganizationsFederationRules(
         config: ClientConfig,
         options: CreateBetaOrganizationsFederationRulesOptions,
         requestOptions: RequestOptions? = nil
@@ -131,8 +131,9 @@ extension BetaOrganizationsFederationRulesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -156,35 +157,35 @@ extension BetaOrganizationsFederationRulesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.issuerId, forKey: SdkCodingKey("issuer_id"))
-            try keyedContainer.encode(self.match, forKey: SdkCodingKey("match"))
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.oauthScope, forKey: SdkCodingKey("oauth_scope"))
-            try keyedContainer.encode(self.target, forKey: SdkCodingKey("target"))
+            try keyedContainer.encode(issuerId, forKey: SdkCodingKey("issuer_id"))
+            try keyedContainer.encode(match, forKey: SdkCodingKey("match"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(oauthScope, forKey: SdkCodingKey("oauth_scope"))
+            try keyedContainer.encode(target, forKey: SdkCodingKey("target"))
             try keyedContainer.encodeIfPresent(
-                self.appliesToAllWorkspaces,
+                appliesToAllWorkspaces,
                 forKey: SdkCodingKey("applies_to_all_workspaces")
             )
-            try keyedContainer.encodeIfPresent(self.attributes, forKey: SdkCodingKey("attributes"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(attributes, forKey: SdkCodingKey("attributes"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
             try keyedContainer.encodeIfPresent(
-                self.tokenLifetimeSeconds,
+                tokenLifetimeSeconds,
                 forKey: SdkCodingKey("token_lifetime_seconds")
             )
-            try keyedContainer.encodeIfPresent(self.workspaceId, forKey: SdkCodingKey("workspace_id"))
+            try keyedContainer.encodeIfPresent(workspaceId, forKey: SdkCodingKey("workspace_id"))
         }
 
         init(options: CreateBetaOrganizationsFederationRulesOptions) {
-            self.issuerId = options.issuerId
-            self.match = options.match
-            self.name = options.name
-            self.oauthScope = options.oauthScope
-            self.target = options.target
-            self.appliesToAllWorkspaces = options.appliesToAllWorkspaces
-            self.attributes = options.attributes
-            self.description = options.description
-            self.tokenLifetimeSeconds = options.tokenLifetimeSeconds
-            self.workspaceId = options.workspaceId
+            issuerId = options.issuerId
+            match = options.match
+            name = options.name
+            oauthScope = options.oauthScope
+            target = options.target
+            appliesToAllWorkspaces = options.appliesToAllWorkspaces
+            attributes = options.attributes
+            description = options.description
+            tokenLifetimeSeconds = options.tokenLifetimeSeconds
+            workspaceId = options.workspaceId
         }
     }
 }

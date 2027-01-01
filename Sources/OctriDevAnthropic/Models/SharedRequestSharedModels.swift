@@ -40,61 +40,61 @@ public struct RequestPageLocationCitation: Codable, Sendable {
         self.endPageNumber = endPageNumber
         self.startPageNumber = startPageNumber
         self.type = type
-            try validateRange(
-                "document_index",
-                Double(self.documentIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "start_page_number",
-                Double(self.startPageNumber),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, RequestPageLocationCitationType.allCases.map(\.rawValue))
+        try validateRange(
+            "document_index",
+            Double(self.documentIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "start_page_number",
+            Double(self.startPageNumber),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, RequestPageLocationCitationType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestPageLocationCitation {
-    public init(from decoder: Decoder) throws {
+public extension RequestPageLocationCitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citedText = try container.sdkDecodeRequired(.citedText)
-        self.documentIndex = try container.sdkDecodeRequired(.documentIndex)
-        self.documentTitle = try container.sdkDecodeIfPresent(.documentTitle)
-        self.endPageNumber = try container.sdkDecodeRequired(.endPageNumber)
-        self.startPageNumber = try container.sdkDecodeRequired(.startPageNumber)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateRange(
-                "document_index",
-                Double(self.documentIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "start_page_number",
-                Double(self.startPageNumber),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, RequestPageLocationCitationType.allCases.map(\.rawValue))
+        citedText = try container.sdkDecodeRequired(.citedText)
+        documentIndex = try container.sdkDecodeRequired(.documentIndex)
+        documentTitle = try container.sdkDecodeIfPresent(.documentTitle)
+        endPageNumber = try container.sdkDecodeRequired(.endPageNumber)
+        startPageNumber = try container.sdkDecodeRequired(.startPageNumber)
+        type = try container.sdkDecodeRequired(.type)
+        try validateRange(
+            "document_index",
+            Double(documentIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "start_page_number",
+            Double(startPageNumber),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, RequestPageLocationCitationType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestPageLocationCitation {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestPageLocationCitation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(citedText, forKey: .citedText)
         try container.encode(documentIndex, forKey: .documentIndex)
@@ -146,61 +146,61 @@ public struct RequestContentBlockLocationCitation: Codable, Sendable {
         self.endBlockIndex = endBlockIndex
         self.startBlockIndex = startBlockIndex
         self.type = type
-            try validateRange(
-                "document_index",
-                Double(self.documentIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "start_block_index",
-                Double(self.startBlockIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, RequestContentBlockLocationCitationType.allCases.map(\.rawValue))
+        try validateRange(
+            "document_index",
+            Double(self.documentIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "start_block_index",
+            Double(self.startBlockIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, RequestContentBlockLocationCitationType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestContentBlockLocationCitation {
-    public init(from decoder: Decoder) throws {
+public extension RequestContentBlockLocationCitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citedText = try container.sdkDecodeRequired(.citedText)
-        self.documentIndex = try container.sdkDecodeRequired(.documentIndex)
-        self.documentTitle = try container.sdkDecodeIfPresent(.documentTitle)
-        self.endBlockIndex = try container.sdkDecodeRequired(.endBlockIndex)
-        self.startBlockIndex = try container.sdkDecodeRequired(.startBlockIndex)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateRange(
-                "document_index",
-                Double(self.documentIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "start_block_index",
-                Double(self.startBlockIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, RequestContentBlockLocationCitationType.allCases.map(\.rawValue))
+        citedText = try container.sdkDecodeRequired(.citedText)
+        documentIndex = try container.sdkDecodeRequired(.documentIndex)
+        documentTitle = try container.sdkDecodeIfPresent(.documentTitle)
+        endBlockIndex = try container.sdkDecodeRequired(.endBlockIndex)
+        startBlockIndex = try container.sdkDecodeRequired(.startBlockIndex)
+        type = try container.sdkDecodeRequired(.type)
+        try validateRange(
+            "document_index",
+            Double(documentIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "start_block_index",
+            Double(startBlockIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, RequestContentBlockLocationCitationType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestContentBlockLocationCitation {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestContentBlockLocationCitation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(citedText, forKey: .citedText)
         try container.encode(documentIndex, forKey: .documentIndex)
@@ -248,61 +248,61 @@ public struct RequestCharLocationCitation: Codable, Sendable {
         self.endCharIndex = endCharIndex
         self.startCharIndex = startCharIndex
         self.type = type
-            try validateRange(
-                "document_index",
-                Double(self.documentIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "start_char_index",
-                Double(self.startCharIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, RequestCharLocationCitationType.allCases.map(\.rawValue))
+        try validateRange(
+            "document_index",
+            Double(self.documentIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "start_char_index",
+            Double(self.startCharIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", self.type, RequestCharLocationCitationType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestCharLocationCitation {
-    public init(from decoder: Decoder) throws {
+public extension RequestCharLocationCitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citedText = try container.sdkDecodeRequired(.citedText)
-        self.documentIndex = try container.sdkDecodeRequired(.documentIndex)
-        self.documentTitle = try container.sdkDecodeIfPresent(.documentTitle)
-        self.endCharIndex = try container.sdkDecodeRequired(.endCharIndex)
-        self.startCharIndex = try container.sdkDecodeRequired(.startCharIndex)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateRange(
-                "document_index",
-                Double(self.documentIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "start_char_index",
-                Double(self.startCharIndex),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum("type", self.type, RequestCharLocationCitationType.allCases.map(\.rawValue))
+        citedText = try container.sdkDecodeRequired(.citedText)
+        documentIndex = try container.sdkDecodeRequired(.documentIndex)
+        documentTitle = try container.sdkDecodeIfPresent(.documentTitle)
+        endCharIndex = try container.sdkDecodeRequired(.endCharIndex)
+        startCharIndex = try container.sdkDecodeRequired(.startCharIndex)
+        type = try container.sdkDecodeRequired(.type)
+        try validateRange(
+            "document_index",
+            Double(documentIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "start_char_index",
+            Double(startCharIndex),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum("type", type, RequestCharLocationCitationType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestCharLocationCitation {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestCharLocationCitation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(citedText, forKey: .citedText)
         try container.encode(documentIndex, forKey: .documentIndex)
@@ -346,22 +346,22 @@ public struct RequestContainerUploadBlock: Codable, Sendable {
         self.type = type
         self.cacheControl = cacheControl
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, RequestContainerUploadBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestContainerUploadBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestContainerUploadBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestContainerUploadBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-            try sdkValidateRawEnum("type", self.type, RequestContainerUploadBlockType.allCases.map(\.rawValue))
+        fileId = try container.sdkDecodeRequired(.fileId)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        try sdkValidateRawEnum("type", type, RequestContainerUploadBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestContainerUploadBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestContainerUploadBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(fileId, forKey: .fileId)
         try container.encode(type, forKey: .type)
@@ -403,14 +403,14 @@ public struct RequestCounts: Codable, Sendable {
     }
 }
 
-extension RequestCounts {
-    public init(from decoder: Decoder) throws {
+public extension RequestCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.canceled = try container.sdkDecodeRequired(.canceled)
-        self.errored = try container.sdkDecodeRequired(.errored)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.processing = try container.sdkDecodeRequired(.processing)
-        self.succeeded = try container.sdkDecodeRequired(.succeeded)
+        canceled = try container.sdkDecodeRequired(.canceled)
+        errored = try container.sdkDecodeRequired(.errored)
+        expired = try container.sdkDecodeRequired(.expired)
+        processing = try container.sdkDecodeRequired(.processing)
+        succeeded = try container.sdkDecodeRequired(.succeeded)
     }
 }
 
@@ -429,16 +429,16 @@ public struct RequestRedactedThinkingBlock: Codable, Sendable {
     public init(data: String, type: RequestRedactedThinkingBlockType) throws {
         self.data = data
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RequestRedactedThinkingBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestRedactedThinkingBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestRedactedThinkingBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestRedactedThinkingBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RequestRedactedThinkingBlockType.allCases.map(\.rawValue))
+        data = try container.sdkDecodeRequired(.data)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RequestRedactedThinkingBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -449,7 +449,6 @@ public indirect enum RequestContainerUploadBlockCacheControl: Sendable {
 }
 
 extension RequestContainerUploadBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -476,8 +475,8 @@ extension RequestContainerUploadBlockCacheControl: Codable {
 extension RequestContainerUploadBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -502,17 +501,17 @@ public struct RequestThinkingBlock: Codable, Sendable {
         self.signature = signature
         self.thinking = thinking
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RequestThinkingBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RequestThinkingBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestThinkingBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestThinkingBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.signature = try container.sdkDecodeRequired(.signature)
-        self.thinking = try container.sdkDecodeRequired(.thinking)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RequestThinkingBlockType.allCases.map(\.rawValue))
+        signature = try container.sdkDecodeRequired(.signature)
+        thinking = try container.sdkDecodeRequired(.thinking)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RequestThinkingBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -529,10 +528,10 @@ public struct RequestCitationsConfig: Codable, Sendable {
     }
 }
 
-extension RequestCitationsConfig {
-    public init(from decoder: Decoder) throws {
+public extension RequestCitationsConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -569,27 +568,27 @@ public struct RequestEncryptedCodeExecutionResultBlock: Codable, Sendable {
         self.returnCode = returnCode
         self.stderr = stderr
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestEncryptedCodeExecutionResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RequestEncryptedCodeExecutionResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestEncryptedCodeExecutionResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestEncryptedCodeExecutionResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.encryptedStdout = try container.sdkDecodeRequired(.encryptedStdout)
-        self.returnCode = try container.sdkDecodeRequired(.returnCode)
-        self.stderr = try container.sdkDecodeRequired(.stderr)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestEncryptedCodeExecutionResultBlockType.allCases.map(\.rawValue)
-            )
+        content = try container.sdkDecodeRequired(.content)
+        encryptedStdout = try container.sdkDecodeRequired(.encryptedStdout)
+        returnCode = try container.sdkDecodeRequired(.returnCode)
+        stderr = try container.sdkDecodeRequired(.stderr)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RequestEncryptedCodeExecutionResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 

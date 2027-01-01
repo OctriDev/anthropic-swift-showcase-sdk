@@ -20,7 +20,7 @@ public final class BetaDeploymentsNamespace: Sendable {
         options: BetaDeploymentsMethods.CreateBetaDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeployment {
-        return try await BetaDeploymentsMethods.createBetaDeployments(
+        try await BetaDeploymentsMethods.createBetaDeployments(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class BetaDeploymentsNamespace: Sendable {
         options: BetaDeploymentsMethods.ListBetaDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListDeploymentsData {
-        return try await BetaDeploymentsMethods.listBetaDeployments(
+        try await BetaDeploymentsMethods.listBetaDeployments(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -48,7 +48,7 @@ public final class BetaDeploymentsNamespace: Sendable {
         options: BetaDeploymentsMethods.ListBetaDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsDeployment, Swift.Error> {
-        return BetaDeploymentsMethods.listBetaDeploymentsPaginated(
+        BetaDeploymentsMethods.listBetaDeploymentsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -64,7 +64,7 @@ public final class BetaDeploymentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeployment {
-        return try await BetaDeploymentsMethods.retrieveBetaDeployments(
+        try await BetaDeploymentsMethods.retrieveBetaDeployments(
             config: config,
             deploymentId: deploymentId,
             anthropicBeta: anthropicBeta,
@@ -80,7 +80,7 @@ public final class BetaDeploymentsNamespace: Sendable {
         options: BetaDeploymentsMethods.UpdateBetaDeploymentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeployment {
-        return try await BetaDeploymentsMethods.updateBetaDeployments(
+        try await BetaDeploymentsMethods.updateBetaDeployments(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -96,7 +96,7 @@ public final class BetaDeploymentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeployment {
-        return try await BetaDeploymentsMethods.archiveBetaDeployments(
+        try await BetaDeploymentsMethods.archiveBetaDeployments(
             config: config,
             deploymentId: deploymentId,
             anthropicBeta: anthropicBeta,
@@ -114,7 +114,7 @@ public final class BetaDeploymentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeployment {
-        return try await BetaDeploymentsMethods.pauseBetaDeployments(
+        try await BetaDeploymentsMethods.pauseBetaDeployments(
             config: config,
             deploymentId: deploymentId,
             anthropicBeta: anthropicBeta,
@@ -131,7 +131,7 @@ public final class BetaDeploymentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeployment {
-        return try await BetaDeploymentsMethods.unpauseBetaDeployments(
+        try await BetaDeploymentsMethods.unpauseBetaDeployments(
             config: config,
             deploymentId: deploymentId,
             anthropicBeta: anthropicBeta,
@@ -141,17 +141,17 @@ public final class BetaDeploymentsNamespace: Sendable {
     }
 }
 
-extension BetaDeploymentsNamespace {
+public extension BetaDeploymentsNamespace {
     /// Triggers an immediate run of a deployment and records the attempt as an append-only deployment run. Use
     /// `deployment_id` to choose which deployment to run; the response records whether session creation succeeded or
     /// failed. Use the returned run record's `session_id` or `error` to inspect the outcome.
-    public func run(
+    func run(
         deploymentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeploymentRun {
-        return try await BetaDeploymentsMethods.runBetaDeployments(
+        try await BetaDeploymentsMethods.runBetaDeployments(
             config: config,
             deploymentId: deploymentId,
             anthropicBeta: anthropicBeta,

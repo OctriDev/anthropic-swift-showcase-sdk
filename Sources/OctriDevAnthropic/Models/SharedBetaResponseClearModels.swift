@@ -21,61 +21,61 @@ public struct BetaResponseClearToolUses20250919Edit: Codable, Sendable {
         self.clearedInputTokens = clearedInputTokens
         self.clearedToolUses = clearedToolUses
         self.type = type
-            try validateRange(
-                "cleared_input_tokens",
-                Double(self.clearedInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cleared_tool_uses",
-                Double(self.clearedToolUses),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseClearToolUses20250919EditType.allCases.map(\.rawValue)
-            )
+        try validateRange(
+            "cleared_input_tokens",
+            Double(self.clearedInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cleared_tool_uses",
+            Double(self.clearedToolUses),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseClearToolUses20250919EditType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseClearToolUses20250919Edit {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseClearToolUses20250919Edit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clearedInputTokens = try container.sdkDecodeRequired(.clearedInputTokens)
-        self.clearedToolUses = try container.sdkDecodeRequired(.clearedToolUses)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateRange(
-                "cleared_input_tokens",
-                Double(self.clearedInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cleared_tool_uses",
-                Double(self.clearedToolUses),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseClearToolUses20250919EditType.allCases.map(\.rawValue)
-            )
+        clearedInputTokens = try container.sdkDecodeRequired(.clearedInputTokens)
+        clearedToolUses = try container.sdkDecodeRequired(.clearedToolUses)
+        type = try container.sdkDecodeRequired(.type)
+        try validateRange(
+            "cleared_input_tokens",
+            Double(clearedInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cleared_tool_uses",
+            Double(clearedToolUses),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseClearToolUses20250919EditType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -101,61 +101,61 @@ public struct BetaResponseClearThinking20251015Edit: Codable, Sendable {
         self.clearedInputTokens = clearedInputTokens
         self.clearedThinkingTurns = clearedThinkingTurns
         self.type = type
-            try validateRange(
-                "cleared_input_tokens",
-                Double(self.clearedInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cleared_thinking_turns",
-                Double(self.clearedThinkingTurns),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseClearThinking20251015EditType.allCases.map(\.rawValue)
-            )
+        try validateRange(
+            "cleared_input_tokens",
+            Double(self.clearedInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cleared_thinking_turns",
+            Double(self.clearedThinkingTurns),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseClearThinking20251015EditType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseClearThinking20251015Edit {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseClearThinking20251015Edit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clearedInputTokens = try container.sdkDecodeRequired(.clearedInputTokens)
-        self.clearedThinkingTurns = try container.sdkDecodeRequired(.clearedThinkingTurns)
-        self.type = try container.sdkDecodeRequired(.type)
-            try validateRange(
-                "cleared_input_tokens",
-                Double(self.clearedInputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "cleared_thinking_turns",
-                Double(self.clearedThinkingTurns),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseClearThinking20251015EditType.allCases.map(\.rawValue)
-            )
+        clearedInputTokens = try container.sdkDecodeRequired(.clearedInputTokens)
+        clearedThinkingTurns = try container.sdkDecodeRequired(.clearedThinkingTurns)
+        type = try container.sdkDecodeRequired(.type)
+        try validateRange(
+            "cleared_input_tokens",
+            Double(clearedInputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "cleared_thinking_turns",
+            Double(clearedThinkingTurns),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseClearThinking20251015EditType.allCases.map(\.rawValue)
+        )
     }
 }
 

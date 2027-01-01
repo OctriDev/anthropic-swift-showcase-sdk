@@ -17,16 +17,16 @@ public struct FileImageSource: Codable, Sendable {
     public init(fileId: String, type: FileImageSourceType) throws {
         self.fileId = fileId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, FileImageSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FileImageSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension FileImageSource {
-    public init(from decoder: Decoder) throws {
+public extension FileImageSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, FileImageSourceType.allCases.map(\.rawValue))
+        fileId = try container.sdkDecodeRequired(.fileId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, FileImageSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -44,16 +44,16 @@ public struct FileDocumentSource: Codable, Sendable {
     public init(fileId: String, type: FileDocumentSourceType) throws {
         self.fileId = fileId
         self.type = type
-            try sdkValidateRawEnum("type", self.type, FileDocumentSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FileDocumentSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension FileDocumentSource {
-    public init(from decoder: Decoder) throws {
+public extension FileDocumentSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, FileDocumentSourceType.allCases.map(\.rawValue))
+        fileId = try container.sdkDecodeRequired(.fileId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, FileDocumentSourceType.allCases.map(\.rawValue))
     }
 }
 

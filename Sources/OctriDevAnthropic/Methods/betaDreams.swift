@@ -65,8 +65,9 @@ extension BetaDreamsMethods {
                 "500": BetaDreamingErrorResponse.self,
                 "501": BetaDreamingErrorResponse.self,
                 "503": BetaDreamingErrorResponse.self,
-                "504": BetaDreamingErrorResponse.self
-            ])
+                "504": BetaDreamingErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -82,10 +83,10 @@ extension BetaDreamsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.inputs, forKey: SdkCodingKey("inputs"))
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.outputBehavior, forKey: SdkCodingKey("output_behavior"))
+            try keyedContainer.encode(inputs, forKey: SdkCodingKey("inputs"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(outputBehavior, forKey: SdkCodingKey("output_behavior"))
         }
     }
 }

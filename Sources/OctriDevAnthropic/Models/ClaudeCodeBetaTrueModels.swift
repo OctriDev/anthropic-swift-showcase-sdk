@@ -11,7 +11,6 @@ public indirect enum BetaClaudeCodeUsageReportItemActor: Sendable {
 }
 
 extension BetaClaudeCodeUsageReportItemActor: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension BetaClaudeCodeUsageReportItemActor: Codable {
 extension BetaClaudeCodeUsageReportItemActor {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user_actor": return .betaClaudeCodeUserActor(try BetaClaudeCodeUserActor(from: decoder))
-        case "api_actor": return .betaClaudeCodeApiActor(try BetaClaudeCodeApiActor(from: decoder))
-        default: return nil
+        case "user_actor": try .betaClaudeCodeUserActor(BetaClaudeCodeUserActor(from: decoder))
+        case "api_actor": try .betaClaudeCodeApiActor(BetaClaudeCodeApiActor(from: decoder))
+        default: nil
         }
     }
 }
@@ -60,16 +59,16 @@ public struct BetaClaudeCodeApiActor: Codable, Sendable {
     public init(apiKeyName: String, type: BetaClaudeCodeApiActorType) throws {
         self.apiKeyName = apiKeyName
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaClaudeCodeApiActorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaClaudeCodeApiActorType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaClaudeCodeApiActor {
-    public init(from decoder: Decoder) throws {
+public extension BetaClaudeCodeApiActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyName = try container.sdkDecodeRequired(.apiKeyName)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaClaudeCodeApiActorType.allCases.map(\.rawValue))
+        apiKeyName = try container.sdkDecodeRequired(.apiKeyName)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaClaudeCodeApiActorType.allCases.map(\.rawValue))
     }
 }
 
@@ -132,24 +131,24 @@ public struct BetaClaudeCodeUsageReportItem: Codable, Sendable {
         self.terminalType = terminalType
         self.toolActions = toolActions
         self.subscriptionType = subscriptionType
-            try sdkValidateDateTime("date", sdkWireString(self.date))
+        try sdkValidateDateTime("date", sdkWireString(self.date))
     }
 }
 
-extension BetaClaudeCodeUsageReportItem {
-    public init(from decoder: Decoder) throws {
+public extension BetaClaudeCodeUsageReportItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.coreMetrics = try container.sdkDecodeRequired(.coreMetrics)
-        self.customerType = try container.sdkDecodeRequired(.customerType)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.isRemote = try container.sdkDecodeRequired(.isRemote)
-        self.modelBreakdown = try container.sdkDecodeRequired(.modelBreakdown)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.terminalType = try container.sdkDecodeRequired(.terminalType)
-        self.toolActions = try container.sdkDecodeRequired(.toolActions)
-        self.subscriptionType = try container.sdkDecodeIfPresent(.subscriptionType)
-            try sdkValidateDateTime("date", sdkWireString(self.date))
+        actor = try container.sdkDecodeRequired(.actor)
+        coreMetrics = try container.sdkDecodeRequired(.coreMetrics)
+        customerType = try container.sdkDecodeRequired(.customerType)
+        date = try container.sdkDecodeRequired(.date)
+        isRemote = try container.sdkDecodeRequired(.isRemote)
+        modelBreakdown = try container.sdkDecodeRequired(.modelBreakdown)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        terminalType = try container.sdkDecodeRequired(.terminalType)
+        toolActions = try container.sdkDecodeRequired(.toolActions)
+        subscriptionType = try container.sdkDecodeIfPresent(.subscriptionType)
+        try sdkValidateDateTime("date", sdkWireString(date))
     }
 }
 
@@ -167,16 +166,16 @@ public struct BetaClaudeCodeUserActor: Codable, Sendable {
     public init(emailAddress: String, type: BetaClaudeCodeUserActorType) throws {
         self.emailAddress = emailAddress
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaClaudeCodeUserActorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaClaudeCodeUserActorType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaClaudeCodeUserActor {
-    public init(from decoder: Decoder) throws {
+public extension BetaClaudeCodeUserActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaClaudeCodeUserActorType.allCases.map(\.rawValue))
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaClaudeCodeUserActorType.allCases.map(\.rawValue))
     }
 }
 
@@ -201,12 +200,12 @@ public struct BetaModelBreakdown: Codable, Sendable {
     }
 }
 
-extension BetaModelBreakdown {
-    public init(from decoder: Decoder) throws {
+public extension BetaModelBreakdown {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.estimatedCost = try container.sdkDecodeRequired(.estimatedCost)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.tokens = try container.sdkDecodeRequired(.tokens)
+        estimatedCost = try container.sdkDecodeRequired(.estimatedCost)
+        model = try container.sdkDecodeRequired(.model)
+        tokens = try container.sdkDecodeRequired(.tokens)
     }
 }
 
@@ -227,11 +226,11 @@ public struct BetaApprovalMetrics: Codable, Sendable {
     }
 }
 
-extension BetaApprovalMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaApprovalMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accepted = try container.sdkDecodeRequired(.accepted)
-        self.rejected = try container.sdkDecodeRequired(.rejected)
+        accepted = try container.sdkDecodeRequired(.accepted)
+        rejected = try container.sdkDecodeRequired(.rejected)
     }
 }
 
@@ -252,11 +251,11 @@ public struct BetaEstimatedCost: Codable, Sendable {
     }
 }
 
-extension BetaEstimatedCost {
-    public init(from decoder: Decoder) throws {
+public extension BetaEstimatedCost {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.currency = try container.sdkDecodeRequired(.currency)
+        amount = try container.sdkDecodeRequired(.amount)
+        currency = try container.sdkDecodeRequired(.currency)
     }
 }
 
@@ -282,12 +281,12 @@ public struct BetaGetClaudeCodeUsageReportResponse: Codable, Sendable, SdkResour
     }
 }
 
-extension BetaGetClaudeCodeUsageReportResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaGetClaudeCodeUsageReportResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -321,13 +320,13 @@ public struct BetaCoreMetrics: Codable, Sendable {
     }
 }
 
-extension BetaCoreMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaCoreMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.commitsByClaudeCode = try container.sdkDecodeRequired(.commitsByClaudeCode)
-        self.linesOfCode = try container.sdkDecodeRequired(.linesOfCode)
-        self.numSessions = try container.sdkDecodeRequired(.numSessions)
-        self.pullRequestsByClaudeCode = try container.sdkDecodeRequired(.pullRequestsByClaudeCode)
+        commitsByClaudeCode = try container.sdkDecodeRequired(.commitsByClaudeCode)
+        linesOfCode = try container.sdkDecodeRequired(.linesOfCode)
+        numSessions = try container.sdkDecodeRequired(.numSessions)
+        pullRequestsByClaudeCode = try container.sdkDecodeRequired(.pullRequestsByClaudeCode)
     }
 }
 
@@ -348,11 +347,11 @@ public struct BetaLinesOfCode: Codable, Sendable {
     }
 }
 
-extension BetaLinesOfCode {
-    public init(from decoder: Decoder) throws {
+public extension BetaLinesOfCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.added = try container.sdkDecodeRequired(.added)
-        self.removed = try container.sdkDecodeRequired(.removed)
+        added = try container.sdkDecodeRequired(.added)
+        removed = try container.sdkDecodeRequired(.removed)
     }
 }
 
@@ -381,13 +380,13 @@ public struct BetaTokenUsage: Codable, Sendable {
     }
 }
 
-extension BetaTokenUsage {
-    public init(from decoder: Decoder) throws {
+public extension BetaTokenUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
-        self.cacheRead = try container.sdkDecodeRequired(.cacheRead)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.output = try container.sdkDecodeRequired(.output)
+        cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
+        cacheRead = try container.sdkDecodeRequired(.cacheRead)
+        input = try container.sdkDecodeRequired(.input)
+        output = try container.sdkDecodeRequired(.output)
     }
 }
 

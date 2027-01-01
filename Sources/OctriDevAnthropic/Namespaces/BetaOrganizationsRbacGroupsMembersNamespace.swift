@@ -21,7 +21,7 @@ public final class BetaOrganizationsRbacGroupsMembersNamespace: Sendable {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteRbacGroupMemberResponse {
-        return try await BetaOrganizationsRbacGroupsMembersMethods.deleteBetaOrganizationsRbacGroupsMembers(
+        try await BetaOrganizationsRbacGroupsMembersMethods.deleteBetaOrganizationsRbacGroupsMembers(
             config: config,
             groupId: groupId,
             userId: userId,
@@ -36,7 +36,7 @@ public final class BetaOrganizationsRbacGroupsMembersNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRbacGroupMemberList {
-        return try await BetaOrganizationsRbacGroupsMembersMethods.listBetaOrganizationsRbacGroupsMembers(
+        try await BetaOrganizationsRbacGroupsMembersMethods.listBetaOrganizationsRbacGroupsMembers(
             config: config,
             groupId: groupId,
             limit: limit,
@@ -52,7 +52,7 @@ public final class BetaOrganizationsRbacGroupsMembersNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaRbacGroupMember, Swift.Error> {
-        return BetaOrganizationsRbacGroupsMembersMethods.listBetaOrganizationsRbacGroupsMembersPaginated(
+        BetaOrganizationsRbacGroupsMembersMethods.listBetaOrganizationsRbacGroupsMembersPaginated(
             config: config,
             groupId: groupId,
             limit: limit,
@@ -69,7 +69,7 @@ public final class BetaOrganizationsRbacGroupsMembersNamespace: Sendable {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRbacGroupMember {
-        return try await BetaOrganizationsRbacGroupsMembersMethods.createBetaOrganizationsRbacGroupsMembers(
+        try await BetaOrganizationsRbacGroupsMembersMethods.createBetaOrganizationsRbacGroupsMembers(
             config: config,
             groupId: groupId,
             userId: userId,

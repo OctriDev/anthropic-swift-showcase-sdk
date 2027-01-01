@@ -12,7 +12,6 @@ public indirect enum BetaManagedAgentsRetryStatus: Sendable {
 }
 
 extension BetaManagedAgentsRetryStatus: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,16 +40,16 @@ extension BetaManagedAgentsRetryStatus: Codable {
 extension BetaManagedAgentsRetryStatus {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "retrying": return .betaManagedAgentsRetryStatusRetrying(
-            try BetaManagedAgentsRetryStatusRetrying(from: decoder)
-        )
-        case "exhausted": return .betaManagedAgentsRetryStatusExhausted(
-            try BetaManagedAgentsRetryStatusExhausted(from: decoder)
-        )
-        case "terminal": return .betaManagedAgentsRetryStatusTerminal(
-            try BetaManagedAgentsRetryStatusTerminal(from: decoder)
-        )
-        default: return nil
+        case "retrying": try .betaManagedAgentsRetryStatusRetrying(
+                BetaManagedAgentsRetryStatusRetrying(from: decoder)
+            )
+        case "exhausted": try .betaManagedAgentsRetryStatusExhausted(
+                BetaManagedAgentsRetryStatusExhausted(from: decoder)
+            )
+        case "terminal": try .betaManagedAgentsRetryStatusTerminal(
+                BetaManagedAgentsRetryStatusTerminal(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -63,7 +62,6 @@ public indirect enum BetaManagedAgentsRubric: Sendable {
 }
 
 extension BetaManagedAgentsRubric: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -91,9 +89,9 @@ extension BetaManagedAgentsRubric: Codable {
 extension BetaManagedAgentsRubric {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file": return .betaManagedAgentsFileRubric(try BetaManagedAgentsFileRubric(from: decoder))
-        case "text": return .betaManagedAgentsTextRubric(try BetaManagedAgentsTextRubric(from: decoder))
-        default: return nil
+        case "file": try .betaManagedAgentsFileRubric(BetaManagedAgentsFileRubric(from: decoder))
+        case "text": try .betaManagedAgentsTextRubric(BetaManagedAgentsTextRubric(from: decoder))
+        default: nil
         }
     }
 }
@@ -106,7 +104,6 @@ public indirect enum BetaManagedAgentsRubricParams: Sendable {
 }
 
 extension BetaManagedAgentsRubricParams: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -134,9 +131,9 @@ extension BetaManagedAgentsRubricParams: Codable {
 extension BetaManagedAgentsRubricParams {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "file": return .betaManagedAgentsFileRubricParams(try BetaManagedAgentsFileRubricParams(from: decoder))
-        case "text": return .betaManagedAgentsTextRubricParams(try BetaManagedAgentsTextRubricParams(from: decoder))
-        default: return nil
+        case "file": try .betaManagedAgentsFileRubricParams(BetaManagedAgentsFileRubricParams(from: decoder))
+        case "text": try .betaManagedAgentsTextRubricParams(BetaManagedAgentsTextRubricParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -165,7 +162,6 @@ public indirect enum BetaManagedAgentsRunError: Sendable {
 }
 
 extension BetaManagedAgentsRunError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -181,8 +177,12 @@ extension BetaManagedAgentsRunError: Codable {
     }
 
     public func encode(to encoder: Encoder) throws {
-        if try encodeBranchesFromBetaManagedAgentsEnvironmentArchivedRunError(to: encoder) { return }
-        if try encodeBranchesFromBetaManagedAgentsSessionCreationRejectedRunError(to: encoder) { return }
+        if try encodeBranchesFromBetaManagedAgentsEnvironmentArchivedRunError(to: encoder) {
+            return
+        }
+        if try encodeBranchesFromBetaManagedAgentsSessionCreationRejectedRunError(to: encoder) {
+            return
+        }
         if case let .unknown(_, raw) = self {
             var container = encoder.singleValueContainer()
             try container.encode(raw)
@@ -194,58 +194,58 @@ extension BetaManagedAgentsRunError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "environment_archived_error":
-        return .betaManagedAgentsEnvironmentArchivedRunError(
-            try BetaManagedAgentsEnvironmentArchivedRunError(from: decoder)
-        )
+            try .betaManagedAgentsEnvironmentArchivedRunError(
+                BetaManagedAgentsEnvironmentArchivedRunError(from: decoder)
+            )
         case "agent_archived_error":
-        return .betaManagedAgentsAgentArchivedRunError(try BetaManagedAgentsAgentArchivedRunError(from: decoder))
+            try .betaManagedAgentsAgentArchivedRunError(BetaManagedAgentsAgentArchivedRunError(from: decoder))
         case "environment_not_found_error":
-        return .betaManagedAgentsEnvironmentNotFoundRunError(
-            try BetaManagedAgentsEnvironmentNotFoundRunError(from: decoder)
-        )
+            try .betaManagedAgentsEnvironmentNotFoundRunError(
+                BetaManagedAgentsEnvironmentNotFoundRunError(from: decoder)
+            )
         case "vault_not_found_error":
-        return .betaManagedAgentsVaultNotFoundRunError(try BetaManagedAgentsVaultNotFoundRunError(from: decoder))
+            try .betaManagedAgentsVaultNotFoundRunError(BetaManagedAgentsVaultNotFoundRunError(from: decoder))
         case "vault_archived_error":
-        return .betaManagedAgentsVaultArchivedRunError(try BetaManagedAgentsVaultArchivedRunError(from: decoder))
-        case "file_not_found_error": return .betaManagedAgentsFileNotFoundRunError(
-            try BetaManagedAgentsFileNotFoundRunError(from: decoder)
-        )
+            try .betaManagedAgentsVaultArchivedRunError(BetaManagedAgentsVaultArchivedRunError(from: decoder))
+        case "file_not_found_error": try .betaManagedAgentsFileNotFoundRunError(
+                BetaManagedAgentsFileNotFoundRunError(from: decoder)
+            )
         case "memory_store_archived_error":
-        return .betaManagedAgentsMemoryStoreArchivedRunError(
-            try BetaManagedAgentsMemoryStoreArchivedRunError(from: decoder)
-        )
+            try .betaManagedAgentsMemoryStoreArchivedRunError(
+                BetaManagedAgentsMemoryStoreArchivedRunError(from: decoder)
+            )
         case "skill_not_found_error":
-        return .betaManagedAgentsSkillNotFoundRunError(try BetaManagedAgentsSkillNotFoundRunError(from: decoder))
+            try .betaManagedAgentsSkillNotFoundRunError(BetaManagedAgentsSkillNotFoundRunError(from: decoder))
         case "session_resource_not_found_error":
-        return .betaManagedAgentsSessionResourceNotFoundRunError(
-            try BetaManagedAgentsSessionResourceNotFoundRunError(from: decoder)
-        )
+            try .betaManagedAgentsSessionResourceNotFoundRunError(
+                BetaManagedAgentsSessionResourceNotFoundRunError(from: decoder)
+            )
         case "workspace_archived_error":
-        return .betaManagedAgentsWorkspaceArchivedRunError(
-            try BetaManagedAgentsWorkspaceArchivedRunError(from: decoder)
-        )
+            try .betaManagedAgentsWorkspaceArchivedRunError(
+                BetaManagedAgentsWorkspaceArchivedRunError(from: decoder)
+            )
         case "organization_disabled_error":
-        return .betaManagedAgentsOrganizationDisabledRunError(
-            try BetaManagedAgentsOrganizationDisabledRunError(from: decoder)
-        )
+            try .betaManagedAgentsOrganizationDisabledRunError(
+                BetaManagedAgentsOrganizationDisabledRunError(from: decoder)
+            )
         case "session_rate_limited_error":
-        return .betaManagedAgentsSessionRateLimitedRunError(
-            try BetaManagedAgentsSessionRateLimitedRunError(from: decoder)
-        )
+            try .betaManagedAgentsSessionRateLimitedRunError(
+                BetaManagedAgentsSessionRateLimitedRunError(from: decoder)
+            )
         case "session_creation_rejected_error":
-        return .betaManagedAgentsSessionCreationRejectedRunError(
-            try BetaManagedAgentsSessionCreationRejectedRunError(from: decoder)
-        )
-        case "unknown_error": return .betaManagedAgentsUnknownRunError(
-            try BetaManagedAgentsUnknownRunError(from: decoder)
-        )
+            try .betaManagedAgentsSessionCreationRejectedRunError(
+                BetaManagedAgentsSessionCreationRejectedRunError(from: decoder)
+            )
+        case "unknown_error": try .betaManagedAgentsUnknownRunError(
+                BetaManagedAgentsUnknownRunError(from: decoder)
+            )
         case "self_hosted_resources_unsupported_error":
-        return .betaManagedAgentsSelfHostedResourcesUnsupportedRunError(
-            try BetaManagedAgentsSelfHostedResourcesUnsupportedRunError(from: decoder)
-        )
+            try .betaManagedAgentsSelfHostedResourcesUnsupportedRunError(
+                BetaManagedAgentsSelfHostedResourcesUnsupportedRunError(from: decoder)
+            )
         case "mcp_egress_blocked_error":
-        return .betaManagedAgentsMcpEgressBlockedRunError(try BetaManagedAgentsMcpEgressBlockedRunError(from: decoder))
-        default: return nil
+            try .betaManagedAgentsMcpEgressBlockedRunError(BetaManagedAgentsMcpEgressBlockedRunError(from: decoder))
+        default: nil
         }
     }
 }
@@ -277,7 +277,8 @@ extension BetaManagedAgentsRunError {
         switch self {
         case let .betaManagedAgentsSessionCreationRejectedRunError(value): try container.encode(value); return true
         case let .betaManagedAgentsUnknownRunError(value): try container.encode(value); return true
-        case let .betaManagedAgentsSelfHostedResourcesUnsupportedRunError(value): try container.encode(value); return true
+        case let .betaManagedAgentsSelfHostedResourcesUnsupportedRunError(value): try container
+            .encode(value); return true
         case let .betaManagedAgentsMcpEgressBlockedRunError(value): try container.encode(value); return true
         default: return false
         }
@@ -291,7 +292,6 @@ public indirect enum BetaManagedAgentsSchedule: Sendable {
 }
 
 extension BetaManagedAgentsSchedule: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -318,8 +318,8 @@ extension BetaManagedAgentsSchedule: Codable {
 extension BetaManagedAgentsSchedule {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "cron": return .betaManagedAgentsCronSchedule(try BetaManagedAgentsCronSchedule(from: decoder))
-        default: return nil
+        case "cron": try .betaManagedAgentsCronSchedule(BetaManagedAgentsCronSchedule(from: decoder))
+        default: nil
         }
     }
 }
@@ -331,7 +331,6 @@ public indirect enum BetaManagedAgentsScheduleParams: Sendable {
 }
 
 extension BetaManagedAgentsScheduleParams: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -358,8 +357,8 @@ extension BetaManagedAgentsScheduleParams: Codable {
 extension BetaManagedAgentsScheduleParams {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "cron": return .betaManagedAgentsCronScheduleParams(try BetaManagedAgentsCronScheduleParams(from: decoder))
-        default: return nil
+        case "cron": try .betaManagedAgentsCronScheduleParams(BetaManagedAgentsCronScheduleParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -378,7 +377,6 @@ public indirect enum BetaManagedAgentsSessionErrorEventError: Sendable {
 }
 
 extension BetaManagedAgentsSessionErrorEventError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -412,25 +410,25 @@ extension BetaManagedAgentsSessionErrorEventError: Codable {
 extension BetaManagedAgentsSessionErrorEventError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "unknown_error": return .betaManagedAgentsUnknownError(try BetaManagedAgentsUnknownError(from: decoder))
+        case "unknown_error": try .betaManagedAgentsUnknownError(BetaManagedAgentsUnknownError(from: decoder))
         case "model_overloaded_error":
-        return .betaManagedAgentsModelOverloadedError(try BetaManagedAgentsModelOverloadedError(from: decoder))
+            try .betaManagedAgentsModelOverloadedError(BetaManagedAgentsModelOverloadedError(from: decoder))
         case "model_rate_limited_error":
-        return .betaManagedAgentsModelRateLimitedError(try BetaManagedAgentsModelRateLimitedError(from: decoder))
+            try .betaManagedAgentsModelRateLimitedError(BetaManagedAgentsModelRateLimitedError(from: decoder))
         case "model_request_failed_error":
-        return .betaManagedAgentsModelRequestFailedError(try BetaManagedAgentsModelRequestFailedError(from: decoder))
+            try .betaManagedAgentsModelRequestFailedError(BetaManagedAgentsModelRequestFailedError(from: decoder))
         case "mcp_connection_failed_error":
-        return .betaManagedAgentsMcpConnectionFailedError(try BetaManagedAgentsMcpConnectionFailedError(from: decoder))
+            try .betaManagedAgentsMcpConnectionFailedError(BetaManagedAgentsMcpConnectionFailedError(from: decoder))
         case "mcp_authentication_failed_error":
-        return .betaManagedAgentsMcpAuthenticationFailedError(
-            try BetaManagedAgentsMcpAuthenticationFailedError(from: decoder)
-        )
-        case "billing_error": return .betaManagedAgentsBillingError(try BetaManagedAgentsBillingError(from: decoder))
+            try .betaManagedAgentsMcpAuthenticationFailedError(
+                BetaManagedAgentsMcpAuthenticationFailedError(from: decoder)
+            )
+        case "billing_error": try .betaManagedAgentsBillingError(BetaManagedAgentsBillingError(from: decoder))
         case "credential_host_unreachable_error":
-        return .betaManagedAgentsCredentialHostUnreachableError(
-            try BetaManagedAgentsCredentialHostUnreachableError(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsCredentialHostUnreachableError(
+                BetaManagedAgentsCredentialHostUnreachableError(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -442,7 +440,6 @@ public indirect enum BetaManagedAgentsSessionMultiagent: Sendable {
 }
 
 extension BetaManagedAgentsSessionMultiagent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -470,10 +467,10 @@ extension BetaManagedAgentsSessionMultiagent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "coordinator":
-        return .betaManagedAgentsSessionMultiagentCoordinator(
-            try BetaManagedAgentsSessionMultiagentCoordinator(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsSessionMultiagentCoordinator(
+                BetaManagedAgentsSessionMultiagentCoordinator(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -487,7 +484,6 @@ public indirect enum BetaManagedAgentsSessionResource: Sendable {
 }
 
 extension BetaManagedAgentsSessionResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -517,12 +513,12 @@ extension BetaManagedAgentsSessionResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "github_repository":
-        return .betaManagedAgentsGitHubRepositoryResource(try BetaManagedAgentsGitHubRepositoryResource(from: decoder))
-        case "file": return .betaManagedAgentsFileResource(try BetaManagedAgentsFileResource(from: decoder))
-        case "memory_store": return .betaManagedAgentsMemoryStoreResource(
-            try BetaManagedAgentsMemoryStoreResource(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsGitHubRepositoryResource(BetaManagedAgentsGitHubRepositoryResource(from: decoder))
+        case "file": try .betaManagedAgentsFileResource(BetaManagedAgentsFileResource(from: decoder))
+        case "memory_store": try .betaManagedAgentsMemoryStoreResource(
+                BetaManagedAgentsMemoryStoreResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -536,7 +532,6 @@ public indirect enum BetaManagedAgentsSessionResourceConfig: Sendable {
 }
 
 extension BetaManagedAgentsSessionResourceConfig: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -566,15 +561,15 @@ extension BetaManagedAgentsSessionResourceConfig {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "github_repository":
-        return .betaManagedAgentsGitHubRepositoryResourceConfig(
-            try BetaManagedAgentsGitHubRepositoryResourceConfig(from: decoder)
-        )
-        case "file": return .betaManagedAgentsFileResourceConfig(try BetaManagedAgentsFileResourceConfig(from: decoder))
+            try .betaManagedAgentsGitHubRepositoryResourceConfig(
+                BetaManagedAgentsGitHubRepositoryResourceConfig(from: decoder)
+            )
+        case "file": try .betaManagedAgentsFileResourceConfig(BetaManagedAgentsFileResourceConfig(from: decoder))
         case "memory_store":
-        return .betaManagedAgentsMemoryStoreResourceConfig(
-            try BetaManagedAgentsMemoryStoreResourceConfig(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsMemoryStoreResourceConfig(
+                BetaManagedAgentsMemoryStoreResourceConfig(from: decoder)
+            )
+        default: nil
         }
     }
 }

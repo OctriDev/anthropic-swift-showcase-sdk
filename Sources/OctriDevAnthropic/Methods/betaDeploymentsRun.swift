@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDeploymentsMethods {
+public extension BetaDeploymentsMethods {
     /// Triggers an immediate run of a deployment and records the attempt as an append-only deployment run. Use
     /// `deployment_id` to choose which deployment to run; the response records whether session creation succeeded or
     /// failed. Use the returned run record's `session_id` or `error` to inspect the outcome.
@@ -19,7 +19,7 @@ extension BetaDeploymentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func runBetaDeployments(
+    static func runBetaDeployments(
         config: ClientConfig,
         deploymentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -52,8 +52,9 @@ extension BetaDeploymentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

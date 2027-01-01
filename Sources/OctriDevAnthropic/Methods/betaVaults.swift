@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaVaultsMethods {}
 
-extension BetaVaultsMethods {
+public extension BetaVaultsMethods {
     /// Creates a vault for storing credentials that agents can use during sessions. Supply a `display_name` and
     /// optionally attach metadata to describe the vault. The response contains the created vault and its generated
     /// identifier.
@@ -23,7 +23,7 @@ extension BetaVaultsMethods {
     ///     Workspace may omit it; if sent, it must match that Workspace.
     ///   - metadata: Arbitrary key-value metadata to attach to the vault. Maximum 16
     ///     pairs, keys up to 64 chars, values up to 512 chars.
-    public static func createBetaVaults(
+    static func createBetaVaults(
         config: ClientConfig,
         displayName: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -62,8 +62,9 @@ extension BetaVaultsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -74,7 +75,7 @@ struct CreateBetaVaultsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.displayName, forKey: SdkCodingKey("display_name"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encode(displayName, forKey: SdkCodingKey("display_name"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

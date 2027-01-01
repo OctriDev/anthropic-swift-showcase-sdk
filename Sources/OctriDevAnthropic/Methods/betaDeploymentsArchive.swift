@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDeploymentsMethods {
+public extension BetaDeploymentsMethods {
     /// Archives a deployment so you can remove it from active management while retaining its record. Use
     /// `deployment_id` to select the deployment to archive. The response returns the deployment object, whose archived
     /// state is indicated by `archived_at`.
@@ -19,7 +19,7 @@ extension BetaDeploymentsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func archiveBetaDeployments(
+    static func archiveBetaDeployments(
         config: ClientConfig,
         deploymentId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -52,8 +52,9 @@ extension BetaDeploymentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

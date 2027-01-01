@@ -14,7 +14,6 @@ public indirect enum BetaCitationsDeltaCitation: Sendable {
 }
 
 extension BetaCitationsDeltaCitation: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,21 +44,21 @@ extension BetaCitationsDeltaCitation: Codable {
 extension BetaCitationsDeltaCitation {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "char_location": return .betaResponseCharLocationCitation(
-            try BetaResponseCharLocationCitation(from: decoder)
-        )
-        case "page_location": return .betaResponsePageLocationCitation(
-            try BetaResponsePageLocationCitation(from: decoder)
-        )
+        case "char_location": try .betaResponseCharLocationCitation(
+                BetaResponseCharLocationCitation(from: decoder)
+            )
+        case "page_location": try .betaResponsePageLocationCitation(
+                BetaResponsePageLocationCitation(from: decoder)
+            )
         case "content_block_location":
-        return .betaResponseContentBlockLocationCitation(try BetaResponseContentBlockLocationCitation(from: decoder))
+            try .betaResponseContentBlockLocationCitation(BetaResponseContentBlockLocationCitation(from: decoder))
         case "web_search_result_location":
-        return .betaResponseWebSearchResultLocationCitation(
-            try BetaResponseWebSearchResultLocationCitation(from: decoder)
-        )
+            try .betaResponseWebSearchResultLocationCitation(
+                BetaResponseWebSearchResultLocationCitation(from: decoder)
+            )
         case "search_result_location":
-        return .betaResponseSearchResultLocationCitation(try BetaResponseSearchResultLocationCitation(from: decoder))
-        default: return nil
+            try .betaResponseSearchResultLocationCitation(BetaResponseSearchResultLocationCitation(from: decoder))
+        default: nil
         }
     }
 }
@@ -78,16 +77,16 @@ public struct BetaCitationsDelta: Codable, Sendable {
     public init(citation: BetaCitationsDeltaCitation, type: BetaCitationsDeltaType) throws {
         self.citation = citation
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaCitationsDeltaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaCitationsDeltaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaCitationsDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaCitationsDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.citation = try container.sdkDecodeRequired(.citation)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaCitationsDeltaType.allCases.map(\.rawValue))
+        citation = try container.sdkDecodeRequired(.citation)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaCitationsDeltaType.allCases.map(\.rawValue))
     }
 }
 

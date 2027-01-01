@@ -11,7 +11,6 @@ public indirect enum BetaClearToolUses20250919Trigger: Sendable {
 }
 
 extension BetaClearToolUses20250919Trigger: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension BetaClearToolUses20250919Trigger: Codable {
 extension BetaClearToolUses20250919Trigger {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "input_tokens": return .betaInputTokensTrigger(try BetaInputTokensTrigger(from: decoder))
-        case "tool_uses": return .betaToolUsesTrigger(try BetaToolUsesTrigger(from: decoder))
-        default: return nil
+        case "input_tokens": try .betaInputTokensTrigger(BetaInputTokensTrigger(from: decoder))
+        case "tool_uses": try .betaToolUsesTrigger(BetaToolUsesTrigger(from: decoder))
+        default: nil
         }
     }
 }
@@ -54,7 +53,6 @@ public indirect enum BetaClearThinking20251015KeepChoice: Sendable {
 }
 
 extension BetaClearThinking20251015KeepChoice: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -82,9 +80,9 @@ extension BetaClearThinking20251015KeepChoice: Codable {
 extension BetaClearThinking20251015KeepChoice {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "thinking_turns": return .betaThinkingTurns(try BetaThinkingTurns(from: decoder))
-        case "all": return .betaAllThinkingTurns(try BetaAllThinkingTurns(from: decoder))
-        default: return nil
+        case "thinking_turns": try .betaThinkingTurns(BetaThinkingTurns(from: decoder))
+        case "all": try .betaAllThinkingTurns(BetaAllThinkingTurns(from: decoder))
+        default: nil
         }
     }
 }
@@ -95,7 +93,6 @@ public indirect enum BetaClearThinking20251015Keep: Sendable {
 }
 
 extension BetaClearThinking20251015Keep: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(BetaClearThinking20251015KeepChoice.self) {
@@ -129,7 +126,6 @@ public indirect enum BetaClearToolUses20250919Keep: Sendable {
 }
 
 extension BetaClearToolUses20250919Keep: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -156,8 +152,8 @@ extension BetaClearToolUses20250919Keep: Codable {
 extension BetaClearToolUses20250919Keep {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "tool_uses": return .betaToolUsesKeep(try BetaToolUsesKeep(from: decoder))
-        default: return nil
+        case "tool_uses": try .betaToolUsesKeep(BetaToolUsesKeep(from: decoder))
+        default: nil
         }
     }
 }
@@ -211,25 +207,25 @@ public struct BetaClearToolUses20250919: Codable, Sendable {
         self.keep = keep
         self.trigger = trigger
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaClearToolUses20250919Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaClearToolUses20250919Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaClearToolUses20250919 {
-    public init(from decoder: Decoder) throws {
+public extension BetaClearToolUses20250919 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clearAtLeast = try container.sdkDecodeIfPresent(.clearAtLeast)
-        self.clearToolInputs = try container.sdkDecodeIfPresent(.clearToolInputs)
-        self.excludeTools = try container.sdkDecodeIfPresent(.excludeTools)
-        self.keep = try container.sdkDecodeIfPresent(.keep)
-        self.trigger = try container.sdkDecodeIfPresent(.trigger)
-            try sdkValidateRawEnum("type", self.type, BetaClearToolUses20250919Type.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        clearAtLeast = try container.sdkDecodeIfPresent(.clearAtLeast)
+        clearToolInputs = try container.sdkDecodeIfPresent(.clearToolInputs)
+        excludeTools = try container.sdkDecodeIfPresent(.excludeTools)
+        keep = try container.sdkDecodeIfPresent(.keep)
+        trigger = try container.sdkDecodeIfPresent(.trigger)
+        try sdkValidateRawEnum("type", type, BetaClearToolUses20250919Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaClearToolUses20250919 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaClearToolUses20250919 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(clearAtLeast, forKey: .clearAtLeast)
@@ -256,16 +252,16 @@ public struct BetaClearThinking20251015: Codable, Sendable {
     public init(type: BetaClearThinking20251015Type, keep: BetaClearThinking20251015Keep? = nil) throws {
         self.type = type
         self.keep = keep
-            try sdkValidateRawEnum("type", self.type, BetaClearThinking20251015Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaClearThinking20251015Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaClearThinking20251015 {
-    public init(from decoder: Decoder) throws {
+public extension BetaClearThinking20251015 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.keep = try container.sdkDecodeIfPresent(.keep)
-            try sdkValidateRawEnum("type", self.type, BetaClearThinking20251015Type.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        keep = try container.sdkDecodeIfPresent(.keep)
+        try sdkValidateRawEnum("type", type, BetaClearThinking20251015Type.allCases.map(\.rawValue))
     }
 }
 
@@ -275,7 +271,6 @@ public indirect enum BetaClearToolUses20250919ClearToolInputs: Sendable {
 }
 
 extension BetaClearToolUses20250919ClearToolInputs: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Bool.self) {

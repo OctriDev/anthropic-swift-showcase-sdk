@@ -25,7 +25,7 @@ public final class BetaUserProfilesNamespace: Sendable {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaUserProfile {
-        return try await BetaUserProfilesMethods.createBetaUserProfiles(
+        try await BetaUserProfilesMethods.createBetaUserProfiles(
             config: config,
             anthropicBeta: anthropicBeta,
             externalId: externalId,
@@ -47,7 +47,7 @@ public final class BetaUserProfilesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListUserProfilesResponse {
-        return try await BetaUserProfilesMethods.listBetaUserProfiles(
+        try await BetaUserProfilesMethods.listBetaUserProfiles(
             config: config,
             limit: limit,
             page: page,
@@ -68,7 +68,7 @@ public final class BetaUserProfilesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaUserProfile, Swift.Error> {
-        return BetaUserProfilesMethods.listBetaUserProfilesPaginated(
+        BetaUserProfilesMethods.listBetaUserProfilesPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -86,7 +86,7 @@ public final class BetaUserProfilesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaUserProfile {
-        return try await BetaUserProfilesMethods.retrieveBetaUserProfiles(
+        try await BetaUserProfilesMethods.retrieveBetaUserProfiles(
             config: config,
             userProfileId: userProfileId,
             anthropicBeta: anthropicBeta,
@@ -107,7 +107,7 @@ public final class BetaUserProfilesNamespace: Sendable {
         externalUserOnboardedAt: BetaTimestamp? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaUserProfile {
-        return try await BetaUserProfilesMethods.updateBetaUserProfiles(
+        try await BetaUserProfilesMethods.updateBetaUserProfiles(
             config: config,
             userProfileId: userProfileId,
             anthropicBeta: anthropicBeta,
@@ -127,7 +127,7 @@ public final class BetaUserProfilesNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaEnrollmentUrl {
-        return try await BetaUserProfilesMethods.createBetaUserProfilesEnrollmentUrl(
+        try await BetaUserProfilesMethods.createBetaUserProfilesEnrollmentUrl(
             config: config,
             userProfileId: userProfileId,
             anthropicBeta: anthropicBeta,

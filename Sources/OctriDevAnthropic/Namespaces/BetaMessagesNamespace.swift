@@ -23,7 +23,7 @@ public final class BetaMessagesNamespace: Sendable {
         options: BetaMessagesMethods.CreateBetaMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaMessage {
-        return try await BetaMessagesMethods.createBetaMessages(
+        try await BetaMessagesMethods.createBetaMessages(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -37,7 +37,7 @@ public final class BetaMessagesNamespace: Sendable {
         options: BetaMessagesMethods.CountBetaMessagesTokensOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaCountMessageTokensResponse {
-        return try await BetaMessagesMethods.countBetaMessagesTokens(
+        try await BetaMessagesMethods.countBetaMessagesTokens(
             config: config,
             options: options,
             requestOptions: requestOptions

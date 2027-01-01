@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaUserProfilesMethods {
+public extension BetaUserProfilesMethods {
     /// Creates an enrollment URL for a user profile so you can send it to the represented end user. Use
     /// `user_profile_id` to choose the profile, and provide the returned URL before its `expires_at` time.
     ///
     /// - Parameters:
     ///   - userProfileId: Path parameter user_profile_id
-    public static func createBetaUserProfilesEnrollmentUrl(
+    static func createBetaUserProfilesEnrollmentUrl(
         config: ClientConfig,
         userProfileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -24,7 +24,7 @@ extension BetaUserProfilesMethods {
             [
                 "/v1/user_profiles/",
                 sdkPathParameter("user_profile_id", userProfileId),
-                "/enrollment_url?beta=true"
+                "/enrollment_url?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -48,8 +48,9 @@ extension BetaUserProfilesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

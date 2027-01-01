@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDreamsMethods {
+public extension BetaDreamsMethods {
     /// Retrieves a specific Dream, an asynchronous memory-consolidation job. Use `dream_id` to identify the Dream; the
     /// response includes its lifecycle status, inputs, outputs, and usage details. Supply `anthropic-workspace-id` when
     /// your credentials can act on more than one Workspace.
@@ -19,7 +19,7 @@ extension BetaDreamsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaDreams(
+    static func retrieveBetaDreams(
         config: ClientConfig,
         dreamId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -52,8 +52,9 @@ extension BetaDreamsMethods {
                 "500": BetaDreamingErrorResponse.self,
                 "501": BetaDreamingErrorResponse.self,
                 "503": BetaDreamingErrorResponse.self,
-                "504": BetaDreamingErrorResponse.self
-            ])
+                "504": BetaDreamingErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

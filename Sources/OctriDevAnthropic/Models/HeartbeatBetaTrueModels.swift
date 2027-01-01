@@ -37,19 +37,19 @@ public struct BetaSelfHostedWorkHeartbeatResponse: Codable, Sendable, SdkResourc
         self.state = state
         self.ttlSeconds = ttlSeconds
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkHeartbeatResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkHeartbeatResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSelfHostedWorkHeartbeatResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaSelfHostedWorkHeartbeatResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.lastHeartbeat = try container.sdkDecodeRequired(.lastHeartbeat)
-        self.leaseExtended = try container.sdkDecodeRequired(.leaseExtended)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.ttlSeconds = try container.sdkDecodeRequired(.ttlSeconds)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaSelfHostedWorkHeartbeatResponseType.allCases.map(\.rawValue))
+        lastHeartbeat = try container.sdkDecodeRequired(.lastHeartbeat)
+        leaseExtended = try container.sdkDecodeRequired(.leaseExtended)
+        state = try container.sdkDecodeRequired(.state)
+        ttlSeconds = try container.sdkDecodeRequired(.ttlSeconds)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaSelfHostedWorkHeartbeatResponseType.allCases.map(\.rawValue))
     }
 }
 

@@ -20,7 +20,7 @@ public final class BetaOrganizationsUsageReportMessagesNamespace: Sendable {
         options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaGetMessagesUsageReportResponse {
-        return try await BetaOrganizationsUsageReportMessagesMethods.listBetaOrganizationsUsageReportMessages(
+        try await BetaOrganizationsUsageReportMessagesMethods.listBetaOrganizationsUsageReportMessages(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class BetaOrganizationsUsageReportMessagesNamespace: Sendable {
         options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaMessagesUsageReportTimeBucket, Swift.Error> {
-        return BetaOrganizationsUsageReportMessagesMethods.listBetaOrganizationsUsageReportMessagesPaginated(
+        BetaOrganizationsUsageReportMessagesMethods.listBetaOrganizationsUsageReportMessagesPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

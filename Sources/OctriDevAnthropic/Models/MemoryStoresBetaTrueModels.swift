@@ -10,7 +10,6 @@ public indirect enum BetaManagedAgentsCreateMemoryStoreResponse: Sendable {
 }
 
 extension BetaManagedAgentsCreateMemoryStoreResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -37,8 +36,8 @@ extension BetaManagedAgentsCreateMemoryStoreResponse: Codable {
 extension BetaManagedAgentsCreateMemoryStoreResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "memory_store": return .betaManagedAgentsMemoryStore(try BetaManagedAgentsMemoryStore(from: decoder))
-        default: return nil
+        case "memory_store": try .betaManagedAgentsMemoryStore(BetaManagedAgentsMemoryStore(from: decoder))
+        default: nil
         }
     }
 }
@@ -63,11 +62,11 @@ public struct BetaManagedAgentsListMemoryStoresResponse: Codable, Sendable, SdkR
     }
 }
 
-extension BetaManagedAgentsListMemoryStoresResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListMemoryStoresResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeIfPresent(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -94,21 +93,21 @@ public struct BetaManagedAgentsCreateMemoryStoreRequest: Codable, Sendable {
         self.name = name
         self.description = description
         self.metadata = metadata
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
 }
 
-extension BetaManagedAgentsCreateMemoryStoreRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsCreateMemoryStoreRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-            try validateLength("name", self.name, min: 1, max: 255)
-        if let value = self.description {
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        try validateLength("name", name, min: 1, max: 255)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }

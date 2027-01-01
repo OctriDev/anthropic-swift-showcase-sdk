@@ -20,7 +20,7 @@ public final class BetaOrganizationsAnalyticsCostReportNamespace: Sendable {
         options: BetaOrganizationsAnalyticsCostReportMethods.RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsCostBucketedResponse {
-        return try await BetaOrganizationsAnalyticsCostReportMethods.retrieveBetaOrganizationsAnalyticsCostReport(
+        try await BetaOrganizationsAnalyticsCostReportMethods.retrieveBetaOrganizationsAnalyticsCostReport(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class BetaOrganizationsAnalyticsCostReportNamespace: Sendable {
         options: BetaOrganizationsAnalyticsCostReportMethods.RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsCostReportTimeBucket, Swift.Error> {
-        return BetaOrganizationsAnalyticsCostReportMethods.retrieveBetaOrganizationsAnalyticsCostReportPaginated(
+        BetaOrganizationsAnalyticsCostReportMethods.retrieveBetaOrganizationsAnalyticsCostReportPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

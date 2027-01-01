@@ -23,7 +23,7 @@ public final class BetaModelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseModelInfo {
-        return try await BetaModelsMethods.listBetaModels(
+        try await BetaModelsMethods.listBetaModels(
             config: config,
             beforeId: beforeId,
             afterId: afterId,
@@ -42,7 +42,7 @@ public final class BetaModelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaModelInfo {
-        return try await BetaModelsMethods.retrieveBetaModels(
+        try await BetaModelsMethods.retrieveBetaModels(
             config: config,
             modelId: modelId,
             anthropicBeta: anthropicBeta,

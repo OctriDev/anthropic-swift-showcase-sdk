@@ -20,7 +20,7 @@ public final class BetaOrganizationsExternalKeysNamespace: Sendable {
         geo: BetaExternalKeyCreateParamsGeo? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaExternalKey {
-        return try await BetaOrganizationsExternalKeysMethods.createBetaOrganizationsExternalKeys(
+        try await BetaOrganizationsExternalKeysMethods.createBetaOrganizationsExternalKeys(
             config: config,
             providerConfig: providerConfig,
             displayName: displayName,
@@ -36,7 +36,7 @@ public final class BetaOrganizationsExternalKeysNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaExternalKeyListResponse {
-        return try await BetaOrganizationsExternalKeysMethods.listBetaOrganizationsExternalKeys(
+        try await BetaOrganizationsExternalKeysMethods.listBetaOrganizationsExternalKeys(
             config: config,
             limit: limit,
             page: page,
@@ -51,7 +51,7 @@ public final class BetaOrganizationsExternalKeysNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaExternalKey, Swift.Error> {
-        return BetaOrganizationsExternalKeysMethods.listBetaOrganizationsExternalKeysPaginated(
+        BetaOrganizationsExternalKeysMethods.listBetaOrganizationsExternalKeysPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -61,7 +61,7 @@ public final class BetaOrganizationsExternalKeysNamespace: Sendable {
 
     /// Retrieve a single external key config in the caller's organization by ID.
     public func retrieve(externalKeyId: String, requestOptions: RequestOptions? = nil) async throws -> BetaExternalKey {
-        return try await BetaOrganizationsExternalKeysMethods.retrieveBetaOrganizationsExternalKeys(
+        try await BetaOrganizationsExternalKeysMethods.retrieveBetaOrganizationsExternalKeys(
             config: config,
             externalKeyId: externalKeyId,
             requestOptions: requestOptions
@@ -78,7 +78,7 @@ public final class BetaOrganizationsExternalKeysNamespace: Sendable {
         providerConfig: BetaExternalKeyUpdateParamsProviderConfig? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaExternalKey {
-        return try await BetaOrganizationsExternalKeysMethods.updateBetaOrganizationsExternalKeys(
+        try await BetaOrganizationsExternalKeysMethods.updateBetaOrganizationsExternalKeys(
             config: config,
             externalKeyId: externalKeyId,
             displayName: displayName,
@@ -93,7 +93,7 @@ public final class BetaOrganizationsExternalKeysNamespace: Sendable {
         externalKeyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteExternalKeyResponse {
-        return try await BetaOrganizationsExternalKeysMethods.deleteBetaOrganizationsExternalKeys(
+        try await BetaOrganizationsExternalKeysMethods.deleteBetaOrganizationsExternalKeys(
             config: config,
             externalKeyId: externalKeyId,
             requestOptions: requestOptions
@@ -107,7 +107,7 @@ public final class BetaOrganizationsExternalKeysNamespace: Sendable {
         externalKeyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaValidateExternalKeyResponse {
-        return try await BetaOrganizationsExternalKeysMethods.validateBetaOrganizationsExternalKeys(
+        try await BetaOrganizationsExternalKeysMethods.validateBetaOrganizationsExternalKeys(
             config: config,
             externalKeyId: externalKeyId,
             requestOptions: requestOptions

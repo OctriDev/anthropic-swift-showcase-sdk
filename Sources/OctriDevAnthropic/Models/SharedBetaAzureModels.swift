@@ -36,19 +36,19 @@ public struct BetaAzureExternalKeyConfig: Codable, Sendable {
         self.type = type
         self.vaultUri = vaultUri
         self.clientId = clientId
-            try sdkValidateRawEnum("type", self.type, BetaAzureExternalKeyConfigType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAzureExternalKeyConfigType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAzureExternalKeyConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaAzureExternalKeyConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keyName = try container.sdkDecodeRequired(.keyName)
-        self.tenantId = try container.sdkDecodeRequired(.tenantId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.vaultUri = try container.sdkDecodeRequired(.vaultUri)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-            try sdkValidateRawEnum("type", self.type, BetaAzureExternalKeyConfigType.allCases.map(\.rawValue))
+        keyName = try container.sdkDecodeRequired(.keyName)
+        tenantId = try container.sdkDecodeRequired(.tenantId)
+        type = try container.sdkDecodeRequired(.type)
+        vaultUri = try container.sdkDecodeRequired(.vaultUri)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        try sdkValidateRawEnum("type", type, BetaAzureExternalKeyConfigType.allCases.map(\.rawValue))
     }
 }
 
@@ -95,24 +95,24 @@ public struct BetaAzureExternalKeyConfigParams: Codable, Sendable {
         self.vaultUri = vaultUri
         self.clientId = clientId
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaAzureExternalKeyConfigParamsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaAzureExternalKeyConfigParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAzureExternalKeyConfigParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaAzureExternalKeyConfigParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keyName = try container.sdkDecodeRequired(.keyName)
-        self.tenantId = try container.sdkDecodeRequired(.tenantId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.vaultUri = try container.sdkDecodeRequired(.vaultUri)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-            try sdkValidateRawEnum("type", self.type, BetaAzureExternalKeyConfigParamsType.allCases.map(\.rawValue))
+        keyName = try container.sdkDecodeRequired(.keyName)
+        tenantId = try container.sdkDecodeRequired(.tenantId)
+        type = try container.sdkDecodeRequired(.type)
+        vaultUri = try container.sdkDecodeRequired(.vaultUri)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        try sdkValidateRawEnum("type", type, BetaAzureExternalKeyConfigParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaAzureExternalKeyConfigParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaAzureExternalKeyConfigParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(keyName, forKey: .keyName)
         try container.encode(tenantId, forKey: .tenantId)

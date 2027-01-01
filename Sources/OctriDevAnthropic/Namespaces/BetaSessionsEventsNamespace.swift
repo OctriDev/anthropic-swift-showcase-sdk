@@ -20,7 +20,7 @@ public final class BetaSessionsEventsNamespace: Sendable {
         options: BetaSessionsEventsMethods.ListBetaSessionsEventsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListSessionEvents {
-        return try await BetaSessionsEventsMethods.listBetaSessionsEvents(
+        try await BetaSessionsEventsMethods.listBetaSessionsEvents(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -34,7 +34,7 @@ public final class BetaSessionsEventsNamespace: Sendable {
         options: BetaSessionsEventsMethods.ListBetaSessionsEventsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsSessionEvent, Swift.Error> {
-        return BetaSessionsEventsMethods.listBetaSessionsEventsPaginated(
+        BetaSessionsEventsMethods.listBetaSessionsEventsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -51,7 +51,7 @@ public final class BetaSessionsEventsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSendSessionEvents {
-        return try await BetaSessionsEventsMethods.createBetaSessionsEvents(
+        try await BetaSessionsEventsMethods.createBetaSessionsEvents(
             config: config,
             sessionId: sessionId,
             events: events,
@@ -72,7 +72,7 @@ public final class BetaSessionsEventsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsStreamSessionEvents {
-        return try await BetaSessionsEventsMethods.streamBetaSessionsEvents(
+        try await BetaSessionsEventsMethods.streamBetaSessionsEvents(
             config: config,
             sessionId: sessionId,
             eventDeltas: eventDeltas,

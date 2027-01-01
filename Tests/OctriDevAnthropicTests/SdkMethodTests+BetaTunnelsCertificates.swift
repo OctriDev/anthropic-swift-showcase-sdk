@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaTunnelsCertificates")
         let actual = try await client.beta.tunnels.certificates.archive(
-                    tunnelId: "tunnel-1",
-                    certificateId: "certificate-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            tunnelId: "tunnel-1",
+            certificateId: "certificate-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaTunnelsCertificates", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.certificates.archive(
-                    tunnelId: "tunnel-1",
-                    certificateId: "certificate-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.tunnels.certificates.archive(
+                tunnelId: "tunnel-1",
+                certificateId: "certificate-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -35,11 +35,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaTunnelsCertificates")
         let actual = try await client.beta.tunnels.certificates.create(
-                    tunnelId: "tunnel-1",
-                    caCertificatePem: "ca_certificate_pem",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            tunnelId: "tunnel-1",
+            caCertificatePem: "ca_certificate_pem",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -47,12 +47,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaTunnelsCertificates", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.certificates.create(
-                    tunnelId: "tunnel-1",
-                    caCertificatePem: "ca_certificate_pem",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.tunnels.certificates.create(
+                tunnelId: "tunnel-1",
+                caCertificatePem: "ca_certificate_pem",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -60,13 +60,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaTunnelsCertificates")
         let actual = try await client.beta.tunnels.certificates.list(
-                    tunnelId: "tunnel-1",
-                    limit: 1,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            tunnelId: "tunnel-1",
+            limit: 1,
+            page: "page",
+            includeArchived: false,
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -74,14 +74,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaTunnelsCertificates", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.certificates.list(
-                    tunnelId: "tunnel-1",
-                    limit: 1,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.tunnels.certificates.list(
+                tunnelId: "tunnel-1",
+                limit: 1,
+                page: "page",
+                includeArchived: false,
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -89,11 +89,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaTunnelsCertificates")
         let actual = try await client.beta.tunnels.certificates.retrieve(
-                    tunnelId: "tunnel-1",
-                    certificateId: "certificate-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            tunnelId: "tunnel-1",
+            certificateId: "certificate-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -101,12 +101,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaTunnelsCertificates", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.certificates.retrieve(
-                    tunnelId: "tunnel-1",
-                    certificateId: "certificate-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.tunnels.certificates.retrieve(
+                tunnelId: "tunnel-1",
+                certificateId: "certificate-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

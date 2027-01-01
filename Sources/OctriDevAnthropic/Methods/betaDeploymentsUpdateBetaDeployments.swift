@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaDeploymentsMethods {
-    public struct UpdateBetaDeploymentsOptions: Codable, Sendable {
+public extension BetaDeploymentsMethods {
+    struct UpdateBetaDeploymentsOptions: Codable, Sendable {
         public var deploymentId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var anthropicWorkspaceId: String?
@@ -90,7 +90,7 @@ extension BetaDeploymentsMethods {
     ///     deployment agent's model must have a public list price, or the request is
     ///     rejected; a multiagent roster is re-validated in full when each fire copies
     ///     the cap, which fails closed the same way.
-    public static func updateBetaDeployments(
+    static func updateBetaDeployments(
         config: ClientConfig,
         options: UpdateBetaDeploymentsOptions,
         requestOptions: RequestOptions? = nil
@@ -132,8 +132,9 @@ extension BetaDeploymentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -160,29 +161,29 @@ extension BetaDeploymentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.agent, forKey: SdkCodingKey("agent"))
-            try keyedContainer.encodeIfPresent(self.environmentId, forKey: SdkCodingKey("environment_id"))
-            try keyedContainer.encodeIfPresent(self.vaultIds, forKey: SdkCodingKey("vault_ids"))
-            try keyedContainer.encodeIfPresent(self.initialEvents, forKey: SdkCodingKey("initial_events"))
-            try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.schedule, forKey: SdkCodingKey("schedule"))
-            try keyedContainer.encodeIfPresent(self.budget, forKey: SdkCodingKey("budget"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(agent, forKey: SdkCodingKey("agent"))
+            try keyedContainer.encodeIfPresent(environmentId, forKey: SdkCodingKey("environment_id"))
+            try keyedContainer.encodeIfPresent(vaultIds, forKey: SdkCodingKey("vault_ids"))
+            try keyedContainer.encodeIfPresent(initialEvents, forKey: SdkCodingKey("initial_events"))
+            try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(schedule, forKey: SdkCodingKey("schedule"))
+            try keyedContainer.encodeIfPresent(budget, forKey: SdkCodingKey("budget"))
         }
 
         init(options: UpdateBetaDeploymentsOptions) {
-            self.name = options.name
-            self.description = options.description
-            self.agent = options.agent
-            self.environmentId = options.environmentId
-            self.vaultIds = options.vaultIds
-            self.initialEvents = options.initialEvents
-            self.resources = options.resources
-            self.metadata = options.metadata
-            self.schedule = options.schedule
-            self.budget = options.budget
+            name = options.name
+            description = options.description
+            agent = options.agent
+            environmentId = options.environmentId
+            vaultIds = options.vaultIds
+            initialEvents = options.initialEvents
+            resources = options.resources
+            metadata = options.metadata
+            schedule = options.schedule
+            budget = options.budget
         }
     }
 }

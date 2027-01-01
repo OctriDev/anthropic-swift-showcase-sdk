@@ -14,7 +14,6 @@ public indirect enum RequestTextBlockCitationsItem: Sendable {
 }
 
 extension RequestTextBlockCitationsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -45,17 +44,17 @@ extension RequestTextBlockCitationsItem: Codable {
 extension RequestTextBlockCitationsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "char_location": return .requestCharLocationCitation(try RequestCharLocationCitation(from: decoder))
-        case "page_location": return .requestPageLocationCitation(try RequestPageLocationCitation(from: decoder))
-        case "content_block_location": return .requestContentBlockLocationCitation(
-            try RequestContentBlockLocationCitation(from: decoder)
-        )
+        case "char_location": try .requestCharLocationCitation(RequestCharLocationCitation(from: decoder))
+        case "page_location": try .requestPageLocationCitation(RequestPageLocationCitation(from: decoder))
+        case "content_block_location": try .requestContentBlockLocationCitation(
+                RequestContentBlockLocationCitation(from: decoder)
+            )
         case "web_search_result_location":
-        return .requestWebSearchResultLocationCitation(try RequestWebSearchResultLocationCitation(from: decoder))
-        case "search_result_location": return .requestSearchResultLocationCitation(
-            try RequestSearchResultLocationCitation(from: decoder)
-        )
-        default: return nil
+            try .requestWebSearchResultLocationCitation(RequestWebSearchResultLocationCitation(from: decoder))
+        case "search_result_location": try .requestSearchResultLocationCitation(
+                RequestSearchResultLocationCitation(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -70,7 +69,6 @@ public indirect enum RequestTextEditorCodeExecutionToolResultBlockContent: Senda
 }
 
 extension RequestTextEditorCodeExecutionToolResultBlockContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -101,22 +99,22 @@ extension RequestTextEditorCodeExecutionToolResultBlockContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "text_editor_code_execution_tool_result_error":
-        return .requestTextEditorCodeExecutionToolResultError(
-            try RequestTextEditorCodeExecutionToolResultError(from: decoder)
-        )
+            try .requestTextEditorCodeExecutionToolResultError(
+                RequestTextEditorCodeExecutionToolResultError(from: decoder)
+            )
         case "text_editor_code_execution_view_result":
-        return .requestTextEditorCodeExecutionViewResultBlock(
-            try RequestTextEditorCodeExecutionViewResultBlock(from: decoder)
-        )
+            try .requestTextEditorCodeExecutionViewResultBlock(
+                RequestTextEditorCodeExecutionViewResultBlock(from: decoder)
+            )
         case "text_editor_code_execution_create_result":
-        return .requestTextEditorCodeExecutionCreateResultBlock(
-            try RequestTextEditorCodeExecutionCreateResultBlock(from: decoder)
-        )
+            try .requestTextEditorCodeExecutionCreateResultBlock(
+                RequestTextEditorCodeExecutionCreateResultBlock(from: decoder)
+            )
         case "text_editor_code_execution_str_replace_result":
-        return .requestTextEditorCodeExecutionStrReplaceResultBlock(
-            try RequestTextEditorCodeExecutionStrReplaceResultBlock(from: decoder)
-        )
-        default: return nil
+            try .requestTextEditorCodeExecutionStrReplaceResultBlock(
+                RequestTextEditorCodeExecutionStrReplaceResultBlock(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -128,7 +126,6 @@ public indirect enum RequestTextBlockCacheControl: Sendable {
 }
 
 extension RequestTextBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -155,8 +152,8 @@ extension RequestTextBlockCacheControl: Codable {
 extension RequestTextBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -198,25 +195,25 @@ public struct RequestTextBlock: Codable, Sendable {
         self.cacheControl = cacheControl
         self.citations = citations
         self.clear = clear
-            try validateLength("text", self.text, min: 1, max: nil)
-            try sdkValidateRawEnum("type", self.type, RequestTextBlockType.allCases.map(\.rawValue))
+        try validateLength("text", self.text, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, RequestTextBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestTextBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestTextBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-            try validateLength("text", self.text, min: 1, max: nil)
-            try sdkValidateRawEnum("type", self.type, RequestTextBlockType.allCases.map(\.rawValue))
+        text = try container.sdkDecodeRequired(.text)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        citations = try container.sdkDecodeIfPresent(.citations)
+        try validateLength("text", text, min: 1, max: nil)
+        try sdkValidateRawEnum("type", type, RequestTextBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension RequestTextBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestTextBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(text, forKey: .text)
         try container.encode(type, forKey: .type)
@@ -240,24 +237,24 @@ public struct RequestTextEditorCodeExecutionCreateResultBlock: Codable, Sendable
     public init(isFileUpdate: Bool, type: RequestTextEditorCodeExecutionCreateResultBlockType) throws {
         self.isFileUpdate = isFileUpdate
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionCreateResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RequestTextEditorCodeExecutionCreateResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionCreateResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestTextEditorCodeExecutionCreateResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isFileUpdate = try container.sdkDecodeRequired(.isFileUpdate)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionCreateResultBlockType.allCases.map(\.rawValue)
-            )
+        isFileUpdate = try container.sdkDecodeRequired(.isFileUpdate)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RequestTextEditorCodeExecutionCreateResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -309,33 +306,33 @@ public struct RequestTextEditorCodeExecutionViewResultBlock: Codable, Sendable {
         self.startLine = startLine
         self.totalLines = totalLines
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionViewResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RequestTextEditorCodeExecutionViewResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionViewResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestTextEditorCodeExecutionViewResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.fileType = try container.sdkDecodeRequired(.fileType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.numLines = try container.sdkDecodeIfPresent(.numLines)
-        self.startLine = try container.sdkDecodeIfPresent(.startLine)
-        self.totalLines = try container.sdkDecodeIfPresent(.totalLines)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionViewResultBlockType.allCases.map(\.rawValue)
-            )
+        content = try container.sdkDecodeRequired(.content)
+        fileType = try container.sdkDecodeRequired(.fileType)
+        type = try container.sdkDecodeRequired(.type)
+        numLines = try container.sdkDecodeIfPresent(.numLines)
+        startLine = try container.sdkDecodeIfPresent(.startLine)
+        totalLines = try container.sdkDecodeIfPresent(.totalLines)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RequestTextEditorCodeExecutionViewResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionViewResultBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestTextEditorCodeExecutionViewResultBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(content, forKey: .content)
         try container.encode(fileType, forKey: .fileType)
@@ -383,33 +380,33 @@ public struct RequestTextEditorCodeExecutionToolResultBlock: Codable, Sendable {
         self.type = type
         self.cacheControl = cacheControl
         self.clear = clear
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RequestTextEditorCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestTextEditorCodeExecutionToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
-            )
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RequestTextEditorCodeExecutionToolResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionToolResultBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestTextEditorCodeExecutionToolResultBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(content, forKey: .content)
         try container.encode(toolUseId, forKey: .toolUseId)
@@ -450,30 +447,30 @@ public struct RequestTextEditorCodeExecutionToolResultError: Codable, Sendable {
         self.type = type
         self.errorMessage = errorMessage
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RequestTextEditorCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension RequestTextEditorCodeExecutionToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorCode = try container.sdkDecodeRequired(.errorCode)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
-            )
+        errorCode = try container.sdkDecodeRequired(.errorCode)
+        type = try container.sdkDecodeRequired(.type)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RequestTextEditorCodeExecutionToolResultErrorType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionToolResultError {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestTextEditorCodeExecutionToolResultError {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(errorCode, forKey: .errorCode)
         try container.encode(type, forKey: .type)
@@ -532,33 +529,33 @@ public struct RequestTextEditorCodeExecutionStrReplaceResultBlock: Codable, Send
         self.oldLines = oldLines
         self.oldStart = oldStart
         self.clear = clear
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionStrReplaceResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RequestTextEditorCodeExecutionStrReplaceResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionStrReplaceResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension RequestTextEditorCodeExecutionStrReplaceResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.lines = try container.sdkDecodeIfPresent(.lines)
-        self.newLines = try container.sdkDecodeIfPresent(.newLines)
-        self.newStart = try container.sdkDecodeIfPresent(.newStart)
-        self.oldLines = try container.sdkDecodeIfPresent(.oldLines)
-        self.oldStart = try container.sdkDecodeIfPresent(.oldStart)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RequestTextEditorCodeExecutionStrReplaceResultBlockType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        lines = try container.sdkDecodeIfPresent(.lines)
+        newLines = try container.sdkDecodeIfPresent(.newLines)
+        newStart = try container.sdkDecodeIfPresent(.newStart)
+        oldLines = try container.sdkDecodeIfPresent(.oldLines)
+        oldStart = try container.sdkDecodeIfPresent(.oldStart)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RequestTextEditorCodeExecutionStrReplaceResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RequestTextEditorCodeExecutionStrReplaceResultBlock {
-    public func encode(to encoder: Encoder) throws {
+public extension RequestTextEditorCodeExecutionStrReplaceResultBlock {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(lines, forKey: .lines)
@@ -577,7 +574,6 @@ public indirect enum RequestTextEditorCodeExecutionToolResultBlockCacheControl: 
 }
 
 extension RequestTextEditorCodeExecutionToolResultBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -604,8 +600,8 @@ extension RequestTextEditorCodeExecutionToolResultBlockCacheControl: Codable {
 extension RequestTextEditorCodeExecutionToolResultBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

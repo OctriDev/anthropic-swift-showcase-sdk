@@ -25,7 +25,7 @@ public final class BetaOrganizationsAnalyticsArtifactsNamespace: Sendable {
         filter: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsArtifactsResponse {
-        return try await BetaOrganizationsAnalyticsArtifactsMethods.listBetaOrganizationsAnalyticsArtifacts(
+        try await BetaOrganizationsAnalyticsArtifactsMethods.listBetaOrganizationsAnalyticsArtifacts(
             config: config,
             date: date,
             limit: limit,
@@ -48,7 +48,7 @@ public final class BetaOrganizationsAnalyticsArtifactsNamespace: Sendable {
         filter: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsArtifactActivity, Swift.Error> {
-        return BetaOrganizationsAnalyticsArtifactsMethods.listBetaOrganizationsAnalyticsArtifactsPaginated(
+        BetaOrganizationsAnalyticsArtifactsMethods.listBetaOrganizationsAnalyticsArtifactsPaginated(
             config: config,
             date: date,
             limit: limit,

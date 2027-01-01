@@ -26,7 +26,7 @@ public final class BetaOrganizationsWorkspacesServiceAccountsNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMemberListResponse {
-        return try await BetaOrganizationsWorkspacesServiceAccountsMethods.listBetaOrganizationsWorkspacesServiceAccounts(
+        try await BetaOrganizationsWorkspacesServiceAccountsMethods.listBetaOrganizationsWorkspacesServiceAccounts(
             config: config,
             workspaceId: workspaceId,
             limit: limit,
@@ -49,7 +49,7 @@ public final class BetaOrganizationsWorkspacesServiceAccountsNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaServiceAccountWorkspaceMember, Swift.Error> {
-        return BetaOrganizationsWorkspacesServiceAccountsMethods.listBetaOrganizationsWorkspacesServiceAccountsPaginated(
+        BetaOrganizationsWorkspacesServiceAccountsMethods.listBetaOrganizationsWorkspacesServiceAccountsPaginated(
             config: config,
             workspaceId: workspaceId,
             limit: limit,
@@ -74,7 +74,7 @@ public final class BetaOrganizationsWorkspacesServiceAccountsNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMember {
-        return try await BetaOrganizationsWorkspacesServiceAccountsMethods.createBetaOrganizationsWorkspacesServiceAccounts(
+        try await BetaOrganizationsWorkspacesServiceAccountsMethods.createBetaOrganizationsWorkspacesServiceAccounts(
             config: config,
             workspaceId: workspaceId,
             serviceAccountId: serviceAccountId,
@@ -96,7 +96,7 @@ public final class BetaOrganizationsWorkspacesServiceAccountsNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMember {
-        return try await BetaOrganizationsWorkspacesServiceAccountsMethods.retrieveBetaOrganizationsWorkspacesServiceAccounts(
+        try await BetaOrganizationsWorkspacesServiceAccountsMethods.retrieveBetaOrganizationsWorkspacesServiceAccounts(
             config: config,
             workspaceId: workspaceId,
             serviceAccountId: serviceAccountId,
@@ -118,7 +118,7 @@ public final class BetaOrganizationsWorkspacesServiceAccountsNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMember {
-        return try await BetaOrganizationsWorkspacesServiceAccountsMethods.updateBetaOrganizationsWorkspacesServiceAccounts(
+        try await BetaOrganizationsWorkspacesServiceAccountsMethods.updateBetaOrganizationsWorkspacesServiceAccounts(
             config: config,
             workspaceId: workspaceId,
             serviceAccountId: serviceAccountId,
@@ -140,7 +140,7 @@ public final class BetaOrganizationsWorkspacesServiceAccountsNamespace: Sendable
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountWorkspaceMemberDeleteResponse {
-        return try await BetaOrganizationsWorkspacesServiceAccountsMethods.deleteBetaOrganizationsWorkspacesServiceAccounts(
+        try await BetaOrganizationsWorkspacesServiceAccountsMethods.deleteBetaOrganizationsWorkspacesServiceAccounts(
             config: config,
             workspaceId: workspaceId,
             serviceAccountId: serviceAccountId,

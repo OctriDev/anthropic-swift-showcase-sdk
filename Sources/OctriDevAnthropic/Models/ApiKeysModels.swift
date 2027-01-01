@@ -33,16 +33,16 @@ public struct BetaApiKeyUpdateParams: Codable, Sendable {
     }
 }
 
-extension BetaApiKeyUpdateParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaApiKeyUpdateParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
-extension BetaApiKeyUpdateParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaApiKeyUpdateParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(status, forKey: .status)

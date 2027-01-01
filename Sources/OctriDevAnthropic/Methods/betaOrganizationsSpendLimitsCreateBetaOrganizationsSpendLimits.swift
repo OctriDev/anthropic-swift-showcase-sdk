@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsSpendLimitsMethods {
+public extension BetaOrganizationsSpendLimitsMethods {
     /// Creates or replaces a per-user spend limit override keyed by `scope` and `period`. Supply `amount` and a user
     /// scope; `period` can be daily, monthly, or weekly, and setting an existing scope-period pair overwrites its
     /// limit. A `null` amount sets an explicit no-limit override for that scope and period only.
@@ -23,7 +23,7 @@ extension BetaOrganizationsSpendLimitsMethods {
     ///     `period` only — each period resolves independently, so caps for other
     ///     periods still apply.
     ///   - scope: Scope selecting a single member of the organization.
-    public static func createBetaOrganizationsSpendLimits(
+    static func createBetaOrganizationsSpendLimits(
         config: ClientConfig,
         amount: String?,
         scope: BetaUserScope,
@@ -56,7 +56,7 @@ extension BetaOrganizationsSpendLimitsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -70,8 +70,8 @@ struct CreateBetaOrganizationsSpendLimitsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.amount, forKey: SdkCodingKey("amount"))
-        try keyedContainer.encode(self.scope, forKey: SdkCodingKey("scope"))
-        try keyedContainer.encodeIfPresent(self.period, forKey: SdkCodingKey("period"))
+        try keyedContainer.encode(amount, forKey: SdkCodingKey("amount"))
+        try keyedContainer.encode(scope, forKey: SdkCodingKey("scope"))
+        try keyedContainer.encodeIfPresent(period, forKey: SdkCodingKey("period"))
     }
 }

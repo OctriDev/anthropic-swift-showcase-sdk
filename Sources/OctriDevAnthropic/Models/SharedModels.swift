@@ -19,16 +19,16 @@ public struct GatewayTimeoutError: Codable, Sendable {
     public init(message: String, type: GatewayTimeoutErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, GatewayTimeoutErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, GatewayTimeoutErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension GatewayTimeoutError {
-    public init(from decoder: Decoder) throws {
+public extension GatewayTimeoutError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, GatewayTimeoutErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, GatewayTimeoutErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -39,7 +39,6 @@ public indirect enum MemoryTool20250818CacheControl: Sendable {
 }
 
 extension MemoryTool20250818CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -66,8 +65,8 @@ extension MemoryTool20250818CacheControl: Codable {
 extension MemoryTool20250818CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .cacheControlEphemeral(try CacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .cacheControlEphemeral(CacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -86,16 +85,16 @@ public struct BillingError: Codable, Sendable {
     public init(message: String, type: BillingErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BillingErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BillingErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension BillingError {
-    public init(from decoder: Decoder) throws {
+public extension BillingError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BillingErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BillingErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -113,16 +112,16 @@ public struct URLImageSource: Codable, Sendable {
     public init(type: URLImageSourceType, url: String) throws {
         self.type = type
         self.url = url
-            try sdkValidateRawEnum("type", self.type, URLImageSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, URLImageSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension URLImageSource {
-    public init(from decoder: Decoder) throws {
+public extension URLImageSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum("type", self.type, URLImageSourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum("type", type, URLImageSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -140,16 +139,16 @@ public struct RateLimitError: Codable, Sendable {
     public init(message: String, type: RateLimitErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, RateLimitErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, RateLimitErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension RateLimitError {
-    public init(from decoder: Decoder) throws {
+public extension RateLimitError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, RateLimitErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, RateLimitErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -167,16 +166,16 @@ public struct OverloadedError: Codable, Sendable {
     public init(message: String, type: OverloadedErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, OverloadedErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, OverloadedErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension OverloadedError {
-    public init(from decoder: Decoder) throws {
+public extension OverloadedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, OverloadedErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, OverloadedErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -194,16 +193,16 @@ public struct NotFoundError: Codable, Sendable {
     public init(message: String, type: NotFoundErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, NotFoundErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, NotFoundErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension NotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension NotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, NotFoundErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, NotFoundErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -221,16 +220,16 @@ public struct AuthenticationError: Codable, Sendable {
     public init(message: String, type: AuthenticationErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, AuthenticationErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, AuthenticationErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension AuthenticationError {
-    public init(from decoder: Decoder) throws {
+public extension AuthenticationError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, AuthenticationErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, AuthenticationErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -252,19 +251,19 @@ public struct PlainTextSource: Codable, Sendable {
         self.data = data
         self.mediaType = mediaType
         self.type = type
-            try sdkValidateRawEnum("media_type", self.mediaType, PlainTextSourceMediaType.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, PlainTextSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("media_type", self.mediaType, PlainTextSourceMediaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, PlainTextSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension PlainTextSource {
-    public init(from decoder: Decoder) throws {
+public extension PlainTextSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("media_type", self.mediaType, PlainTextSourceMediaType.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, PlainTextSourceType.allCases.map(\.rawValue))
+        data = try container.sdkDecodeRequired(.data)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("media_type", mediaType, PlainTextSourceMediaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, PlainTextSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -279,15 +278,15 @@ public struct DirectCaller: Codable, Sendable {
 
     public init(type: DirectCallerType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, DirectCallerType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DirectCallerType.allCases.map(\.rawValue))
     }
 }
 
-extension DirectCaller {
-    public init(from decoder: Decoder) throws {
+public extension DirectCaller {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, DirectCallerType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, DirectCallerType.allCases.map(\.rawValue))
     }
 }
 
@@ -310,21 +309,21 @@ public struct SkillParams: Codable, Sendable {
         self.skillId = skillId
         self.type = type
         self.version = version
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
+        try validateLength("skill_id", self.skillId, min: 1, max: 64)
         if let value = self.version {
             try validateLength("version", value, min: 1, max: 64)
         }
     }
 }
 
-extension SkillParams {
-    public init(from decoder: Decoder) throws {
+public extension SkillParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.skillId = try container.sdkDecodeRequired(.skillId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.version = try container.sdkDecodeIfPresent(.version)
-            try validateLength("skill_id", self.skillId, min: 1, max: 64)
-        if let value = self.version {
+        skillId = try container.sdkDecodeRequired(.skillId)
+        type = try container.sdkDecodeRequired(.type)
+        version = try container.sdkDecodeIfPresent(.version)
+        try validateLength("skill_id", skillId, min: 1, max: 64)
+        if let value = version {
             try validateLength("version", value, min: 1, max: 64)
         }
     }
@@ -385,57 +384,57 @@ public struct Usage: Codable, Sendable {
         self.outputTokensDetails = outputTokensDetails
         self.serverToolUse = serverToolUse
         self.serviceTier = serviceTier
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "input_tokens",
+            Double(self.inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(self.outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension Usage {
-    public init(from decoder: Decoder) throws {
+public extension Usage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheCreation = try container.sdkDecodeIfPresent(.cacheCreation)
-        self.cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
-        self.cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
-        self.inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
-        self.serverToolUse = try container.sdkDecodeIfPresent(.serverToolUse)
-        self.serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        cacheCreation = try container.sdkDecodeIfPresent(.cacheCreation)
+        cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
+        cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
+        inferenceGeo = try container.sdkDecodeIfPresent(.inferenceGeo)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
+        serverToolUse = try container.sdkDecodeIfPresent(.serverToolUse)
+        serviceTier = try container.sdkDecodeIfPresent(.serviceTier)
+        try validateRange(
+            "input_tokens",
+            Double(inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -453,16 +452,16 @@ public struct InvalidRequestError: Codable, Sendable {
     public init(message: String, type: InvalidRequestErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, InvalidRequestErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, InvalidRequestErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension InvalidRequestError {
-    public init(from decoder: Decoder) throws {
+public extension InvalidRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, InvalidRequestErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, InvalidRequestErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -480,16 +479,16 @@ public struct APIError: Codable, Sendable {
     public init(message: String, type: APIErrorType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, APIErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, APIErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension APIError {
-    public init(from decoder: Decoder) throws {
+public extension APIError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, APIErrorType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, APIErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -507,16 +506,16 @@ public struct URLPDFSource: Codable, Sendable {
     public init(type: URLPDFSourceType, url: String) throws {
         self.type = type
         self.url = url
-            try sdkValidateRawEnum("type", self.type, URLPDFSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, URLPDFSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension URLPDFSource {
-    public init(from decoder: Decoder) throws {
+public extension URLPDFSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateRawEnum("type", self.type, URLPDFSourceType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateRawEnum("type", type, URLPDFSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -564,24 +563,24 @@ public struct UserLocation: Codable, Sendable {
         self.region = region
         self.timezone = timezone
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, UserLocationType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, UserLocationType.allCases.map(\.rawValue))
     }
 }
 
-extension UserLocation {
-    public init(from decoder: Decoder) throws {
+public extension UserLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
-            try sdkValidateRawEnum("type", self.type, UserLocationType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        city = try container.sdkDecodeIfPresent(.city)
+        country = try container.sdkDecodeIfPresent(.country)
+        region = try container.sdkDecodeIfPresent(.region)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
+        try sdkValidateRawEnum("type", type, UserLocationType.allCases.map(\.rawValue))
     }
 }
 
-extension UserLocation {
-    public func encode(to encoder: Encoder) throws {
+public extension UserLocation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(city, forKey: .city)

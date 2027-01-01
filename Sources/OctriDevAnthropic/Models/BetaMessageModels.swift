@@ -15,7 +15,6 @@ public indirect enum BetaMessageStreamEvent: Sendable {
 }
 
 extension BetaMessageStreamEvent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -47,13 +46,13 @@ extension BetaMessageStreamEvent: Codable {
 extension BetaMessageStreamEvent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "message_start": return .betaMessageStartEvent(try BetaMessageStartEvent(from: decoder))
-        case "message_delta": return .betaMessageDeltaEvent(try BetaMessageDeltaEvent(from: decoder))
-        case "message_stop": return .betaMessageStopEvent(try BetaMessageStopEvent(from: decoder))
-        case "content_block_start": return .betaContentBlockStartEvent(try BetaContentBlockStartEvent(from: decoder))
-        case "content_block_delta": return .betaContentBlockDeltaEvent(try BetaContentBlockDeltaEvent(from: decoder))
-        case "content_block_stop": return .betaContentBlockStopEvent(try BetaContentBlockStopEvent(from: decoder))
-        default: return nil
+        case "message_start": try .betaMessageStartEvent(BetaMessageStartEvent(from: decoder))
+        case "message_delta": try .betaMessageDeltaEvent(BetaMessageDeltaEvent(from: decoder))
+        case "message_stop": try .betaMessageStopEvent(BetaMessageStopEvent(from: decoder))
+        case "content_block_start": try .betaContentBlockStartEvent(BetaContentBlockStartEvent(from: decoder))
+        case "content_block_delta": try .betaContentBlockDeltaEvent(BetaContentBlockDeltaEvent(from: decoder))
+        case "content_block_stop": try .betaContentBlockStopEvent(BetaContentBlockStopEvent(from: decoder))
+        default: nil
         }
     }
 }
@@ -72,16 +71,16 @@ public struct BetaMessageStartEvent: Codable, Sendable {
     public init(message: BetaMessage, type: BetaMessageStartEventType) throws {
         self.message = message
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaMessageStartEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMessageStartEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMessageStartEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaMessageStartEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaMessageStartEventType.allCases.map(\.rawValue))
+        message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaMessageStartEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -144,17 +143,17 @@ public struct BetaMessageDeltaUsage: Codable, Sendable {
     }
 }
 
-extension BetaMessageDeltaUsage {
-    public init(from decoder: Decoder) throws {
+public extension BetaMessageDeltaUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
-        self.cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
-        self.fallbackCredit = try container.sdkDecodeIfPresent(.fallbackCredit)
-        self.inputTokens = try container.sdkDecodeIfPresent(.inputTokens)
-        self.iterations = try container.sdkDecodeIfPresent(.iterations)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
-        self.serverToolUse = try container.sdkDecodeIfPresent(.serverToolUse)
+        cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
+        cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
+        fallbackCredit = try container.sdkDecodeIfPresent(.fallbackCredit)
+        inputTokens = try container.sdkDecodeIfPresent(.inputTokens)
+        iterations = try container.sdkDecodeIfPresent(.iterations)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeIfPresent(.outputTokensDetails)
+        serverToolUse = try container.sdkDecodeIfPresent(.serverToolUse)
     }
 }
 
@@ -168,15 +167,15 @@ public struct BetaMessageStopEvent: Codable, Sendable {
 
     public init(type: BetaMessageStopEventType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaMessageStopEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMessageStopEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMessageStopEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaMessageStopEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaMessageStopEventType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaMessageStopEventType.allCases.map(\.rawValue))
     }
 }
 
@@ -205,20 +204,20 @@ public struct BetaMessageDelta: Codable, Sendable {
         stopReason: BetaStopReason?,
         stopSequence: String?
     ) {
-        self.container = containerValue
+        container = containerValue
         self.stopDetails = stopDetails
         self.stopReason = stopReason
         self.stopSequence = stopSequence
     }
 }
 
-extension BetaMessageDelta {
-    public init(from decoder: Decoder) throws {
+public extension BetaMessageDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.container = try container.sdkDecodeIfPresent(.container)
-        self.stopDetails = try container.sdkDecodeIfPresent(.stopDetails)
-        self.stopReason = try container.sdkDecodeIfPresent(.stopReason)
-        self.stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
+        stopDetails = try container.sdkDecodeIfPresent(.stopDetails)
+        stopReason = try container.sdkDecodeIfPresent(.stopReason)
+        stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
     }
 }
 
@@ -262,19 +261,19 @@ public struct BetaMessageDeltaEvent: Codable, Sendable {
         self.type = type
         self.usage = usage
         self.inputTransformations = inputTransformations
-            try sdkValidateRawEnum("type", self.type, BetaMessageDeltaEventType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaMessageDeltaEventType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaMessageDeltaEvent {
-    public init(from decoder: Decoder) throws {
+public extension BetaMessageDeltaEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.usage = try container.sdkDecodeRequired(.usage)
-        self.inputTransformations = try container.sdkDecodeIfPresent(.inputTransformations)
-            try sdkValidateRawEnum("type", self.type, BetaMessageDeltaEventType.allCases.map(\.rawValue))
+        contextManagement = try container.sdkDecodeIfPresent(.contextManagement)
+        delta = try container.sdkDecodeRequired(.delta)
+        type = try container.sdkDecodeRequired(.type)
+        usage = try container.sdkDecodeRequired(.usage)
+        inputTransformations = try container.sdkDecodeIfPresent(.inputTransformations)
+        try sdkValidateRawEnum("type", type, BetaMessageDeltaEventType.allCases.map(\.rawValue))
     }
 }
 

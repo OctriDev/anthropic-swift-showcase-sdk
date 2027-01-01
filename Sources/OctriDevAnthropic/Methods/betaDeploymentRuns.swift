@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaDeploymentRunsMethods {}
 
-extension BetaDeploymentRunsMethods {
-    public struct ListBetaDeploymentRunsOptions: Codable, Sendable {
+public extension BetaDeploymentRunsMethods {
+    struct ListBetaDeploymentRunsOptions: Codable, Sendable {
         public var limit: Int?
         public var page: String?
         public var deploymentId: String?
@@ -73,7 +73,7 @@ extension BetaDeploymentRunsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaDeploymentRuns(
+    static func listBetaDeploymentRuns(
         config: ClientConfig,
         options: ListBetaDeploymentRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -128,8 +128,9 @@ extension BetaDeploymentRunsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -156,7 +157,7 @@ extension BetaDeploymentRunsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaDeploymentRunsPaginated(
+    static func listBetaDeploymentRunsPaginated(
         config: ClientConfig,
         options: ListBetaDeploymentRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -166,13 +167,13 @@ extension BetaDeploymentRunsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaDeploymentRunsPage: Sendable {
+    struct ListBetaDeploymentRunsPage: Sendable {
         public let data: BetaManagedAgentsListDeploymentRunsData
         public let items: [BetaManagedAgentsDeploymentRun]
         public let hasMore: Bool
     }
 
-    public static func listBetaDeploymentRunsPages(
+    static func listBetaDeploymentRunsPages(
         config: ClientConfig,
         options: ListBetaDeploymentRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -189,13 +190,19 @@ extension BetaDeploymentRunsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaDeploymentRunsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

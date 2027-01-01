@@ -19,7 +19,6 @@ public indirect enum BetaDreamingError: Sendable {
 }
 
 extension BetaDreamingError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -55,17 +54,17 @@ extension BetaDreamingError: Codable {
 extension BetaDreamingError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "invalid_request_error": return .betaInvalidRequestError(try BetaInvalidRequestError(from: decoder))
-        case "authentication_error": return .betaAuthenticationError(try BetaAuthenticationError(from: decoder))
-        case "billing_error": return .betaBillingError(try BetaBillingError(from: decoder))
-        case "permission_error": return .betaPermissionError(try BetaPermissionError(from: decoder))
-        case "not_found_error": return .betaNotFoundError(try BetaNotFoundError(from: decoder))
-        case "rate_limit_error": return .betaRateLimitError(try BetaRateLimitError(from: decoder))
-        case "timeout_error": return .betaGatewayTimeoutError(try BetaGatewayTimeoutError(from: decoder))
-        case "api_error": return .betaApiError(try BetaAPIError(from: decoder))
-        case "overloaded_error": return .betaOverloadedError(try BetaOverloadedError(from: decoder))
-        case "conflict_error": return .betaTargetStoreHeldError(try BetaTargetStoreHeldError(from: decoder))
-        default: return nil
+        case "invalid_request_error": try .betaInvalidRequestError(BetaInvalidRequestError(from: decoder))
+        case "authentication_error": try .betaAuthenticationError(BetaAuthenticationError(from: decoder))
+        case "billing_error": try .betaBillingError(BetaBillingError(from: decoder))
+        case "permission_error": try .betaPermissionError(BetaPermissionError(from: decoder))
+        case "not_found_error": try .betaNotFoundError(BetaNotFoundError(from: decoder))
+        case "rate_limit_error": try .betaRateLimitError(BetaRateLimitError(from: decoder))
+        case "timeout_error": try .betaGatewayTimeoutError(BetaGatewayTimeoutError(from: decoder))
+        case "api_error": try .betaApiError(BetaAPIError(from: decoder))
+        case "overloaded_error": try .betaOverloadedError(BetaOverloadedError(from: decoder))
+        case "conflict_error": try .betaTargetStoreHeldError(BetaTargetStoreHeldError(from: decoder))
+        default: nil
         }
     }
 }
@@ -83,16 +82,16 @@ public struct BetaDreamingErrorResponse: Codable, Sendable {
     public init(type: BetaDreamingErrorResponseType, error: BetaDreamingError) throws {
         self.type = type
         self.error = error
-            try sdkValidateRawEnum("type", self.type, BetaDreamingErrorResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDreamingErrorResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDreamingErrorResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDreamingErrorResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
+        type = try container.sdkDecodeRequired(.type)
         self.error = try container.sdkDecodeRequired(.error)
-            try sdkValidateRawEnum("type", self.type, BetaDreamingErrorResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaDreamingErrorResponseType.allCases.map(\.rawValue))
     }
 }
 

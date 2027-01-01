@@ -11,7 +11,6 @@ public indirect enum BetaManagedAgentsMemoryListItem: Sendable {
 }
 
 extension BetaManagedAgentsMemoryListItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension BetaManagedAgentsMemoryListItem: Codable {
 extension BetaManagedAgentsMemoryListItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "memory": return .betaManagedAgentsMemory(try BetaManagedAgentsMemory(from: decoder))
-        case "memory_prefix": return .betaManagedAgentsMemoryPrefix(try BetaManagedAgentsMemoryPrefix(from: decoder))
-        default: return nil
+        case "memory": try .betaManagedAgentsMemory(BetaManagedAgentsMemory(from: decoder))
+        case "memory_prefix": try .betaManagedAgentsMemoryPrefix(BetaManagedAgentsMemoryPrefix(from: decoder))
+        default: nil
         }
     }
 }
@@ -68,21 +67,21 @@ public struct BetaManagedAgentsCreateMemoryParams: Codable, Sendable {
     public init(path: String, content: String?) throws {
         self.path = path
         self.content = content
-            try validateLength("path", self.path, min: 2, max: 1024)
+        try validateLength("path", self.path, min: 2, max: 1024)
     }
 }
 
-extension BetaManagedAgentsCreateMemoryParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsCreateMemoryParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.content = try container.sdkDecodeIfPresent(.content)
-            try validateLength("path", self.path, min: 2, max: 1024)
+        path = try container.sdkDecodeRequired(.path)
+        content = try container.sdkDecodeIfPresent(.content)
+        try validateLength("path", path, min: 2, max: 1024)
     }
 }
 
-extension BetaManagedAgentsCreateMemoryParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaManagedAgentsCreateMemoryParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(path, forKey: .path)
         try container.encode(content, forKey: .content)
@@ -107,16 +106,16 @@ public struct BetaManagedAgentsMemoryPrefix: Codable, Sendable {
     public init(type: BetaManagedAgentsMemoryPrefixType, path: String) throws {
         self.type = type
         self.path = path
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsMemoryPrefixType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaManagedAgentsMemoryPrefixType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaManagedAgentsMemoryPrefix {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsMemoryPrefix {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-            try sdkValidateRawEnum("type", self.type, BetaManagedAgentsMemoryPrefixType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        try sdkValidateRawEnum("type", type, BetaManagedAgentsMemoryPrefixType.allCases.map(\.rawValue))
     }
 }
 
@@ -141,11 +140,11 @@ public struct BetaManagedAgentsListMemoriesResult: Codable, Sendable, SdkResourc
     }
 }
 
-extension BetaManagedAgentsListMemoriesResult {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListMemoriesResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeIfPresent(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 

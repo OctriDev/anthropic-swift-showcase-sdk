@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSessionsResourcesMethods {
+public extension BetaSessionsResourcesMethods {
     /// Updates the authorization token for a resource attached to an agent session. Supply the new
     /// `authorization_token`; token rotation is currently supported only for `github_repository` resources.
     ///
@@ -21,7 +21,7 @@ extension BetaSessionsResourcesMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func updateBetaSessionsResources(
+    static func updateBetaSessionsResources(
         config: ClientConfig,
         sessionId: String,
         resourceId: String,
@@ -41,7 +41,7 @@ extension BetaSessionsResourcesMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/resources/",
                 sdkPathParameter("resource_id", resourceId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -67,8 +67,9 @@ extension BetaSessionsResourcesMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -78,6 +79,6 @@ struct UpdateBetaSessionsResourcesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.authorizationToken, forKey: SdkCodingKey("authorization_token"))
+        try keyedContainer.encode(authorizationToken, forKey: SdkCodingKey("authorization_token"))
     }
 }

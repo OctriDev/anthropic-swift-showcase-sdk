@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsFederationRulesMethods {
-    public struct UpdateBetaOrganizationsFederationRulesOptions: Codable, Sendable {
+public extension BetaOrganizationsFederationRulesMethods {
+    struct UpdateBetaOrganizationsFederationRulesOptions: Codable, Sendable {
         public var federationRuleId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var appliesToAllWorkspaces: Bool?
@@ -92,7 +92,7 @@ extension BetaOrganizationsFederationRulesMethods {
     ///     previous one is removed). Rejected with 400 if the rule is enabled for more
     ///     than one workspace; use the
     ///     `/federation_rules/{federation_rule_id}/workspaces` sub-resource instead.
-    public static func updateBetaOrganizationsFederationRules(
+    static func updateBetaOrganizationsFederationRules(
         config: ClientConfig,
         options: UpdateBetaOrganizationsFederationRulesOptions,
         requestOptions: RequestOptions? = nil
@@ -104,7 +104,7 @@ extension BetaOrganizationsFederationRulesMethods {
             [
                 "/v1/organizations/federation_rules/",
                 sdkPathParameter("federation_rule_id", options.federationRuleId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -130,8 +130,9 @@ extension BetaOrganizationsFederationRulesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -161,32 +162,32 @@ extension BetaOrganizationsFederationRulesMethods {
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
             try keyedContainer.encodeIfPresent(
-                self.appliesToAllWorkspaces,
+                appliesToAllWorkspaces,
                 forKey: SdkCodingKey("applies_to_all_workspaces")
             )
-            try keyedContainer.encodeIfPresent(self.attributes, forKey: SdkCodingKey("attributes"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.match, forKey: SdkCodingKey("match"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.oauthScope, forKey: SdkCodingKey("oauth_scope"))
-            try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
+            try keyedContainer.encodeIfPresent(attributes, forKey: SdkCodingKey("attributes"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(match, forKey: SdkCodingKey("match"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(oauthScope, forKey: SdkCodingKey("oauth_scope"))
+            try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
             try keyedContainer.encodeIfPresent(
-                self.tokenLifetimeSeconds,
+                tokenLifetimeSeconds,
                 forKey: SdkCodingKey("token_lifetime_seconds")
             )
-            try keyedContainer.encodeIfPresent(self.workspaceId, forKey: SdkCodingKey("workspace_id"))
+            try keyedContainer.encodeIfPresent(workspaceId, forKey: SdkCodingKey("workspace_id"))
         }
 
         init(options: UpdateBetaOrganizationsFederationRulesOptions) {
-            self.appliesToAllWorkspaces = options.appliesToAllWorkspaces
-            self.attributes = options.attributes
-            self.description = options.description
-            self.match = options.match
-            self.name = options.name
-            self.oauthScope = options.oauthScope
-            self.target = options.target
-            self.tokenLifetimeSeconds = options.tokenLifetimeSeconds
-            self.workspaceId = options.workspaceId
+            appliesToAllWorkspaces = options.appliesToAllWorkspaces
+            attributes = options.attributes
+            description = options.description
+            match = options.match
+            name = options.name
+            oauthScope = options.oauthScope
+            target = options.target
+            tokenLifetimeSeconds = options.tokenLifetimeSeconds
+            workspaceId = options.workspaceId
         }
     }
 }

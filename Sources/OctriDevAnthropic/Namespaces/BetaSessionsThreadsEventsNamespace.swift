@@ -24,7 +24,7 @@ public final class BetaSessionsThreadsEventsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListSessionThreadEvents {
-        return try await BetaSessionsThreadsEventsMethods.listBetaSessionsThreadsEvents(
+        try await BetaSessionsThreadsEventsMethods.listBetaSessionsThreadsEvents(
             config: config,
             sessionId: sessionId,
             threadId: threadId,
@@ -47,7 +47,7 @@ public final class BetaSessionsThreadsEventsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsSessionEvent, Swift.Error> {
-        return BetaSessionsThreadsEventsMethods.listBetaSessionsThreadsEventsPaginated(
+        BetaSessionsThreadsEventsMethods.listBetaSessionsThreadsEventsPaginated(
             config: config,
             sessionId: sessionId,
             threadId: threadId,

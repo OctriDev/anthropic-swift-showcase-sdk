@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaTunnels")
         let actual = try await client.beta.tunnels.archive(
-                    tunnelId: "tunnel-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            tunnelId: "tunnel-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaTunnels", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.archive(
-                    tunnelId: "tunnel-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.tunnels.archive(
+                tunnelId: "tunnel-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -33,10 +33,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaTunnels")
         let actual = try await client.beta.tunnels.create(
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    displayName: "Example Name"
-                )
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            displayName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -44,11 +44,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaTunnels", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.create(
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    displayName: "Example Name"
-                )
+            try await client.beta.tunnels.create(
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                displayName: "Example Name"
+            )
         }
     }
 
@@ -56,12 +56,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaTunnels")
         let actual = try await client.beta.tunnels.list(
-                    limit: 1,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            limit: 1,
+            page: "page",
+            includeArchived: false,
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -69,13 +69,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaTunnels", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.list(
-                    limit: 1,
-                    page: "page",
-                    includeArchived: false,
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.tunnels.list(
+                limit: 1,
+                page: "page",
+                includeArchived: false,
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -83,10 +83,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaTunnels")
         let actual = try await client.beta.tunnels.retrieve(
-                    tunnelId: "tunnel-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            tunnelId: "tunnel-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -94,11 +94,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaTunnels", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.retrieve(
-                    tunnelId: "tunnel-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.tunnels.retrieve(
+                tunnelId: "tunnel-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -106,10 +106,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revealBetaTunnelsToken")
         let actual = try await client.beta.tunnels.revealToken(
-                    tunnelId: "tunnel-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            tunnelId: "tunnel-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -117,11 +117,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("revealBetaTunnelsToken", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.revealToken(
-                    tunnelId: "tunnel-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.tunnels.revealToken(
+                tunnelId: "tunnel-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -129,11 +129,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("rotateBetaTunnelsToken")
         let actual = try await client.beta.tunnels.rotateToken(
-                    tunnelId: "tunnel-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    reason: "reason"
-                )
+            tunnelId: "tunnel-1",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+            reason: "reason"
+        )
         try example.expect(actual)
     }
 
@@ -141,12 +141,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("rotateBetaTunnelsToken", "400")
         await example.expectError(400) {
-        try await client.beta.tunnels.rotateToken(
-                    tunnelId: "tunnel-1",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
-                    reason: "reason"
-                )
+            try await client.beta.tunnels.rotateToken(
+                tunnelId: "tunnel-1",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy",
+                reason: "reason"
+            )
         }
     }
 }

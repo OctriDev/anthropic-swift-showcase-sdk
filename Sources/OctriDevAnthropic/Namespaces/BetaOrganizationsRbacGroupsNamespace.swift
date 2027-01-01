@@ -18,7 +18,7 @@ public final class BetaOrganizationsRbacGroupsNamespace: Sendable {
     /// Create an RBAC Group in the Claude Enterprise tenant. Groups created via the API have source type `"direct"`.
     /// The RBAC Groups API is available to Claude Enterprise organizations only.
     public func create(name: String, requestOptions: RequestOptions? = nil) async throws -> BetaRbacGroup {
-        return try await BetaOrganizationsRbacGroupsMethods.createBetaOrganizationsRbacGroups(
+        try await BetaOrganizationsRbacGroupsMethods.createBetaOrganizationsRbacGroups(
             config: config,
             name: name,
             requestOptions: requestOptions
@@ -32,7 +32,7 @@ public final class BetaOrganizationsRbacGroupsNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRbacGroupList {
-        return try await BetaOrganizationsRbacGroupsMethods.listBetaOrganizationsRbacGroups(
+        try await BetaOrganizationsRbacGroupsMethods.listBetaOrganizationsRbacGroups(
             config: config,
             limit: limit,
             page: page,
@@ -47,7 +47,7 @@ public final class BetaOrganizationsRbacGroupsNamespace: Sendable {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaRbacGroup, Swift.Error> {
-        return BetaOrganizationsRbacGroupsMethods.listBetaOrganizationsRbacGroupsPaginated(
+        BetaOrganizationsRbacGroupsMethods.listBetaOrganizationsRbacGroupsPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -63,7 +63,7 @@ public final class BetaOrganizationsRbacGroupsNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaRbacGroup {
-        return try await BetaOrganizationsRbacGroupsMethods.updateBetaOrganizationsRbacGroups(
+        try await BetaOrganizationsRbacGroupsMethods.updateBetaOrganizationsRbacGroups(
             config: config,
             groupId: groupId,
             name: name,
@@ -78,7 +78,7 @@ public final class BetaOrganizationsRbacGroupsNamespace: Sendable {
         groupId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteRbacGroupResponse {
-        return try await BetaOrganizationsRbacGroupsMethods.deleteBetaOrganizationsRbacGroups(
+        try await BetaOrganizationsRbacGroupsMethods.deleteBetaOrganizationsRbacGroups(
             config: config,
             groupId: groupId,
             requestOptions: requestOptions
@@ -87,7 +87,7 @@ public final class BetaOrganizationsRbacGroupsNamespace: Sendable {
 
     /// Retrieve an RBAC Group by ID. The RBAC Groups API is available to Claude Enterprise organizations only.
     public func retrieve(groupId: String, requestOptions: RequestOptions? = nil) async throws -> BetaRbacGroup {
-        return try await BetaOrganizationsRbacGroupsMethods.retrieveBetaOrganizationsRbacGroups(
+        try await BetaOrganizationsRbacGroupsMethods.retrieveBetaOrganizationsRbacGroups(
             config: config,
             groupId: groupId,
             requestOptions: requestOptions

@@ -29,7 +29,7 @@ public final class BetaTunnelsNamespace: Sendable {
         displayName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnel {
-        return try await BetaTunnelsMethods.createBetaTunnels(
+        try await BetaTunnelsMethods.createBetaTunnels(
             config: config,
             anthropicBeta: anthropicBeta,
             anthropicWorkspaceId: anthropicWorkspaceId,
@@ -55,7 +55,7 @@ public final class BetaTunnelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListTunnelsResponse {
-        return try await BetaTunnelsMethods.listBetaTunnels(
+        try await BetaTunnelsMethods.listBetaTunnels(
             config: config,
             limit: limit,
             page: page,
@@ -83,7 +83,7 @@ public final class BetaTunnelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaTunnel, Swift.Error> {
-        return BetaTunnelsMethods.listBetaTunnelsPaginated(
+        BetaTunnelsMethods.listBetaTunnelsPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -106,7 +106,7 @@ public final class BetaTunnelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnel {
-        return try await BetaTunnelsMethods.retrieveBetaTunnels(
+        try await BetaTunnelsMethods.retrieveBetaTunnels(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -132,7 +132,7 @@ public final class BetaTunnelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnel {
-        return try await BetaTunnelsMethods.archiveBetaTunnels(
+        try await BetaTunnelsMethods.archiveBetaTunnels(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -157,7 +157,7 @@ public final class BetaTunnelsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelToken {
-        return try await BetaTunnelsMethods.revealBetaTunnelsToken(
+        try await BetaTunnelsMethods.revealBetaTunnelsToken(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,
@@ -182,7 +182,7 @@ public final class BetaTunnelsNamespace: Sendable {
         reason: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaTunnelToken {
-        return try await BetaTunnelsMethods.rotateBetaTunnelsToken(
+        try await BetaTunnelsMethods.rotateBetaTunnelsToken(
             config: config,
             tunnelId: tunnelId,
             anthropicBeta: anthropicBeta,

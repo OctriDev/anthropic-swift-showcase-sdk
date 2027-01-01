@@ -15,7 +15,7 @@ public final class BetaOrganizationsMeNamespace: Sendable {
 
     /// Retrieve information about the organization associated with the authenticated API key.
     public func retrieve(requestOptions: RequestOptions? = nil) async throws -> BetaOrganizationSchema {
-        return try await BetaOrganizationsMeMethods.retrieveBetaOrganizationsMe(
+        try await BetaOrganizationsMeMethods.retrieveBetaOrganizationsMe(
             config: config,
             requestOptions: requestOptions
         )

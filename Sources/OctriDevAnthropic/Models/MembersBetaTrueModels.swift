@@ -30,21 +30,21 @@ public struct BetaRbacGroupMember: Codable, Sendable, SdkResource {
         self.groupId = groupId
         self.type = type
         self.userId = userId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaRbacGroupMemberType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaRbacGroupMemberType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaRbacGroupMember {
-    public init(from decoder: Decoder) throws {
+public extension BetaRbacGroupMember {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.groupId = try container.sdkDecodeRequired(.groupId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userId = try container.sdkDecodeRequired(.userId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaRbacGroupMemberType.allCases.map(\.rawValue))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        email = try container.sdkDecodeRequired(.email)
+        groupId = try container.sdkDecodeRequired(.groupId)
+        type = try container.sdkDecodeRequired(.type)
+        userId = try container.sdkDecodeRequired(.userId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaRbacGroupMemberType.allCases.map(\.rawValue))
     }
 }
 
@@ -70,12 +70,12 @@ public struct BetaRbacGroupMemberList: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaRbacGroupMemberList {
-    public init(from decoder: Decoder) throws {
+public extension BetaRbacGroupMemberList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -105,13 +105,13 @@ public struct BetaListResponseWorkspaceMemberSchema: Codable, Sendable, SdkResou
     }
 }
 
-extension BetaListResponseWorkspaceMemberSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaListResponseWorkspaceMemberSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -132,11 +132,11 @@ public struct BetaCreateWorkspaceMemberParams: Codable, Sendable {
     }
 }
 
-extension BetaCreateWorkspaceMemberParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateWorkspaceMemberParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
+        userId = try container.sdkDecodeRequired(.userId)
+        workspaceRole = try container.sdkDecodeRequired(.workspaceRole)
     }
 }
 
@@ -153,10 +153,10 @@ public struct BetaAddRbacGroupMemberParams: Codable, Sendable {
     }
 }
 
-extension BetaAddRbacGroupMemberParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaAddRbacGroupMemberParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
+        userId = try container.sdkDecodeRequired(.userId)
     }
 }
 

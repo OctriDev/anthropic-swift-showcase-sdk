@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaTunnelsMethods {
+public extension BetaTunnelsMethods {
     /// Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the
     /// `anthropic-beta` header with the research-preview value and use `limit` and `page` to paginate; archived tunnels
     /// are excluded unless `include_archived` is true. The Tunnels API is in research preview and may change without a
@@ -29,7 +29,7 @@ extension BetaTunnelsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaTunnels(
+    static func listBetaTunnels(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -66,8 +66,9 @@ extension BetaTunnelsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -92,7 +93,7 @@ extension BetaTunnelsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaTunnelsPaginated(
+    static func listBetaTunnelsPaginated(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -114,13 +115,13 @@ extension BetaTunnelsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaTunnelsPage: Sendable {
+    struct ListBetaTunnelsPage: Sendable {
         public let data: BetaListTunnelsResponse
         public let items: [BetaTunnel]
         public let hasMore: Bool
     }
 
-    public static func listBetaTunnelsPages(
+    static func listBetaTunnelsPages(
         config: ClientConfig,
         limit: Int? = nil,
         page: String? = nil,
@@ -129,7 +130,7 @@ extension BetaTunnelsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaTunnelsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaTunnels(
@@ -142,11 +143,17 @@ extension BetaTunnelsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListBetaTunnelsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

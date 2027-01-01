@@ -22,7 +22,7 @@ public final class BetaAgentsNamespace: Sendable {
         options: BetaAgentsMethods.CreateBetaAgentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsAgent {
-        return try await BetaAgentsMethods.createBetaAgents(
+        try await BetaAgentsMethods.createBetaAgents(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -41,7 +41,7 @@ public final class BetaAgentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListAgents {
-        return try await BetaAgentsMethods.listBetaAgents(
+        try await BetaAgentsMethods.listBetaAgents(
             config: config,
             limit: limit,
             page: page,
@@ -66,7 +66,7 @@ public final class BetaAgentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsAgent, Swift.Error> {
-        return BetaAgentsMethods.listBetaAgentsPaginated(
+        BetaAgentsMethods.listBetaAgentsPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -88,7 +88,7 @@ public final class BetaAgentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsAgent {
-        return try await BetaAgentsMethods.retrieveBetaAgents(
+        try await BetaAgentsMethods.retrieveBetaAgents(
             config: config,
             agentId: agentId,
             version: version,
@@ -105,7 +105,7 @@ public final class BetaAgentsNamespace: Sendable {
         options: BetaAgentsMethods.UpdateBetaAgentsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsAgent {
-        return try await BetaAgentsMethods.updateBetaAgents(
+        try await BetaAgentsMethods.updateBetaAgents(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -120,7 +120,7 @@ public final class BetaAgentsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsAgent {
-        return try await BetaAgentsMethods.archiveBetaAgents(
+        try await BetaAgentsMethods.archiveBetaAgents(
             config: config,
             agentId: agentId,
             anthropicBeta: anthropicBeta,

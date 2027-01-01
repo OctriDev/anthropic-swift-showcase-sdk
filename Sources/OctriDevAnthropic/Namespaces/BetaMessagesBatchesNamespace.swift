@@ -23,7 +23,7 @@ public final class BetaMessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaMessageBatch {
-        return try await BetaMessagesBatchesMethods.createBetaMessagesBatches(
+        try await BetaMessagesBatchesMethods.createBetaMessagesBatches(
             config: config,
             requests: requests,
             anthropicBeta: anthropicBeta,
@@ -43,7 +43,7 @@ public final class BetaMessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseMessageBatch {
-        return try await BetaMessagesBatchesMethods.listBetaMessagesBatches(
+        try await BetaMessagesBatchesMethods.listBetaMessagesBatches(
             config: config,
             beforeId: beforeId,
             afterId: afterId,
@@ -63,7 +63,7 @@ public final class BetaMessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaMessageBatch {
-        return try await BetaMessagesBatchesMethods.retrieveBetaMessagesBatches(
+        try await BetaMessagesBatchesMethods.retrieveBetaMessagesBatches(
             config: config,
             messageBatchId: messageBatchId,
             anthropicBeta: anthropicBeta,
@@ -81,7 +81,7 @@ public final class BetaMessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeleteMessageBatchResponse {
-        return try await BetaMessagesBatchesMethods.deleteBetaMessagesBatches(
+        try await BetaMessagesBatchesMethods.deleteBetaMessagesBatches(
             config: config,
             messageBatchId: messageBatchId,
             anthropicBeta: anthropicBeta,
@@ -101,7 +101,7 @@ public final class BetaMessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaMessageBatch {
-        return try await BetaMessagesBatchesMethods.cancelBetaMessagesBatches(
+        try await BetaMessagesBatchesMethods.cancelBetaMessagesBatches(
             config: config,
             messageBatchId: messageBatchId,
             anthropicBeta: anthropicBeta,
@@ -120,7 +120,7 @@ public final class BetaMessagesBatchesNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaMessageBatchIndividualResponse {
-        return try await BetaMessagesBatchesMethods.resultsBetaMessagesBatches(
+        try await BetaMessagesBatchesMethods.resultsBetaMessagesBatches(
             config: config,
             messageBatchId: messageBatchId,
             anthropicBeta: anthropicBeta,

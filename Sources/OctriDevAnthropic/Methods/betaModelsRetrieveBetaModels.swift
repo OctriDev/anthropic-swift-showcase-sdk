@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaModelsMethods {
+public extension BetaModelsMethods {
     /// Get a specific model. The Models API response can be used to determine information about a specific model or
     /// resolve a model alias to a model ID.
     ///
@@ -21,7 +21,7 @@ extension BetaModelsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveBetaModels(
+    static func retrieveBetaModels(
         config: ClientConfig,
         modelId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -55,8 +55,9 @@ extension BetaModelsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

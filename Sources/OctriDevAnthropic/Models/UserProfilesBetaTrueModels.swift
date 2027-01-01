@@ -21,11 +21,11 @@ public struct BetaListUserProfilesResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaListUserProfilesResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaListUserProfilesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -81,19 +81,19 @@ public struct BetaCreateUserProfileRequest: Codable, Sendable {
     }
 }
 
-extension BetaCreateUserProfileRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateUserProfileRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.accessType = try container.sdkDecodeIfPresent(.accessType)
-        self.externalUserOnboardedAt = try container.sdkDecodeIfPresent(.externalUserOnboardedAt)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        name = try container.sdkDecodeIfPresent(.name)
+        accessType = try container.sdkDecodeIfPresent(.accessType)
+        externalUserOnboardedAt = try container.sdkDecodeIfPresent(.externalUserOnboardedAt)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
-extension BetaCreateUserProfileRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaCreateUserProfileRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(externalId, forKey: .externalId)
         try container.encodeIfPresent(name, forKey: .name)

@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaFilesMethods {}
 
-extension BetaFilesMethods {
+public extension BetaFilesMethods {
     /// Uploads a file for use with the beta Files API. Send the file as multipart form data and optionally set
     /// `expires_in_seconds` to control when its bytes become unavailable; the value must be between 3600 and 7776000.
     /// The response includes the created file's metadata.
@@ -29,7 +29,7 @@ extension BetaFilesMethods {
     ///   - expiresInSeconds: Seconds from upload until the file expires and its bytes
     ///     become permanently unavailable. Must be between 3600 (one hour) and 7776000
     ///     (ninety days).
-    public static func uploadBetaFiles(
+    static func uploadBetaFiles(
         config: ClientConfig,
         file: SdkUploadFile,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -37,13 +37,13 @@ extension BetaFilesMethods {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaFileMetadataSchema {
-        if let expiresInSeconds = expiresInSeconds {
-            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 3600, max: 7776000)
+        if let expiresInSeconds {
+            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 3600, max: 7_776_000)
         }
 
         var multipartParts: [SdkMultipartField] = []
         multipartParts.append(.file("file", file))
-        if let expiresInSeconds = expiresInSeconds {
+        if let expiresInSeconds {
             multipartParts.append(.scalar("expires_in_seconds", expiresInSeconds))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -77,8 +77,9 @@ extension BetaFilesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

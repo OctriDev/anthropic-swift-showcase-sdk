@@ -29,13 +29,13 @@ public struct ListResponseMessageBatch: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListResponseMessageBatch {
-    public init(from decoder: Decoder) throws {
+public extension ListResponseMessageBatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
+        data = try container.sdkDecodeRequired(.data)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
     }
 }
 
@@ -49,15 +49,15 @@ public struct CreateMessageBatchParams: Codable, Sendable {
 
     public init(requests: [MessageBatchIndividualRequestParams]) throws {
         self.requests = requests
-            try validateItems("requests", self.requests, min: 1, max: 100000)
+        try validateItems("requests", self.requests, min: 1, max: 100_000)
     }
 }
 
-extension CreateMessageBatchParams {
-    public init(from decoder: Decoder) throws {
+public extension CreateMessageBatchParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requests = try container.sdkDecodeRequired(.requests)
-            try validateItems("requests", self.requests, min: 1, max: 100000)
+        requests = try container.sdkDecodeRequired(.requests)
+        try validateItems("requests", requests, min: 1, max: 100_000)
     }
 }
 
@@ -76,16 +76,16 @@ public struct DeleteMessageBatchResponse: Codable, Sendable, SdkResource {
     public init(id: String, type: DeleteMessageBatchResponseType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, DeleteMessageBatchResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DeleteMessageBatchResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension DeleteMessageBatchResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteMessageBatchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, DeleteMessageBatchResponseType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, DeleteMessageBatchResponseType.allCases.map(\.rawValue))
     }
 }
 
@@ -104,16 +104,16 @@ public struct BetaDeleteMessageBatchResponse: Codable, Sendable, SdkResource {
     public init(id: String, type: BetaDeleteMessageBatchResponseType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDeleteMessageBatchResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeleteMessageBatchResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeleteMessageBatchResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeleteMessageBatchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDeleteMessageBatchResponseType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDeleteMessageBatchResponseType.allCases.map(\.rawValue))
     }
 }
 
@@ -134,18 +134,18 @@ public struct MessageBatchIndividualRequestParams: Codable, Sendable {
     public init(customId: String, params: CreateMessageParams) throws {
         self.customId = customId
         self.params = params
-            try validateLength("custom_id", self.customId, min: 1, max: 64)
-            try sdkValidatePattern("custom_id", self.customId, #"^[a-zA-Z0-9_-]{1,64}$"#)
+        try validateLength("custom_id", self.customId, min: 1, max: 64)
+        try sdkValidatePattern("custom_id", self.customId, #"^[a-zA-Z0-9_-]{1,64}$"#)
     }
 }
 
-extension MessageBatchIndividualRequestParams {
-    public init(from decoder: Decoder) throws {
+public extension MessageBatchIndividualRequestParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customId = try container.sdkDecodeRequired(.customId)
-        self.params = try container.sdkDecodeRequired(.params)
-            try validateLength("custom_id", self.customId, min: 1, max: 64)
-            try sdkValidatePattern("custom_id", self.customId, #"^[a-zA-Z0-9_-]{1,64}$"#)
+        customId = try container.sdkDecodeRequired(.customId)
+        params = try container.sdkDecodeRequired(.params)
+        try validateLength("custom_id", customId, min: 1, max: 64)
+        try sdkValidatePattern("custom_id", customId, #"^[a-zA-Z0-9_-]{1,64}$"#)
     }
 }
 

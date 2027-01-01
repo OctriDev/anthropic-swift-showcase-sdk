@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaSessionsEvents")
         let actual = try await client.beta.sessions.events.create(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    events: example.argument("events"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            events: example.argument("events"),
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaSessionsEvents", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.events.create(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    events: example.argument("events"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.events.create(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                events: example.argument("events"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 
@@ -35,20 +35,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaSessionsEvents")
         let actual = try await client.beta.sessions.events.list(
-                    options: BetaSessionsEventsMethods.ListBetaSessionsEventsOptions(
-                        sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                        limit: 1,
-                        page: "page",
-                        order: example.argument("order"),
-                        types: ["types[]"],
-                        createdAtGte: example.argument("createdAtGte"),
-                        createdAtGt: example.argument("createdAtGte"),
-                        createdAtLte: example.argument("createdAtGte"),
-                        createdAtLt: example.argument("createdAtGte"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                    )
-                )
+            options: BetaSessionsEventsMethods.ListBetaSessionsEventsOptions(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                limit: 1,
+                page: "page",
+                order: example.argument("order"),
+                types: ["types[]"],
+                createdAtGte: example.argument("createdAtGte"),
+                createdAtGt: example.argument("createdAtGte"),
+                createdAtLte: example.argument("createdAtGte"),
+                createdAtLt: example.argument("createdAtGte"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -56,21 +56,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaSessionsEvents", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.events.list(
-                    options: BetaSessionsEventsMethods.ListBetaSessionsEventsOptions(
-                        sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                        limit: 1,
-                        page: "page",
-                        order: example.argument("order"),
-                        types: ["types[]"],
-                        createdAtGte: example.argument("createdAtGte"),
-                        createdAtGt: example.argument("createdAtGte"),
-                        createdAtLte: example.argument("createdAtGte"),
-                        createdAtLt: example.argument("createdAtGte"),
-                        anthropicBeta: example.argument("anthropicBeta"),
-                        anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                    )
+            try await client.beta.sessions.events.list(
+                options: BetaSessionsEventsMethods.ListBetaSessionsEventsOptions(
+                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                    limit: 1,
+                    page: "page",
+                    order: example.argument("order"),
+                    types: ["types[]"],
+                    createdAtGte: example.argument("createdAtGte"),
+                    createdAtGt: example.argument("createdAtGte"),
+                    createdAtLte: example.argument("createdAtGte"),
+                    createdAtLt: example.argument("createdAtGte"),
+                    anthropicBeta: example.argument("anthropicBeta"),
+                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
                 )
+            )
         }
     }
 
@@ -78,11 +78,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("streamBetaSessionsEvents")
         let actual = try await client.beta.sessions.events.stream(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    eventDeltas: example.argument("eventDeltas"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+            eventDeltas: example.argument("eventDeltas"),
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -90,12 +90,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("streamBetaSessionsEvents", "400")
         await example.expectError(400) {
-        try await client.beta.sessions.events.stream(
-                    sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
-                    eventDeltas: example.argument("eventDeltas"),
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.sessions.events.stream(
+                sessionId: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+                eventDeltas: example.argument("eventDeltas"),
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

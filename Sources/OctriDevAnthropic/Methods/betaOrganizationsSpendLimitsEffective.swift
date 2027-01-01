@@ -9,7 +9,7 @@ import Foundation
 
 public enum BetaOrganizationsSpendLimitsEffectiveMethods {}
 
-extension BetaOrganizationsSpendLimitsEffectiveMethods {
+public extension BetaOrganizationsSpendLimitsEffectiveMethods {
     /// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the
     /// member resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by
     /// member, so a member's periods never split across pages.
@@ -23,7 +23,7 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
     ///     split across pages, so a page may carry more rows than this. Defaults to
     ///     `20`.
     ///   - page: Opaque cursor from a previous response's `next_page` field.
-    public static func retrieveBetaOrganizationsSpendLimitsEffective(
+    static func retrieveBetaOrganizationsSpendLimitsEffective(
         config: ClientConfig,
         userIds: [String]? = nil,
         period: [RetrieveBetaOrganizationsSpendLimitsEffectivePeriod]? = nil,
@@ -31,15 +31,15 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListEffectiveSpendLimitsResponse {
-        if let userIds = userIds {
+        if let userIds {
             try validateItems("user_ids[]", userIds, max: 100)
         }
 
-        if let period = period {
+        if let period {
             try validateItems("period[]", period, max: 3)
         }
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -72,8 +72,9 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -90,7 +91,7 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
     ///     split across pages, so a page may carry more rows than this. Defaults to
     ///     `20`.
     ///   - page: Opaque cursor from a previous response's `next_page` field.
-    public static func retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
+    static func retrieveBetaOrganizationsSpendLimitsEffectivePaginated(
         config: ClientConfig,
         userIds: [String]? = nil,
         period: [RetrieveBetaOrganizationsSpendLimitsEffectivePeriod]? = nil,
@@ -110,13 +111,13 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsSpendLimitsEffectivePage: Sendable {
+    struct RetrieveBetaOrganizationsSpendLimitsEffectivePage: Sendable {
         public let data: BetaListEffectiveSpendLimitsResponse
         public let items: [BetaSpendSummary]
         public let hasMore: Bool
     }
 
-    public static func retrieveBetaOrganizationsSpendLimitsEffectivePages(
+    static func retrieveBetaOrganizationsSpendLimitsEffectivePages(
         config: ClientConfig,
         userIds: [String]? = nil,
         period: [RetrieveBetaOrganizationsSpendLimitsEffectivePeriod]? = nil,
@@ -124,7 +125,7 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
         page: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<RetrieveBetaOrganizationsSpendLimitsEffectivePage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await retrieveBetaOrganizationsSpendLimitsEffective(
@@ -136,7 +137,9 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     RetrieveBetaOrganizationsSpendLimitsEffectivePage(
@@ -145,8 +148,12 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
                         hasMore: hasMore
                     )
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

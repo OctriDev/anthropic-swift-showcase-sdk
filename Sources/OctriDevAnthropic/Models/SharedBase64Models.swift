@@ -21,19 +21,19 @@ public struct Base64PDFSource: Codable, Sendable {
         self.data = data
         self.mediaType = mediaType
         self.type = type
-            try sdkValidateRawEnum("media_type", self.mediaType, Base64PDFSourceMediaType.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, Base64PDFSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("media_type", self.mediaType, Base64PDFSourceMediaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, Base64PDFSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension Base64PDFSource {
-    public init(from decoder: Decoder) throws {
+public extension Base64PDFSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("media_type", self.mediaType, Base64PDFSourceMediaType.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, Base64PDFSourceType.allCases.map(\.rawValue))
+        data = try container.sdkDecodeRequired(.data)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("media_type", mediaType, Base64PDFSourceMediaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, Base64PDFSourceType.allCases.map(\.rawValue))
     }
 }
 
@@ -55,17 +55,17 @@ public struct Base64ImageSource: Codable, Sendable {
         self.data = data
         self.mediaType = mediaType
         self.type = type
-            try sdkValidateRawEnum("type", self.type, Base64ImageSourceType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, Base64ImageSourceType.allCases.map(\.rawValue))
     }
 }
 
-extension Base64ImageSource {
-    public init(from decoder: Decoder) throws {
+public extension Base64ImageSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.mediaType = try container.sdkDecodeRequired(.mediaType)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, Base64ImageSourceType.allCases.map(\.rawValue))
+        data = try container.sdkDecodeRequired(.data)
+        mediaType = try container.sdkDecodeRequired(.mediaType)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, Base64ImageSourceType.allCases.map(\.rawValue))
     }
 }
 

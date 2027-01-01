@@ -12,7 +12,6 @@ public indirect enum BetaManagedAgentsGetSessionResource: Sendable {
 }
 
 extension BetaManagedAgentsGetSessionResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,12 +41,12 @@ extension BetaManagedAgentsGetSessionResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "github_repository":
-        return .betaManagedAgentsGitHubRepositoryResource(try BetaManagedAgentsGitHubRepositoryResource(from: decoder))
-        case "file": return .betaManagedAgentsFileResource(try BetaManagedAgentsFileResource(from: decoder))
-        case "memory_store": return .betaManagedAgentsMemoryStoreResource(
-            try BetaManagedAgentsMemoryStoreResource(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsGitHubRepositoryResource(BetaManagedAgentsGitHubRepositoryResource(from: decoder))
+        case "file": try .betaManagedAgentsFileResource(BetaManagedAgentsFileResource(from: decoder))
+        case "memory_store": try .betaManagedAgentsMemoryStoreResource(
+                BetaManagedAgentsMemoryStoreResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -61,7 +60,6 @@ public indirect enum BetaManagedAgentsUpdateSessionResource: Sendable {
 }
 
 extension BetaManagedAgentsUpdateSessionResource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -91,12 +89,12 @@ extension BetaManagedAgentsUpdateSessionResource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "github_repository":
-        return .betaManagedAgentsGitHubRepositoryResource(try BetaManagedAgentsGitHubRepositoryResource(from: decoder))
-        case "file": return .betaManagedAgentsFileResource(try BetaManagedAgentsFileResource(from: decoder))
-        case "memory_store": return .betaManagedAgentsMemoryStoreResource(
-            try BetaManagedAgentsMemoryStoreResource(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsGitHubRepositoryResource(BetaManagedAgentsGitHubRepositoryResource(from: decoder))
+        case "file": try .betaManagedAgentsFileResource(BetaManagedAgentsFileResource(from: decoder))
+        case "memory_store": try .betaManagedAgentsMemoryStoreResource(
+                BetaManagedAgentsMemoryStoreResource(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -113,15 +111,15 @@ public struct BetaManagedAgentsUpdateSessionResourceParams: Codable, Sendable {
 
     public init(authorizationToken: String) throws {
         self.authorizationToken = authorizationToken
-            try validateLength("authorization_token", self.authorizationToken, min: 1, max: 4096)
+        try validateLength("authorization_token", self.authorizationToken, min: 1, max: 4096)
     }
 }
 
-extension BetaManagedAgentsUpdateSessionResourceParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsUpdateSessionResourceParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authorizationToken = try container.sdkDecodeRequired(.authorizationToken)
-            try validateLength("authorization_token", self.authorizationToken, min: 1, max: 4096)
+        authorizationToken = try container.sdkDecodeRequired(.authorizationToken)
+        try validateLength("authorization_token", authorizationToken, min: 1, max: 4096)
     }
 }
 
@@ -142,11 +140,11 @@ public struct BetaManagedAgentsDeleteSessionResource: Codable, Sendable, SdkReso
     }
 }
 
-extension BetaManagedAgentsDeleteSessionResource {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsDeleteSessionResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

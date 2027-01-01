@@ -7,617 +7,617 @@ import Foundation
     import FoundationNetworking
 #endif
 
-internal func apiKeyOperationSecurityBetaMessages(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaMessages(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "countBetaMessagesTokens":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "createBetaMessages":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityMessages(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityMessages(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "countMessagesTokens":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "createMessages":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "createMessagesStream":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaMemoryStoresMemories(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaMemoryStoresMemories(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaMemoryStoresMemories":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaMemoryStoresMemories":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaMemoryStoresMemories":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaMemoryStoresMemories":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaMemoryStoresMemories":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsComplianceSettings(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsComplianceSettings(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsComplianceSettings":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsComplianceSettings":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsExternalKeys(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsExternalKeys(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsExternalKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsExternalKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsExternalKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsExternalKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaOrganizationsExternalKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "validateBetaOrganizationsExternalKeys":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsFederationRulesWorkspaces(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsFederationRulesWorkspaces(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsFederationRulesWorkspaces":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsFederationRulesWorkspaces":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsFederationRulesWorkspaces":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsInvites(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsInvites(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsInvites":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsInvites":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsInvites":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsInvites":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsRbacGroups(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsRbacGroups(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsRbacGroups":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsRbacGroups":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsRbacGroups":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsRbacGroups":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaOrganizationsRbacGroups":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsRbacGroupsMembers(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsRbacGroupsMembers(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsRbacGroupsMembers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsRbacGroupsMembers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsRbacGroupsMembers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsServiceAccountsWorkspaces(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsServiceAccountsWorkspaces(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsServiceAccountsWorkspaces":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsServiceAccountsWorkspaces":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsServiceAccountsWorkspaces":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsSpendLimits(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsSpendLimits(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsSpendLimits":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsSpendLimits":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsSpendLimits":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsWorkspacesMembers(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsWorkspacesMembers(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsWorkspacesMembers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsWorkspacesMembers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsWorkspacesMembers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsWorkspacesMembers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaOrganizationsWorkspacesMembers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsWorkspacesServiceAccounts(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsWorkspacesServiceAccounts(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaOrganizationsWorkspacesServiceAccounts":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaOrganizationsWorkspacesServiceAccounts":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsWorkspacesServiceAccounts":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsWorkspacesServiceAccounts":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaOrganizationsWorkspacesServiceAccounts":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaSessionsEvents(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaSessionsEvents(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaSessionsEvents":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaSessionsEvents":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "streamBetaSessionsEvents":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaSessionsResources(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaSessionsResources(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaSessionsResources":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaSessionsResources":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaSessionsResources":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaSessionsResources":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaSessionsResources":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaSkills(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaSkills(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaSkillsVersions(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaSkillsVersions(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteBetaSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "downloadBetaSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaUserProfiles(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaUserProfiles(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createBetaUserProfiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "createBetaUserProfilesEnrollmentUrl":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaUserProfiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaUserProfiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaUserProfiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityCompletions(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityCompletions(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createCompletions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecuritySkills(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecuritySkills(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveSkills":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecuritySkillsVersions(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecuritySkillsVersions(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "createSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "deleteSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveSkillsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaFiles(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaFiles(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteBetaFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "downloadBetaFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "uploadBetaFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsUsers(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsUsers(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteBetaOrganizationsUsers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listBetaOrganizationsUsers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaOrganizationsUsers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "updateBetaOrganizationsUsers":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityFiles(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityFiles(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "deleteFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "downloadFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "listFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "uploadFiles":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaAgentsVersions(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaAgentsVersions(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaAgentsVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaDeploymentRuns(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaDeploymentRuns(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaDeploymentRuns":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaDeploymentRuns":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaMemoryStoresMemoryVersions(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaMemoryStoresMemoryVersions(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaMemoryStoresMemoryVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "redactBetaMemoryStoresMemoryVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaMemoryStoresMemoryVersions":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaModels(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaModels(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaModels":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     case "retrieveBetaModels":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }
 
-internal func apiKeyOperationSecurityBetaOrganizationsAnalyticsPlugins(_ operationId: String) -> [[String]]? {
+func apiKeyOperationSecurityBetaOrganizationsAnalyticsPlugins(_ operationId: String) -> [[String]]? {
     switch operationId {
     case "listBetaOrganizationAnalyticsPlugins":
-        return [
-            ["ApiKeyAuth"]
+        [
+            ["ApiKeyAuth"],
         ]
     default:
-        return nil
+        nil
     }
 }

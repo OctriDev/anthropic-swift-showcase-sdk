@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsExternalKeysMethods {
+public extension BetaOrganizationsExternalKeysMethods {
     /// Retrieve a single external key config in the caller's organization by ID.
     ///
     /// - Parameters:
     ///   - externalKeyId: ID of the External Key.
-    public static func retrieveBetaOrganizationsExternalKeys(
+    static func retrieveBetaOrganizationsExternalKeys(
         config: ClientConfig,
         externalKeyId: String,
         requestOptions: RequestOptions? = nil
@@ -24,7 +24,7 @@ extension BetaOrganizationsExternalKeysMethods {
             [
                 "/v1/organizations/external_keys/",
                 sdkPathParameter("external_key_id", externalKeyId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             decoder: .json,
@@ -46,7 +46,7 @@ extension BetaOrganizationsExternalKeysMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,7 +61,7 @@ extension BetaOrganizationsExternalKeysMethods {
     ///   - displayName: Human-friendly display name.
     ///   - geo: Data residency geo. Only `us` is supported.
     ///   - providerConfig: KMS provider identity and auth coordinates.
-    public static func updateBetaOrganizationsExternalKeys(
+    static func updateBetaOrganizationsExternalKeys(
         config: ClientConfig,
         externalKeyId: String,
         displayName: String? = nil,
@@ -82,7 +82,7 @@ extension BetaOrganizationsExternalKeysMethods {
             [
                 "/v1/organizations/external_keys/",
                 sdkPathParameter("external_key_id", externalKeyId),
-                "?beta=true"
+                "?beta=true",
             ].joined(),
             config: config,
             body: requestBody,
@@ -105,7 +105,7 @@ extension BetaOrganizationsExternalKeysMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -124,9 +124,9 @@ extension BetaOrganizationsExternalKeysMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.displayName, forKey: SdkCodingKey("display_name"))
-            try keyedContainer.encodeIfPresent(self.geo, forKey: SdkCodingKey("geo"))
-            try keyedContainer.encodeIfPresent(self.providerConfig, forKey: SdkCodingKey("provider_config"))
+            try keyedContainer.encodeIfPresent(displayName, forKey: SdkCodingKey("display_name"))
+            try keyedContainer.encodeIfPresent(geo, forKey: SdkCodingKey("geo"))
+            try keyedContainer.encodeIfPresent(providerConfig, forKey: SdkCodingKey("provider_config"))
         }
     }
 }

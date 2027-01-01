@@ -29,7 +29,7 @@ public final class BetaOrganizationsServiceAccountsNamespace: Sendable {
         organizationRole: BetaServiceAccountCreateParamsOrganizationRole? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccount {
-        return try await BetaOrganizationsServiceAccountsMethods.createBetaOrganizationsServiceAccounts(
+        try await BetaOrganizationsServiceAccountsMethods.createBetaOrganizationsServiceAccounts(
             config: config,
             name: name,
             anthropicBeta: anthropicBeta,
@@ -50,7 +50,7 @@ public final class BetaOrganizationsServiceAccountsNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccountListResponse {
-        return try await BetaOrganizationsServiceAccountsMethods.listBetaOrganizationsServiceAccounts(
+        try await BetaOrganizationsServiceAccountsMethods.listBetaOrganizationsServiceAccounts(
             config: config,
             limit: limit,
             page: page,
@@ -71,7 +71,7 @@ public final class BetaOrganizationsServiceAccountsNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaServiceAccount, Swift.Error> {
-        return BetaOrganizationsServiceAccountsMethods.listBetaOrganizationsServiceAccountsPaginated(
+        BetaOrganizationsServiceAccountsMethods.listBetaOrganizationsServiceAccountsPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -89,7 +89,7 @@ public final class BetaOrganizationsServiceAccountsNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccount {
-        return try await BetaOrganizationsServiceAccountsMethods.retrieveBetaOrganizationsServiceAccounts(
+        try await BetaOrganizationsServiceAccountsMethods.retrieveBetaOrganizationsServiceAccounts(
             config: config,
             serviceAccountId: serviceAccountId,
             anthropicBeta: anthropicBeta,
@@ -109,7 +109,7 @@ public final class BetaOrganizationsServiceAccountsNamespace: Sendable {
         organizationRole: BetaServiceAccountUpdateParamsOrganizationRolePreset? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccount {
-        return try await BetaOrganizationsServiceAccountsMethods.updateBetaOrganizationsServiceAccounts(
+        try await BetaOrganizationsServiceAccountsMethods.updateBetaOrganizationsServiceAccounts(
             config: config,
             serviceAccountId: serviceAccountId,
             anthropicBeta: anthropicBeta,
@@ -129,7 +129,7 @@ public final class BetaOrganizationsServiceAccountsNamespace: Sendable {
         anthropicBeta: [AnthropicBeta]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaServiceAccount {
-        return try await BetaOrganizationsServiceAccountsMethods.archiveBetaOrganizationsServiceAccounts(
+        try await BetaOrganizationsServiceAccountsMethods.archiveBetaOrganizationsServiceAccounts(
             config: config,
             serviceAccountId: serviceAccountId,
             anthropicBeta: anthropicBeta,

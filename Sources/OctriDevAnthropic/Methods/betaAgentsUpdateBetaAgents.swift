@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaAgentsMethods {
-    public struct UpdateBetaAgentsOptions: Codable, Sendable {
+public extension BetaAgentsMethods {
+    struct UpdateBetaAgentsOptions: Codable, Sendable {
         public var agentId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var anthropicWorkspaceId: String?
@@ -93,7 +93,7 @@ extension BetaAgentsMethods {
     ///     keys (up to 64 chars each) with values up to 512 chars.
     ///   - multiagent: Multiagent orchestration configuration. Full replacement. Omit
     ///     to preserve; send null to clear.
-    public static func updateBetaAgents(
+    static func updateBetaAgents(
         config: ClientConfig,
         options: UpdateBetaAgentsOptions,
         requestOptions: RequestOptions? = nil
@@ -131,8 +131,9 @@ extension BetaAgentsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -160,29 +161,29 @@ extension BetaAgentsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.version, forKey: SdkCodingKey("version"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encodeIfPresent(self.system, forKey: SdkCodingKey("system"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.mcpServers, forKey: SdkCodingKey("mcp_servers"))
-            try keyedContainer.encodeIfPresent(self.skills, forKey: SdkCodingKey("skills"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.multiagent, forKey: SdkCodingKey("multiagent"))
+            try keyedContainer.encodeIfPresent(version, forKey: SdkCodingKey("version"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encodeIfPresent(system, forKey: SdkCodingKey("system"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(mcpServers, forKey: SdkCodingKey("mcp_servers"))
+            try keyedContainer.encodeIfPresent(skills, forKey: SdkCodingKey("skills"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(multiagent, forKey: SdkCodingKey("multiagent"))
         }
 
         init(options: UpdateBetaAgentsOptions) {
-            self.version = options.version
-            self.name = options.name
-            self.description = options.description
-            self.model = options.model
-            self.system = options.system
-            self.tools = options.tools
-            self.mcpServers = options.mcpServers
-            self.skills = options.skills
-            self.metadata = options.metadata
-            self.multiagent = options.multiagent
+            version = options.version
+            name = options.name
+            description = options.description
+            model = options.model
+            system = options.system
+            tools = options.tools
+            mcpServers = options.mcpServers
+            skills = options.skills
+            metadata = options.metadata
+            multiagent = options.multiagent
         }
     }
 }

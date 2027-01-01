@@ -12,7 +12,6 @@ public indirect enum BetaContextManagementConfigEditsItem: Sendable {
 }
 
 extension BetaContextManagementConfigEditsItem: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,10 +40,10 @@ extension BetaContextManagementConfigEditsItem: Codable {
 extension BetaContextManagementConfigEditsItem {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "clear_tool_uses_20250919": return .betaClearToolUses20250919(try BetaClearToolUses20250919(from: decoder))
-        case "clear_thinking_20251015": return .betaClearThinking20251015(try BetaClearThinking20251015(from: decoder))
-        case "compact_20260112": return .betaCompact20260112(try BetaCompact20260112(from: decoder))
-        default: return nil
+        case "clear_tool_uses_20250919": try .betaClearToolUses20250919(BetaClearToolUses20250919(from: decoder))
+        case "clear_thinking_20251015": try .betaClearThinking20251015(BetaClearThinking20251015(from: decoder))
+        case "compact_20260112": try .betaCompact20260112(BetaCompact20260112(from: decoder))
+        default: nil
         }
     }
 }
@@ -65,11 +64,11 @@ public struct BetaContextManagementConfig: Codable, Sendable {
     }
 }
 
-extension BetaContextManagementConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaContextManagementConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.edits = try container.sdkDecodeIfPresent(.edits)
-        if let value = self.edits {
+        edits = try container.sdkDecodeIfPresent(.edits)
+        if let value = edits {
             try validateItems("edits", value, min: 0, max: nil)
         }
     }
@@ -106,12 +105,12 @@ public struct BetaContextManagementCapability: Codable, Sendable {
     }
 }
 
-extension BetaContextManagementCapability {
-    public init(from decoder: Decoder) throws {
+public extension BetaContextManagementCapability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clearThinking20251015 = try container.sdkDecodeIfPresent(.clearThinking20251015)
-        self.clearToolUses20250919 = try container.sdkDecodeIfPresent(.clearToolUses20250919)
-        self.compact20260112 = try container.sdkDecodeIfPresent(.compact20260112)
-        self.supported = try container.sdkDecodeRequired(.supported)
+        clearThinking20251015 = try container.sdkDecodeIfPresent(.clearThinking20251015)
+        clearToolUses20250919 = try container.sdkDecodeIfPresent(.clearToolUses20250919)
+        compact20260112 = try container.sdkDecodeIfPresent(.compact20260112)
+        supported = try container.sdkDecodeRequired(.supported)
     }
 }

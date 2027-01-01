@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsSpendLimitsEffective")
         let actual = try await client.beta.organizations.spendLimits.effective.retrieve(
-                    userIds: ["user_ids[]"],
-                    period: example.argument("period"),
-                    limit: 20,
-                    page: "page"
-                )
+            userIds: ["user_ids[]"],
+            period: example.argument("period"),
+            limit: 20,
+            page: "page"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsSpendLimitsEffective", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.spendLimits.effective.retrieve(
-                    userIds: ["user_ids[]"],
-                    period: example.argument("period"),
-                    limit: 20,
-                    page: "page"
-                )
+            try await client.beta.organizations.spendLimits.effective.retrieve(
+                userIds: ["user_ids[]"],
+                period: example.argument("period"),
+                limit: 20,
+                page: "page"
+            )
         }
     }
 }

@@ -21,7 +21,7 @@ public final class CompletionsNamespace: Sendable {
         options: CompletionsMethods.CreateCompletionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompletionResponse {
-        return try await CompletionsMethods.createCompletions(
+        try await CompletionsMethods.createCompletions(
             config: config,
             options: options,
             requestOptions: requestOptions

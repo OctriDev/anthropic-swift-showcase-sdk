@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaSkillsVersionsMethods {
+public extension BetaSkillsVersionsMethods {
     /// Lists versions for a specific skill, with cursor-based pagination. Use `skill_id` to select the skill and pass a
     /// previous response's `next_page` token in `page` to continue through its versions.
     ///
@@ -25,7 +25,7 @@ extension BetaSkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSkillsVersions(
+    static func listBetaSkillsVersions(
         config: ClientConfig,
         skillId: String,
         page: String? = nil,
@@ -62,8 +62,9 @@ extension BetaSkillsVersionsMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
-            ])
+                "529": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -84,7 +85,7 @@ extension BetaSkillsVersionsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSkillsVersionsPaginated(
+    static func listBetaSkillsVersionsPaginated(
         config: ClientConfig,
         skillId: String,
         page: String? = nil,
@@ -106,13 +107,13 @@ extension BetaSkillsVersionsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSkillsVersionsPage: Sendable {
+    struct ListBetaSkillsVersionsPage: Sendable {
         public let data: BetaListSkillVersionsResponse
         public let items: [BetaSkillVersion]
         public let hasMore: Bool
     }
 
-    public static func listBetaSkillsVersionsPages(
+    static func listBetaSkillsVersionsPages(
         config: ClientConfig,
         skillId: String,
         page: String? = nil,
@@ -121,7 +122,7 @@ extension BetaSkillsVersionsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBetaSkillsVersionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listBetaSkillsVersions(
@@ -134,13 +135,19 @@ extension BetaSkillsVersionsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaSkillsVersionsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

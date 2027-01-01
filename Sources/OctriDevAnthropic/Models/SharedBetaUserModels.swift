@@ -37,19 +37,19 @@ public struct BetaUserActorSchema: Codable, Sendable {
         self.name = name
         self.type = type
         self.userId = userId
-            try sdkValidateRawEnum("type", self.type, BetaUserActorSchemaType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaUserActorSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaUserActorSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaUserActorSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userId = try container.sdkDecodeRequired(.userId)
-            try sdkValidateRawEnum("type", self.type, BetaUserActorSchemaType.allCases.map(\.rawValue))
+        deleted = try container.sdkDecodeRequired(.deleted)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeRequired(.type)
+        userId = try container.sdkDecodeRequired(.userId)
+        try sdkValidateRawEnum("type", type, BetaUserActorSchemaType.allCases.map(\.rawValue))
     }
 }
 
@@ -91,22 +91,22 @@ public struct BetaUser: Codable, Sendable, SdkResource {
         self.name = name
         self.role = role
         self.type = type
-            try sdkValidateDateTime("added_at", sdkWireString(self.addedAt))
-            try sdkValidateRawEnum("type", self.type, BetaUserType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("added_at", sdkWireString(self.addedAt))
+        try sdkValidateRawEnum("type", self.type, BetaUserType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaUser {
-    public init(from decoder: Decoder) throws {
+public extension BetaUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addedAt = try container.sdkDecodeRequired(.addedAt)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("added_at", sdkWireString(self.addedAt))
-            try sdkValidateRawEnum("type", self.type, BetaUserType.allCases.map(\.rawValue))
+        addedAt = try container.sdkDecodeRequired(.addedAt)
+        email = try container.sdkDecodeRequired(.email)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        role = try container.sdkDecodeRequired(.role)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("added_at", sdkWireString(addedAt))
+        try sdkValidateRawEnum("type", type, BetaUserType.allCases.map(\.rawValue))
     }
 }
 
@@ -154,24 +154,24 @@ public struct BetaUserLocation: Codable, Sendable {
         self.region = region
         self.timezone = timezone
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaUserLocationType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaUserLocationType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaUserLocation {
-    public init(from decoder: Decoder) throws {
+public extension BetaUserLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
-            try sdkValidateRawEnum("type", self.type, BetaUserLocationType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        city = try container.sdkDecodeIfPresent(.city)
+        country = try container.sdkDecodeIfPresent(.country)
+        region = try container.sdkDecodeIfPresent(.region)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
+        try sdkValidateRawEnum("type", type, BetaUserLocationType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaUserLocation {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaUserLocation {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(city, forKey: .city)
@@ -195,10 +195,10 @@ public struct BetaUserProfileTrustGrant: Codable, Sendable {
     }
 }
 
-extension BetaUserProfileTrustGrant {
-    public init(from decoder: Decoder) throws {
+public extension BetaUserProfileTrustGrant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 
@@ -268,19 +268,19 @@ public struct BetaUserProfile: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaUserProfile {
-    public init(from decoder: Decoder) throws {
+public extension BetaUserProfile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.trustGrants = try container.sdkDecodeRequired(.trustGrants)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.accessType = try container.sdkDecodeIfPresent(.accessType)
-        self.externalUserOnboardedAt = try container.sdkDecodeIfPresent(.externalUserOnboardedAt)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        trustGrants = try container.sdkDecodeRequired(.trustGrants)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        name = try container.sdkDecodeIfPresent(.name)
+        accessType = try container.sdkDecodeIfPresent(.accessType)
+        externalUserOnboardedAt = try container.sdkDecodeIfPresent(.externalUserOnboardedAt)
     }
 }
 
@@ -299,16 +299,16 @@ public struct BetaUserScope: Codable, Sendable {
     public init(type: BetaUserScopeType, userId: String) throws {
         self.type = type
         self.userId = userId
-            try sdkValidateRawEnum("type", self.type, BetaUserScopeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaUserScopeType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaUserScope {
-    public init(from decoder: Decoder) throws {
+public extension BetaUserScope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.userId = try container.sdkDecodeRequired(.userId)
-            try sdkValidateRawEnum("type", self.type, BetaUserScopeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        userId = try container.sdkDecodeRequired(.userId)
+        try sdkValidateRawEnum("type", type, BetaUserScopeType.allCases.map(\.rawValue))
     }
 }
 

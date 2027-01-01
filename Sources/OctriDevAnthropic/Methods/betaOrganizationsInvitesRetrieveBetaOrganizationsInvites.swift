@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaOrganizationsInvitesMethods {
+public extension BetaOrganizationsInvitesMethods {
     /// Retrieves an organization invite by its identifier. Use this endpoint to inspect the recipient, assigned role,
     /// status, and expiration details for a specific invite. The invite status indicates whether it is accepted,
     /// deleted, expired, or pending.
@@ -16,7 +16,7 @@ extension BetaOrganizationsInvitesMethods {
     ///
     /// - Parameters:
     ///   - inviteId: ID of the Invite.
-    public static func retrieveBetaOrganizationsInvites(
+    static func retrieveBetaOrganizationsInvites(
         config: ClientConfig,
         inviteId: String,
         requestOptions: RequestOptions? = nil
@@ -44,7 +44,7 @@ extension BetaOrganizationsInvitesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -57,7 +57,7 @@ extension BetaOrganizationsInvitesMethods {
     ///
     /// - Parameters:
     ///   - inviteId: ID of the Invite.
-    public static func deleteBetaOrganizationsInvites(
+    static func deleteBetaOrganizationsInvites(
         config: ClientConfig,
         inviteId: String,
         requestOptions: RequestOptions? = nil
@@ -85,7 +85,7 @@ extension BetaOrganizationsInvitesMethods {
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
                 "504": BetaErrorResponse.self,
-                "529": BetaErrorResponse.self
+                "529": BetaErrorResponse.self,
             ]
         )
         return responseEnvelope.sdkResource()

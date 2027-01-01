@@ -24,15 +24,15 @@ public struct BetaRotateTunnelTokenRequestBody: Codable, Sendable {
     }
 }
 
-extension BetaRotateTunnelTokenRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension BetaRotateTunnelTokenRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        reason = try container.sdkDecodeIfPresent(.reason)
     }
 }
 
-extension BetaRotateTunnelTokenRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRotateTunnelTokenRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(reason, forKey: .reason)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
@@ -60,15 +60,15 @@ public struct BetaRotateTunnelTokenParams: Codable, Sendable {
     }
 }
 
-extension BetaRotateTunnelTokenParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaRotateTunnelTokenParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        reason = try container.sdkDecodeIfPresent(.reason)
     }
 }
 
-extension BetaRotateTunnelTokenParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaRotateTunnelTokenParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(reason, forKey: .reason)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))

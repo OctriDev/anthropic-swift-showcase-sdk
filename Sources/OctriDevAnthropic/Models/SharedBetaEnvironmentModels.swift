@@ -11,7 +11,6 @@ public indirect enum BetaEnvironmentConfig: Sendable {
 }
 
 extension BetaEnvironmentConfig: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension BetaEnvironmentConfig: Codable {
 extension BetaEnvironmentConfig {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "cloud": return .betaCloudConfig(try BetaCloudConfig(from: decoder))
-        case "self_hosted": return .betaSelfHostedConfig(try BetaSelfHostedConfig(from: decoder))
-        default: return nil
+        case "cloud": try .betaCloudConfig(BetaCloudConfig(from: decoder))
+        case "self_hosted": try .betaSelfHostedConfig(BetaSelfHostedConfig(from: decoder))
+        default: nil
         }
     }
 }
@@ -106,24 +105,24 @@ public struct BetaEnvironment: Codable, Sendable, SdkResource {
         self.type = type
         self.updatedAt = updatedAt
         self.scope = scope
-            try sdkValidateRawEnum("type", self.type, BetaEnvironmentType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaEnvironmentType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaEnvironment {
-    public init(from decoder: Decoder) throws {
+public extension BetaEnvironment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
-            try sdkValidateRawEnum("type", self.type, BetaEnvironmentType.allCases.map(\.rawValue))
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        config = try container.sdkDecodeRequired(.config)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeRequired(.id)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        scope = try container.sdkDecodeIfPresent(.scope)
+        try sdkValidateRawEnum("type", type, BetaEnvironmentType.allCases.map(\.rawValue))
     }
 }
 

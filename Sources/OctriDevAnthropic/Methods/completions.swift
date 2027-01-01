@@ -9,8 +9,8 @@ import Foundation
 
 public enum CompletionsMethods {}
 
-extension CompletionsMethods {
-    public struct CreateCompletionsOptions: Codable, Sendable {
+public extension CompletionsMethods {
+    struct CreateCompletionsOptions: Codable, Sendable {
         public var model: Model
         public var prompt: String
         public var maxTokensToSample: Int
@@ -96,7 +96,7 @@ extension CompletionsMethods {
     ///     events. See
     ///     [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming)
     ///     for details.
-    public static func createCompletions(
+    static func createCompletions(
         config: ClientConfig,
         options: CreateCompletionsOptions,
         requestOptions: RequestOptions? = nil
@@ -147,8 +147,9 @@ extension CompletionsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -166,26 +167,26 @@ struct CreateCompletionsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encode(self.prompt, forKey: SdkCodingKey("prompt"))
-        try keyedContainer.encode(self.maxTokensToSample, forKey: SdkCodingKey("max_tokens_to_sample"))
-        try keyedContainer.encodeIfPresent(self.stopSequences, forKey: SdkCodingKey("stop_sequences"))
-        try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-        try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
-        try keyedContainer.encodeIfPresent(self.topK, forKey: SdkCodingKey("top_k"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-        try keyedContainer.encodeIfPresent(self.stream, forKey: SdkCodingKey("stream"))
+        try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encode(prompt, forKey: SdkCodingKey("prompt"))
+        try keyedContainer.encode(maxTokensToSample, forKey: SdkCodingKey("max_tokens_to_sample"))
+        try keyedContainer.encodeIfPresent(stopSequences, forKey: SdkCodingKey("stop_sequences"))
+        try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+        try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
+        try keyedContainer.encodeIfPresent(topK, forKey: SdkCodingKey("top_k"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(stream, forKey: SdkCodingKey("stream"))
     }
 
     init(options: CompletionsMethods.CreateCompletionsOptions) {
-        self.model = options.model
-        self.prompt = options.prompt
-        self.maxTokensToSample = options.maxTokensToSample
-        self.stopSequences = options.stopSequences
-        self.temperature = options.temperature
-        self.topP = options.topP
-        self.topK = options.topK
-        self.metadata = options.metadata
-        self.stream = options.stream
+        model = options.model
+        prompt = options.prompt
+        maxTokensToSample = options.maxTokensToSample
+        stopSequences = options.stopSequences
+        temperature = options.temperature
+        topP = options.topP
+        topK = options.topK
+        metadata = options.metadata
+        stream = options.stream
     }
 }

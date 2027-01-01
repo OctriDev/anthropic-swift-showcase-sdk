@@ -27,7 +27,7 @@ public final class BetaSessionsNamespace: Sendable {
         options: BetaSessionsMethods.CreateBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSession {
-        return try await BetaSessionsMethods.createBetaSessions(
+        try await BetaSessionsMethods.createBetaSessions(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -41,7 +41,7 @@ public final class BetaSessionsNamespace: Sendable {
         options: BetaSessionsMethods.ListBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListSessions {
-        return try await BetaSessionsMethods.listBetaSessions(
+        try await BetaSessionsMethods.listBetaSessions(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -55,7 +55,7 @@ public final class BetaSessionsNamespace: Sendable {
         options: BetaSessionsMethods.ListBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsSession, Swift.Error> {
-        return BetaSessionsMethods.listBetaSessionsPaginated(
+        BetaSessionsMethods.listBetaSessionsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -71,7 +71,7 @@ public final class BetaSessionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSession {
-        return try await BetaSessionsMethods.retrieveBetaSessions(
+        try await BetaSessionsMethods.retrieveBetaSessions(
             config: config,
             sessionId: sessionId,
             anthropicBeta: anthropicBeta,
@@ -87,7 +87,7 @@ public final class BetaSessionsNamespace: Sendable {
         options: BetaSessionsMethods.UpdateBetaSessionsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSession {
-        return try await BetaSessionsMethods.updateBetaSessions(
+        try await BetaSessionsMethods.updateBetaSessions(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -102,7 +102,7 @@ public final class BetaSessionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeletedSession {
-        return try await BetaSessionsMethods.deleteBetaSessions(
+        try await BetaSessionsMethods.deleteBetaSessions(
             config: config,
             sessionId: sessionId,
             anthropicBeta: anthropicBeta,
@@ -120,7 +120,7 @@ public final class BetaSessionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsSession {
-        return try await BetaSessionsMethods.archiveBetaSessions(
+        try await BetaSessionsMethods.archiveBetaSessions(
             config: config,
             sessionId: sessionId,
             anthropicBeta: anthropicBeta,

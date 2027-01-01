@@ -11,7 +11,6 @@ public indirect enum BetaDreamInput: Sendable {
 }
 
 extension BetaDreamInput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension BetaDreamInput: Codable {
 extension BetaDreamInput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "memory_store": return .betaDreamMemoryStoreInput(try BetaDreamMemoryStoreInput(from: decoder))
-        case "sessions": return .betaDreamSessionsInput(try BetaDreamSessionsInput(from: decoder))
-        default: return nil
+        case "memory_store": try .betaDreamMemoryStoreInput(BetaDreamMemoryStoreInput(from: decoder))
+        case "sessions": try .betaDreamSessionsInput(BetaDreamSessionsInput(from: decoder))
+        default: nil
         }
     }
 }
@@ -53,7 +52,6 @@ public indirect enum BetaDreamOutput: Sendable {
 }
 
 extension BetaDreamOutput: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -80,8 +78,8 @@ extension BetaDreamOutput: Codable {
 extension BetaDreamOutput {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "memory_store": return .betaDreamMemoryStoreOutput(try BetaDreamMemoryStoreOutput(from: decoder))
-        default: return nil
+        case "memory_store": try .betaDreamMemoryStoreOutput(BetaDreamMemoryStoreOutput(from: decoder))
+        default: nil
         }
     }
 }
@@ -159,28 +157,28 @@ public struct BetaDream: Codable, Sendable, SdkResource {
         self.sessionId = sessionId
         self.usage = usage
         self.outputBehavior = outputBehavior
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension BetaDream {
-    public init(from decoder: Decoder) throws {
+public extension BetaDream {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.inputs = try container.sdkDecodeRequired(.inputs)
-        self.outputs = try container.sdkDecodeRequired(.outputs)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.endedAt = try container.sdkDecodeIfPresent(.endedAt)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        inputs = try container.sdkDecodeRequired(.inputs)
+        outputs = try container.sdkDecodeRequired(.outputs)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        endedAt = try container.sdkDecodeIfPresent(.endedAt)
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.usage = try container.sdkDecodeRequired(.usage)
-        self.outputBehavior = try container.sdkDecodeRequired(.outputBehavior)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        model = try container.sdkDecodeRequired(.model)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        usage = try container.sdkDecodeRequired(.usage)
+        outputBehavior = try container.sdkDecodeRequired(.outputBehavior)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -197,16 +195,16 @@ public struct BetaDreamSessionsInput: Codable, Sendable {
     public init(type: BetaDreamSessionsInputType, sessionIds: [String]) throws {
         self.type = type
         self.sessionIds = sessionIds
-            try sdkValidateRawEnum("type", self.type, BetaDreamSessionsInputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDreamSessionsInputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDreamSessionsInput {
-    public init(from decoder: Decoder) throws {
+public extension BetaDreamSessionsInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sessionIds = try container.sdkDecodeRequired(.sessionIds)
-            try sdkValidateRawEnum("type", self.type, BetaDreamSessionsInputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        sessionIds = try container.sdkDecodeRequired(.sessionIds)
+        try sdkValidateRawEnum("type", type, BetaDreamSessionsInputType.allCases.map(\.rawValue))
     }
 }
 
@@ -236,13 +234,13 @@ public struct BetaDreamUsage: Codable, Sendable {
     }
 }
 
-extension BetaDreamUsage {
-    public init(from decoder: Decoder) throws {
+public extension BetaDreamUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
-        self.cacheCreationInputTokens = try container.sdkDecodeRequired(.cacheCreationInputTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
+        cacheCreationInputTokens = try container.sdkDecodeRequired(.cacheCreationInputTokens)
     }
 }
 
@@ -262,11 +260,11 @@ public struct BetaDreamError: Codable, Sendable {
     }
 }
 
-extension BetaDreamError {
-    public init(from decoder: Decoder) throws {
+public extension BetaDreamError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -286,16 +284,16 @@ public struct BetaDreamModelConfig: Codable, Sendable {
     public init(id: String, speed: BetaSpeed? = nil) throws {
         self.id = id
         self.speed = speed
-            try validateLength("id", self.id, min: 1, max: 256)
+        try validateLength("id", self.id, min: 1, max: 256)
     }
 }
 
-extension BetaDreamModelConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaDreamModelConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-            try validateLength("id", self.id, min: 1, max: 256)
+        id = try container.sdkDecodeRequired(.id)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        try validateLength("id", id, min: 1, max: 256)
     }
 }
 
@@ -312,16 +310,16 @@ public struct BetaDreamMemoryStoreOutput: Codable, Sendable {
     public init(type: BetaDreamMemoryStoreOutputType, memoryStoreId: String) throws {
         self.type = type
         self.memoryStoreId = memoryStoreId
-            try sdkValidateRawEnum("type", self.type, BetaDreamMemoryStoreOutputType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDreamMemoryStoreOutputType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDreamMemoryStoreOutput {
-    public init(from decoder: Decoder) throws {
+public extension BetaDreamMemoryStoreOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.memoryStoreId = try container.sdkDecodeRequired(.memoryStoreId)
-            try sdkValidateRawEnum("type", self.type, BetaDreamMemoryStoreOutputType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        memoryStoreId = try container.sdkDecodeRequired(.memoryStoreId)
+        try sdkValidateRawEnum("type", type, BetaDreamMemoryStoreOutputType.allCases.map(\.rawValue))
     }
 }
 
@@ -339,18 +337,18 @@ public struct BetaDreamMemoryStoreInput: Codable, Sendable {
     public init(type: BetaDreamMemoryStoreInputType, memoryStoreId: String) throws {
         self.type = type
         self.memoryStoreId = memoryStoreId
-            try sdkValidateRawEnum("type", self.type, BetaDreamMemoryStoreInputType.allCases.map(\.rawValue))
-            try validateLength("memory_store_id", self.memoryStoreId, min: 1, max: nil)
+        try sdkValidateRawEnum("type", self.type, BetaDreamMemoryStoreInputType.allCases.map(\.rawValue))
+        try validateLength("memory_store_id", self.memoryStoreId, min: 1, max: nil)
     }
 }
 
-extension BetaDreamMemoryStoreInput {
-    public init(from decoder: Decoder) throws {
+public extension BetaDreamMemoryStoreInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.memoryStoreId = try container.sdkDecodeRequired(.memoryStoreId)
-            try sdkValidateRawEnum("type", self.type, BetaDreamMemoryStoreInputType.allCases.map(\.rawValue))
-            try validateLength("memory_store_id", self.memoryStoreId, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        memoryStoreId = try container.sdkDecodeRequired(.memoryStoreId)
+        try sdkValidateRawEnum("type", type, BetaDreamMemoryStoreInputType.allCases.map(\.rawValue))
+        try validateLength("memory_store_id", memoryStoreId, min: 1, max: nil)
     }
 }
 

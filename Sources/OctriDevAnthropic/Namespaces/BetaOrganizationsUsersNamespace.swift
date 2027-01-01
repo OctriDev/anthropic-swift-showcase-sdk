@@ -19,7 +19,7 @@ public final class BetaOrganizationsUsersNamespace: Sendable {
     ///
     /// Retrieve a member of the organization by user ID.
     public func retrieve(userId: String, requestOptions: RequestOptions? = nil) async throws -> BetaUser {
-        return try await BetaOrganizationsUsersMethods.retrieveBetaOrganizationsUsers(
+        try await BetaOrganizationsUsersMethods.retrieveBetaOrganizationsUsers(
             config: config,
             userId: userId,
             requestOptions: requestOptions
@@ -36,7 +36,7 @@ public final class BetaOrganizationsUsersNamespace: Sendable {
         role: BetaUpdateUserParamsRole,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaUser {
-        return try await BetaOrganizationsUsersMethods.updateBetaOrganizationsUsers(
+        try await BetaOrganizationsUsersMethods.updateBetaOrganizationsUsers(
             config: config,
             userId: userId,
             role: role,
@@ -49,7 +49,7 @@ public final class BetaOrganizationsUsersNamespace: Sendable {
     ///
     /// Remove a member from the organization.
     public func delete(userId: String, requestOptions: RequestOptions? = nil) async throws -> BetaDeleteUserResponse {
-        return try await BetaOrganizationsUsersMethods.deleteBetaOrganizationsUsers(
+        try await BetaOrganizationsUsersMethods.deleteBetaOrganizationsUsers(
             config: config,
             userId: userId,
             requestOptions: requestOptions
@@ -69,7 +69,7 @@ public final class BetaOrganizationsUsersNamespace: Sendable {
         roles: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListResponseUser {
-        return try await BetaOrganizationsUsersMethods.listBetaOrganizationsUsers(
+        try await BetaOrganizationsUsersMethods.listBetaOrganizationsUsers(
             config: config,
             beforeId: beforeId,
             afterId: afterId,

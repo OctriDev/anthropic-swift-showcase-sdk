@@ -21,11 +21,11 @@ public struct BetaMCPToolConfig: Codable, Sendable {
     }
 }
 
-extension BetaMCPToolConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPToolConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -47,10 +47,10 @@ public struct BetaMCPToolDefaultConfig: Codable, Sendable {
     }
 }
 
-extension BetaMCPToolDefaultConfig {
-    public init(from decoder: Decoder) throws {
+public extension BetaMCPToolDefaultConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }

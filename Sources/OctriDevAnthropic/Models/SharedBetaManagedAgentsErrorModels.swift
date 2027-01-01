@@ -21,7 +21,6 @@ public indirect enum BetaManagedAgentsError: Sendable {
 }
 
 extension BetaManagedAgentsError: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -59,23 +58,23 @@ extension BetaManagedAgentsError: Codable {
 extension BetaManagedAgentsError {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "invalid_request_error": return .betaInvalidRequestError(try BetaInvalidRequestError(from: decoder))
-        case "authentication_error": return .betaAuthenticationError(try BetaAuthenticationError(from: decoder))
-        case "billing_error": return .betaBillingError(try BetaBillingError(from: decoder))
-        case "permission_error": return .betaPermissionError(try BetaPermissionError(from: decoder))
-        case "not_found_error": return .betaNotFoundError(try BetaNotFoundError(from: decoder))
-        case "rate_limit_error": return .betaRateLimitError(try BetaRateLimitError(from: decoder))
-        case "timeout_error": return .betaGatewayTimeoutError(try BetaGatewayTimeoutError(from: decoder))
-        case "api_error": return .betaApiError(try BetaAPIError(from: decoder))
-        case "overloaded_error": return .betaOverloadedError(try BetaOverloadedError(from: decoder))
+        case "invalid_request_error": try .betaInvalidRequestError(BetaInvalidRequestError(from: decoder))
+        case "authentication_error": try .betaAuthenticationError(BetaAuthenticationError(from: decoder))
+        case "billing_error": try .betaBillingError(BetaBillingError(from: decoder))
+        case "permission_error": try .betaPermissionError(BetaPermissionError(from: decoder))
+        case "not_found_error": try .betaNotFoundError(BetaNotFoundError(from: decoder))
+        case "rate_limit_error": try .betaRateLimitError(BetaRateLimitError(from: decoder))
+        case "timeout_error": try .betaGatewayTimeoutError(BetaGatewayTimeoutError(from: decoder))
+        case "api_error": try .betaApiError(BetaAPIError(from: decoder))
+        case "overloaded_error": try .betaOverloadedError(BetaOverloadedError(from: decoder))
         case "memory_precondition_failed_error":
-        return .betaManagedAgentsMemoryPreconditionFailedError(
-            try BetaManagedAgentsMemoryPreconditionFailedError(from: decoder)
-        )
+            try .betaManagedAgentsMemoryPreconditionFailedError(
+                BetaManagedAgentsMemoryPreconditionFailedError(from: decoder)
+            )
         case "memory_path_conflict_error":
-        return .betaManagedAgentsMemoryPathConflictError(try BetaManagedAgentsMemoryPathConflictError(from: decoder))
-        case "conflict_error": return .betaManagedAgentsConflictError(try BetaManagedAgentsConflictError(from: decoder))
-        default: return nil
+            try .betaManagedAgentsMemoryPathConflictError(BetaManagedAgentsMemoryPathConflictError(from: decoder))
+        case "conflict_error": try .betaManagedAgentsConflictError(BetaManagedAgentsConflictError(from: decoder))
+        default: nil
         }
     }
 }
@@ -89,7 +88,6 @@ public indirect enum BetaManagedAgentsImageSource: Sendable {
 }
 
 extension BetaManagedAgentsImageSource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -118,10 +116,10 @@ extension BetaManagedAgentsImageSource: Codable {
 extension BetaManagedAgentsImageSource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "base64": return .betaManagedAgentsBase64ImageSource(try BetaManagedAgentsBase64ImageSource(from: decoder))
-        case "url": return .betaManagedAgentsUrlImageSource(try BetaManagedAgentsURLImageSource(from: decoder))
-        case "file": return .betaManagedAgentsFileImageSource(try BetaManagedAgentsFileImageSource(from: decoder))
-        default: return nil
+        case "base64": try .betaManagedAgentsBase64ImageSource(BetaManagedAgentsBase64ImageSource(from: decoder))
+        case "url": try .betaManagedAgentsUrlImageSource(BetaManagedAgentsURLImageSource(from: decoder))
+        case "file": try .betaManagedAgentsFileImageSource(BetaManagedAgentsFileImageSource(from: decoder))
+        default: nil
         }
     }
 }
@@ -135,7 +133,6 @@ public indirect enum BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth: 
 }
 
 extension BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -165,18 +162,18 @@ extension BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "none":
-        return .betaManagedAgentsTokenEndpointAuthNoneResponse(
-            try BetaManagedAgentsTokenEndpointAuthNoneResponse(from: decoder)
-        )
+            try .betaManagedAgentsTokenEndpointAuthNoneResponse(
+                BetaManagedAgentsTokenEndpointAuthNoneResponse(from: decoder)
+            )
         case "client_secret_basic":
-        return .betaManagedAgentsTokenEndpointAuthBasicResponse(
-            try BetaManagedAgentsTokenEndpointAuthBasicResponse(from: decoder)
-        )
+            try .betaManagedAgentsTokenEndpointAuthBasicResponse(
+                BetaManagedAgentsTokenEndpointAuthBasicResponse(from: decoder)
+            )
         case "client_secret_post":
-        return .betaManagedAgentsTokenEndpointAuthPostResponse(
-            try BetaManagedAgentsTokenEndpointAuthPostResponse(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsTokenEndpointAuthPostResponse(
+                BetaManagedAgentsTokenEndpointAuthPostResponse(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -188,7 +185,6 @@ public indirect enum BetaManagedAgentsMCPServer: Sendable {
 }
 
 extension BetaManagedAgentsMCPServer: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -215,10 +211,10 @@ extension BetaManagedAgentsMCPServer: Codable {
 extension BetaManagedAgentsMCPServer {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "url": return .betaManagedAgentsMcpServerUrlDefinition(
-            try BetaManagedAgentsMCPServerURLDefinition(from: decoder)
-        )
-        default: return nil
+        case "url": try .betaManagedAgentsMcpServerUrlDefinition(
+                BetaManagedAgentsMCPServerURLDefinition(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -230,7 +226,6 @@ public indirect enum BetaManagedAgentsMCPServerParams: Sendable {
 }
 
 extension BetaManagedAgentsMCPServerParams: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -257,8 +252,8 @@ extension BetaManagedAgentsMCPServerParams: Codable {
 extension BetaManagedAgentsMCPServerParams {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "url": return .betaManagedAgentsUrlmcpServerParams(try BetaManagedAgentsURLMCPServerParams(from: decoder))
-        default: return nil
+        case "url": try .betaManagedAgentsUrlmcpServerParams(BetaManagedAgentsURLMCPServerParams(from: decoder))
+        default: nil
         }
     }
 }
@@ -269,7 +264,6 @@ public indirect enum BetaManagedAgentsModelParams: Sendable {
 }
 
 extension BetaManagedAgentsModelParams: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -297,14 +291,16 @@ extension BetaManagedAgentsModelParams: Codable {
 
 extension BetaManagedAgentsModelParams {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(BetaManagedAgentsModel.self, as: Self.betaManagedAgentsModel)
-        closest.offer(BetaManagedAgentsModelConfigParams.self, as: Self.betaManagedAgentsModelConfigParams)
+        closest.offer(BetaManagedAgentsModel.self, as: betaManagedAgentsModel)
+        closest.offer(BetaManagedAgentsModelConfigParams.self, as: betaManagedAgentsModelConfigParams)
     }
 }
 
 extension BetaManagedAgentsModelParams {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(BetaManagedAgentsModel.self) { return .betaManagedAgentsModel(value) }
+        if let value = try? container.decode(BetaManagedAgentsModel.self) {
+            return .betaManagedAgentsModel(value)
+        }
         if let value = try? container.decode(BetaManagedAgentsModelConfigParams.self) {
             return .betaManagedAgentsModelConfigParams(value)
         }
@@ -319,7 +315,6 @@ public indirect enum BetaManagedAgentsMultiagent: Sendable {
 }
 
 extension BetaManagedAgentsMultiagent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -346,10 +341,10 @@ extension BetaManagedAgentsMultiagent: Codable {
 extension BetaManagedAgentsMultiagent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "coordinator": return .betaManagedAgentsMultiagentCoordinator(
-            try BetaManagedAgentsMultiagentCoordinator(from: decoder)
-        )
-        default: return nil
+        case "coordinator": try .betaManagedAgentsMultiagentCoordinator(
+                BetaManagedAgentsMultiagentCoordinator(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -361,7 +356,6 @@ public indirect enum BetaManagedAgentsMultiagentParams: Sendable {
 }
 
 extension BetaManagedAgentsMultiagentParams: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -389,10 +383,10 @@ extension BetaManagedAgentsMultiagentParams {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "coordinator":
-        return .betaManagedAgentsMultiagentCoordinatorParams(
-            try BetaManagedAgentsMultiagentCoordinatorParams(from: decoder)
-        )
-        default: return nil
+            try .betaManagedAgentsMultiagentCoordinatorParams(
+                BetaManagedAgentsMultiagentCoordinatorParams(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -405,7 +399,6 @@ public indirect enum BetaManagedAgentsMultiagentRosterEntry: Sendable {
 }
 
 extension BetaManagedAgentsMultiagentRosterEntry: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -433,9 +426,9 @@ extension BetaManagedAgentsMultiagentRosterEntry: Codable {
 extension BetaManagedAgentsMultiagentRosterEntry {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "agent": return .betaManagedAgentsAgentReference(try BetaManagedAgentsAgentReference(from: decoder))
-        case "advisor": return .betaManagedAgentsAdvisor(try BetaManagedAgentsAdvisor(from: decoder))
-        default: return nil
+        case "agent": try .betaManagedAgentsAgentReference(BetaManagedAgentsAgentReference(from: decoder))
+        case "advisor": try .betaManagedAgentsAdvisor(BetaManagedAgentsAdvisor(from: decoder))
+        default: nil
         }
     }
 }
@@ -446,7 +439,6 @@ public indirect enum BetaManagedAgentsMultiagentRosterEntryParams: Sendable {
 }
 
 extension BetaManagedAgentsMultiagentRosterEntryParams: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -481,7 +473,6 @@ public indirect enum BetaManagedAgentsPermissionPolicy: Sendable {
 }
 
 extension BetaManagedAgentsPermissionPolicy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -509,11 +500,11 @@ extension BetaManagedAgentsPermissionPolicy: Codable {
 extension BetaManagedAgentsPermissionPolicy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "always_allow": return .betaManagedAgentsAlwaysAllowPolicy(
-            try BetaManagedAgentsAlwaysAllowPolicy(from: decoder)
-        )
-        case "always_ask": return .betaManagedAgentsAlwaysAskPolicy(try BetaManagedAgentsAlwaysAskPolicy(from: decoder))
-        default: return nil
+        case "always_allow": try .betaManagedAgentsAlwaysAllowPolicy(
+                BetaManagedAgentsAlwaysAllowPolicy(from: decoder)
+            )
+        case "always_ask": try .betaManagedAgentsAlwaysAskPolicy(BetaManagedAgentsAlwaysAskPolicy(from: decoder))
+        default: nil
         }
     }
 }
@@ -526,7 +517,6 @@ public indirect enum BetaManagedAgentsRepositoryCheckout: Sendable {
 }
 
 extension BetaManagedAgentsRepositoryCheckout: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -554,9 +544,9 @@ extension BetaManagedAgentsRepositoryCheckout: Codable {
 extension BetaManagedAgentsRepositoryCheckout {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "branch": return .betaManagedAgentsBranchCheckout(try BetaManagedAgentsBranchCheckout(from: decoder))
-        case "commit": return .betaManagedAgentsCommitCheckout(try BetaManagedAgentsCommitCheckout(from: decoder))
-        default: return nil
+        case "branch": try .betaManagedAgentsBranchCheckout(BetaManagedAgentsBranchCheckout(from: decoder))
+        case "commit": try .betaManagedAgentsCommitCheckout(BetaManagedAgentsCommitCheckout(from: decoder))
+        default: nil
         }
     }
 }

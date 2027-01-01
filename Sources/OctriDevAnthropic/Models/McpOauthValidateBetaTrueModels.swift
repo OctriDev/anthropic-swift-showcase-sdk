@@ -54,17 +54,17 @@ public struct BetaManagedAgentsCredentialValidation: Codable, Sendable, SdkResou
     }
 }
 
-extension BetaManagedAgentsCredentialValidation {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsCredentialValidation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.credentialId = try container.sdkDecodeRequired(.credentialId)
-        self.vaultId = try container.sdkDecodeRequired(.vaultId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.validatedAt = try container.sdkDecodeRequired(.validatedAt)
-        self.hasRefreshToken = try container.sdkDecodeRequired(.hasRefreshToken)
-        self.mcpProbe = try container.sdkDecodeIfPresent(.mcpProbe)
-        self.refresh = try container.sdkDecodeIfPresent(.refresh)
+        type = try container.sdkDecodeRequired(.type)
+        credentialId = try container.sdkDecodeRequired(.credentialId)
+        vaultId = try container.sdkDecodeRequired(.vaultId)
+        status = try container.sdkDecodeRequired(.status)
+        validatedAt = try container.sdkDecodeRequired(.validatedAt)
+        hasRefreshToken = try container.sdkDecodeRequired(.hasRefreshToken)
+        mcpProbe = try container.sdkDecodeIfPresent(.mcpProbe)
+        refresh = try container.sdkDecodeIfPresent(.refresh)
     }
 }
 
@@ -86,11 +86,11 @@ public struct BetaManagedAgentsMcpProbe: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsMcpProbe {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsMcpProbe {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.method = try container.sdkDecodeRequired(.method)
-        self.httpResponse = try container.sdkDecodeIfPresent(.httpResponse)
+        method = try container.sdkDecodeRequired(.method)
+        httpResponse = try container.sdkDecodeIfPresent(.httpResponse)
     }
 }
 
@@ -112,11 +112,11 @@ public struct BetaManagedAgentsRefreshObject: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsRefreshObject {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsRefreshObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.httpResponse = try container.sdkDecodeIfPresent(.httpResponse)
+        status = try container.sdkDecodeRequired(.status)
+        httpResponse = try container.sdkDecodeIfPresent(.httpResponse)
     }
 }
 
@@ -146,13 +146,13 @@ public struct BetaManagedAgentsRefreshHttpResponse: Codable, Sendable {
     }
 }
 
-extension BetaManagedAgentsRefreshHttpResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsRefreshHttpResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.statusCode = try container.sdkDecodeRequired(.statusCode)
-        self.contentType = try container.sdkDecodeRequired(.contentType)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.bodyTruncated = try container.sdkDecodeRequired(.bodyTruncated)
+        statusCode = try container.sdkDecodeRequired(.statusCode)
+        contentType = try container.sdkDecodeRequired(.contentType)
+        body = try container.sdkDecodeRequired(.body)
+        bodyTruncated = try container.sdkDecodeRequired(.bodyTruncated)
     }
 }
 

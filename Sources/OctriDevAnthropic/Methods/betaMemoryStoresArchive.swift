@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaMemoryStoresMethods {
+public extension BetaMemoryStoresMethods {
     /// Archives a memory store by setting its `archived_at` timestamp. Use `memory_store_id` to select the store;
     /// archiving is distinct from deleting it, and the archived store remains retrievable.
     ///
@@ -18,7 +18,7 @@ extension BetaMemoryStoresMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func archiveBetaMemoryStores(
+    static func archiveBetaMemoryStores(
         config: ClientConfig,
         memoryStoreId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -51,8 +51,9 @@ extension BetaMemoryStoresMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

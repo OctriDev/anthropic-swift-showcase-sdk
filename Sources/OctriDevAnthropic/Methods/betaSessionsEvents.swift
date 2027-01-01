@@ -9,8 +9,8 @@ import Foundation
 
 public enum BetaSessionsEventsMethods {}
 
-extension BetaSessionsEventsMethods {
-    public struct ListBetaSessionsEventsOptions: Codable, Sendable {
+public extension BetaSessionsEventsMethods {
+    struct ListBetaSessionsEventsOptions: Codable, Sendable {
         public var sessionId: String
         public var limit: Int?
         public var page: String?
@@ -76,7 +76,7 @@ extension BetaSessionsEventsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSessionsEvents(
+    static func listBetaSessionsEvents(
         config: ClientConfig,
         options: ListBetaSessionsEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -130,8 +130,9 @@ extension BetaSessionsEventsMethods {
                 "500": BetaErrorResponse.self,
                 "501": BetaErrorResponse.self,
                 "503": BetaErrorResponse.self,
-                "504": BetaErrorResponse.self
-            ])
+                "504": BetaErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -161,7 +162,7 @@ extension BetaSessionsEventsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listBetaSessionsEventsPaginated(
+    static func listBetaSessionsEventsPaginated(
         config: ClientConfig,
         options: ListBetaSessionsEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -171,13 +172,13 @@ extension BetaSessionsEventsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSessionsEventsPage: Sendable {
+    struct ListBetaSessionsEventsPage: Sendable {
         public let data: BetaManagedAgentsListSessionEvents
         public let items: [BetaManagedAgentsSessionEvent]
         public let hasMore: Bool
     }
 
-    public static func listBetaSessionsEventsPages(
+    static func listBetaSessionsEventsPages(
         config: ClientConfig,
         options: ListBetaSessionsEventsOptions,
         requestOptions: RequestOptions? = nil
@@ -194,13 +195,19 @@ extension BetaSessionsEventsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(
                     ListBetaSessionsEventsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

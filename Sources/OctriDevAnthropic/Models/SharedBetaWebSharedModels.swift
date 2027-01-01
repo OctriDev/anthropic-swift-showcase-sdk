@@ -88,33 +88,33 @@ public struct BetaWebFetchTool20260309: Codable, Sendable {
         self.strict = strict
         self.useCache = useCache
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, BetaWebFetchTool20260309Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaWebFetchTool20260309Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, BetaWebFetchTool20260309Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebFetchTool20260309Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebFetchTool20260309 {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebFetchTool20260309 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.citations = try container.sdkDecodeIfPresent(.citations)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.maxContentTokens = try container.sdkDecodeIfPresent(.maxContentTokens)
-        self.maxUses = try container.sdkDecodeIfPresent(.maxUses)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.useCache = try container.sdkDecodeIfPresent(.useCache)
-            try sdkValidateRawEnum("name", self.name, BetaWebFetchTool20260309Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaWebFetchTool20260309Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        citations = try container.sdkDecodeIfPresent(.citations)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        maxContentTokens = try container.sdkDecodeIfPresent(.maxContentTokens)
+        maxUses = try container.sdkDecodeIfPresent(.maxUses)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        useCache = try container.sdkDecodeIfPresent(.useCache)
+        try sdkValidateRawEnum("name", name, BetaWebFetchTool20260309Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaWebFetchTool20260309Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebFetchTool20260309 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebFetchTool20260309 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -203,31 +203,31 @@ public struct BetaWebSearchTool20250305: Codable, Sendable {
         self.strict = strict
         self.userLocation = userLocation
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, BetaWebSearchTool20250305Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchTool20250305Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, BetaWebSearchTool20250305Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebSearchTool20250305Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchTool20250305 {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchTool20250305 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.maxUses = try container.sdkDecodeIfPresent(.maxUses)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.userLocation = try container.sdkDecodeIfPresent(.userLocation)
-            try sdkValidateRawEnum("name", self.name, BetaWebSearchTool20250305Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchTool20250305Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        maxUses = try container.sdkDecodeIfPresent(.maxUses)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        userLocation = try container.sdkDecodeIfPresent(.userLocation)
+        try sdkValidateRawEnum("name", name, BetaWebSearchTool20250305Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaWebSearchTool20250305Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchTool20250305 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchTool20250305 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -250,7 +250,6 @@ public indirect enum BetaWebFetchTool20260318CacheControl: Sendable {
 }
 
 extension BetaWebFetchTool20260318CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -277,8 +276,8 @@ extension BetaWebFetchTool20260318CacheControl: Codable {
 extension BetaWebFetchTool20260318CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -290,7 +289,6 @@ public indirect enum BetaWebFetchTool20260209CacheControl: Sendable {
 }
 
 extension BetaWebFetchTool20260209CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -317,8 +315,8 @@ extension BetaWebFetchTool20260209CacheControl: Codable {
 extension BetaWebFetchTool20260209CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -330,7 +328,6 @@ public indirect enum BetaWebSearchTool20250305CacheControl: Sendable {
 }
 
 extension BetaWebSearchTool20250305CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -357,8 +354,8 @@ extension BetaWebSearchTool20250305CacheControl: Codable {
 extension BetaWebSearchTool20250305CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -370,7 +367,6 @@ public indirect enum BetaWebFetchTool20250910CacheControl: Sendable {
 }
 
 extension BetaWebFetchTool20250910CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -397,8 +393,8 @@ extension BetaWebFetchTool20250910CacheControl: Codable {
 extension BetaWebFetchTool20250910CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -410,7 +406,6 @@ public indirect enum BetaWebSearchTool20260318CacheControl: Sendable {
 }
 
 extension BetaWebSearchTool20260318CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -437,8 +432,8 @@ extension BetaWebSearchTool20260318CacheControl: Codable {
 extension BetaWebSearchTool20260318CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -522,32 +517,32 @@ public struct BetaWebSearchTool20260318: Codable, Sendable {
         self.strict = strict
         self.userLocation = userLocation
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, BetaWebSearchTool20260318Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchTool20260318Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, BetaWebSearchTool20260318Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaWebSearchTool20260318Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchTool20260318 {
-    public init(from decoder: Decoder) throws {
+public extension BetaWebSearchTool20260318 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.maxUses = try container.sdkDecodeIfPresent(.maxUses)
-        self.responseInclusion = try container.sdkDecodeIfPresent(.responseInclusion)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-        self.userLocation = try container.sdkDecodeIfPresent(.userLocation)
-            try sdkValidateRawEnum("name", self.name, BetaWebSearchTool20260318Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaWebSearchTool20260318Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        blockedDomains = try container.sdkDecodeIfPresent(.blockedDomains)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        maxUses = try container.sdkDecodeIfPresent(.maxUses)
+        responseInclusion = try container.sdkDecodeIfPresent(.responseInclusion)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        userLocation = try container.sdkDecodeIfPresent(.userLocation)
+        try sdkValidateRawEnum("name", name, BetaWebSearchTool20260318Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaWebSearchTool20260318Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaWebSearchTool20260318 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaWebSearchTool20260318 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)

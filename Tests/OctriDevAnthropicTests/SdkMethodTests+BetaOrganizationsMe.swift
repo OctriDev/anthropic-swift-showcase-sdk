@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsMe", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.me.retrieve()
+            try await client.beta.organizations.me.retrieve()
         }
     }
 }

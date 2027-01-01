@@ -55,28 +55,28 @@ public struct BetaBashTool20250124: Codable, Sendable {
         self.inputExamples = inputExamples
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, BetaBashTool20250124Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaBashTool20250124Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, BetaBashTool20250124Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaBashTool20250124Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaBashTool20250124 {
-    public init(from decoder: Decoder) throws {
+public extension BetaBashTool20250124 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, BetaBashTool20250124Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaBashTool20250124Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, BetaBashTool20250124Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaBashTool20250124Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaBashTool20250124 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBashTool20250124 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)
@@ -96,7 +96,6 @@ public indirect enum BetaBashTool20241022CacheControl: Sendable {
 }
 
 extension BetaBashTool20241022CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -123,8 +122,8 @@ extension BetaBashTool20241022CacheControl: Codable {
 extension BetaBashTool20241022CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -136,7 +135,6 @@ public indirect enum BetaBashTool20250124CacheControl: Sendable {
 }
 
 extension BetaBashTool20250124CacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -163,8 +161,8 @@ extension BetaBashTool20250124CacheControl: Codable {
 extension BetaBashTool20250124CacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }
@@ -221,28 +219,28 @@ public struct BetaBashTool20241022: Codable, Sendable {
         self.inputExamples = inputExamples
         self.strict = strict
         self.clear = clear
-            try sdkValidateRawEnum("name", self.name, BetaBashTool20241022Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaBashTool20241022Type.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("name", self.name, BetaBashTool20241022Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaBashTool20241022Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaBashTool20241022 {
-    public init(from decoder: Decoder) throws {
+public extension BetaBashTool20241022 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
-        self.cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
-        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
-        self.inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
-        self.strict = try container.sdkDecodeIfPresent(.strict)
-            try sdkValidateRawEnum("name", self.name, BetaBashTool20241022Name.allCases.map(\.rawValue))
-            try sdkValidateRawEnum("type", self.type, BetaBashTool20241022Type.allCases.map(\.rawValue))
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        allowedCallers = try container.sdkDecodeIfPresent(.allowedCallers)
+        cacheControl = try container.sdkDecodeIfPresent(.cacheControl)
+        deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        inputExamples = try container.sdkDecodeIfPresent(.inputExamples)
+        strict = try container.sdkDecodeIfPresent(.strict)
+        try sdkValidateRawEnum("name", name, BetaBashTool20241022Name.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", type, BetaBashTool20241022Type.allCases.map(\.rawValue))
     }
 }
 
-extension BetaBashTool20241022 {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaBashTool20241022 {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(type, forKey: .type)

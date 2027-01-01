@@ -22,11 +22,11 @@ public struct BetaManagedAgentsListVaultsResponse: Codable, Sendable, SdkResourc
     }
 }
 
-extension BetaManagedAgentsListVaultsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsListVaultsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeIfPresent(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -46,15 +46,15 @@ public struct BetaManagedAgentsCreateVaultRequest: Codable, Sendable {
     public init(displayName: String, metadata: [String: String]? = nil) throws {
         self.displayName = displayName
         self.metadata = metadata
-            try validateLength("display_name", self.displayName, min: 1, max: 255)
+        try validateLength("display_name", self.displayName, min: 1, max: 255)
     }
 }
 
-extension BetaManagedAgentsCreateVaultRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaManagedAgentsCreateVaultRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-            try validateLength("display_name", self.displayName, min: 1, max: 255)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        try validateLength("display_name", displayName, min: 1, max: 255)
     }
 }

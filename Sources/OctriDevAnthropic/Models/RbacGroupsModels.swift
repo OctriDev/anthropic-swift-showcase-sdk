@@ -18,16 +18,16 @@ public struct BetaDeleteRbacGroupResponse: Codable, Sendable, SdkResource {
     public init(id: String, type: BetaDeleteRbacGroupResponseType) throws {
         self.id = id
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaDeleteRbacGroupResponseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaDeleteRbacGroupResponseType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaDeleteRbacGroupResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaDeleteRbacGroupResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaDeleteRbacGroupResponseType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaDeleteRbacGroupResponseType.allCases.map(\.rawValue))
     }
 }
 
@@ -52,15 +52,15 @@ public struct BetaUpdateRbacGroupParams: Codable, Sendable {
     }
 }
 
-extension BetaUpdateRbacGroupParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaUpdateRbacGroupParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
-extension BetaUpdateRbacGroupParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaUpdateRbacGroupParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))

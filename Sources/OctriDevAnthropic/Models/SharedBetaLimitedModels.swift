@@ -44,23 +44,23 @@ public struct BetaLimitedNetworkParams: Codable, Sendable {
         self.allowPackageManagers = allowPackageManagers
         self.allowedHosts = allowedHosts
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, BetaLimitedNetworkParamsType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaLimitedNetworkParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLimitedNetworkParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaLimitedNetworkParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.allowMcpServers = try container.sdkDecodeIfPresent(.allowMcpServers)
-        self.allowPackageManagers = try container.sdkDecodeIfPresent(.allowPackageManagers)
-        self.allowedHosts = try container.sdkDecodeIfPresent(.allowedHosts)
-            try sdkValidateRawEnum("type", self.type, BetaLimitedNetworkParamsType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        allowMcpServers = try container.sdkDecodeIfPresent(.allowMcpServers)
+        allowPackageManagers = try container.sdkDecodeIfPresent(.allowPackageManagers)
+        allowedHosts = try container.sdkDecodeIfPresent(.allowedHosts)
+        try sdkValidateRawEnum("type", type, BetaLimitedNetworkParamsType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLimitedNetworkParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaLimitedNetworkParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(allowMcpServers, forKey: .allowMcpServers)
@@ -100,18 +100,18 @@ public struct BetaLimitedNetwork: Codable, Sendable {
         self.allowPackageManagers = allowPackageManagers
         self.allowedHosts = allowedHosts
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaLimitedNetworkType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaLimitedNetworkType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaLimitedNetwork {
-    public init(from decoder: Decoder) throws {
+public extension BetaLimitedNetwork {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowMcpServers = try container.sdkDecodeRequired(.allowMcpServers)
-        self.allowPackageManagers = try container.sdkDecodeRequired(.allowPackageManagers)
-        self.allowedHosts = try container.sdkDecodeRequired(.allowedHosts)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaLimitedNetworkType.allCases.map(\.rawValue))
+        allowMcpServers = try container.sdkDecodeRequired(.allowMcpServers)
+        allowPackageManagers = try container.sdkDecodeRequired(.allowPackageManagers)
+        allowedHosts = try container.sdkDecodeRequired(.allowedHosts)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaLimitedNetworkType.allCases.map(\.rawValue))
     }
 }
 

@@ -9,7 +9,6 @@ public indirect enum BetaDreamModelParams: Sendable {
 }
 
 extension BetaDreamModelParams: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -71,18 +70,18 @@ public struct BetaCreateDreamRequest: Codable, Sendable {
     }
 }
 
-extension BetaCreateDreamRequest {
-    public init(from decoder: Decoder) throws {
+public extension BetaCreateDreamRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputs = try container.sdkDecodeRequired(.inputs)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.outputBehavior = try container.sdkDecodeIfPresent(.outputBehavior)
+        inputs = try container.sdkDecodeRequired(.inputs)
+        model = try container.sdkDecodeRequired(.model)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        outputBehavior = try container.sdkDecodeIfPresent(.outputBehavior)
     }
 }
 
-extension BetaCreateDreamRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaCreateDreamRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(inputs, forKey: .inputs)
         try container.encode(model, forKey: .model)
@@ -108,11 +107,11 @@ public struct BetaListDreamsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaListDreamsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaListDreamsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -139,21 +138,21 @@ public struct BetaDreamModelConfigParams: Codable, Sendable {
         self.id = id
         self.speed = speed
         self.clear = clear
-            try validateLength("id", self.id, min: 1, max: 256)
+        try validateLength("id", self.id, min: 1, max: 256)
     }
 }
 
-extension BetaDreamModelConfigParams {
-    public init(from decoder: Decoder) throws {
+public extension BetaDreamModelConfigParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
-            try validateLength("id", self.id, min: 1, max: 256)
+        id = try container.sdkDecodeRequired(.id)
+        speed = try container.sdkDecodeIfPresent(.speed)
+        try validateLength("id", id, min: 1, max: 256)
     }
 }
 
-extension BetaDreamModelConfigParams {
-    public func encode(to encoder: Encoder) throws {
+public extension BetaDreamModelConfigParams {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(speed, forKey: .speed)

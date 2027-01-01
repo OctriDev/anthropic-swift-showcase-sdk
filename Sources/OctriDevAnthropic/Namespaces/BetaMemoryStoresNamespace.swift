@@ -28,7 +28,7 @@ public final class BetaMemoryStoresNamespace: Sendable {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsCreateMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.createBetaMemoryStores(
+        try await BetaMemoryStoresMethods.createBetaMemoryStores(
             config: config,
             name: name,
             anthropicBeta: anthropicBeta,
@@ -52,7 +52,7 @@ public final class BetaMemoryStoresNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsListMemoryStoresResponse {
-        return try await BetaMemoryStoresMethods.listBetaMemoryStores(
+        try await BetaMemoryStoresMethods.listBetaMemoryStores(
             config: config,
             limit: limit,
             page: page,
@@ -78,7 +78,7 @@ public final class BetaMemoryStoresNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaManagedAgentsMemoryStore, Swift.Error> {
-        return BetaMemoryStoresMethods.listBetaMemoryStoresPaginated(
+        BetaMemoryStoresMethods.listBetaMemoryStoresPaginated(
             config: config,
             limit: limit,
             page: page,
@@ -100,7 +100,7 @@ public final class BetaMemoryStoresNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsGetMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.retrieveBetaMemoryStores(
+        try await BetaMemoryStoresMethods.retrieveBetaMemoryStores(
             config: config,
             memoryStoreId: memoryStoreId,
             anthropicBeta: anthropicBeta,
@@ -120,7 +120,7 @@ public final class BetaMemoryStoresNamespace: Sendable {
         metadata: [String: String?]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsUpdateMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.updateBetaMemoryStores(
+        try await BetaMemoryStoresMethods.updateBetaMemoryStores(
             config: config,
             memoryStoreId: memoryStoreId,
             anthropicBeta: anthropicBeta,
@@ -140,7 +140,7 @@ public final class BetaMemoryStoresNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsDeleteMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.deleteBetaMemoryStores(
+        try await BetaMemoryStoresMethods.deleteBetaMemoryStores(
             config: config,
             memoryStoreId: memoryStoreId,
             anthropicBeta: anthropicBeta,
@@ -157,7 +157,7 @@ public final class BetaMemoryStoresNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaManagedAgentsArchiveMemoryStoreResponse {
-        return try await BetaMemoryStoresMethods.archiveBetaMemoryStores(
+        try await BetaMemoryStoresMethods.archiveBetaMemoryStores(
             config: config,
             memoryStoreId: memoryStoreId,
             anthropicBeta: anthropicBeta,

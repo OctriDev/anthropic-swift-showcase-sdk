@@ -18,10 +18,11 @@ public final class BetaOrganizationsAnalyticsAppsChatProjectsNamespace: Sendable
     /// group, and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
     /// organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func list(
-        options: BetaOrganizationsAnalyticsAppsChatProjectsMethods.ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
+        options: BetaOrganizationsAnalyticsAppsChatProjectsMethods
+            .ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsProjectsResponse {
-        return try await BetaOrganizationsAnalyticsAppsChatProjectsMethods.listBetaOrganizationsAnalyticsAppsChatProjects(
+        try await BetaOrganizationsAnalyticsAppsChatProjectsMethods.listBetaOrganizationsAnalyticsAppsChatProjects(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -33,10 +34,11 @@ public final class BetaOrganizationsAnalyticsAppsChatProjectsNamespace: Sendable
     /// group, and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Available to
     /// organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func listPaginated(
-        options: BetaOrganizationsAnalyticsAppsChatProjectsMethods.ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
+        options: BetaOrganizationsAnalyticsAppsChatProjectsMethods
+            .ListBetaOrganizationsAnalyticsAppsChatProjectsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsProjectActivity, Swift.Error> {
-        return BetaOrganizationsAnalyticsAppsChatProjectsMethods.listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
+        BetaOrganizationsAnalyticsAppsChatProjectsMethods.listBetaOrganizationsAnalyticsAppsChatProjectsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

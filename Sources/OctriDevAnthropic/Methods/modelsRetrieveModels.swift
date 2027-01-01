@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ModelsMethods {
+public extension ModelsMethods {
     /// Get a specific model. The Models API response can be used to determine information about a specific model or
     /// resolve a model alias to a model ID.
     ///
@@ -21,7 +21,7 @@ extension ModelsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func retrieveModels(
+    static func retrieveModels(
         config: ClientConfig,
         modelId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -55,8 +55,9 @@ extension ModelsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

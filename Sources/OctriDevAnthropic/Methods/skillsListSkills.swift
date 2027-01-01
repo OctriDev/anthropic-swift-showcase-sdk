@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SkillsMethods {
+public extension SkillsMethods {
     /// Lists skills available to the authenticated user, with optional pagination and filtering by source. Use `source`
     /// to limit results to custom or Anthropic-created skills, and use `page` and `limit` to paginate the results. The
     /// response includes a `next_page` cursor when more results are available.
@@ -26,7 +26,7 @@ extension SkillsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listSkills(
+    static func listSkills(
         config: ClientConfig,
         page: String? = nil,
         limit: Int? = nil,
@@ -34,7 +34,7 @@ extension SkillsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSkillsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -66,8 +66,9 @@ extension SkillsMethods {
                 "501": ErrorResponse.self,
                 "503": ErrorResponse.self,
                 "504": ErrorResponse.self,
-                "529": ErrorResponse.self
-            ])
+                "529": ErrorResponse.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -89,7 +90,7 @@ extension SkillsMethods {
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    public static func listSkillsPaginated(
+    static func listSkillsPaginated(
         config: ClientConfig,
         page: String? = nil,
         limit: Int? = nil,
@@ -109,13 +110,13 @@ extension SkillsMethods {
         ) { $0.items }
     }
 
-    public struct ListSkillsPage: Sendable {
+    struct ListSkillsPage: Sendable {
         public let data: ListSkillsResponse
         public let items: [Skill]
         public let hasMore: Bool
     }
 
-    public static func listSkillsPages(
+    static func listSkillsPages(
         config: ClientConfig,
         page: String? = nil,
         limit: Int? = nil,
@@ -123,7 +124,7 @@ extension SkillsMethods {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListSkillsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = page
             while true {
                 let pageResponse = try await listSkills(
@@ -135,11 +136,17 @@ extension SkillsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPage ?? "").isEmpty
                 pageContinuation.yield(ListSkillsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPage, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

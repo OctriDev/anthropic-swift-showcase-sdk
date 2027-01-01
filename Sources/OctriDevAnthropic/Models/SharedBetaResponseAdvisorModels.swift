@@ -12,7 +12,6 @@ public indirect enum BetaResponseAdvisorToolResultBlockContent: Sendable {
 }
 
 extension BetaResponseAdvisorToolResultBlockContent: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,13 +40,13 @@ extension BetaResponseAdvisorToolResultBlockContent: Codable {
 extension BetaResponseAdvisorToolResultBlockContent {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "advisor_tool_result_error": return .betaResponseAdvisorToolResultError(
-            try BetaResponseAdvisorToolResultError(from: decoder)
-        )
-        case "advisor_result": return .betaResponseAdvisorResultBlock(try BetaResponseAdvisorResultBlock(from: decoder))
+        case "advisor_tool_result_error": try .betaResponseAdvisorToolResultError(
+                BetaResponseAdvisorToolResultError(from: decoder)
+            )
+        case "advisor_result": try .betaResponseAdvisorResultBlock(BetaResponseAdvisorResultBlock(from: decoder))
         case "advisor_redacted_result":
-        return .betaResponseAdvisorRedactedResultBlock(try BetaResponseAdvisorRedactedResultBlock(from: decoder))
-        default: return nil
+            try .betaResponseAdvisorRedactedResultBlock(BetaResponseAdvisorRedactedResultBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -72,17 +71,17 @@ public struct BetaResponseAdvisorResultBlock: Codable, Sendable {
         self.stopReason = stopReason
         self.text = text
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorResultBlockType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseAdvisorResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseAdvisorResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.stopReason = try container.sdkDecodeIfPresent(.stopReason)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorResultBlockType.allCases.map(\.rawValue))
+        stopReason = try container.sdkDecodeIfPresent(.stopReason)
+        text = try container.sdkDecodeRequired(.text)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaResponseAdvisorResultBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -100,16 +99,16 @@ public struct BetaResponseAdvisorToolResultError: Codable, Sendable {
     public init(errorCode: BetaAdvisorToolResultErrorCode, type: BetaResponseAdvisorToolResultErrorType) throws {
         self.errorCode = errorCode
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorToolResultErrorType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseAdvisorToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseAdvisorToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorCode = try container.sdkDecodeRequired(.errorCode)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorToolResultErrorType.allCases.map(\.rawValue))
+        errorCode = try container.sdkDecodeRequired(.errorCode)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaResponseAdvisorToolResultErrorType.allCases.map(\.rawValue))
     }
 }
 
@@ -135,19 +134,19 @@ public struct BetaResponseAdvisorToolResultBlock: Codable, Sendable {
         self.content = content
         self.toolUseId = toolUseId
         self.type = type
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseAdvisorToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseAdvisorToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaResponseAdvisorToolResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^srvtoolu_[a-zA-Z0-9_]+$"#)
+        try sdkValidateRawEnum("type", type, BetaResponseAdvisorToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -173,25 +172,25 @@ public struct BetaResponseAdvisorRedactedResultBlock: Codable, Sendable {
         self.encryptedContent = encryptedContent
         self.stopReason = stopReason
         self.type = type
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseAdvisorRedactedResultBlockType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            BetaResponseAdvisorRedactedResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension BetaResponseAdvisorRedactedResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseAdvisorRedactedResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
-        self.stopReason = try container.sdkDecodeIfPresent(.stopReason)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                BetaResponseAdvisorRedactedResultBlockType.allCases.map(\.rawValue)
-            )
+        encryptedContent = try container.sdkDecodeRequired(.encryptedContent)
+        stopReason = try container.sdkDecodeIfPresent(.stopReason)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            BetaResponseAdvisorRedactedResultBlockType.allCases.map(\.rawValue)
+        )
     }
 }
 

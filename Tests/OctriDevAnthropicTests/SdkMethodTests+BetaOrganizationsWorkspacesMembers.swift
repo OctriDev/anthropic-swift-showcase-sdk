@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsWorkspacesMembers")
         let actual = try await client.beta.organizations.workspaces.members.create(
-                    workspaceId: "workspace-1",
-                    userId: "user_01WCz1FkmYMm4gnmykNKUu3Q",
-                    workspaceRole: example.argument("workspaceRole")
-                )
+            workspaceId: "workspace-1",
+            userId: "user_01WCz1FkmYMm4gnmykNKUu3Q",
+            workspaceRole: example.argument("workspaceRole")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsWorkspacesMembers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.members.create(
-                    workspaceId: "workspace-1",
-                    userId: "user_01WCz1FkmYMm4gnmykNKUu3Q",
-                    workspaceRole: example.argument("workspaceRole")
-                )
+            try await client.beta.organizations.workspaces.members.create(
+                workspaceId: "workspace-1",
+                userId: "user_01WCz1FkmYMm4gnmykNKUu3Q",
+                workspaceRole: example.argument("workspaceRole")
+            )
         }
     }
 
@@ -33,9 +33,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBetaOrganizationsWorkspacesMembers")
         let actual = try await client.beta.organizations.workspaces.members.delete(
-                    userId: "user-1",
-                    workspaceId: "workspace-1"
-                )
+            userId: "user-1",
+            workspaceId: "workspace-1"
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteBetaOrganizationsWorkspacesMembers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.members.delete(
-                    userId: "user-1",
-                    workspaceId: "workspace-1"
-                )
+            try await client.beta.organizations.workspaces.members.delete(
+                userId: "user-1",
+                workspaceId: "workspace-1"
+            )
         }
     }
 
@@ -54,11 +54,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsWorkspacesMembers")
         let actual = try await client.beta.organizations.workspaces.members.list(
-                    workspaceId: "workspace-1",
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20
-                )
+            workspaceId: "workspace-1",
+            beforeId: "before-1",
+            afterId: "after-1",
+            limit: 20
+        )
         try example.expect(actual)
     }
 
@@ -66,12 +66,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsWorkspacesMembers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.members.list(
-                    workspaceId: "workspace-1",
-                    beforeId: "before-1",
-                    afterId: "after-1",
-                    limit: 20
-                )
+            try await client.beta.organizations.workspaces.members.list(
+                workspaceId: "workspace-1",
+                beforeId: "before-1",
+                afterId: "after-1",
+                limit: 20
+            )
         }
     }
 
@@ -79,9 +79,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsWorkspacesMembers")
         let actual = try await client.beta.organizations.workspaces.members.retrieve(
-                    workspaceId: "workspace-1",
-                    userId: "user-1"
-                )
+            workspaceId: "workspace-1",
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -89,10 +89,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsWorkspacesMembers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.members.retrieve(
-                    workspaceId: "workspace-1",
-                    userId: "user-1"
-                )
+            try await client.beta.organizations.workspaces.members.retrieve(
+                workspaceId: "workspace-1",
+                userId: "user-1"
+            )
         }
     }
 
@@ -100,10 +100,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateBetaOrganizationsWorkspacesMembers")
         let actual = try await client.beta.organizations.workspaces.members.update(
-                    userId: "user-1",
-                    workspaceId: "workspace-1",
-                    workspaceRole: example.argument("workspaceRole")
-                )
+            userId: "user-1",
+            workspaceId: "workspace-1",
+            workspaceRole: example.argument("workspaceRole")
+        )
         try example.expect(actual)
     }
 
@@ -111,11 +111,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateBetaOrganizationsWorkspacesMembers", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.workspaces.members.update(
-                    userId: "user-1",
-                    workspaceId: "workspace-1",
-                    workspaceRole: example.argument("workspaceRole")
-                )
+            try await client.beta.organizations.workspaces.members.update(
+                userId: "user-1",
+                workspaceId: "workspace-1",
+                workspaceRole: example.argument("workspaceRole")
+            )
         }
     }
 }

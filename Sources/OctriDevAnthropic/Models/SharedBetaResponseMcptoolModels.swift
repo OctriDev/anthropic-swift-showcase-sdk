@@ -30,20 +30,20 @@ public struct BetaResponseMCPToolResultBlock: Codable, Sendable {
         self.isError = isError
         self.toolUseId = toolUseId
         self.type = type
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaResponseMCPToolResultBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaResponseMCPToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseMCPToolResultBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseMCPToolResultBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.isError = try container.sdkDecodeRequired(.isError)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("tool_use_id", self.toolUseId, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaResponseMCPToolResultBlockType.allCases.map(\.rawValue))
+        content = try container.sdkDecodeRequired(.content)
+        isError = try container.sdkDecodeRequired(.isError)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("tool_use_id", toolUseId, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", type, BetaResponseMCPToolResultBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -79,21 +79,21 @@ public struct BetaResponseMCPToolUseBlock: Codable, Sendable {
         self.name = name
         self.serverName = serverName
         self.type = type
-            try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaResponseMCPToolUseBlockType.allCases.map(\.rawValue))
+        try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", self.type, BetaResponseMCPToolUseBlockType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaResponseMCPToolUseBlock {
-    public init(from decoder: Decoder) throws {
+public extension BetaResponseMCPToolUseBlock {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.serverName = try container.sdkDecodeRequired(.serverName)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidatePattern("id", self.id, #"^[a-zA-Z0-9_-]+$"#)
-            try sdkValidateRawEnum("type", self.type, BetaResponseMCPToolUseBlockType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        input = try container.sdkDecodeRequired(.input)
+        name = try container.sdkDecodeRequired(.name)
+        serverName = try container.sdkDecodeRequired(.serverName)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidatePattern("id", id, #"^[a-zA-Z0-9_-]+$"#)
+        try sdkValidateRawEnum("type", type, BetaResponseMCPToolUseBlockType.allCases.map(\.rawValue))
     }
 }
 
@@ -103,7 +103,6 @@ public indirect enum BetaResponseMCPToolResultBlockContent: Sendable {
 }
 
 extension BetaResponseMCPToolResultBlockContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {

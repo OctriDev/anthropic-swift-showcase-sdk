@@ -25,7 +25,7 @@ public final class BetaOrganizationsAnalyticsPluginsNamespace: Sendable {
         options: BetaOrganizationsAnalyticsPluginsMethods.ListBetaOrganizationAnalyticsPluginsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsPluginsResponse {
-        return try await BetaOrganizationsAnalyticsPluginsMethods.listBetaOrganizationAnalyticsPlugins(
+        try await BetaOrganizationsAnalyticsPluginsMethods.listBetaOrganizationAnalyticsPlugins(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -44,7 +44,7 @@ public final class BetaOrganizationsAnalyticsPluginsNamespace: Sendable {
         options: BetaOrganizationsAnalyticsPluginsMethods.ListBetaOrganizationAnalyticsPluginsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsPluginActivity, Swift.Error> {
-        return BetaOrganizationsAnalyticsPluginsMethods.listBetaOrganizationAnalyticsPluginsPaginated(
+        BetaOrganizationsAnalyticsPluginsMethods.listBetaOrganizationAnalyticsPluginsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

@@ -11,7 +11,6 @@ public indirect enum BetaSpendLimitIncreaseRequestSchemaResolvedBy: Sendable {
 }
 
 extension BetaSpendLimitIncreaseRequestSchemaResolvedBy: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -39,9 +38,9 @@ extension BetaSpendLimitIncreaseRequestSchemaResolvedBy: Codable {
 extension BetaSpendLimitIncreaseRequestSchemaResolvedBy {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user_actor": return .betaUserActorSchema(try BetaUserActorSchema(from: decoder))
-        case "scoped_api_key_actor": return .betaScopedApiKeyActorSchema(try BetaScopedApiKeyActorSchema(from: decoder))
-        default: return nil
+        case "user_actor": try .betaUserActorSchema(BetaUserActorSchema(from: decoder))
+        case "scoped_api_key_actor": try .betaScopedApiKeyActorSchema(BetaScopedApiKeyActorSchema(from: decoder))
+        default: nil
         }
     }
 }
@@ -57,7 +56,6 @@ public indirect enum BetaSpendLimitScope: Sendable {
 }
 
 extension BetaSpendLimitScope: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,12 +86,12 @@ extension BetaSpendLimitScope: Codable {
 extension BetaSpendLimitScope {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user": return .betaUserScope(try BetaUserScope(from: decoder))
-        case "seat_tier": return .betaSeatTierScope(try BetaSeatTierScope(from: decoder))
-        case "rbac_group": return .betaRbacGroupScope(try BetaRbacGroupScope(from: decoder))
-        case "organization_service": return .betaOrgServiceScope(try BetaOrgServiceScope(from: decoder))
-        case "organization": return .betaOrganizationScope(try BetaOrganizationScope(from: decoder))
-        default: return nil
+        case "user": try .betaUserScope(BetaUserScope(from: decoder))
+        case "seat_tier": try .betaSeatTierScope(BetaSeatTierScope(from: decoder))
+        case "rbac_group": try .betaRbacGroupScope(BetaRbacGroupScope(from: decoder))
+        case "organization_service": try .betaOrgServiceScope(BetaOrgServiceScope(from: decoder))
+        case "organization": try .betaOrganizationScope(BetaOrganizationScope(from: decoder))
+        default: nil
         }
     }
 }
@@ -109,7 +107,6 @@ public indirect enum BetaSpendSummarySource: Sendable {
 }
 
 extension BetaSpendSummarySource: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -140,12 +137,12 @@ extension BetaSpendSummarySource: Codable {
 extension BetaSpendSummarySource {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "user": return .betaUserScope(try BetaUserScope(from: decoder))
-        case "seat_tier": return .betaSeatTierScope(try BetaSeatTierScope(from: decoder))
-        case "rbac_group": return .betaRbacGroupScope(try BetaRbacGroupScope(from: decoder))
-        case "organization_service": return .betaOrgServiceScope(try BetaOrgServiceScope(from: decoder))
-        case "organization": return .betaOrganizationScope(try BetaOrganizationScope(from: decoder))
-        default: return nil
+        case "user": try .betaUserScope(BetaUserScope(from: decoder))
+        case "seat_tier": try .betaSeatTierScope(BetaSeatTierScope(from: decoder))
+        case "rbac_group": try .betaRbacGroupScope(BetaRbacGroupScope(from: decoder))
+        case "organization_service": try .betaOrgServiceScope(BetaOrgServiceScope(from: decoder))
+        case "organization": try .betaOrganizationScope(BetaOrganizationScope(from: decoder))
+        default: nil
         }
     }
 }
@@ -203,25 +200,25 @@ public struct BetaSpendLimitIncreaseRequestSchema: Codable, Sendable, SdkResourc
         self.spendSummary = spendSummary
         self.status = status
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaSpendLimitIncreaseRequestSchemaType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaSpendLimitIncreaseRequestSchemaType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaSpendLimitIncreaseRequestSchema {
-    public init(from decoder: Decoder) throws {
+public extension BetaSpendLimitIncreaseRequestSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.period = try container.sdkDecodeRequired(.period)
-        self.resolvedAt = try container.sdkDecodeIfPresent(.resolvedAt)
-        self.resolvedBy = try container.sdkDecodeIfPresent(.resolvedBy)
-        self.spendSummary = try container.sdkDecodeIfPresent(.spendSummary)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaSpendLimitIncreaseRequestSchemaType.allCases.map(\.rawValue))
+        actor = try container.sdkDecodeRequired(.actor)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        id = try container.sdkDecodeRequired(.id)
+        period = try container.sdkDecodeRequired(.period)
+        resolvedAt = try container.sdkDecodeIfPresent(.resolvedAt)
+        resolvedBy = try container.sdkDecodeIfPresent(.resolvedBy)
+        spendSummary = try container.sdkDecodeIfPresent(.spendSummary)
+        status = try container.sdkDecodeRequired(.status)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaSpendLimitIncreaseRequestSchemaType.allCases.map(\.rawValue))
     }
 }
 
@@ -276,26 +273,26 @@ public struct BetaSpendLimit: Codable, Sendable, SdkResource {
         self.scope = scope
         self.type = type
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaSpendLimitType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaSpendLimitType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension BetaSpendLimit {
-    public init(from decoder: Decoder) throws {
+public extension BetaSpendLimit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.period = try container.sdkDecodeRequired(.period)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaSpendLimitType.allCases.map(\.rawValue))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        amount = try container.sdkDecodeIfPresent(.amount)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        currency = try container.sdkDecodeRequired(.currency)
+        id = try container.sdkDecodeRequired(.id)
+        period = try container.sdkDecodeRequired(.period)
+        scope = try container.sdkDecodeRequired(.scope)
+        type = try container.sdkDecodeRequired(.type)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaSpendLimitType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -356,17 +353,17 @@ public struct BetaSpendSummary: Codable, Sendable {
     }
 }
 
-extension BetaSpendSummary {
-    public init(from decoder: Decoder) throws {
+public extension BetaSpendSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actor = try container.sdkDecodeRequired(.actor)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.period = try container.sdkDecodeRequired(.period)
-        self.periodToDateSpend = try container.sdkDecodeRequired(.periodToDateSpend)
-        self.scope = try container.sdkDecodeRequired(.scope)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.spendLimitId = try container.sdkDecodeRequired(.spendLimitId)
+        actor = try container.sdkDecodeRequired(.actor)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        currency = try container.sdkDecodeRequired(.currency)
+        period = try container.sdkDecodeRequired(.period)
+        periodToDateSpend = try container.sdkDecodeRequired(.periodToDateSpend)
+        scope = try container.sdkDecodeRequired(.scope)
+        source = try container.sdkDecodeRequired(.source)
+        spendLimitId = try container.sdkDecodeRequired(.spendLimitId)
     }
 }
 

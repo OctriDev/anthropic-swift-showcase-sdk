@@ -10,7 +10,6 @@ public indirect enum BetaRequestWebSearchToolResultBlockCacheControl: Sendable {
 }
 
 extension BetaRequestWebSearchToolResultBlockCacheControl: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -37,8 +36,8 @@ extension BetaRequestWebSearchToolResultBlockCacheControl: Codable {
 extension BetaRequestWebSearchToolResultBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
-        default: return nil
+        case "ephemeral": try .betaCacheControlEphemeral(BetaCacheControlEphemeral(from: decoder))
+        default: nil
         }
     }
 }

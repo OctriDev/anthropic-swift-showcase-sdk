@@ -34,13 +34,13 @@ public struct BetaAnalyticsOfficeMetrics: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsOfficeMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsOfficeMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.excel = try container.sdkDecodeRequired(.excel)
-        self.outlook = try container.sdkDecodeRequired(.outlook)
-        self.powerpoint = try container.sdkDecodeRequired(.powerpoint)
-        self.word = try container.sdkDecodeRequired(.word)
+        excel = try container.sdkDecodeRequired(.excel)
+        outlook = try container.sdkDecodeRequired(.outlook)
+        powerpoint = try container.sdkDecodeRequired(.powerpoint)
+        word = try container.sdkDecodeRequired(.word)
     }
 }
 
@@ -123,21 +123,21 @@ public struct BetaAnalyticsUserActivity: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsUserActivity {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsUserActivity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.chatMetrics = try container.sdkDecodeRequired(.chatMetrics)
-        self.claudeCodeMetrics = try container.sdkDecodeRequired(.claudeCodeMetrics)
-        self.coworkMetrics = try container.sdkDecodeRequired(.coworkMetrics)
-        self.designMetrics = try container.sdkDecodeRequired(.designMetrics)
-        self.officeMetrics = try container.sdkDecodeRequired(.officeMetrics)
-        self.scienceMetrics = try container.sdkDecodeRequired(.scienceMetrics)
-        self.webSearchCount = try container.sdkDecodeRequired(.webSearchCount)
-        self.distinctUserCount = try container.sdkDecodeIfPresent(.distinctUserCount)
-        self.lastActivityDate = try container.sdkDecodeIfPresent(.lastActivityDate)
-        self.rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
-        self.rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        chatMetrics = try container.sdkDecodeRequired(.chatMetrics)
+        claudeCodeMetrics = try container.sdkDecodeRequired(.claudeCodeMetrics)
+        coworkMetrics = try container.sdkDecodeRequired(.coworkMetrics)
+        designMetrics = try container.sdkDecodeRequired(.designMetrics)
+        officeMetrics = try container.sdkDecodeRequired(.officeMetrics)
+        scienceMetrics = try container.sdkDecodeRequired(.scienceMetrics)
+        webSearchCount = try container.sdkDecodeRequired(.webSearchCount)
+        distinctUserCount = try container.sdkDecodeIfPresent(.distinctUserCount)
+        lastActivityDate = try container.sdkDecodeIfPresent(.lastActivityDate)
+        rbacGroupId = try container.sdkDecodeIfPresent(.rbacGroupId)
+        rbacGroupName = try container.sdkDecodeIfPresent(.rbacGroupName)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -160,11 +160,11 @@ public struct BetaAnalyticsUsersResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BetaAnalyticsUsersResponse {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsUsersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.nextPage = try container.sdkDecodeIfPresent(.nextPage)
+        data = try container.sdkDecodeRequired(.data)
+        nextPage = try container.sdkDecodeIfPresent(.nextPage)
     }
 }
 
@@ -212,15 +212,15 @@ public struct BetaAnalyticsOfficeProductMetrics: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsOfficeProductMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsOfficeProductMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectorsUsedCount = try container.sdkDecodeRequired(.connectorsUsedCount)
-        self.distinctConnectorsUsedCount = try container.sdkDecodeIfPresent(.distinctConnectorsUsedCount)
-        self.distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
-        self.distinctSkillsUsedCount = try container.sdkDecodeIfPresent(.distinctSkillsUsedCount)
-        self.messageCount = try container.sdkDecodeRequired(.messageCount)
-        self.skillsUsedCount = try container.sdkDecodeRequired(.skillsUsedCount)
+        connectorsUsedCount = try container.sdkDecodeRequired(.connectorsUsedCount)
+        distinctConnectorsUsedCount = try container.sdkDecodeIfPresent(.distinctConnectorsUsedCount)
+        distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
+        distinctSkillsUsedCount = try container.sdkDecodeIfPresent(.distinctSkillsUsedCount)
+        messageCount = try container.sdkDecodeRequired(.messageCount)
+        skillsUsedCount = try container.sdkDecodeRequired(.skillsUsedCount)
     }
 }
 
@@ -305,21 +305,21 @@ public struct BetaAnalyticsChatMetrics: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsChatMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsChatMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectorsUsedCount = try container.sdkDecodeRequired(.connectorsUsedCount)
-        self.distinctArtifactsCreatedCount = try container.sdkDecodeRequired(.distinctArtifactsCreatedCount)
-        self.distinctConnectorsUsedCount = try container.sdkDecodeIfPresent(.distinctConnectorsUsedCount)
-        self.distinctConversationCount = try container.sdkDecodeIfPresent(.distinctConversationCount)
-        self.distinctFilesUploadedCount = try container.sdkDecodeIfPresent(.distinctFilesUploadedCount)
-        self.distinctProjectsCreatedCount = try container.sdkDecodeRequired(.distinctProjectsCreatedCount)
-        self.distinctProjectsUsedCount = try container.sdkDecodeIfPresent(.distinctProjectsUsedCount)
-        self.distinctSharedArtifactsViewedCount = try container.sdkDecodeIfPresent(.distinctSharedArtifactsViewedCount)
-        self.distinctSkillsUsedCount = try container.sdkDecodeIfPresent(.distinctSkillsUsedCount)
-        self.messageCount = try container.sdkDecodeRequired(.messageCount)
-        self.sharedConversationsViewedCount = try container.sdkDecodeRequired(.sharedConversationsViewedCount)
-        self.thinkingMessageCount = try container.sdkDecodeRequired(.thinkingMessageCount)
+        connectorsUsedCount = try container.sdkDecodeRequired(.connectorsUsedCount)
+        distinctArtifactsCreatedCount = try container.sdkDecodeRequired(.distinctArtifactsCreatedCount)
+        distinctConnectorsUsedCount = try container.sdkDecodeIfPresent(.distinctConnectorsUsedCount)
+        distinctConversationCount = try container.sdkDecodeIfPresent(.distinctConversationCount)
+        distinctFilesUploadedCount = try container.sdkDecodeIfPresent(.distinctFilesUploadedCount)
+        distinctProjectsCreatedCount = try container.sdkDecodeRequired(.distinctProjectsCreatedCount)
+        distinctProjectsUsedCount = try container.sdkDecodeIfPresent(.distinctProjectsUsedCount)
+        distinctSharedArtifactsViewedCount = try container.sdkDecodeIfPresent(.distinctSharedArtifactsViewedCount)
+        distinctSkillsUsedCount = try container.sdkDecodeIfPresent(.distinctSkillsUsedCount)
+        messageCount = try container.sdkDecodeRequired(.messageCount)
+        sharedConversationsViewedCount = try container.sdkDecodeRequired(.sharedConversationsViewedCount)
+        thinkingMessageCount = try container.sdkDecodeRequired(.thinkingMessageCount)
     }
 }
 
@@ -341,11 +341,11 @@ public struct BetaAnalyticsLinesOfCode: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsLinesOfCode {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsLinesOfCode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addedCount = try container.sdkDecodeRequired(.addedCount)
-        self.removedCount = try container.sdkDecodeRequired(.removedCount)
+        addedCount = try container.sdkDecodeRequired(.addedCount)
+        removedCount = try container.sdkDecodeRequired(.removedCount)
     }
 }
 
@@ -384,13 +384,13 @@ public struct BetaAnalyticsDesignMetrics: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsDesignMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsDesignMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.distinctProjectsCreatedCount = try container.sdkDecodeRequired(.distinctProjectsCreatedCount)
-        self.distinctProjectsUsedCount = try container.sdkDecodeIfPresent(.distinctProjectsUsedCount)
-        self.distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
-        self.messageCount = try container.sdkDecodeRequired(.messageCount)
+        distinctProjectsCreatedCount = try container.sdkDecodeRequired(.distinctProjectsCreatedCount)
+        distinctProjectsUsedCount = try container.sdkDecodeIfPresent(.distinctProjectsUsedCount)
+        distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
+        messageCount = try container.sdkDecodeRequired(.messageCount)
     }
 }
 
@@ -434,14 +434,14 @@ public struct BetaAnalyticsCoreCodeMetrics: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsCoreCodeMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsCoreCodeMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.artifactsCreatedCount = try container.sdkDecodeRequired(.artifactsCreatedCount)
-        self.commitCount = try container.sdkDecodeRequired(.commitCount)
-        self.distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
-        self.linesOfCode = try container.sdkDecodeRequired(.linesOfCode)
-        self.pullRequestCount = try container.sdkDecodeRequired(.pullRequestCount)
+        artifactsCreatedCount = try container.sdkDecodeRequired(.artifactsCreatedCount)
+        commitCount = try container.sdkDecodeRequired(.commitCount)
+        distinctSessionCount = try container.sdkDecodeIfPresent(.distinctSessionCount)
+        linesOfCode = try container.sdkDecodeRequired(.linesOfCode)
+        pullRequestCount = try container.sdkDecodeRequired(.pullRequestCount)
     }
 }
 
@@ -463,11 +463,11 @@ public struct BetaAnalyticsToolActionCounts: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsToolActionCounts {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsToolActionCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.acceptedCount = try container.sdkDecodeRequired(.acceptedCount)
-        self.rejectedCount = try container.sdkDecodeRequired(.rejectedCount)
+        acceptedCount = try container.sdkDecodeRequired(.acceptedCount)
+        rejectedCount = try container.sdkDecodeRequired(.rejectedCount)
     }
 }
 
@@ -489,10 +489,10 @@ public struct BetaAnalyticsClaudeCodeMetrics: Codable, Sendable {
     }
 }
 
-extension BetaAnalyticsClaudeCodeMetrics {
-    public init(from decoder: Decoder) throws {
+public extension BetaAnalyticsClaudeCodeMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.coreMetrics = try container.sdkDecodeRequired(.coreMetrics)
-        self.toolActions = try container.sdkDecodeRequired(.toolActions)
+        coreMetrics = try container.sdkDecodeRequired(.coreMetrics)
+        toolActions = try container.sdkDecodeRequired(.toolActions)
     }
 }

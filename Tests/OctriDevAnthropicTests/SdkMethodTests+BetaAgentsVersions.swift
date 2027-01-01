@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaAgentsVersions")
         let actual = try await client.beta.agents.versions.list(
-                    agentId: "agent_011CZkYpogX7uDKUyvBTophP",
-                    limit: 1,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            agentId: "agent_011CZkYpogX7uDKUyvBTophP",
+            limit: 1,
+            page: "page",
+            anthropicBeta: example.argument("anthropicBeta"),
+            anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaAgentsVersions", "400")
         await example.expectError(400) {
-        try await client.beta.agents.versions.list(
-                    agentId: "agent_011CZkYpogX7uDKUyvBTophP",
-                    limit: 1,
-                    page: "page",
-                    anthropicBeta: example.argument("anthropicBeta"),
-                    anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
-                )
+            try await client.beta.agents.versions.list(
+                agentId: "agent_011CZkYpogX7uDKUyvBTophP",
+                limit: 1,
+                page: "page",
+                anthropicBeta: example.argument("anthropicBeta"),
+                anthropicWorkspaceId: "wrkspc_011CZkZaBF1tNoB5wlCeusgy"
+            )
         }
     }
 }

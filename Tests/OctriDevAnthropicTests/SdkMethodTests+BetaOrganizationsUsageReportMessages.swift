@@ -10,25 +10,25 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsUsageReportMessages")
         let actual = try await client.beta.organizations.usageReport.messages.list(
-                    options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions(
-                        startingAt: example.argument("startingAt"),
-                        limit: 7,
-                        page: "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
-                        endingAt: example.argument("startingAt"),
-                        apiKeyIds: ["api_key_ids[]"],
-                        workspaceIds: ["workspace_ids[]"],
-                        accountIds: ["account_ids[]"],
-                        serviceAccountIds: ["service_account_ids[]"],
-                        models: ["models[]"],
-                        serviceTiers: example.argument("serviceTiers"),
-                        contextWindow: example.argument("contextWindow"),
-                        inferenceGeos: example.argument("inferenceGeos"),
-                        speeds: example.argument("speeds"),
-                        groupBy: example.argument("groupBy"),
-                        bucketWidth: example.argument("bucketWidth"),
-                        anthropicBeta: example.argument("anthropicBeta")
-                    )
-                )
+            options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions(
+                startingAt: example.argument("startingAt"),
+                limit: 7,
+                page: "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
+                endingAt: example.argument("startingAt"),
+                apiKeyIds: ["api_key_ids[]"],
+                workspaceIds: ["workspace_ids[]"],
+                accountIds: ["account_ids[]"],
+                serviceAccountIds: ["service_account_ids[]"],
+                models: ["models[]"],
+                serviceTiers: example.argument("serviceTiers"),
+                contextWindow: example.argument("contextWindow"),
+                inferenceGeos: example.argument("inferenceGeos"),
+                speeds: example.argument("speeds"),
+                groupBy: example.argument("groupBy"),
+                bucketWidth: example.argument("bucketWidth"),
+                anthropicBeta: example.argument("anthropicBeta")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -36,26 +36,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsUsageReportMessages", "400")
         await example.expectError(400) {
-        try await client.beta.organizations.usageReport.messages.list(
-                    options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions(
-                        startingAt: example.argument("startingAt"),
-                        limit: 7,
-                        page: "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
-                        endingAt: example.argument("startingAt"),
-                        apiKeyIds: ["api_key_ids[]"],
-                        workspaceIds: ["workspace_ids[]"],
-                        accountIds: ["account_ids[]"],
-                        serviceAccountIds: ["service_account_ids[]"],
-                        models: ["models[]"],
-                        serviceTiers: example.argument("serviceTiers"),
-                        contextWindow: example.argument("contextWindow"),
-                        inferenceGeos: example.argument("inferenceGeos"),
-                        speeds: example.argument("speeds"),
-                        groupBy: example.argument("groupBy"),
-                        bucketWidth: example.argument("bucketWidth"),
-                        anthropicBeta: example.argument("anthropicBeta")
-                    )
+            try await client.beta.organizations.usageReport.messages.list(
+                options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions(
+                    startingAt: example.argument("startingAt"),
+                    limit: 7,
+                    page: "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
+                    endingAt: example.argument("startingAt"),
+                    apiKeyIds: ["api_key_ids[]"],
+                    workspaceIds: ["workspace_ids[]"],
+                    accountIds: ["account_ids[]"],
+                    serviceAccountIds: ["service_account_ids[]"],
+                    models: ["models[]"],
+                    serviceTiers: example.argument("serviceTiers"),
+                    contextWindow: example.argument("contextWindow"),
+                    inferenceGeos: example.argument("inferenceGeos"),
+                    speeds: example.argument("speeds"),
+                    groupBy: example.argument("groupBy"),
+                    bucketWidth: example.argument("bucketWidth"),
+                    anthropicBeta: example.argument("anthropicBeta")
                 )
+            )
         }
     }
 }

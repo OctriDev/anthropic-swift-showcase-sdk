@@ -22,7 +22,7 @@ public final class BetaSkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSkillVersion {
-        return try await BetaSkillsVersionsMethods.createBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.createBetaSkillsVersions(
             config: config,
             skillId: skillId,
             files: files,
@@ -42,7 +42,7 @@ public final class BetaSkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaListSkillVersionsResponse {
-        return try await BetaSkillsVersionsMethods.listBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.listBetaSkillsVersions(
             config: config,
             skillId: skillId,
             page: page,
@@ -63,7 +63,7 @@ public final class BetaSkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaSkillVersion, Swift.Error> {
-        return BetaSkillsVersionsMethods.listBetaSkillsVersionsPaginated(
+        BetaSkillsVersionsMethods.listBetaSkillsVersionsPaginated(
             config: config,
             skillId: skillId,
             page: page,
@@ -83,7 +83,7 @@ public final class BetaSkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaSkillVersion {
-        return try await BetaSkillsVersionsMethods.retrieveBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.retrieveBetaSkillsVersions(
             config: config,
             skillId: skillId,
             version: version,
@@ -102,7 +102,7 @@ public final class BetaSkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaDeletedSkillVersion {
-        return try await BetaSkillsVersionsMethods.deleteBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.deleteBetaSkillsVersions(
             config: config,
             skillId: skillId,
             version: version,
@@ -120,7 +120,7 @@ public final class BetaSkillsVersionsNamespace: Sendable {
         anthropicWorkspaceId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await BetaSkillsVersionsMethods.downloadBetaSkillsVersions(
+        try await BetaSkillsVersionsMethods.downloadBetaSkillsVersions(
             config: config,
             skillId: skillId,
             version: version,

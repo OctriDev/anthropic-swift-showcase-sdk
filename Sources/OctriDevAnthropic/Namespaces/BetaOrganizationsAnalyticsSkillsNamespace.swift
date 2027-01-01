@@ -21,7 +21,7 @@ public final class BetaOrganizationsAnalyticsSkillsNamespace: Sendable {
         options: BetaOrganizationsAnalyticsSkillsMethods.ListBetaOrganizationsAnalyticsSkillsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BetaAnalyticsSkillsResponse {
-        return try await BetaOrganizationsAnalyticsSkillsMethods.listBetaOrganizationsAnalyticsSkills(
+        try await BetaOrganizationsAnalyticsSkillsMethods.listBetaOrganizationsAnalyticsSkills(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -36,7 +36,7 @@ public final class BetaOrganizationsAnalyticsSkillsNamespace: Sendable {
         options: BetaOrganizationsAnalyticsSkillsMethods.ListBetaOrganizationsAnalyticsSkillsOptions,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BetaAnalyticsSkillActivity, Swift.Error> {
-        return BetaOrganizationsAnalyticsSkillsMethods.listBetaOrganizationsAnalyticsSkillsPaginated(
+        BetaOrganizationsAnalyticsSkillsMethods.listBetaOrganizationsAnalyticsSkillsPaginated(
             config: config,
             options: options,
             requestOptions: requestOptions

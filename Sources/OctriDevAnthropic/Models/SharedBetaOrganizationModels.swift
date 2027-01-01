@@ -46,23 +46,23 @@ public struct BetaOrganizationTunnelCertificate: Codable, Sendable, SdkResource 
         self.id = id
         self.tunnelId = tunnelId
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelCertificateType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelCertificateType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOrganizationTunnelCertificate {
-    public init(from decoder: Decoder) throws {
+public extension BetaOrganizationTunnelCertificate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.fingerprint = try container.sdkDecodeRequired(.fingerprint)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.tunnelId = try container.sdkDecodeRequired(.tunnelId)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelCertificateType.allCases.map(\.rawValue))
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        fingerprint = try container.sdkDecodeRequired(.fingerprint)
+        id = try container.sdkDecodeRequired(.id)
+        tunnelId = try container.sdkDecodeRequired(.tunnelId)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaOrganizationTunnelCertificateType.allCases.map(\.rawValue))
     }
 }
 
@@ -76,15 +76,15 @@ public struct BetaOrganizationScope: Codable, Sendable {
 
     public init(type: BetaOrganizationScopeType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationScopeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaOrganizationScopeType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOrganizationScope {
-    public init(from decoder: Decoder) throws {
+public extension BetaOrganizationScope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationScopeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaOrganizationScopeType.allCases.map(\.rawValue))
     }
 }
 
@@ -107,17 +107,17 @@ public struct BetaOrganizationTunnelToken: Codable, Sendable, SdkResource {
         self.id = id
         self.tunnelToken = tunnelToken
         self.type = type
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelTokenType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelTokenType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOrganizationTunnelToken {
-    public init(from decoder: Decoder) throws {
+public extension BetaOrganizationTunnelToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.tunnelToken = try container.sdkDecodeRequired(.tunnelToken)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelTokenType.allCases.map(\.rawValue))
+        id = try container.sdkDecodeRequired(.id)
+        tunnelToken = try container.sdkDecodeRequired(.tunnelToken)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, BetaOrganizationTunnelTokenType.allCases.map(\.rawValue))
     }
 }
 
@@ -165,23 +165,23 @@ public struct BetaOrganizationTunnel: Codable, Sendable, SdkResource {
         self.id = id
         self.type = type
         self.workspaceId = workspaceId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelType.allCases.map(\.rawValue))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelType.allCases.map(\.rawValue))
     }
 }
 
-extension BetaOrganizationTunnel {
-    public init(from decoder: Decoder) throws {
+public extension BetaOrganizationTunnel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateRawEnum("type", self.type, BetaOrganizationTunnelType.allCases.map(\.rawValue))
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        domain = try container.sdkDecodeRequired(.domain)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateRawEnum("type", type, BetaOrganizationTunnelType.allCases.map(\.rawValue))
     }
 }
 
