@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsRbacRolesNamespace {
+public final class BetaOrganizationsRbacRolesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -27,7 +27,7 @@ public class BetaOrganizationsRbacRolesNamespace {
         )
     }
 
-/// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// List RBAC Roles in the organization. The RBAC Roles API is available to Claude Enterprise organizations only.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -41,7 +41,7 @@ public class BetaOrganizationsRbacRolesNamespace {
         )
     }
 
-/// Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// Retrieve an RBAC Role by ID. The RBAC Roles API is available to Claude Enterprise organizations only.
     public func retrieve(roleId: String, requestOptions: RequestOptions? = nil) async throws -> BetaRbacRole {
         return try await BetaOrganizationsRbacRolesMethods.retrieveBetaOrganizationsRbacRoles(
             config: config,
@@ -50,7 +50,8 @@ public class BetaOrganizationsRbacRolesNamespace {
         )
     }
 
-/// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
+    /// only.
     public func permissions(
         roleId: String,
         limit: Int? = nil,
@@ -66,7 +67,8 @@ public class BetaOrganizationsRbacRolesNamespace {
         )
     }
 
-/// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations only.
+    /// List the permissions an RBAC Role grants. The RBAC Roles API is available to Claude Enterprise organizations
+    /// only.
     public func permissionsPaginated(
         roleId: String,
         limit: Int? = nil,

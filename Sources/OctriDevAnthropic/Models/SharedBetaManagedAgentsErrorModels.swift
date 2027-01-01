@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaManagedAgents domain models
-
-public indirect enum BetaManagedAgentsError {
+public indirect enum BetaManagedAgentsError: Sendable {
     case betaInvalidRequestError(BetaInvalidRequestError)
     case betaAuthenticationError(BetaAuthenticationError)
     case betaBillingError(BetaBillingError)
@@ -82,7 +80,7 @@ extension BetaManagedAgentsError {
     }
 }
 
-public indirect enum BetaManagedAgentsImageSource {
+public indirect enum BetaManagedAgentsImageSource: Sendable {
     case betaManagedAgentsBase64ImageSource(BetaManagedAgentsBase64ImageSource)
     case betaManagedAgentsUrlImageSource(BetaManagedAgentsURLImageSource)
     case betaManagedAgentsFileImageSource(BetaManagedAgentsFileImageSource)
@@ -128,7 +126,7 @@ extension BetaManagedAgentsImageSource {
     }
 }
 
-public indirect enum BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
+public indirect enum BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth: Sendable {
     case betaManagedAgentsTokenEndpointAuthNoneResponse(BetaManagedAgentsTokenEndpointAuthNoneResponse)
     case betaManagedAgentsTokenEndpointAuthBasicResponse(BetaManagedAgentsTokenEndpointAuthBasicResponse)
     case betaManagedAgentsTokenEndpointAuthPostResponse(BetaManagedAgentsTokenEndpointAuthPostResponse)
@@ -183,7 +181,7 @@ extension BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth {
     }
 }
 
-public indirect enum BetaManagedAgentsMCPServer {
+public indirect enum BetaManagedAgentsMCPServer: Sendable {
     case betaManagedAgentsMcpServerUrlDefinition(BetaManagedAgentsMCPServerURLDefinition)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -225,7 +223,7 @@ extension BetaManagedAgentsMCPServer {
     }
 }
 
-public indirect enum BetaManagedAgentsMCPServerParams {
+public indirect enum BetaManagedAgentsMCPServerParams: Sendable {
     case betaManagedAgentsUrlmcpServerParams(BetaManagedAgentsURLMCPServerParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -265,7 +263,7 @@ extension BetaManagedAgentsMCPServerParams {
     }
 }
 
-public indirect enum BetaManagedAgentsModelParams {
+public indirect enum BetaManagedAgentsModelParams: Sendable {
     case betaManagedAgentsModel(BetaManagedAgentsModel)
     case betaManagedAgentsModelConfigParams(BetaManagedAgentsModelConfigParams)
 }
@@ -274,9 +272,10 @@ extension BetaManagedAgentsModelParams: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -297,15 +296,9 @@ extension BetaManagedAgentsModelParams: Codable {
 }
 
 extension BetaManagedAgentsModelParams {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(BetaManagedAgentsModel.self), sdkKeepsEveryKey(value, of: raw) {
-            return .betaManagedAgentsModel(value)
-        }
-        if let value = try? container.decode(BetaManagedAgentsModelConfigParams.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .betaManagedAgentsModelConfigParams(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(BetaManagedAgentsModel.self, as: Self.betaManagedAgentsModel)
+        closest.offer(BetaManagedAgentsModelConfigParams.self, as: Self.betaManagedAgentsModelConfigParams)
     }
 }
 
@@ -319,7 +312,7 @@ extension BetaManagedAgentsModelParams {
     }
 }
 
-public indirect enum BetaManagedAgentsMultiagent {
+public indirect enum BetaManagedAgentsMultiagent: Sendable {
     case betaManagedAgentsMultiagentCoordinator(BetaManagedAgentsMultiagentCoordinator)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -361,7 +354,7 @@ extension BetaManagedAgentsMultiagent {
     }
 }
 
-public indirect enum BetaManagedAgentsMultiagentParams {
+public indirect enum BetaManagedAgentsMultiagentParams: Sendable {
     case betaManagedAgentsMultiagentCoordinatorParams(BetaManagedAgentsMultiagentCoordinatorParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -404,7 +397,7 @@ extension BetaManagedAgentsMultiagentParams {
     }
 }
 
-public indirect enum BetaManagedAgentsMultiagentRosterEntry {
+public indirect enum BetaManagedAgentsMultiagentRosterEntry: Sendable {
     case betaManagedAgentsAgentReference(BetaManagedAgentsAgentReference)
     case betaManagedAgentsAdvisor(BetaManagedAgentsAdvisor)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -447,7 +440,7 @@ extension BetaManagedAgentsMultiagentRosterEntry {
     }
 }
 
-public indirect enum BetaManagedAgentsMultiagentRosterEntryParams {
+public indirect enum BetaManagedAgentsMultiagentRosterEntryParams: Sendable {
     case stringValue(String)
     case betaManagedAgentsMultiagentRosterEntryParamsChoice(BetaManagedAgentsMultiagentRosterEntryParamsChoice)
 }
@@ -480,7 +473,7 @@ extension BetaManagedAgentsMultiagentRosterEntryParams: ExpressibleByStringLiter
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum BetaManagedAgentsPermissionPolicy {
+public indirect enum BetaManagedAgentsPermissionPolicy: Sendable {
     case betaManagedAgentsAlwaysAllowPolicy(BetaManagedAgentsAlwaysAllowPolicy)
     case betaManagedAgentsAlwaysAskPolicy(BetaManagedAgentsAlwaysAskPolicy)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -525,7 +518,7 @@ extension BetaManagedAgentsPermissionPolicy {
     }
 }
 
-public indirect enum BetaManagedAgentsRepositoryCheckout {
+public indirect enum BetaManagedAgentsRepositoryCheckout: Sendable {
     case betaManagedAgentsBranchCheckout(BetaManagedAgentsBranchCheckout)
     case betaManagedAgentsCommitCheckout(BetaManagedAgentsCommitCheckout)
     /// A member whose `type` names no branch this SDK knows, kept as received.

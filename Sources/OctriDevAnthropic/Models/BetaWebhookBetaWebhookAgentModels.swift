@@ -3,17 +3,11 @@
 
 import Foundation
 
-// BetaWebhookBetaWebhookAgent domain models
-
-/// Typed representation of the `BetaWebhookAgentArchivedEventData` API schema.
-public struct BetaWebhookAgentArchivedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookAgentArchivedEventData: Codable, Sendable {
     public var type: BetaWebhookAgentArchivedEventDataType
     /// ID of the agent that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -48,15 +42,11 @@ extension BetaWebhookAgentArchivedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookAgentDeletedEventData` API schema.
-public struct BetaWebhookAgentDeletedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookAgentDeletedEventData: Codable, Sendable {
     public var type: BetaWebhookAgentDeletedEventDataType
     /// ID of the agent that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -91,15 +81,11 @@ extension BetaWebhookAgentDeletedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookAgentUpdatedEventData` API schema.
-public struct BetaWebhookAgentUpdatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookAgentUpdatedEventData: Codable, Sendable {
     public var type: BetaWebhookAgentUpdatedEventDataType
     /// ID of the agent that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -134,15 +120,11 @@ extension BetaWebhookAgentUpdatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookAgentCreatedEventData` API schema.
-public struct BetaWebhookAgentCreatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookAgentCreatedEventData: Codable, Sendable {
     public var type: BetaWebhookAgentCreatedEventDataType
     /// ID of the agent that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -177,8 +159,7 @@ extension BetaWebhookAgentCreatedEventData {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookAgentArchivedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookAgentArchivedEventDataType: String, CaseIterable, Codable, Sendable {
     case agentArchived = "agent.archived"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -195,8 +176,7 @@ public enum BetaWebhookAgentArchivedEventDataType: String, CaseIterable, Codable
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookAgentUpdatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookAgentUpdatedEventDataType: String, CaseIterable, Codable, Sendable {
     case agentUpdated = "agent.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -213,8 +193,7 @@ public enum BetaWebhookAgentUpdatedEventDataType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookAgentDeletedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookAgentDeletedEventDataType: String, CaseIterable, Codable, Sendable {
     case agentDeleted = "agent.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -231,8 +210,7 @@ public enum BetaWebhookAgentDeletedEventDataType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookAgentCreatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookAgentCreatedEventDataType: String, CaseIterable, Codable, Sendable {
     case agentCreated = "agent.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

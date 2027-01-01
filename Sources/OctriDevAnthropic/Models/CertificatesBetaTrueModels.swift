@@ -3,11 +3,8 @@
 
 import Foundation
 
-// CertificatesBetaTrue domain models
-
-/// Typed representation of the `BetaTunnelCertificateListResponse` API schema.
-public struct BetaTunnelCertificateListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaTunnelCertificateListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaOrganizationTunnelCertificate]
     /// Opaque cursor for the next page, or `null` if there are no more results.
     public var nextPage: String?
@@ -33,7 +30,7 @@ extension BetaTunnelCertificateListResponse {
 }
 
 /// The tunnel's certificates.
-public struct BetaListTunnelCertificatesResponse: Codable, SdkResource {
+public struct BetaListTunnelCertificatesResponse: Codable, Sendable, SdkResource {
     /// List of certificates, ordered by created_at descending.
     public var data: [BetaTunnelCertificate]
     /// Pagination cursor for the next page, or null if no more results.
@@ -59,8 +56,7 @@ extension BetaListTunnelCertificatesResponse {
     }
 }
 
-/// Typed representation of the `BetaCreateTunnelCertificateRequestBody` API schema.
-public struct BetaCreateTunnelCertificateRequestBody: Codable {
+public struct BetaCreateTunnelCertificateRequestBody: Codable, Sendable {
     /// PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material. Maximum
     /// 8KB.
     public var caCertificatePem: String
@@ -83,8 +79,7 @@ extension BetaCreateTunnelCertificateRequestBody {
     }
 }
 
-/// Typed representation of the `BetaCreateTunnelCertificateParams` API schema.
-public struct BetaCreateTunnelCertificateParams: Codable {
+public struct BetaCreateTunnelCertificateParams: Codable, Sendable {
     /// PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material.
     public var caCertificatePem: String
 

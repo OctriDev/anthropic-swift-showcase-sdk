@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsCostReportNamespace {
+public final class BetaOrganizationsCostReportNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the RFC
-/// 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page` cursor in
-/// each response to retrieve additional buckets.
+    /// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
+    /// RFC 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
+    /// cursor in each response to retrieve additional buckets.
     public func retrieve(
         startingAt: Date,
         limit: Int? = nil,
@@ -39,9 +39,9 @@ public class BetaOrganizationsCostReportNamespace {
         )
     }
 
-/// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the RFC
-/// 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page` cursor in
-/// each response to retrieve additional buckets.
+    /// Retrieves time-bucketed cost data for the organization. Use `starting_at` and optionally `ending_at` to set the
+    /// RFC 3339 time range, and use `group_by[]` to group results by description or workspace. Follow the `next_page`
+    /// cursor in each response to retrieve additional buckets.
     public func retrievePaginated(
         startingAt: Date,
         limit: Int? = nil,

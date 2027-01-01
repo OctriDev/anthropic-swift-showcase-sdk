@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedRequestText domain models
-
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestTextEditorCodeExecutionToolResultErrorType: String, CaseIterable, Codable {
+public enum RequestTextEditorCodeExecutionToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionToolResultError = "text_editor_code_execution_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -23,8 +20,7 @@ public enum RequestTextEditorCodeExecutionToolResultErrorType: String, CaseItera
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestTextEditorCodeExecutionViewResultBlockType: String, CaseIterable, Codable {
+public enum RequestTextEditorCodeExecutionViewResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionViewResult = "text_editor_code_execution_view_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -41,8 +37,7 @@ public enum RequestTextEditorCodeExecutionViewResultBlockType: String, CaseItera
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestTextEditorCodeExecutionToolResultBlockType: String, CaseIterable, Codable {
+public enum RequestTextEditorCodeExecutionToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionToolResult = "text_editor_code_execution_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -59,8 +54,7 @@ public enum RequestTextEditorCodeExecutionToolResultBlockType: String, CaseItera
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestTextEditorCodeExecutionCreateResultBlockType: String, CaseIterable, Codable {
+public enum RequestTextEditorCodeExecutionCreateResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionCreateResult = "text_editor_code_execution_create_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -77,8 +71,7 @@ public enum RequestTextEditorCodeExecutionCreateResultBlockType: String, CaseIte
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestTextEditorCodeExecutionStrReplaceResultBlockType: String, CaseIterable, Codable {
+public enum RequestTextEditorCodeExecutionStrReplaceResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionStrReplaceResult = "text_editor_code_execution_str_replace_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -95,8 +88,7 @@ public enum RequestTextEditorCodeExecutionStrReplaceResultBlockType: String, Cas
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestTextBlockType: String, CaseIterable, Codable {
+public enum RequestTextBlockType: String, CaseIterable, Codable, Sendable {
     case text
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -113,7 +105,6 @@ public enum RequestTextBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `file_type` wire field.
 public struct RequestTextEditorCodeExecutionViewResultBlockFileType: SdkOpenEnum {
     public let rawValue: String
 

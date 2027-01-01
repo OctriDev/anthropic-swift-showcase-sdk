@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DeploymentsBetaTrue domain models
-
 /// Request parameters for creating a `deployment`.
-public struct BetaManagedAgentsCreateDeploymentParams: Codable {
+public struct BetaManagedAgentsCreateDeploymentParams: Codable, Sendable {
     /// Human-readable name for the deployment.
     public var name: String
     /// Agent to deploy. Accepts the `agent` ID string, which pins the latest version, or an `agent` object with
@@ -49,7 +47,7 @@ public struct BetaManagedAgentsCreateDeploymentParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
         case schedule
         case budget
@@ -120,7 +118,7 @@ extension BetaManagedAgentsCreateDeploymentParams {
 }
 
 /// Paginated list of deployments.
-public struct BetaManagedAgentsListDeploymentsData: Codable, SdkResource {
+public struct BetaManagedAgentsListDeploymentsData: Codable, Sendable, SdkResource {
     /// List of deployments.
     public var data: [BetaManagedAgentsDeployment]
     /// Opaque cursor for the next page. Null when no more results.

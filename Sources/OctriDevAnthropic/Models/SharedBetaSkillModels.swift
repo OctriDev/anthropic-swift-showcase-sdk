@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBetaSkill domain models
-
-/// Typed representation of the `BetaSkillSource` API schema.
-public struct BetaSkillSource: Codable {
+public struct BetaSkillSource: Codable, Sendable {
     /// Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their
     /// workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`:
     /// Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin
@@ -28,8 +25,7 @@ extension BetaSkillSource {
     }
 }
 
-/// Typed representation of the `BetaSkillVersion` API schema.
-public struct BetaSkillVersion: Codable, SdkResource {
+public struct BetaSkillVersion: Codable, Sendable, SdkResource {
     /// ISO 8601 timestamp of when the skill was created.
     public var createdAt: Date
     /// Description of the skill version. This is extracted from the SKILL.md file in the skill upload.
@@ -88,8 +84,7 @@ extension BetaSkillVersion {
     }
 }
 
-/// Typed representation of the `BetaSkill` API schema.
-public struct BetaSkill: Codable, SdkResource {
+public struct BetaSkill: Codable, Sendable, SdkResource {
     /// ISO 8601 timestamp of when the skill was created.
     public var createdAt: Date
     /// Human-readable, single-line label for the Skill. Maximum 255 characters. Always set: derived from the
@@ -159,7 +154,7 @@ extension BetaSkill {
 }
 
 /// Specification for a skill to be loaded in a container (request model).
-public struct BetaSkillParams: Codable {
+public struct BetaSkillParams: Codable, Sendable {
     /// Skill ID
     public var skillId: String
     /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
@@ -222,7 +217,7 @@ public struct BetaSkillSourceType: SdkOpenEnum {
 }
 
 /// Object type. For Skills, this is always `"skill"`.
-public enum BetaSkillType: String, CaseIterable, Codable {
+public enum BetaSkillType: String, CaseIterable, Codable, Sendable {
     case skill
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -240,7 +235,7 @@ public enum BetaSkillType: String, CaseIterable, Codable {
 }
 
 /// Object type. For Skill Versions, this is always `"skill_version"`.
-public enum BetaSkillVersionType: String, CaseIterable, Codable {
+public enum BetaSkillVersionType: String, CaseIterable, Codable, Sendable {
     case skillVersion = "skill_version"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

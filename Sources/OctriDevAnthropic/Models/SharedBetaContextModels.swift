@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaContext domain models
-
-public indirect enum BetaContextManagementConfigEditsItem {
+public indirect enum BetaContextManagementConfigEditsItem: Sendable {
     case betaClearToolUses20250919(BetaClearToolUses20250919)
     case betaClearThinking20251015(BetaClearThinking20251015)
     case betaCompact20260112(BetaCompact20260112)
@@ -51,8 +49,7 @@ extension BetaContextManagementConfigEditsItem {
     }
 }
 
-/// Typed representation of the `BetaContextManagementConfig` API schema.
-public struct BetaContextManagementConfig: Codable {
+public struct BetaContextManagementConfig: Codable, Sendable {
     /// List of context management edits to apply
     public var edits: [BetaContextManagementConfigEditsItem]?
 
@@ -79,7 +76,7 @@ extension BetaContextManagementConfig {
 }
 
 /// Context management capability details.
-public struct BetaContextManagementCapability: Codable {
+public struct BetaContextManagementCapability: Codable, Sendable {
     /// Whether the clear_thinking_20251015 strategy is supported.
     public var clearThinking20251015: BetaCapabilitySupport?
     /// Whether the clear_tool_uses_20250919 strategy is supported.

@@ -95,7 +95,7 @@ extension BetaOrganizationsFederationIssuersMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsFederationIssuersPage {
+    public struct ListBetaOrganizationsFederationIssuersPage: Sendable {
         public let data: BetaFederationIssuerListResponse
         public let items: [BetaFederationIssuer]
         public let hasMore: Bool

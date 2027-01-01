@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestTool domain models
-
-public indirect enum RequestToolResultBlockContent {
+public indirect enum RequestToolResultBlockContent: Sendable {
     case stringValue(String)
     case requestToolResultBlockContentItemList([RequestToolResultBlockContentItem])
 }
@@ -38,7 +36,7 @@ extension RequestToolResultBlockContent: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum RequestToolResultBlockCacheControl {
+public indirect enum RequestToolResultBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -79,10 +77,10 @@ extension RequestToolResultBlockCacheControl {
 }
 
 /// Tool reference block that can be included in tool_result content.
-public struct RequestToolReferenceBlock: Codable {
-    /// Required `string` value serialized in the `tool_name` wire field.
+public struct RequestToolReferenceBlock: Codable, Sendable {
+    /// Tool Name
     public var toolName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestToolReferenceBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestToolReferenceBlockCacheControl?
@@ -96,7 +94,7 @@ public struct RequestToolReferenceBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -138,8 +136,7 @@ extension RequestToolReferenceBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestToolSearchToolResultBlockType: String, CaseIterable, Codable {
+public enum RequestToolSearchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolResult = "tool_search_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -156,8 +153,7 @@ public enum RequestToolSearchToolResultBlockType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestToolUseBlockType: String, CaseIterable, Codable {
+public enum RequestToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case toolUse = "tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -174,8 +170,7 @@ public enum RequestToolUseBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestToolResultBlockType: String, CaseIterable, Codable {
+public enum RequestToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolResult = "tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -192,8 +187,7 @@ public enum RequestToolResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestToolSearchToolSearchResultBlockType: String, CaseIterable, Codable {
+public enum RequestToolSearchToolSearchResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolSearchResult = "tool_search_tool_search_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -210,8 +204,7 @@ public enum RequestToolSearchToolSearchResultBlockType: String, CaseIterable, Co
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestToolSearchToolResultErrorType: String, CaseIterable, Codable {
+public enum RequestToolSearchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolResultError = "tool_search_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -228,8 +221,7 @@ public enum RequestToolSearchToolResultErrorType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestToolReferenceBlockType: String, CaseIterable, Codable {
+public enum RequestToolReferenceBlockType: String, CaseIterable, Codable, Sendable {
     case toolReference = "tool_reference"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

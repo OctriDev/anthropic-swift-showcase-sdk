@@ -10,7 +10,7 @@ import Foundation
 public enum BetaOrganizationsAnalyticsSkillsMethods {}
 
 extension BetaOrganizationsAnalyticsSkillsMethods {
-    public struct ListBetaOrganizationsAnalyticsSkillsOptions: Codable {
+    public struct ListBetaOrganizationsAnalyticsSkillsOptions: Codable, Sendable {
         public var date: String?
         public var startingDate: String?
         public var endingDate: String?
@@ -218,7 +218,7 @@ extension BetaOrganizationsAnalyticsSkillsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsAnalyticsSkillsPage {
+    public struct ListBetaOrganizationsAnalyticsSkillsPage: Sendable {
         public let data: BetaAnalyticsSkillsResponse
         public let items: [BetaAnalyticsSkillActivity]
         public let hasMore: Bool

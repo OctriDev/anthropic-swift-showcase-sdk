@@ -10,7 +10,7 @@ import Foundation
 public enum BetaSessionsEventsMethods {}
 
 extension BetaSessionsEventsMethods {
-    public struct ListBetaSessionsEventsOptions: Codable {
+    public struct ListBetaSessionsEventsOptions: Codable, Sendable {
         public var sessionId: String
         public var limit: Int?
         public var page: String?
@@ -171,7 +171,7 @@ extension BetaSessionsEventsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSessionsEventsPage {
+    public struct ListBetaSessionsEventsPage: Sendable {
         public let data: BetaManagedAgentsListSessionEvents
         public let items: [BetaManagedAgentsSessionEvent]
         public let hasMore: Bool

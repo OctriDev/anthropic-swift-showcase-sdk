@@ -3,9 +3,7 @@
 
 import Foundation
 
-// StreamBetaTrue domain models
-
-public indirect enum BetaManagedAgentsEventDeltaEventDelta {
+public indirect enum BetaManagedAgentsEventDeltaEventDelta: Sendable {
     case betaManagedAgentsEventDeltaEventContentDelta(BetaManagedAgentsEventDeltaEventContentDelta)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -48,7 +46,7 @@ extension BetaManagedAgentsEventDeltaEventDelta {
     }
 }
 
-public indirect enum BetaManagedAgentsEventStartEventEvent {
+public indirect enum BetaManagedAgentsEventStartEventEvent: Sendable {
     case betaManagedAgentsEventStartEventAgentMessagePreview(BetaManagedAgentsEventStartEventAgentMessagePreview)
     case betaManagedAgentsEventStartEventAgentThinkingPreview(BetaManagedAgentsEventStartEventAgentThinkingPreview)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -101,8 +99,7 @@ extension BetaManagedAgentsEventStartEventEvent {
 /// the buffered event with id == event_id is produced it carries the complete content. A model request that ends
 /// early (an error or interrupt) produces no buffered event — its terminal span.model_request_end closes the
 /// preview. Only sent on stream connections that opt in via event_deltas; never appears in event history.
-public struct BetaManagedAgentsEventDeltaEvent: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsEventDeltaEvent: Codable, Sendable {
     public var type: BetaManagedAgentsEventDeltaEventType
     /// The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered
     /// event that reconciles the preview.
@@ -144,8 +141,7 @@ extension BetaManagedAgentsEventDeltaEvent {
 /// producing model request ends without that event (an error or interrupt mid-stream), its terminal
 /// span.model_request_end closes the preview. Only sent on stream connections that opt in via event_deltas; never
 /// appears in event history.
-public struct BetaManagedAgentsEventStartEvent: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsEventStartEvent: Codable, Sendable {
     public var type: BetaManagedAgentsEventStartEventType
     /// The previewed event's type and id. The event type determines which delta types the preview's event_delta
     /// events carry: agent.message events stream content_delta fragments; agent.thinking previews are start-only —
@@ -173,9 +169,7 @@ extension BetaManagedAgentsEventStartEvent {
     }
 }
 
-/// Typed representation of the `BetaManagedAgentsEventStartEvent_AgentThinkingPreview` API schema.
-public struct BetaManagedAgentsEventStartEventAgentThinkingPreview: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsEventStartEventAgentThinkingPreview: Codable, Sendable {
     public var type: BetaManagedAgentsEventStartEventAgentThinkingPreviewType
     /// The id the buffered agent.thinking will carry if it is emitted. Start-only — no event_delta events follow.
     public var id: String
@@ -209,9 +203,7 @@ extension BetaManagedAgentsEventStartEventAgentThinkingPreview {
     }
 }
 
-/// Typed representation of the `BetaManagedAgentsEventDeltaEvent_ContentDelta` API schema.
-public struct BetaManagedAgentsEventDeltaEventContentDelta: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsEventDeltaEventContentDelta: Codable, Sendable {
     public var type: BetaManagedAgentsEventDeltaEventContentDeltaType
     /// A partial element of the content array at index, typed like the element itself — the same shape the buffered
     /// agent.message carries in content.
@@ -257,9 +249,7 @@ extension BetaManagedAgentsEventDeltaEventContentDelta {
     }
 }
 
-/// Typed representation of the `BetaManagedAgentsEventStartEvent_AgentMessagePreview` API schema.
-public struct BetaManagedAgentsEventStartEventAgentMessagePreview: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsEventStartEventAgentMessagePreview: Codable, Sendable {
     public var type: BetaManagedAgentsEventStartEventAgentMessagePreviewType
     /// The id the buffered agent.message will carry if it is emitted. Matches the event_id on this preview's
     /// event_delta events.
@@ -304,8 +294,7 @@ public struct BetaManagedAgentsEventDeltaType: SdkOpenEnum {
     public static let agentThinking: Self = "agent.thinking"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsEventDeltaEventType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsEventDeltaEventType: String, CaseIterable, Codable, Sendable {
     case eventDelta = "event_delta"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -322,8 +311,7 @@ public enum BetaManagedAgentsEventDeltaEventType: String, CaseIterable, Codable 
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsEventStartEventType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsEventStartEventType: String, CaseIterable, Codable, Sendable {
     case eventStart = "event_start"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -340,8 +328,7 @@ public enum BetaManagedAgentsEventStartEventType: String, CaseIterable, Codable 
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsEventDeltaEventContentDeltaType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsEventDeltaEventContentDeltaType: String, CaseIterable, Codable, Sendable {
     case contentDelta = "content_delta"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -358,8 +345,7 @@ public enum BetaManagedAgentsEventDeltaEventContentDeltaType: String, CaseIterab
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsEventStartEventAgentThinkingPreviewType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsEventStartEventAgentThinkingPreviewType: String, CaseIterable, Codable, Sendable {
     case agentThinking = "agent.thinking"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -376,8 +362,7 @@ public enum BetaManagedAgentsEventStartEventAgentThinkingPreviewType: String, Ca
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsEventStartEventAgentMessagePreviewType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsEventStartEventAgentMessagePreviewType: String, CaseIterable, Codable, Sendable {
     case agentMessage = "agent.message"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

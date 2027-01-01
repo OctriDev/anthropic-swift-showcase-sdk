@@ -3,10 +3,7 @@
 
 import Foundation
 
-// MessagesBetaTrue domain models
-
-/// Typed representation of the `BetaMessagesUsageReportTimeBucket` API schema.
-public struct BetaMessagesUsageReportTimeBucket: Codable {
+public struct BetaMessagesUsageReportTimeBucket: Codable, Sendable {
     /// Start of the time bucket (inclusive) in RFC 3339 format.
     public var startingAt: Date
     /// End of the time bucket (exclusive) in RFC 3339 format.
@@ -41,8 +38,7 @@ extension BetaMessagesUsageReportTimeBucket {
     }
 }
 
-/// Typed representation of the `BetaGetMessagesUsageReportResponse` API schema.
-public struct BetaGetMessagesUsageReportResponse: Codable, SdkResource {
+public struct BetaGetMessagesUsageReportResponse: Codable, Sendable, SdkResource {
     /// List of time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with
     /// no usage (their `results` list is empty). A page holds at most `limit` buckets.
     public var data: [BetaMessagesUsageReportTimeBucket]
@@ -75,8 +71,7 @@ extension BetaGetMessagesUsageReportResponse {
     }
 }
 
-/// Typed representation of the `BetaMessagesUsageReportItem` API schema.
-public struct BetaMessagesUsageReportItem: Codable {
+public struct BetaMessagesUsageReportItem: Codable, Sendable {
     /// The number of uncached input tokens processed.
     public var uncachedInputTokens: Int
     /// The number of input tokens for cache creation.
@@ -173,7 +168,6 @@ extension BetaMessagesUsageReportItem {
     }
 }
 
-/// Typed representation of the `BetaMessagesUsageReportTimeBucketWidth` API schema.
 public struct BetaMessagesUsageReportTimeBucketWidth: SdkOpenEnum {
     public let rawValue: String
 
@@ -184,7 +178,6 @@ public struct BetaMessagesUsageReportTimeBucketWidth: SdkOpenEnum {
     public static let value1m: Self = "1m"
 }
 
-/// Typed representation of the `BetaMessagesUsageReportGroupBy` API schema.
 public struct BetaMessagesUsageReportGroupBy: SdkOpenEnum {
     public let rawValue: String
 
@@ -201,7 +194,6 @@ public struct BetaMessagesUsageReportGroupBy: SdkOpenEnum {
     public static let workspaceId: Self = "workspace_id"
 }
 
-/// Typed representation of the `BetaUsageReportServiceTier` API schema.
 public struct BetaUsageReportServiceTier: SdkOpenEnum {
     public let rawValue: String
 

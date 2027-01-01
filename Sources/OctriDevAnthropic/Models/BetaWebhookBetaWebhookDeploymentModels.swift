@@ -3,17 +3,11 @@
 
 import Foundation
 
-// BetaWebhookBetaWebhookDeployment domain models
-
-/// Typed representation of the `BetaWebhookDeploymentRunStartedEventData` API schema.
-public struct BetaWebhookDeploymentRunStartedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentRunStartedEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentRunStartedEventDataType
     /// ID of the deployment run that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -56,15 +50,11 @@ extension BetaWebhookDeploymentRunStartedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookDeploymentRunFailedEventData` API schema.
-public struct BetaWebhookDeploymentRunFailedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentRunFailedEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentRunFailedEventDataType
     /// ID of the deployment run that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -107,15 +97,11 @@ extension BetaWebhookDeploymentRunFailedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookDeploymentRunSucceededEventData` API schema.
-public struct BetaWebhookDeploymentRunSucceededEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentRunSucceededEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentRunSucceededEventDataType
     /// ID of the deployment run that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -158,15 +144,11 @@ extension BetaWebhookDeploymentRunSucceededEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookDeploymentUnpausedEventData` API schema.
-public struct BetaWebhookDeploymentUnpausedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentUnpausedEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentUnpausedEventDataType
     /// ID of the deployment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -209,15 +191,11 @@ extension BetaWebhookDeploymentUnpausedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookDeploymentPausedEventData` API schema.
-public struct BetaWebhookDeploymentPausedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentPausedEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentPausedEventDataType
     /// ID of the deployment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -252,15 +230,11 @@ extension BetaWebhookDeploymentPausedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookDeploymentUpdatedEventData` API schema.
-public struct BetaWebhookDeploymentUpdatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentUpdatedEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentUpdatedEventDataType
     /// ID of the deployment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -303,15 +277,11 @@ extension BetaWebhookDeploymentUpdatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookDeploymentCreatedEventData` API schema.
-public struct BetaWebhookDeploymentCreatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentCreatedEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentCreatedEventDataType
     /// ID of the deployment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -354,15 +324,11 @@ extension BetaWebhookDeploymentCreatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookDeploymentDeletedEventData` API schema.
-public struct BetaWebhookDeploymentDeletedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentDeletedEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentDeletedEventDataType
     /// ID of the deployment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -405,15 +371,11 @@ extension BetaWebhookDeploymentDeletedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookDeploymentArchivedEventData` API schema.
-public struct BetaWebhookDeploymentArchivedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookDeploymentArchivedEventData: Codable, Sendable {
     public var type: BetaWebhookDeploymentArchivedEventDataType
     /// ID of the deployment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -456,8 +418,7 @@ extension BetaWebhookDeploymentArchivedEventData {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentRunStartedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentRunStartedEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentRunStarted = "deployment_run.started"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -474,8 +435,7 @@ public enum BetaWebhookDeploymentRunStartedEventDataType: String, CaseIterable, 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentCreatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentCreatedEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentCreated = "deployment.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -492,8 +452,7 @@ public enum BetaWebhookDeploymentCreatedEventDataType: String, CaseIterable, Cod
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentUpdatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentUpdatedEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentUpdated = "deployment.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -510,8 +469,7 @@ public enum BetaWebhookDeploymentUpdatedEventDataType: String, CaseIterable, Cod
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentUnpausedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentUnpausedEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentUnpaused = "deployment.unpaused"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -528,8 +486,7 @@ public enum BetaWebhookDeploymentUnpausedEventDataType: String, CaseIterable, Co
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentRunSucceededEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentRunSucceededEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentRunSucceeded = "deployment_run.succeeded"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -546,8 +503,7 @@ public enum BetaWebhookDeploymentRunSucceededEventDataType: String, CaseIterable
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentRunFailedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentRunFailedEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentRunFailed = "deployment_run.failed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -564,8 +520,7 @@ public enum BetaWebhookDeploymentRunFailedEventDataType: String, CaseIterable, C
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentArchivedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentArchivedEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentArchived = "deployment.archived"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -582,8 +537,7 @@ public enum BetaWebhookDeploymentArchivedEventDataType: String, CaseIterable, Co
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentPausedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentPausedEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentPaused = "deployment.paused"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -600,8 +554,7 @@ public enum BetaWebhookDeploymentPausedEventDataType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookDeploymentDeletedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookDeploymentDeletedEventDataType: String, CaseIterable, Codable, Sendable {
     case deploymentDeleted = "deployment.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -3,17 +3,11 @@
 
 import Foundation
 
-// BetaWebhookBetaWebhookSession domain models
-
-/// Typed representation of the `BetaWebhookSessionRunningEventData` API schema.
-public struct BetaWebhookSessionRunningEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionRunningEventData: Codable, Sendable {
     public var type: BetaWebhookSessionRunningEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -48,15 +42,11 @@ extension BetaWebhookSessionRunningEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionThreadTerminatedEventData` API schema.
-public struct BetaWebhookSessionThreadTerminatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionThreadTerminatedEventData: Codable, Sendable {
     public var type: BetaWebhookSessionThreadTerminatedEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
     /// ID of the session thread this event refers to.
     public var sessionThreadId: String
@@ -105,15 +95,11 @@ extension BetaWebhookSessionThreadTerminatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionThreadIdledEventData` API schema.
-public struct BetaWebhookSessionThreadIdledEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionThreadIdledEventData: Codable, Sendable {
     public var type: BetaWebhookSessionThreadIdledEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
     /// ID of the session thread this event refers to.
     public var sessionThreadId: String
@@ -162,15 +148,11 @@ extension BetaWebhookSessionThreadIdledEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionUpdatedEventData` API schema.
-public struct BetaWebhookSessionUpdatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionUpdatedEventData: Codable, Sendable {
     public var type: BetaWebhookSessionUpdatedEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -205,15 +187,11 @@ extension BetaWebhookSessionUpdatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionIdledEventData` API schema.
-public struct BetaWebhookSessionIdledEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionIdledEventData: Codable, Sendable {
     public var type: BetaWebhookSessionIdledEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -248,15 +226,11 @@ extension BetaWebhookSessionIdledEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionArchivedEventData` API schema.
-public struct BetaWebhookSessionArchivedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionArchivedEventData: Codable, Sendable {
     public var type: BetaWebhookSessionArchivedEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -291,15 +265,11 @@ extension BetaWebhookSessionArchivedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionStatusIdledEventData` API schema.
-public struct BetaWebhookSessionStatusIdledEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionStatusIdledEventData: Codable, Sendable {
     public var type: BetaWebhookSessionStatusIdledEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -342,15 +312,11 @@ extension BetaWebhookSessionStatusIdledEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionPendingEventData` API schema.
-public struct BetaWebhookSessionPendingEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionPendingEventData: Codable, Sendable {
     public var type: BetaWebhookSessionPendingEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -385,15 +351,11 @@ extension BetaWebhookSessionPendingEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionBudgetReachedEventData` API schema.
-public struct BetaWebhookSessionBudgetReachedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionBudgetReachedEventData: Codable, Sendable {
     public var type: BetaWebhookSessionBudgetReachedEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -436,15 +398,11 @@ extension BetaWebhookSessionBudgetReachedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionThreadCreatedEventData` API schema.
-public struct BetaWebhookSessionThreadCreatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionThreadCreatedEventData: Codable, Sendable {
     public var type: BetaWebhookSessionThreadCreatedEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
     /// ID of the session thread this event refers to.
     public var sessionThreadId: String
@@ -493,15 +451,11 @@ extension BetaWebhookSessionThreadCreatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionDeletedEventData` API schema.
-public struct BetaWebhookSessionDeletedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionDeletedEventData: Codable, Sendable {
     public var type: BetaWebhookSessionDeletedEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -536,15 +490,11 @@ extension BetaWebhookSessionDeletedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookSessionOutcomeEvaluationEndedEventData` API schema.
-public struct BetaWebhookSessionOutcomeEvaluationEndedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookSessionOutcomeEvaluationEndedEventData: Codable, Sendable {
     public var type: BetaWebhookSessionOutcomeEvaluationEndedEventDataType
     /// ID of the session that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -583,6 +533,53 @@ extension BetaWebhookSessionOutcomeEvaluationEndedEventData {
                 "type",
                 self.type,
                 BetaWebhookSessionOutcomeEvaluationEndedEventDataType.allCases.map(\.rawValue)
+            )
+    }
+}
+
+public struct BetaWebhookSessionStatusRunStartedEventData: Codable, Sendable {
+    public var type: BetaWebhookSessionStatusRunStartedEventDataType
+    /// ID of the session that triggered the event.
+    public var id: String
+    public var organizationId: String
+    public var workspaceId: String
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case id
+        case organizationId = "organization_id"
+        case workspaceId = "workspace_id"
+    }
+
+    public init(
+        type: BetaWebhookSessionStatusRunStartedEventDataType,
+        id: String,
+        organizationId: String,
+        workspaceId: String
+    ) throws {
+        self.type = type
+        self.id = id
+        self.organizationId = organizationId
+        self.workspaceId = workspaceId
+            try sdkValidateRawEnum(
+                "type",
+                self.type,
+                BetaWebhookSessionStatusRunStartedEventDataType.allCases.map(\.rawValue)
+            )
+    }
+}
+
+extension BetaWebhookSessionStatusRunStartedEventData {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.organizationId = try container.sdkDecodeRequired(.organizationId)
+        self.workspaceId = try container.sdkDecodeRequired(.workspaceId)
+            try sdkValidateRawEnum(
+                "type",
+                self.type,
+                BetaWebhookSessionStatusRunStartedEventDataType.allCases.map(\.rawValue)
             )
     }
 }

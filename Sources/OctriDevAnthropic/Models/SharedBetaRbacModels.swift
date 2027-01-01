@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBetaRbac domain models
-
-/// Typed representation of the `BetaRbacGroup` API schema.
-public struct BetaRbacGroup: Codable, SdkResource {
+public struct BetaRbacGroup: Codable, Sendable, SdkResource {
     /// RFC 3339 timestamp of when the RBAC Group was created.
     public var createdAt: Date
     /// ID of the RBAC Group.
@@ -73,8 +70,7 @@ extension BetaRbacGroup {
     }
 }
 
-/// Typed representation of the `BetaRbacRole` API schema.
-public struct BetaRbacRole: Codable, SdkResource {
+public struct BetaRbacRole: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string indicating when the RBAC Role was created.
     public var createdAt: Date
     /// ID of the RBAC Role.
@@ -121,11 +117,10 @@ extension BetaRbacRole {
     }
 }
 
-/// Typed representation of the `BetaRbacGroupScope` API schema.
-public struct BetaRbacGroupScope: Codable {
-    /// Required `string` value serialized in the `rbac_group_id` wire field.
+public struct BetaRbacGroupScope: Codable, Sendable {
+    /// Rbac Group Id
     public var rbacGroupId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRbacGroupScopeType
 
     enum CodingKeys: String, CodingKey {
@@ -150,7 +145,7 @@ extension BetaRbacGroupScope {
 }
 
 /// Object type. For RBAC Groups, this is always `"rbac_group"`.
-public enum BetaRbacGroupType: String, CaseIterable, Codable {
+public enum BetaRbacGroupType: String, CaseIterable, Codable, Sendable {
     case rbacGroup = "rbac_group"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -167,8 +162,7 @@ public enum BetaRbacGroupType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRbacGroupScopeType: String, CaseIterable, Codable {
+public enum BetaRbacGroupScopeType: String, CaseIterable, Codable, Sendable {
     case rbacGroup = "rbac_group"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -186,7 +180,7 @@ public enum BetaRbacGroupScopeType: String, CaseIterable, Codable {
 }
 
 /// Object type. For RBAC Roles, this is always `"rbac_role"`.
-public enum BetaRbacRoleType: String, CaseIterable, Codable {
+public enum BetaRbacRoleType: String, CaseIterable, Codable, Sendable {
     case rbacRole = "rbac_role"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

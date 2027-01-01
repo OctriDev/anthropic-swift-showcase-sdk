@@ -3,10 +3,7 @@
 
 import Foundation
 
-// MeBetaTrue domain models
-
-/// Typed representation of the `BetaOrganizationSchema` API schema.
-public struct BetaOrganizationSchema: Codable, SdkResource {
+public struct BetaOrganizationSchema: Codable, Sendable, SdkResource {
     /// ID of the Organization.
     public var id: String
     /// Name of the Organization.
@@ -42,7 +39,7 @@ extension BetaOrganizationSchema {
 }
 
 /// Object type. For Organizations, this is always `"organization"`.
-public enum BetaOrganizationSchemaType: String, CaseIterable, Codable {
+public enum BetaOrganizationSchemaType: String, CaseIterable, Codable, Sendable {
     case organization
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

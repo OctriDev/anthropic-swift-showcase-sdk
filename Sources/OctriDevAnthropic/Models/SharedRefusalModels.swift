@@ -3,16 +3,14 @@
 
 import Foundation
 
-// SharedRefusal domain models
-
 /// Structured information about a refusal.
-public struct RefusalStopDetails: Codable {
+public struct RefusalStopDetails: Codable, Sendable {
     /// The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
     public var category: RefusalCategory?
     /// Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no
     /// explanation is available for the category.
     public var explanation: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RefusalStopDetailsType
 
     enum CodingKeys: String, CodingKey {
@@ -39,8 +37,7 @@ extension RefusalStopDetails {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RefusalStopDetailsType: String, CaseIterable, Codable {
+public enum RefusalStopDetailsType: String, CaseIterable, Codable, Sendable {
     case refusal
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

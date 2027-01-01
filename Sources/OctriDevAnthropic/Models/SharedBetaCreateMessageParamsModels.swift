@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBetaCreate domain models
-
-/// Typed representation of the `BetaCreateMessageParams` API schema.
-public struct BetaCreateMessageParams: Codable {
+public struct BetaCreateMessageParams: Codable, Sendable {
     /// The model that will complete your prompt. See models for additional details and options.
     public var model: Model
     /// Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational
@@ -125,7 +122,7 @@ public struct BetaCreateMessageParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case container
         case contextManagement = "context_management"
@@ -347,7 +344,7 @@ extension BetaCreateMessageParams {
     }
 }
 
-public indirect enum BetaCreateMessageParamsFallbacks {
+public indirect enum BetaCreateMessageParamsFallbacks: Sendable {
     case betaFallbackConfigV2List([BetaFallbackConfigV2])
     case stringValue(String)
 }
@@ -391,8 +388,7 @@ public struct BetaCreateMessageParamsServiceTier: SdkOpenEnum {
     public static let standardOnly: Self = "standard_only"
 }
 
-/// Optional `string` value serialized in the `fallbacks` wire field.
-public enum Default: String, CaseIterable, Codable {
+public enum Default: String, CaseIterable, Codable, Sendable {
     case `default` = "default"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

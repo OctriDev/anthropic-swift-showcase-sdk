@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaResponseDocument domain models
-
-public indirect enum BetaResponseDocumentBlockSource {
+public indirect enum BetaResponseDocumentBlockSource: Sendable {
     case betaBase64PdfSource(BetaBase64PDFSource)
     case betaPlainTextSource(BetaPlainTextSource)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,15 +46,14 @@ extension BetaResponseDocumentBlockSource {
     }
 }
 
-/// Typed representation of the `BetaResponseDocumentBlock` API schema.
-public struct BetaResponseDocumentBlock: Codable {
+public struct BetaResponseDocumentBlock: Codable, Sendable {
     /// Citation configuration for the document
     public var citations: BetaResponseCitationsConfig?
-    /// Required API value serialized in the `source` wire field.
+    /// Source
     public var source: BetaResponseDocumentBlockSource
     /// The title of the document
     public var title: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseDocumentBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -91,8 +88,7 @@ extension BetaResponseDocumentBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseDocumentBlockType: String, CaseIterable, Codable {
+public enum BetaResponseDocumentBlockType: String, CaseIterable, Codable, Sendable {
     case document
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

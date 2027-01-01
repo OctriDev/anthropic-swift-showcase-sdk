@@ -3,74 +3,41 @@
 
 import Foundation
 
-// SharedBrowser domain models
-
 /// Per-member configuration for ``browser_toolset_20260801``: one optional field per member tool, keyed by the
 /// member name — the same name the member's ``tool_use`` blocks carry. Every member is an accepted key, and a
 /// member's defaults apply wherever its key is absent. Unknown keys are rejected: the field set is this toolset
 /// version's complete member set.
-public struct BrowserToolsetConfigs: Codable {
-    /// Optional API value serialized in the `close_tab` wire field.
+public struct BrowserToolsetConfigs: Codable, Sendable {
     public var closeTab: BrowserCloseTabConfig?
-    /// Optional API value serialized in the `double_click` wire field.
     public var doubleClick: BrowserDoubleClickConfig?
-    /// Optional API value serialized in the `file_upload` wire field.
     public var fileUpload: BrowserFileUploadConfig?
-    /// Optional API value serialized in the `find` wire field.
     public var find: BrowserFindConfig?
-    /// Optional API value serialized in the `form_input` wire field.
     public var formInput: BrowserFormInputConfig?
-    /// Optional API value serialized in the `get_page_text` wire field.
     public var getPageText: BrowserGetPageTextConfig?
-    /// Optional API value serialized in the `hold_key` wire field.
     public var holdKey: BrowserHoldKeyConfig?
-    /// Optional API value serialized in the `hover` wire field.
     public var hover: BrowserHoverConfig?
-    /// Optional API value serialized in the `javascript_exec` wire field.
     public var javascriptExec: BrowserJavascriptExecConfig?
-    /// Optional API value serialized in the `key` wire field.
     public var key: BrowserKeyConfig?
-    /// Optional API value serialized in the `left_click` wire field.
     public var leftClick: BrowserLeftClickConfig?
-    /// Optional API value serialized in the `left_click_drag` wire field.
     public var leftClickDrag: BrowserLeftClickDragConfig?
-    /// Optional API value serialized in the `left_mouse_down` wire field.
     public var leftMouseDown: BrowserLeftMouseDownConfig?
-    /// Optional API value serialized in the `left_mouse_up` wire field.
     public var leftMouseUp: BrowserLeftMouseUpConfig?
-    /// Optional API value serialized in the `list_tabs` wire field.
     public var listTabs: BrowserListTabsConfig?
-    /// Optional API value serialized in the `middle_click` wire field.
     public var middleClick: BrowserMiddleClickConfig?
-    /// Optional API value serialized in the `mouse_move` wire field.
     public var mouseMove: BrowserMouseMoveConfig?
-    /// Optional API value serialized in the `navigate` wire field.
     public var navigate: BrowserNavigateConfig?
-    /// Optional API value serialized in the `new_tab` wire field.
     public var newTab: BrowserNewTabConfig?
-    /// Optional API value serialized in the `read_console` wire field.
     public var readConsole: BrowserReadConsoleConfig?
-    /// Optional API value serialized in the `read_network` wire field.
     public var readNetwork: BrowserReadNetworkConfig?
-    /// Optional API value serialized in the `read_page` wire field.
     public var readPage: BrowserReadPageConfig?
-    /// Optional API value serialized in the `right_click` wire field.
     public var rightClick: BrowserRightClickConfig?
-    /// Optional API value serialized in the `screenshot` wire field.
     public var screenshot: BrowserScreenshotConfig?
-    /// Optional API value serialized in the `scroll` wire field.
     public var scroll: BrowserScrollConfig?
-    /// Optional API value serialized in the `scroll_to` wire field.
     public var scrollTo: BrowserScrollToConfig?
-    /// Optional API value serialized in the `switch_tab` wire field.
     public var switchTab: BrowserSwitchTabConfig?
-    /// Optional API value serialized in the `triple_click` wire field.
     public var tripleClick: BrowserTripleClickConfig?
-    /// Optional API value serialized in the `type` wire field.
     public var type: BrowserTypeConfig?
-    /// Optional API value serialized in the `wait` wire field.
     public var wait: BrowserWaitConfig?
-    /// Optional API value serialized in the `zoom` wire field.
     public var zoom: BrowserZoomConfig?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -110,7 +77,7 @@ public struct BrowserToolsetConfigs: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case closeTab = "close_tab"
         case doubleClick = "double_click"
         case fileUpload = "file_upload"
@@ -289,7 +256,7 @@ extension BrowserToolsetConfigs {
 }
 
 /// ``right_click``'s config overrides.
-public struct BrowserRightClickConfig: Codable {
+public struct BrowserRightClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -304,7 +271,7 @@ public struct BrowserRightClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -334,7 +301,7 @@ extension BrowserRightClickConfig {
 }
 
 /// ``scroll``'s config overrides.
-public struct BrowserScrollConfig: Codable {
+public struct BrowserScrollConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -349,7 +316,7 @@ public struct BrowserScrollConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -382,7 +349,7 @@ extension BrowserScrollConfig {
 /// identifier for the tab; `title` and `url` describe the page the tab is currently showing and may be empty
 /// strings (a blank tab legitimately has both empty). `active` marks the tab that is active after this call;
 /// whenever `tabs` is non-empty, exactly one entry is marked.
-public struct BrowserStateTabEntry: Codable {
+public struct BrowserStateTabEntry: Codable, Sendable {
     /// The caller-assigned identifier for this tab, unique within the inventory.
     public var tabId: String
     /// The title of the page the tab is showing. May be empty.
@@ -431,7 +398,7 @@ extension BrowserStateTabEntry {
 }
 
 /// ``form_input``'s config overrides.
-public struct BrowserFormInputConfig: Codable {
+public struct BrowserFormInputConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -446,7 +413,7 @@ public struct BrowserFormInputConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -476,7 +443,7 @@ extension BrowserFormInputConfig {
 }
 
 /// ``hold_key``'s config overrides.
-public struct BrowserHoldKeyConfig: Codable {
+public struct BrowserHoldKeyConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -491,7 +458,7 @@ public struct BrowserHoldKeyConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -521,7 +488,7 @@ extension BrowserHoldKeyConfig {
 }
 
 /// ``left_click_drag``'s config overrides.
-public struct BrowserLeftClickDragConfig: Codable {
+public struct BrowserLeftClickDragConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -536,7 +503,7 @@ public struct BrowserLeftClickDragConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -566,7 +533,7 @@ extension BrowserLeftClickDragConfig {
 }
 
 /// ``triple_click``'s config overrides.
-public struct BrowserTripleClickConfig: Codable {
+public struct BrowserTripleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -581,7 +548,7 @@ public struct BrowserTripleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -602,6 +569,51 @@ extension BrowserTripleClickConfig {
 }
 
 extension BrowserTripleClickConfig {
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
+        try container.encodeIfPresent(enabled, forKey: .enabled)
+        try encoder.sdkEncodeNulls(clear.map(\.rawValue))
+    }
+}
+
+/// ``left_click``'s config overrides.
+public struct BrowserLeftClickConfig: Codable, Sendable {
+    /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+    public var deferLoading: Bool?
+    /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
+    /// member whose enabled resolves false is withheld from the served schema.
+    public var enabled: Bool?
+    /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
+    public var clear: Set<ClearableField> = []
+
+    enum CodingKeys: String, CodingKey {
+        case deferLoading = "defer_loading"
+        case enabled
+    }
+
+    /// The fields that may be cleared.
+    public enum ClearableField: String, Sendable {
+        case deferLoading = "defer_loading"
+        case enabled
+    }
+
+    public init(deferLoading: Bool? = nil, enabled: Bool? = nil, clear: Set<ClearableField> = []) {
+        self.deferLoading = deferLoading
+        self.enabled = enabled
+        self.clear = clear
+    }
+}
+
+extension BrowserLeftClickConfig {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+    }
+}
+
+extension BrowserLeftClickConfig {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)

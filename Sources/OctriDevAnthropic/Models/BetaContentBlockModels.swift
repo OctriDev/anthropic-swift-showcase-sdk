@@ -3,9 +3,7 @@
 
 import Foundation
 
-// BetaContentBlock domain models
-
-public indirect enum BetaContentBlockDeltaEventDelta {
+public indirect enum BetaContentBlockDeltaEventDelta: Sendable {
     case betaTextContentBlockDelta(BetaTextContentBlockDelta)
     case betaInputJsonContentBlockDelta(BetaInputJsonContentBlockDelta)
     case betaCitationsDelta(BetaCitationsDelta)
@@ -66,7 +64,7 @@ extension BetaContentBlockDeltaEventDelta {
     }
 }
 
-public indirect enum BetaContentBlockStartEventContentBlock {
+public indirect enum BetaContentBlockStartEventContentBlock: Sendable {
     case betaResponseTextBlock(BetaResponseTextBlock)
     case betaResponseThinkingBlock(BetaResponseThinkingBlock)
     case betaResponseRedactedThinkingBlock(BetaResponseRedactedThinkingBlock)
@@ -196,11 +194,10 @@ extension BetaContentBlockStartEventContentBlock {
     }
 }
 
-/// Typed representation of the `BetaContentBlockStopEvent` API schema.
-public struct BetaContentBlockStopEvent: Codable {
-    /// Required `integer` value serialized in the `index` wire field.
+public struct BetaContentBlockStopEvent: Codable, Sendable {
+    /// Index
     public var index: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaContentBlockStopEventType
 
     enum CodingKeys: String, CodingKey {
@@ -224,13 +221,12 @@ extension BetaContentBlockStopEvent {
     }
 }
 
-/// Typed representation of the `BetaContentBlockStartEvent` API schema.
-public struct BetaContentBlockStartEvent: Codable {
-    /// Required API value serialized in the `content_block` wire field.
+public struct BetaContentBlockStartEvent: Codable, Sendable {
+    /// Content Block
     public var contentBlock: BetaContentBlockStartEventContentBlock
-    /// Required `integer` value serialized in the `index` wire field.
+    /// Index
     public var index: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaContentBlockStartEventType
 
     enum CodingKeys: String, CodingKey {
@@ -261,13 +257,12 @@ extension BetaContentBlockStartEvent {
     }
 }
 
-/// Typed representation of the `BetaContentBlockDeltaEvent` API schema.
-public struct BetaContentBlockDeltaEvent: Codable {
-    /// Required API value serialized in the `delta` wire field.
+public struct BetaContentBlockDeltaEvent: Codable, Sendable {
+    /// Delta
     public var delta: BetaContentBlockDeltaEventDelta
-    /// Required `integer` value serialized in the `index` wire field.
+    /// Index
     public var index: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaContentBlockDeltaEventType
 
     enum CodingKeys: String, CodingKey {
@@ -294,8 +289,7 @@ extension BetaContentBlockDeltaEvent {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaContentBlockStopEventType: String, CaseIterable, Codable {
+public enum BetaContentBlockStopEventType: String, CaseIterable, Codable, Sendable {
     case contentBlockStop = "content_block_stop"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -312,8 +306,7 @@ public enum BetaContentBlockStopEventType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaContentBlockDeltaEventType: String, CaseIterable, Codable {
+public enum BetaContentBlockDeltaEventType: String, CaseIterable, Codable, Sendable {
     case contentBlockDelta = "content_block_delta"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -330,8 +323,7 @@ public enum BetaContentBlockDeltaEventType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaContentBlockStartEventType: String, CaseIterable, Codable {
+public enum BetaContentBlockStartEventType: String, CaseIterable, Codable, Sendable {
     case contentBlockStart = "content_block_start"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

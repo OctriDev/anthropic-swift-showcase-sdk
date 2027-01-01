@@ -3,16 +3,14 @@
 
 import Foundation
 
-// ValidateBetaTrue domain models
-
 /// Result of a validation roundtrip against the customer's KMS. HTTP 200 for both outcomes — the operation
 /// completed; `status` says whether the key works.
-public struct BetaValidateExternalKeyResponse: Codable, SdkResource {
+public struct BetaValidateExternalKeyResponse: Codable, Sendable, SdkResource {
     /// Error message when status is `failure`. Null otherwise.
     public var error: String?
     /// `success` — encrypt/decrypt roundtrip succeeded. `failure` — the roundtrip failed or timed out; see `error`.
     public var status: BetaValidateExternalKeyResponseStatus
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaValidateExternalKeyResponseType
     public var sdkResource = SdkResourceContext()
 
@@ -44,8 +42,7 @@ extension BetaValidateExternalKeyResponse {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaValidateExternalKeyResponseType: String, CaseIterable, Codable {
+public enum BetaValidateExternalKeyResponseType: String, CaseIterable, Codable, Sendable {
     case externalKeyValidation = "external_key_validation"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

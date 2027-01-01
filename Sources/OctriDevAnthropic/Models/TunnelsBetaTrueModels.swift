@@ -3,11 +3,8 @@
 
 import Foundation
 
-// TunnelsBetaTrue domain models
-
-/// Typed representation of the `BetaTunnelListResponse` API schema.
-public struct BetaTunnelListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaTunnelListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaOrganizationTunnel]
     /// Opaque cursor for the next page, or `null` if there are no more results.
     public var nextPage: String?
@@ -33,7 +30,7 @@ extension BetaTunnelListResponse {
 }
 
 /// Request parameters for creating a tunnel.
-public struct BetaCreateTunnelRequest: Codable {
+public struct BetaCreateTunnelRequest: Codable, Sendable {
     /// Optional human-readable name for the tunnel (1-255 characters).
     public var displayName: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
@@ -44,7 +41,7 @@ public struct BetaCreateTunnelRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case displayName = "display_name"
     }
 
@@ -70,7 +67,7 @@ extension BetaCreateTunnelRequest {
 }
 
 /// A paginated list of tunnels.
-public struct BetaListTunnelsResponse: Codable, SdkResource {
+public struct BetaListTunnelsResponse: Codable, Sendable, SdkResource {
     /// List of tunnels, ordered by created_at descending.
     public var data: [BetaTunnel]
     /// Pagination cursor for the next page, or null if no more results.

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBetaOrganization domain models
-
-/// Typed representation of the `BetaOrganizationTunnelCertificate` API schema.
-public struct BetaOrganizationTunnelCertificate: Codable, SdkResource {
+public struct BetaOrganizationTunnelCertificate: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string indicating when the certificate was archived, or `null` if it is not archived.
     public var archivedAt: Date?
     /// RFC 3339 datetime string indicating when the certificate was registered.
@@ -69,9 +66,8 @@ extension BetaOrganizationTunnelCertificate {
     }
 }
 
-/// Typed representation of the `BetaOrganizationScope` API schema.
-public struct BetaOrganizationScope: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaOrganizationScope: Codable, Sendable {
+    /// Type
     public var type: BetaOrganizationScopeType
 
     enum CodingKeys: String, CodingKey {
@@ -92,8 +88,7 @@ extension BetaOrganizationScope {
     }
 }
 
-/// Typed representation of the `BetaOrganizationTunnelToken` API schema.
-public struct BetaOrganizationTunnelToken: Codable, SdkResource {
+public struct BetaOrganizationTunnelToken: Codable, Sendable, SdkResource {
     /// Stable identifier for the current token value. Changes when the token is rotated.
     public var id: String
     /// The tunnel's connection token.
@@ -126,8 +121,7 @@ extension BetaOrganizationTunnelToken {
     }
 }
 
-/// Typed representation of the `BetaOrganizationTunnel` API schema.
-public struct BetaOrganizationTunnel: Codable, SdkResource {
+public struct BetaOrganizationTunnel: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string indicating when the Tunnel was archived, or `null` if it is not archived.
     public var archivedAt: Date?
     /// RFC 3339 datetime string indicating when the Tunnel was created.
@@ -192,7 +186,7 @@ extension BetaOrganizationTunnel {
 }
 
 /// Object type. Always `tunnel_certificate` for Tunnel Certificates.
-public enum BetaOrganizationTunnelCertificateType: String, CaseIterable, Codable {
+public enum BetaOrganizationTunnelCertificateType: String, CaseIterable, Codable, Sendable {
     case tunnelCertificate = "tunnel_certificate"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -210,7 +204,7 @@ public enum BetaOrganizationTunnelCertificateType: String, CaseIterable, Codable
 }
 
 /// Object type. Always `tunnel` for Tunnels.
-public enum BetaOrganizationTunnelType: String, CaseIterable, Codable {
+public enum BetaOrganizationTunnelType: String, CaseIterable, Codable, Sendable {
     case tunnel
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -227,8 +221,7 @@ public enum BetaOrganizationTunnelType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaOrganizationScopeType: String, CaseIterable, Codable {
+public enum BetaOrganizationScopeType: String, CaseIterable, Codable, Sendable {
     case organization
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -246,7 +239,7 @@ public enum BetaOrganizationScopeType: String, CaseIterable, Codable {
 }
 
 /// Object type. Always `tunnel_token` for Tunnel Tokens.
-public enum BetaOrganizationTunnelTokenType: String, CaseIterable, Codable {
+public enum BetaOrganizationTunnelTokenType: String, CaseIterable, Codable, Sendable {
     case tunnelToken = "tunnel_token"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -263,7 +256,6 @@ public enum BetaOrganizationTunnelTokenType: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `BetaOrganizationRoleSchema` API schema.
 public struct BetaOrganizationRoleSchema: SdkOpenEnum {
     public let rawValue: String
 

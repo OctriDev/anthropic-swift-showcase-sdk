@@ -10,7 +10,7 @@ import Foundation
 public enum BetaDeploymentsMethods {}
 
 extension BetaDeploymentsMethods {
-    public struct CreateBetaDeploymentsOptions: Codable {
+    public struct CreateBetaDeploymentsOptions: Codable, Sendable {
         public var name: String
         public var agent: BetaManagedAgentsAgentUnionParams
         public var environmentId: String

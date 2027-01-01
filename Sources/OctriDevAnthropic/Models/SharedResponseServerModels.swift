@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedResponseServer domain models
-
-public indirect enum ResponseServerToolUseBlockCaller {
+public indirect enum ResponseServerToolUseBlockCaller: Sendable {
     case directCaller(DirectCaller)
     case serverToolCaller(ServerToolCaller)
     case serverToolCaller20260120(ServerToolCaller20260120)
@@ -51,17 +49,16 @@ extension ResponseServerToolUseBlockCaller {
     }
 }
 
-/// Typed representation of the `ResponseServerToolUseBlock` API schema.
-public struct ResponseServerToolUseBlock: Codable {
-    /// Required API value serialized in the `caller` wire field.
+public struct ResponseServerToolUseBlock: Codable, Sendable {
+    /// Caller
     public var caller: ResponseServerToolUseBlockCaller
-    /// Required `string` value serialized in the `id` wire field.
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required enumerated value serialized in the `name` wire field.
+    /// Name
     public var name: ResponseServerToolUseBlockName
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseServerToolUseBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -102,7 +99,6 @@ extension ResponseServerToolUseBlock {
     }
 }
 
-/// Required enumerated value serialized in the `name` wire field.
 public struct ResponseServerToolUseBlockName: SdkOpenEnum {
     public let rawValue: String
 
@@ -117,8 +113,7 @@ public struct ResponseServerToolUseBlockName: SdkOpenEnum {
     public static let toolSearchToolBm25: Self = "tool_search_tool_bm25"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseServerToolUseBlockType: String, CaseIterable, Codable {
+public enum ResponseServerToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case serverToolUse = "server_tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

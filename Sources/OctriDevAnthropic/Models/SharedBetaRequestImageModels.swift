@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestImage domain models
-
-public indirect enum BetaRequestImageBlockSource {
+public indirect enum BetaRequestImageBlockSource: Sendable {
     case betaBase64ImageSource(BetaBase64ImageSource)
     case betaUrlImageSource(BetaURLImageSource)
     case betaFileImageSource(BetaFileImageSource)
@@ -51,11 +49,10 @@ extension BetaRequestImageBlockSource {
     }
 }
 
-/// Typed representation of the `BetaRequestImageBlock` API schema.
-public struct BetaRequestImageBlock: Codable {
-    /// Required API value serialized in the `source` wire field.
+public struct BetaRequestImageBlock: Codable, Sendable {
+    /// Source
     public var source: BetaRequestImageBlockSource
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestImageBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestImageBlockCacheControl?
@@ -74,7 +71,7 @@ public struct BetaRequestImageBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case transformations
     }
@@ -120,7 +117,7 @@ extension BetaRequestImageBlock {
 /// Configures the transformations the server applies to this image before the model observes it. Each key names a
 /// condition the server transforms images for; its value selects the transformation applied. Omitted keys keep
 /// their default behavior, and an empty object is equivalent to omitting the field.
-public struct BetaRequestImageTransformations: Codable {
+public struct BetaRequestImageTransformations: Codable, Sendable {
     /// What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default)
     /// scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"`
     /// instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that
@@ -143,7 +140,7 @@ extension BetaRequestImageTransformations {
     }
 }
 
-public indirect enum BetaRequestImageBlockCacheControl {
+public indirect enum BetaRequestImageBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -183,8 +180,7 @@ extension BetaRequestImageBlockCacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestImageBlockType: String, CaseIterable, Codable {
+public enum BetaRequestImageBlockType: String, CaseIterable, Codable, Sendable {
     case image
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

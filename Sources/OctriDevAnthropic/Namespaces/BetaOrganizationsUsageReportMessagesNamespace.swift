@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsUsageReportMessagesNamespace {
+public final class BetaOrganizationsUsageReportMessagesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
-/// set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
-/// `next_page` cursor in each response to retrieve additional buckets.
+    /// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at`
+    /// to set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow
+    /// the `next_page` cursor in each response to retrieve additional buckets.
     public func list(
         options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -27,9 +27,9 @@ public class BetaOrganizationsUsageReportMessagesNamespace {
         )
     }
 
-/// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at` to
-/// set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow the
-/// `next_page` cursor in each response to retrieve additional buckets.
+    /// Retrieves time-bucketed Messages usage data for the organization. Use `starting_at` and optionally `ending_at`
+    /// to set the RFC 3339 time range, and use `group_by[]` or the filter parameters to narrow or group results. Follow
+    /// the `next_page` cursor in each response to retrieve additional buckets.
     public func listPaginated(
         options: BetaOrganizationsUsageReportMessagesMethods.ListBetaOrganizationsUsageReportMessagesOptions,
         requestOptions: RequestOptions? = nil

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// BetaWebhookBetaWebhookEvent domain models
-
-public indirect enum BetaWebhookEventData {
+public indirect enum BetaWebhookEventData: Sendable {
     case betaWebhookSessionCreatedEventData(BetaWebhookSessionCreatedEventData)
     case betaWebhookSessionPendingEventData(BetaWebhookSessionPendingEventData)
     case betaWebhookSessionRunningEventData(BetaWebhookSessionRunningEventData)
@@ -332,15 +330,14 @@ extension BetaWebhookEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookEvent` API schema.
-public struct BetaWebhookEvent: Codable {
+public struct BetaWebhookEvent: Codable, Sendable {
     /// Object type. Always `event` for webhook payloads.
     public var type: BetaWebhookEventType
     /// Unique event identifier for idempotency.
     public var id: String
     /// RFC 3339 timestamp when the event occurred.
     public var createdAt: Date
-    /// Required API value serialized in the `data` wire field.
+    /// BetaWebhookEventData
     public var data: BetaWebhookEventData
 
     enum CodingKeys: String, CodingKey {
@@ -373,7 +370,7 @@ extension BetaWebhookEvent {
 }
 
 /// Object type. Always `event` for webhook payloads.
-public enum BetaWebhookEventType: String, CaseIterable, Codable {
+public enum BetaWebhookEventType: String, CaseIterable, Codable, Sendable {
     case event
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaSessionsThreadsNamespace {
+public final class BetaSessionsThreadsNamespace: Sendable {
     let config: ClientConfig
     public let events: BetaSessionsThreadsEventsNamespace
     public init(config: ClientConfig) {
@@ -15,9 +15,9 @@ public class BetaSessionsThreadsNamespace {
         events = BetaSessionsThreadsEventsNamespace(config: config)
     }
 
-/// Lists execution threads belonging to a session, with the primary thread first and child threads following in spawn
-/// order. Use `page` to continue from a previous response's cursor and `limit` to control the number of results per
-/// page.
+    /// Lists execution threads belonging to a session, with the primary thread first and child threads following in
+    /// spawn order. Use `page` to continue from a previous response's cursor and `limit` to control the number of
+    /// results per page.
     public func list(
         sessionId: String,
         limit: Int? = nil,
@@ -37,9 +37,9 @@ public class BetaSessionsThreadsNamespace {
         )
     }
 
-/// Lists execution threads belonging to a session, with the primary thread first and child threads following in spawn
-/// order. Use `page` to continue from a previous response's cursor and `limit` to control the number of results per
-/// page.
+    /// Lists execution threads belonging to a session, with the primary thread first and child threads following in
+    /// spawn order. Use `page` to continue from a previous response's cursor and `limit` to control the number of
+    /// results per page.
     public func listPaginated(
         sessionId: String,
         limit: Int? = nil,
@@ -59,8 +59,8 @@ public class BetaSessionsThreadsNamespace {
         )
     }
 
-/// Retrieves a specific execution thread from a session. Use `session_id` and `thread_id` to identify the thread and
-/// its parent session; the response includes the thread's status, agent snapshot, usage, and timing statistics.
+    /// Retrieves a specific execution thread from a session. Use `session_id` and `thread_id` to identify the thread
+    /// and its parent session; the response includes the thread's status, agent snapshot, usage, and timing statistics.
     public func retrieve(
         sessionId: String,
         threadId: String,
@@ -78,9 +78,9 @@ public class BetaSessionsThreadsNamespace {
         )
     }
 
-/// Streams server-sent events for a specific session thread. Use `event_deltas[]` to request best-effort previews for
-/// supported event types; a final event contains complete content, while an interrupted model request may end without a
-/// final event.
+    /// Streams server-sent events for a specific session thread. Use `event_deltas[]` to request best-effort previews
+    /// for supported event types; a final event contains complete content, while an interrupted model request may end
+    /// without a final event.
     public func stream(
         sessionId: String,
         threadId: String,
@@ -100,8 +100,8 @@ public class BetaSessionsThreadsNamespace {
         )
     }
 
-/// Archives a specific execution thread within a session. Use this operation when the thread should no longer remain
-/// active; the response returns the thread object with its archive timestamp.
+    /// Archives a specific execution thread within a session. Use this operation when the thread should no longer
+    /// remain active; the response returns the thread object with its archive timestamp.
     public func archive(
         sessionId: String,
         threadId: String,

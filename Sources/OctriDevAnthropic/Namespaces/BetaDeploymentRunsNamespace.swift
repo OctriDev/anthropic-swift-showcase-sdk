@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaDeploymentRunsNamespace {
+public final class BetaDeploymentRunsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists deployment runs in the selected Workspace, sorted with the most recent runs first. Filter by deployment,
-/// trigger type, error state, or creation time, and use `page` to continue through the results. The response includes a
-/// `next_page` cursor when another page is available.
+    /// Lists deployment runs in the selected Workspace, sorted with the most recent runs first. Filter by deployment,
+    /// trigger type, error state, or creation time, and use `page` to continue through the results. The response
+    /// includes a `next_page` cursor when another page is available.
     public func list(
         options: BetaDeploymentRunsMethods.ListBetaDeploymentRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -27,9 +27,9 @@ public class BetaDeploymentRunsNamespace {
         )
     }
 
-/// Lists deployment runs in the selected Workspace, sorted with the most recent runs first. Filter by deployment,
-/// trigger type, error state, or creation time, and use `page` to continue through the results. The response includes a
-/// `next_page` cursor when another page is available.
+    /// Lists deployment runs in the selected Workspace, sorted with the most recent runs first. Filter by deployment,
+    /// trigger type, error state, or creation time, and use `page` to continue through the results. The response
+    /// includes a `next_page` cursor when another page is available.
     public func listPaginated(
         options: BetaDeploymentRunsMethods.ListBetaDeploymentRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -41,9 +41,9 @@ public class BetaDeploymentRunsNamespace {
         )
     }
 
-/// Retrieves the record for a specific deployment run. Use `deployment_run_id` to identify the run and inspect its
-/// trigger context, agent snapshot, and session-creation outcome. The run record is append-only and does not track the
-/// session lifecycle.
+    /// Retrieves the record for a specific deployment run. Use `deployment_run_id` to identify the run and inspect its
+    /// trigger context, agent snapshot, and session-creation outcome. The run record is append-only and does not track
+    /// the session lifecycle.
     public func retrieve(
         deploymentRunId: String,
         anthropicBeta: [AnthropicBeta]? = nil,

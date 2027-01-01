@@ -3,9 +3,7 @@
 
 import Foundation
 
-// MemoryStores domain models
-
-public indirect enum BetaManagedAgentsDeleteMemoryStoreResponse {
+public indirect enum BetaManagedAgentsDeleteMemoryStoreResponse: Sendable {
     case betaManagedAgentsDeletedMemoryStore(BetaManagedAgentsDeletedMemoryStore)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -47,7 +45,7 @@ extension BetaManagedAgentsDeleteMemoryStoreResponse {
     }
 }
 
-public indirect enum BetaManagedAgentsGetMemoryStoreResponse {
+public indirect enum BetaManagedAgentsGetMemoryStoreResponse: Sendable {
     case betaManagedAgentsMemoryStore(BetaManagedAgentsMemoryStore)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -87,7 +85,7 @@ extension BetaManagedAgentsGetMemoryStoreResponse {
     }
 }
 
-public indirect enum BetaManagedAgentsUpdateMemoryStoreResponse {
+public indirect enum BetaManagedAgentsUpdateMemoryStoreResponse: Sendable {
     case betaManagedAgentsMemoryStore(BetaManagedAgentsMemoryStore)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -127,8 +125,7 @@ extension BetaManagedAgentsUpdateMemoryStoreResponse {
     }
 }
 
-/// Typed representation of the `BetaManagedAgentsUpdateMemoryStoreRequestBody` API schema.
-public struct BetaManagedAgentsUpdateMemoryStoreRequestBody: Codable {
+public struct BetaManagedAgentsUpdateMemoryStoreRequestBody: Codable, Sendable {
     /// New human-readable name for the store. 1–255 characters; no control characters. Renaming changes the slug
     /// used for the store's `mount_path` in sessions created after the update.
     public var name: String?
@@ -147,7 +144,7 @@ public struct BetaManagedAgentsUpdateMemoryStoreRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case name
         case description
         case metadata
@@ -186,8 +183,7 @@ extension BetaManagedAgentsUpdateMemoryStoreRequestBody {
 }
 
 /// Confirmation that a `memory_store` was deleted.
-public struct BetaManagedAgentsDeletedMemoryStore: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsDeletedMemoryStore: Codable, Sendable {
     public var type: BetaManagedAgentsDeletedMemoryStoreType
     /// ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions
     /// are no longer retrievable.
@@ -214,8 +210,7 @@ extension BetaManagedAgentsDeletedMemoryStore {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsDeletedMemoryStoreType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsDeletedMemoryStoreType: String, CaseIterable, Codable, Sendable {
     case memoryStoreDeleted = "memory_store_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

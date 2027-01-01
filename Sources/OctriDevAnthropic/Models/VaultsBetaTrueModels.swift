@@ -3,10 +3,8 @@
 
 import Foundation
 
-// VaultsBetaTrue domain models
-
 /// Response containing a paginated list of vaults.
-public struct BetaManagedAgentsListVaultsResponse: Codable, SdkResource {
+public struct BetaManagedAgentsListVaultsResponse: Codable, Sendable, SdkResource {
     /// List of vaults.
     public var data: [BetaManagedAgentsVault]?
     /// Pagination token for the next page, or null if no more results.
@@ -33,7 +31,7 @@ extension BetaManagedAgentsListVaultsResponse {
 }
 
 /// Request parameters for creating a vault.
-public struct BetaManagedAgentsCreateVaultRequest: Codable {
+public struct BetaManagedAgentsCreateVaultRequest: Codable, Sendable {
     /// Human-readable name for the vault. 1-255 characters.
     public var displayName: String
     /// Arbitrary key-value metadata to attach to the vault. Maximum 16 pairs, keys up to 64 chars, values up to 512

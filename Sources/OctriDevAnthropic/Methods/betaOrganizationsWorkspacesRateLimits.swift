@@ -99,7 +99,7 @@ extension BetaOrganizationsWorkspacesRateLimitsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsWorkspacesRateLimitsPage {
+    public struct ListBetaOrganizationsWorkspacesRateLimitsPage: Sendable {
         public let data: BetaWorkspaceRateLimitListResponse
         public let items: [BetaWorkspaceRateLimit]
         public let hasMore: Bool

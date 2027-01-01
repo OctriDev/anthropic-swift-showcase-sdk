@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaLimited domain models
-
 /// Limited network request params. Fields default to null; on update, omitted fields preserve the existing value.
-public struct BetaLimitedNetworkParams: Codable {
+public struct BetaLimitedNetworkParams: Codable, Sendable {
     /// Network policy type
     public var type: BetaLimitedNetworkParamsType
     /// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the
@@ -28,7 +26,7 @@ public struct BetaLimitedNetworkParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowMcpServers = "allow_mcp_servers"
         case allowPackageManagers = "allow_package_managers"
         case allowedHosts = "allowed_hosts"
@@ -73,7 +71,7 @@ extension BetaLimitedNetworkParams {
 }
 
 /// Limited network access.
-public struct BetaLimitedNetwork: Codable {
+public struct BetaLimitedNetwork: Codable, Sendable {
     /// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the
     /// `allowed_hosts` array.
     public var allowMcpServers: Bool
@@ -118,7 +116,7 @@ extension BetaLimitedNetwork {
 }
 
 /// Network policy type
-public enum BetaLimitedNetworkType: String, CaseIterable, Codable {
+public enum BetaLimitedNetworkType: String, CaseIterable, Codable, Sendable {
     case limited
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -136,7 +134,7 @@ public enum BetaLimitedNetworkType: String, CaseIterable, Codable {
 }
 
 /// Network policy type
-public enum BetaLimitedNetworkParamsType: String, CaseIterable, Codable {
+public enum BetaLimitedNetworkParamsType: String, CaseIterable, Codable, Sendable {
     case limited
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

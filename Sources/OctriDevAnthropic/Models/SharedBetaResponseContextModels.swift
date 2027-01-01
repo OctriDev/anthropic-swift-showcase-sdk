@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaResponseContext domain models
-
-public indirect enum BetaResponseContextManagementAppliedEditsItem {
+public indirect enum BetaResponseContextManagementAppliedEditsItem: Sendable {
     case betaResponseClearToolUses20250919Edit(BetaResponseClearToolUses20250919Edit)
     case betaResponseClearThinking20251015Edit(BetaResponseClearThinking20251015Edit)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -50,8 +48,7 @@ extension BetaResponseContextManagementAppliedEditsItem {
     }
 }
 
-/// Typed representation of the `BetaResponseContextManagement` API schema.
-public struct BetaResponseContextManagement: Codable {
+public struct BetaResponseContextManagement: Codable, Sendable {
     /// List of context management edits that were applied.
     public var appliedEdits: [BetaResponseContextManagementAppliedEditsItem]
 

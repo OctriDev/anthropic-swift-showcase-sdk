@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestText domain models
-
-public indirect enum BetaRequestTextBlockCitationsItem {
+public indirect enum BetaRequestTextBlockCitationsItem: Sendable {
     case betaRequestCharLocationCitation(BetaRequestCharLocationCitation)
     case betaRequestPageLocationCitation(BetaRequestPageLocationCitation)
     case betaRequestContentBlockLocationCitation(BetaRequestContentBlockLocationCitation)
@@ -66,7 +64,7 @@ extension BetaRequestTextBlockCitationsItem {
     }
 }
 
-public indirect enum BetaRequestTextEditorCodeExecutionToolResultBlockContent {
+public indirect enum BetaRequestTextEditorCodeExecutionToolResultBlockContent: Sendable {
     case betaRequestTextEditorCodeExecutionToolResultError(BetaRequestTextEditorCodeExecutionToolResultError)
     case betaRequestTextEditorCodeExecutionViewResultBlock(BetaRequestTextEditorCodeExecutionViewResultBlock)
     case betaRequestTextEditorCodeExecutionCreateResultBlock(BetaRequestTextEditorCodeExecutionCreateResultBlock)
@@ -129,7 +127,7 @@ extension BetaRequestTextEditorCodeExecutionToolResultBlockContent {
     }
 }
 
-public indirect enum BetaRequestTextBlockCacheControl {
+public indirect enum BetaRequestTextBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -169,13 +167,12 @@ extension BetaRequestTextBlockCacheControl {
     }
 }
 
-/// Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultError` API schema.
-public struct BetaRequestTextEditorCodeExecutionToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaRequestTextEditorCodeExecutionToolResultError: Codable, Sendable {
+    /// TextEditorCodeExecutionToolResultErrorCode
     public var errorCode: BetaTextEditorCodeExecutionToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestTextEditorCodeExecutionToolResultErrorType
-    /// Optional `string` value serialized in the `error_message` wire field.
+    /// Error Message
     public var errorMessage: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -187,7 +184,7 @@ public struct BetaRequestTextEditorCodeExecutionToolResultError: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case errorMessage = "error_message"
     }
 
@@ -233,11 +230,10 @@ extension BetaRequestTextEditorCodeExecutionToolResultError {
     }
 }
 
-/// Typed representation of the `BetaRequestTextEditorCodeExecutionCreateResultBlock` API schema.
-public struct BetaRequestTextEditorCodeExecutionCreateResultBlock: Codable {
-    /// Required `boolean` value serialized in the `is_file_update` wire field.
+public struct BetaRequestTextEditorCodeExecutionCreateResultBlock: Codable, Sendable {
+    /// Is File Update
     public var isFileUpdate: Bool
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestTextEditorCodeExecutionCreateResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -269,19 +265,18 @@ extension BetaRequestTextEditorCodeExecutionCreateResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
-public struct BetaRequestTextEditorCodeExecutionStrReplaceResultBlock: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaRequestTextEditorCodeExecutionStrReplaceResultBlock: Codable, Sendable {
+    /// Type
     public var type: BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType
-    /// Optional array value serialized in the `lines` wire field.
+    /// Lines
     public var lines: [String]?
-    /// Optional `integer` value serialized in the `new_lines` wire field.
+    /// New Lines
     public var newLines: Int?
-    /// Optional `integer` value serialized in the `new_start` wire field.
+    /// New Start
     public var newStart: Int?
-    /// Optional `integer` value serialized in the `old_lines` wire field.
+    /// Old Lines
     public var oldLines: Int?
-    /// Optional `integer` value serialized in the `old_start` wire field.
+    /// Old Start
     public var oldStart: Int?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -296,7 +291,7 @@ public struct BetaRequestTextEditorCodeExecutionStrReplaceResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case lines
         case newLines = "new_lines"
         case newStart = "new_start"
@@ -358,19 +353,18 @@ extension BetaRequestTextEditorCodeExecutionStrReplaceResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestTextEditorCodeExecutionViewResultBlock` API schema.
-public struct BetaRequestTextEditorCodeExecutionViewResultBlock: Codable {
-    /// Required `string` value serialized in the `content` wire field.
+public struct BetaRequestTextEditorCodeExecutionViewResultBlock: Codable, Sendable {
+    /// Content
     public var content: String
-    /// Required enumerated value serialized in the `file_type` wire field.
+    /// File Type
     public var fileType: BetaRequestTextEditorCodeExecutionViewResultBlockFileType
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestTextEditorCodeExecutionViewResultBlockType
-    /// Optional `integer` value serialized in the `num_lines` wire field.
+    /// Num Lines
     public var numLines: Int?
-    /// Optional `integer` value serialized in the `start_line` wire field.
+    /// Start Line
     public var startLine: Int?
-    /// Optional `integer` value serialized in the `total_lines` wire field.
+    /// Total Lines
     public var totalLines: Int?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -385,7 +379,7 @@ public struct BetaRequestTextEditorCodeExecutionViewResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case numLines = "num_lines"
         case startLine = "start_line"
         case totalLines = "total_lines"
@@ -445,15 +439,14 @@ extension BetaRequestTextEditorCodeExecutionViewResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestTextBlock` API schema.
-public struct BetaRequestTextBlock: Codable {
-    /// Required `string` value serialized in the `text` wire field.
+public struct BetaRequestTextBlock: Codable, Sendable {
+    /// Text
     public var text: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestTextBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestTextBlockCacheControl?
-    /// Optional array value serialized in the `citations` wire field.
+    /// Citations
     public var citations: [BetaRequestTextBlockCitationsItem]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -466,7 +459,7 @@ public struct BetaRequestTextBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case citations
     }
@@ -511,13 +504,12 @@ extension BetaRequestTextBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultBlock` API schema.
-public struct BetaRequestTextEditorCodeExecutionToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaRequestTextEditorCodeExecutionToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaRequestTextEditorCodeExecutionToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestTextEditorCodeExecutionToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl?
@@ -532,7 +524,7 @@ public struct BetaRequestTextEditorCodeExecutionToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -581,5 +573,45 @@ extension BetaRequestTextEditorCodeExecutionToolResultBlock {
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(cacheControl, forKey: .cacheControl)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
+    }
+}
+
+public indirect enum BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl: Sendable {
+    case betaCacheControlEphemeral(BetaCacheControlEphemeral)
+    /// A member whose `type` names no branch this SDK knows, kept as received.
+    case unknown(tag: String, raw: JSONValue)
+}
+
+extension BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl: Codable {
+
+    private enum CodingKeys: String, CodingKey {
+        case discriminator = "type"
+    }
+
+    public init(from decoder: Decoder) throws {
+        let tagged = try decoder.container(keyedBy: CodingKeys.self)
+        let discriminator = try tagged.decode(String.self, forKey: .discriminator)
+        if let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
+        }
+        self = try .unknown(tag: discriminator, raw: JSONValue(from: decoder))
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        switch self {
+        case let .betaCacheControlEphemeral(value): try container.encode(value)
+        case let .unknown(_, raw): try container.encode(raw)
+        }
+    }
+}
+
+extension BetaRequestTextEditorCodeExecutionToolResultBlockCacheControl {
+    static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
+        switch discriminator {
+        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
+        default: return nil
+        }
     }
 }

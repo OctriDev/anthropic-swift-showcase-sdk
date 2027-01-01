@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Users domain models
-
-/// Typed representation of the `BetaUpdateUserParams` API schema.
-public struct BetaUpdateUserParams: Codable {
+public struct BetaUpdateUserParams: Codable, Sendable {
     /// New role for the User. The accepted values depend on the organization type. Console and API organizations
     /// accept `user`, `developer`, `billing`, and `claude_code_user`; `admin` cannot be assigned through the API.
     /// Claude Enterprise organizations accept `user` and `managed`.
@@ -28,8 +25,7 @@ extension BetaUpdateUserParams {
     }
 }
 
-/// Typed representation of the `BetaDeleteUserResponse` API schema.
-public struct BetaDeleteUserResponse: Codable, SdkResource {
+public struct BetaDeleteUserResponse: Codable, Sendable, SdkResource {
     /// ID of the User.
     public var id: String
     /// Deleted object type. For Users, this is always `"user_deleted"`.
@@ -73,7 +69,7 @@ public struct BetaUpdateUserParamsRole: SdkOpenEnum {
 }
 
 /// Deleted object type. For Users, this is always `"user_deleted"`.
-public enum BetaDeleteUserResponseType: String, CaseIterable, Codable {
+public enum BetaDeleteUserResponseType: String, CaseIterable, Codable, Sendable {
     case userDeleted = "user_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaTunnelsCertificatesNamespace {
+public final class BetaTunnelsCertificatesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a tunnel certificate by registering a public CA certificate that Anthropic uses to verify the gateway's
-/// server certificate during the inner TLS session. Supply one PEM-encoded X.509 CA certificate without private-key
-/// material; each tunnel can have at most two non-archived certificates. Send the `anthropic-beta` header with the
-/// research-preview value to use this operation.
+    /// Creates a tunnel certificate by registering a public CA certificate that Anthropic uses to verify the gateway's
+    /// server certificate during the inner TLS session. Supply one PEM-encoded X.509 CA certificate without private-key
+    /// material; each tunnel can have at most two non-archived certificates. Send the `anthropic-beta` header with the
+    /// research-preview value to use this operation.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -40,9 +40,9 @@ public class BetaTunnelsCertificatesNamespace {
         )
     }
 
-/// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page` to
-/// paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
-/// `anthropic-beta` header with the research-preview value to use the Tunnels API.
+    /// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and
+    /// `page` to paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
+    /// `anthropic-beta` header with the research-preview value to use the Tunnels API.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -69,9 +69,9 @@ public class BetaTunnelsCertificatesNamespace {
         )
     }
 
-/// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and `page` to
-/// paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
-/// `anthropic-beta` header with the research-preview value to use the Tunnels API.
+    /// Lists certificates registered on a tunnel, ordered from newest to oldest by creation time. Use `limit` and
+    /// `page` to paginate the results; archived certificates are excluded unless `include_archived` is true. Send the
+    /// `anthropic-beta` header with the research-preview value to use the Tunnels API.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -98,9 +98,9 @@ public class BetaTunnelsCertificatesNamespace {
         )
     }
 
-/// Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to identify the certificate and
-/// its tunnel, and send the `anthropic-beta` header with the research-preview value. The returned record includes the
-/// certificate fingerprint and its creation, expiration, and archive times.
+    /// Retrieves a certificate registered on a tunnel. Use `tunnel_id` and `certificate_id` to identify the certificate
+    /// and its tunnel, and send the `anthropic-beta` header with the research-preview value. The returned record
+    /// includes the certificate fingerprint and its creation, expiration, and archive times.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -122,9 +122,9 @@ public class BetaTunnelsCertificatesNamespace {
         )
     }
 
-/// Archives a tunnel certificate, removing it from the set of certificates trusted for the tunnel while retaining its
-/// record. You can archive the last active certificate, but the tunnel will reject MCP traffic until you add another
-/// certificate. Send the `anthropic-beta` header with the research-preview value to use this operation.
+    /// Archives a tunnel certificate, removing it from the set of certificates trusted for the tunnel while retaining
+    /// its record. You can archive the last active certificate, but the tunnel will reject MCP traffic until you add
+    /// another certificate. Send the `anthropic-beta` header with the research-preview value to use this operation.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which

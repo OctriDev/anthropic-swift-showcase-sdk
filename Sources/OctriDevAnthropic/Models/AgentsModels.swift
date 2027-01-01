@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Agents domain models
-
 /// Request parameters for updating an `agent`. Omit a field to preserve its current value.
-public struct BetaManagedAgentsUpdateAgentParams: Codable {
+public struct BetaManagedAgentsUpdateAgentParams: Codable, Sendable {
     /// The agent's current version, used to prevent concurrent overwrites. Obtain this value from a create or
     /// retrieve response. Must be at least 1 if specified. When supplied, the request fails if it does not match
     /// the server's current version; omit to apply the update unconditionally.
@@ -51,7 +49,7 @@ public struct BetaManagedAgentsUpdateAgentParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
         case system
         case tools

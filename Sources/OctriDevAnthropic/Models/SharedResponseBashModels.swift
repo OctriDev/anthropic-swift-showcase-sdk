@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedResponseBash domain models
-
-public indirect enum ResponseBashCodeExecutionToolResultBlockContent {
+public indirect enum ResponseBashCodeExecutionToolResultBlockContent: Sendable {
     case responseBashCodeExecutionToolResultError(ResponseBashCodeExecutionToolResultError)
     case responseBashCodeExecutionResultBlock(ResponseBashCodeExecutionResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -50,11 +48,10 @@ extension ResponseBashCodeExecutionToolResultBlockContent {
     }
 }
 
-/// Typed representation of the `ResponseBashCodeExecutionToolResultError` API schema.
-public struct ResponseBashCodeExecutionToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct ResponseBashCodeExecutionToolResultError: Codable, Sendable {
+    /// BashCodeExecutionToolResultErrorCode
     public var errorCode: BashCodeExecutionToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseBashCodeExecutionToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -89,13 +86,12 @@ extension ResponseBashCodeExecutionToolResultError {
     }
 }
 
-/// Typed representation of the `ResponseBashCodeExecutionToolResultBlock` API schema.
-public struct ResponseBashCodeExecutionToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct ResponseBashCodeExecutionToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: ResponseBashCodeExecutionToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseBashCodeExecutionToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -136,11 +132,10 @@ extension ResponseBashCodeExecutionToolResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseBashCodeExecutionOutputBlock` API schema.
-public struct ResponseBashCodeExecutionOutputBlock: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct ResponseBashCodeExecutionOutputBlock: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseBashCodeExecutionOutputBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -164,17 +159,16 @@ extension ResponseBashCodeExecutionOutputBlock {
     }
 }
 
-/// Typed representation of the `ResponseBashCodeExecutionResultBlock` API schema.
-public struct ResponseBashCodeExecutionResultBlock: Codable {
-    /// Required array value serialized in the `content` wire field.
+public struct ResponseBashCodeExecutionResultBlock: Codable, Sendable {
+    /// Content
     public var content: [ResponseBashCodeExecutionOutputBlock]
-    /// Required `integer` value serialized in the `return_code` wire field.
+    /// Return Code
     public var returnCode: Int
-    /// Required `string` value serialized in the `stderr` wire field.
+    /// Stderr
     public var stderr: String
-    /// Required `string` value serialized in the `stdout` wire field.
+    /// Stdout
     public var stdout: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseBashCodeExecutionResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -213,8 +207,7 @@ extension ResponseBashCodeExecutionResultBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseBashCodeExecutionToolResultBlockType: String, CaseIterable, Codable {
+public enum ResponseBashCodeExecutionToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case bashCodeExecutionToolResult = "bash_code_execution_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -231,8 +224,7 @@ public enum ResponseBashCodeExecutionToolResultBlockType: String, CaseIterable, 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseBashCodeExecutionToolResultErrorType: String, CaseIterable, Codable {
+public enum ResponseBashCodeExecutionToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case bashCodeExecutionToolResultError = "bash_code_execution_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -249,8 +241,7 @@ public enum ResponseBashCodeExecutionToolResultErrorType: String, CaseIterable, 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseBashCodeExecutionResultBlockType: String, CaseIterable, Codable {
+public enum ResponseBashCodeExecutionResultBlockType: String, CaseIterable, Codable, Sendable {
     case bashCodeExecutionResult = "bash_code_execution_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -267,8 +258,7 @@ public enum ResponseBashCodeExecutionResultBlockType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseBashCodeExecutionOutputBlockType: String, CaseIterable, Codable {
+public enum ResponseBashCodeExecutionOutputBlockType: String, CaseIterable, Codable, Sendable {
     case bashCodeExecutionOutput = "bash_code_execution_output"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -100,7 +100,7 @@ extension BetaOrganizationsRateLimitsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsRateLimitsPage {
+    public struct ListBetaOrganizationsRateLimitsPage: Sendable {
         public let data: BetaRateLimitListResponse
         public let items: [BetaRateLimit]
         public let hasMore: Bool

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ServiceAccounts domain models
-
 /// Partial update. `name` is immutable.
-public struct BetaServiceAccountUpdateParams: Codable {
+public struct BetaServiceAccountUpdateParams: Codable, Sendable {
     /// Replaces the description. Omit to leave unchanged; send `null` to clear (the field is stored as an empty
     /// string).
     public var description: String?
@@ -21,7 +19,7 @@ public struct BetaServiceAccountUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
         case organizationRole = "organization_role"
     }
@@ -54,8 +52,7 @@ extension BetaServiceAccountUpdateParams {
     }
 }
 
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberUpdateParams` API schema.
-public struct BetaServiceAccountWorkspaceMemberUpdateParams: Codable {
+public struct BetaServiceAccountWorkspaceMemberUpdateParams: Codable, Sendable {
     /// New role for the service account in this workspace.
     public var workspaceRole: BetaNoBillingWorkspaceRoleSchema
 
@@ -75,7 +72,6 @@ extension BetaServiceAccountWorkspaceMemberUpdateParams {
     }
 }
 
-/// Optional enumerated value serialized in the `organization_role` wire field.
 public struct BetaServiceAccountUpdateParamsOrganizationRolePreset: SdkOpenEnum {
     public let rawValue: String
 

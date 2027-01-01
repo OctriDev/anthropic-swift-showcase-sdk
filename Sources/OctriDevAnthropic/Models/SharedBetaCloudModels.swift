@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaCloud domain models
-
-public indirect enum BetaCloudConfigNetworking {
+public indirect enum BetaCloudConfigNetworking: Sendable {
     case betaUnrestrictedNetwork(BetaUnrestrictedNetwork)
     case betaLimitedNetwork(BetaLimitedNetwork)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,7 +46,7 @@ extension BetaCloudConfigNetworking {
     }
 }
 
-public indirect enum BetaCloudConfigParamsNetworking {
+public indirect enum BetaCloudConfigParamsNetworking: Sendable {
     case betaUnrestrictedNetwork(BetaUnrestrictedNetwork)
     case betaLimitedNetworkParams(BetaLimitedNetworkParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -92,7 +90,7 @@ extension BetaCloudConfigParamsNetworking {
 }
 
 /// `cloud` environment configuration.
-public struct BetaCloudConfig: Codable {
+public struct BetaCloudConfig: Codable, Sendable {
     /// Network configuration policy.
     public var networking: BetaCloudConfigNetworking
     /// Package manager configuration.
@@ -126,7 +124,7 @@ extension BetaCloudConfig {
 
 /// Request params for `cloud` environment configuration. Fields default to null; on update, omitted fields preserve
 /// the existing value.
-public struct BetaCloudConfigParams: Codable {
+public struct BetaCloudConfigParams: Codable, Sendable {
     /// Environment type
     public var type: BetaCloudConfigParamsType
     /// Network configuration policy. Omit on update to preserve the existing value.
@@ -144,7 +142,7 @@ public struct BetaCloudConfigParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case networking
         case packages
     }
@@ -184,7 +182,7 @@ extension BetaCloudConfigParams {
 }
 
 /// Environment type
-public enum BetaCloudConfigParamsType: String, CaseIterable, Codable {
+public enum BetaCloudConfigParamsType: String, CaseIterable, Codable, Sendable {
     case cloud
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -202,7 +200,7 @@ public enum BetaCloudConfigParamsType: String, CaseIterable, Codable {
 }
 
 /// Environment type
-public enum BetaCloudConfigType: String, CaseIterable, Codable {
+public enum BetaCloudConfigType: String, CaseIterable, Codable, Sendable {
     case cloud
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

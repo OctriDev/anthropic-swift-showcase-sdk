@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ClaudeCodeBetaTrue domain models
-
-public indirect enum BetaClaudeCodeUsageReportItemActor {
+public indirect enum BetaClaudeCodeUsageReportItemActor: Sendable {
     case betaClaudeCodeUserActor(BetaClaudeCodeUserActor)
     case betaClaudeCodeApiActor(BetaClaudeCodeApiActor)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,8 +46,7 @@ extension BetaClaudeCodeUsageReportItemActor {
     }
 }
 
-/// Typed representation of the `BetaClaudeCodeApiActor` API schema.
-public struct BetaClaudeCodeApiActor: Codable {
+public struct BetaClaudeCodeApiActor: Codable, Sendable {
     /// Name of the API key used to perform Claude Code actions.
     public var apiKeyName: String
     /// Actor type. Always `"api_actor"` for an API key.
@@ -76,8 +73,7 @@ extension BetaClaudeCodeApiActor {
     }
 }
 
-/// Typed representation of the `BetaClaudeCodeUsageReportItem` API schema.
-public struct BetaClaudeCodeUsageReportItem: Codable {
+public struct BetaClaudeCodeUsageReportItem: Codable, Sendable {
     /// The user or API key that performed the Claude Code actions.
     public var actor: BetaClaudeCodeUsageReportItemActor
     /// Core productivity metrics measuring Claude Code usage and impact.
@@ -157,8 +153,7 @@ extension BetaClaudeCodeUsageReportItem {
     }
 }
 
-/// Typed representation of the `BetaClaudeCodeUserActor` API schema.
-public struct BetaClaudeCodeUserActor: Codable {
+public struct BetaClaudeCodeUserActor: Codable, Sendable {
     /// Email address of the user who performed Claude Code actions.
     public var emailAddress: String
     /// Actor type. Always `"user_actor"` for a user.
@@ -185,8 +180,7 @@ extension BetaClaudeCodeUserActor {
     }
 }
 
-/// Typed representation of the `BetaModelBreakdown` API schema.
-public struct BetaModelBreakdown: Codable {
+public struct BetaModelBreakdown: Codable, Sendable {
     /// Estimated cost for using this model
     public var estimatedCost: BetaEstimatedCost
     /// Name of the AI model used for Claude Code interactions.
@@ -216,8 +210,7 @@ extension BetaModelBreakdown {
     }
 }
 
-/// Typed representation of the `BetaApprovalMetrics` API schema.
-public struct BetaApprovalMetrics: Codable {
+public struct BetaApprovalMetrics: Codable, Sendable {
     /// Number of tool action proposals that the user accepted.
     public var accepted: Int
     /// Number of tool action proposals that the user rejected.
@@ -242,8 +235,7 @@ extension BetaApprovalMetrics {
     }
 }
 
-/// Typed representation of the `BetaEstimatedCost` API schema.
-public struct BetaEstimatedCost: Codable {
+public struct BetaEstimatedCost: Codable, Sendable {
     /// Estimated cost amount in minor currency units (e.g., cents for USD).
     public var amount: Int
     /// Currency code for the estimated cost (e.g., 'USD').
@@ -268,8 +260,7 @@ extension BetaEstimatedCost {
     }
 }
 
-/// Typed representation of the `BetaGetClaudeCodeUsageReportResponse` API schema.
-public struct BetaGetClaudeCodeUsageReportResponse: Codable, SdkResource {
+public struct BetaGetClaudeCodeUsageReportResponse: Codable, Sendable, SdkResource {
     /// List of Claude Code usage records for the requested date.
     public var data: [BetaClaudeCodeUsageReportItem]
     /// True if there are more records available beyond the current page.
@@ -300,8 +291,7 @@ extension BetaGetClaudeCodeUsageReportResponse {
     }
 }
 
-/// Typed representation of the `BetaCoreMetrics` API schema.
-public struct BetaCoreMetrics: Codable {
+public struct BetaCoreMetrics: Codable, Sendable {
     /// Number of git commits created through Claude Code's commit functionality.
     public var commitsByClaudeCode: Int
     /// Statistics on code changes made through Claude Code.
@@ -341,8 +331,7 @@ extension BetaCoreMetrics {
     }
 }
 
-/// Typed representation of the `BetaLinesOfCode` API schema.
-public struct BetaLinesOfCode: Codable {
+public struct BetaLinesOfCode: Codable, Sendable {
     /// Total number of lines of code added across all files by Claude Code.
     public var added: Int
     /// Total number of lines of code removed across all files by Claude Code.
@@ -367,8 +356,7 @@ extension BetaLinesOfCode {
     }
 }
 
-/// Typed representation of the `BetaTokenUsage` API schema.
-public struct BetaTokenUsage: Codable {
+public struct BetaTokenUsage: Codable, Sendable {
     /// Number of cache creation tokens consumed by this model.
     public var cacheCreation: Int
     /// Number of cache read tokens consumed by this model.
@@ -403,7 +391,6 @@ extension BetaTokenUsage {
     }
 }
 
-/// Typed representation of the `BetaCustomerType` API schema.
 public struct BetaCustomerType: SdkOpenEnum {
     public let rawValue: String
 
@@ -413,7 +400,6 @@ public struct BetaCustomerType: SdkOpenEnum {
     public static let subscription: Self = "subscription"
 }
 
-/// Typed representation of the `BetaSubscriptionType` API schema.
 public struct BetaSubscriptionType: SdkOpenEnum {
     public let rawValue: String
 
@@ -424,7 +410,7 @@ public struct BetaSubscriptionType: SdkOpenEnum {
 }
 
 /// Actor type. Always `"api_actor"` for an API key.
-public enum BetaClaudeCodeApiActorType: String, CaseIterable, Codable {
+public enum BetaClaudeCodeApiActorType: String, CaseIterable, Codable, Sendable {
     case apiActor = "api_actor"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -442,7 +428,7 @@ public enum BetaClaudeCodeApiActorType: String, CaseIterable, Codable {
 }
 
 /// Actor type. Always `"user_actor"` for a user.
-public enum BetaClaudeCodeUserActorType: String, CaseIterable, Codable {
+public enum BetaClaudeCodeUserActorType: String, CaseIterable, Codable, Sendable {
     case userActor = "user_actor"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

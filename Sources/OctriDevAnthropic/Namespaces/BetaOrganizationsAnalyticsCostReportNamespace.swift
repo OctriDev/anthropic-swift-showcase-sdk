@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsAnalyticsCostReportNamespace {
+public final class BetaOrganizationsAnalyticsCostReportNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken down
-/// by product, model, context window, inference region, speed, cost type, or token type. Available to organizations on
-/// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
+    /// down by product, model, context window, inference region, speed, cost type, or token type. Available to
+    /// organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func retrieve(
         options: BetaOrganizationsAnalyticsCostReportMethods.RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil
@@ -27,9 +27,9 @@ public class BetaOrganizationsAnalyticsCostReportNamespace {
         )
     }
 
-/// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken down
-/// by product, model, context window, inference region, speed, cost type, or token type. Available to organizations on
-/// a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get cost in USD over time across a date range. Returns cost bucketed by minute, hour, or day, optionally broken
+    /// down by product, model, context window, inference region, speed, cost type, or token type. Available to
+    /// organizations on a Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func retrievePaginated(
         options: BetaOrganizationsAnalyticsCostReportMethods.RetrieveBetaOrganizationsAnalyticsCostReportOptions,
         requestOptions: RequestOptions? = nil

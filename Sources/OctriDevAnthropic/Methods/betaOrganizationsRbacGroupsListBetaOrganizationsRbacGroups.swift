@@ -80,7 +80,7 @@ extension BetaOrganizationsRbacGroupsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsRbacGroupsPage {
+    public struct ListBetaOrganizationsRbacGroupsPage: Sendable {
         public let data: BetaRbacGroupList
         public let items: [BetaRbacGroup]
         public let hasMore: Bool

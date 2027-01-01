@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Resources domain models
-
-public indirect enum BetaManagedAgentsGetSessionResource {
+public indirect enum BetaManagedAgentsGetSessionResource: Sendable {
     case betaManagedAgentsGitHubRepositoryResource(BetaManagedAgentsGitHubRepositoryResource)
     case betaManagedAgentsFileResource(BetaManagedAgentsFileResource)
     case betaManagedAgentsMemoryStoreResource(BetaManagedAgentsMemoryStoreResource)
@@ -54,7 +52,7 @@ extension BetaManagedAgentsGetSessionResource {
     }
 }
 
-public indirect enum BetaManagedAgentsUpdateSessionResource {
+public indirect enum BetaManagedAgentsUpdateSessionResource: Sendable {
     case betaManagedAgentsGitHubRepositoryResource(BetaManagedAgentsGitHubRepositoryResource)
     case betaManagedAgentsFileResource(BetaManagedAgentsFileResource)
     case betaManagedAgentsMemoryStoreResource(BetaManagedAgentsMemoryStoreResource)
@@ -104,7 +102,7 @@ extension BetaManagedAgentsUpdateSessionResource {
 }
 
 /// Request parameters for updating a session resource.
-public struct BetaManagedAgentsUpdateSessionResourceParams: Codable {
+public struct BetaManagedAgentsUpdateSessionResourceParams: Codable, Sendable {
     /// New authorization token for the resource. Currently only `github_repository` resources support token
     /// rotation.
     public var authorizationToken: String
@@ -128,10 +126,8 @@ extension BetaManagedAgentsUpdateSessionResourceParams {
 }
 
 /// Confirmation of resource deletion.
-public struct BetaManagedAgentsDeleteSessionResource: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsDeleteSessionResource: Codable, Sendable, SdkResource {
     public var type: BetaManagedAgentsDeleteSessionResourceType
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
     public var sdkResource = SdkResourceContext()
 
@@ -154,7 +150,6 @@ extension BetaManagedAgentsDeleteSessionResource {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct BetaManagedAgentsDeleteSessionResourceType: SdkOpenEnum {
     public let rawValue: String
 

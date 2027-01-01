@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsRbacGroupsNamespace {
+public final class BetaOrganizationsRbacGroupsNamespace: Sendable {
     let config: ClientConfig
     public let members: BetaOrganizationsRbacGroupsMembersNamespace
     public init(config: ClientConfig) {
@@ -15,8 +15,8 @@ public class BetaOrganizationsRbacGroupsNamespace {
         members = BetaOrganizationsRbacGroupsMembersNamespace(config: config)
     }
 
-/// Create an RBAC Group in the Claude Enterprise tenant. Groups created via the API have source type `"direct"`. The
-/// RBAC Groups API is available to Claude Enterprise organizations only.
+    /// Create an RBAC Group in the Claude Enterprise tenant. Groups created via the API have source type `"direct"`.
+    /// The RBAC Groups API is available to Claude Enterprise organizations only.
     public func create(name: String, requestOptions: RequestOptions? = nil) async throws -> BetaRbacGroup {
         return try await BetaOrganizationsRbacGroupsMethods.createBetaOrganizationsRbacGroups(
             config: config,
@@ -25,8 +25,8 @@ public class BetaOrganizationsRbacGroupsNamespace {
         )
     }
 
-/// List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
-/// organizations only.
+    /// List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
+    /// organizations only.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -40,8 +40,8 @@ public class BetaOrganizationsRbacGroupsNamespace {
         )
     }
 
-/// List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
-/// organizations only.
+    /// List RBAC Groups in the Claude Enterprise tenant. The RBAC Groups API is available to Claude Enterprise
+    /// organizations only.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -55,9 +55,9 @@ public class BetaOrganizationsRbacGroupsNamespace {
         )
     }
 
-/// Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified
-/// via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude
-/// Enterprise organizations only.
+    /// Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be
+    /// modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is
+    /// available to Claude Enterprise organizations only.
     public func update(
         groupId: String,
         name: String? = nil,
@@ -71,9 +71,9 @@ public class BetaOrganizationsRbacGroupsNamespace {
         )
     }
 
-/// Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the
-/// API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude
-/// Enterprise organizations only.
+    /// Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via
+    /// the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available to Claude
+    /// Enterprise organizations only.
     public func delete(
         groupId: String,
         requestOptions: RequestOptions? = nil
@@ -85,7 +85,7 @@ public class BetaOrganizationsRbacGroupsNamespace {
         )
     }
 
-/// Retrieve an RBAC Group by ID. The RBAC Groups API is available to Claude Enterprise organizations only.
+    /// Retrieve an RBAC Group by ID. The RBAC Groups API is available to Claude Enterprise organizations only.
     public func retrieve(groupId: String, requestOptions: RequestOptions? = nil) async throws -> BetaRbacGroup {
         return try await BetaOrganizationsRbacGroupsMethods.retrieveBetaOrganizationsRbacGroups(
             config: config,

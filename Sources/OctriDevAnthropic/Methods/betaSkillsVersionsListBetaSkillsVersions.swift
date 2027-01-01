@@ -106,7 +106,7 @@ extension BetaSkillsVersionsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSkillsVersionsPage {
+    public struct ListBetaSkillsVersionsPage: Sendable {
         public let data: BetaListSkillVersionsResponse
         public let items: [BetaSkillVersion]
         public let hasMore: Bool

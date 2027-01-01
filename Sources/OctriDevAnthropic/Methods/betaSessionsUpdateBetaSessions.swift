@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BetaSessionsMethods {
-    public struct UpdateBetaSessionsOptions: Codable {
+    public struct UpdateBetaSessionsOptions: Codable, Sendable {
         public var sessionId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var anthropicWorkspaceId: String?

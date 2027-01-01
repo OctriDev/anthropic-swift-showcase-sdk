@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaEnvironmentsWorkNamespace {
+public final class BetaEnvironmentsWorkNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves queue statistics for an environment's work queue. Use the metrics to inspect queued and pending work and,
-/// when workers send `Anthropic-Worker-ID` with poll requests, the number of workers polling recently.
+    /// Retrieves queue statistics for an environment's work queue. Use the metrics to inspect queued and pending work
+    /// and, when workers send `Anthropic-Worker-ID` with poll requests, the number of workers polling recently.
     ///
     /// Get statistics about the work queue for an environment.
     public func retrieveStats(
@@ -34,8 +34,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The SDK
-/// and CLI environment workers call this operation automatically; you generally do not need to invoke it directly.
+    /// Retrieves the next available work item from an environment's queue, optionally waiting for work to arrive. The
+    /// SDK and CLI environment workers call this operation automatically; you generally do not need to invoke it
+    /// directly.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -61,8 +62,8 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI environment
-/// workers call this operation automatically as part of handling work in self-hosted environments.
+    /// Acknowledges receipt of a work item, moving it from the queue into the starting state. The SDK and CLI
+    /// environment workers call this operation automatically as part of handling work in self-hosted environments.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -85,8 +86,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI environment
-/// workers call this operation automatically; send the previous heartbeat value for conditional updates.
+    /// Records a heartbeat for a work item to maintain its lease in a self-hosted environment. The SDK and CLI
+    /// environment workers call this operation automatically; send the previous heartbeat value for conditional
+    /// updates.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -112,9 +114,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and CLI
-/// environment workers call this operation automatically; set `force` to true only when you want to skip graceful
-/// shutdown.
+    /// Stops a work item in a self-hosted environment, initiating a graceful shutdown or an immediate stop. The SDK and
+    /// CLI environment workers call this operation automatically; set `force` to true only when you want to skip
+    /// graceful shutdown.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -140,8 +142,8 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
-/// call this operation automatically as part of managing work in self-hosted environments.
+    /// Retrieves detailed information about a specific work item in an environment. The SDK and CLI environment workers
+    /// call this operation automatically as part of managing work in self-hosted environments.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -163,9 +165,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings to
-/// add or replace values, or to null to delete them; omitting the `metadata` field is not supported. The SDK and CLI
-/// environment workers call this operation automatically, so you do not need to invoke it directly.
+    /// Updates metadata on a work item in a self-hosted environment using merge semantics. Set metadata keys to strings
+    /// to add or replace values, or to null to delete them; omitting the `metadata` field is not supported. The SDK and
+    /// CLI environment workers call this operation automatically, so you do not need to invoke it directly.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -189,9 +191,9 @@ public class BetaEnvironmentsWorkNamespace {
         )
     }
 
-/// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
-/// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
-/// environment workers call this operation automatically, so you do not need to invoke it directly.
+    /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
+    /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
+    /// environment workers call this operation automatically, so you do not need to invoke it directly.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do
@@ -217,9 +219,9 @@ public class BetaEnvironmentsWorkNamespace {
 }
 
 extension BetaEnvironmentsWorkNamespace {
-/// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
-/// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
-/// environment workers call this operation automatically, so you do not need to invoke it directly.
+    /// Lists work items in a self-hosted environment for the environment worker to execute. Use `limit` to set the page
+    /// size and pass the opaque `page` cursor from a previous response to continue through results. The SDK and CLI
+    /// environment workers call this operation automatically, so you do not need to invoke it directly.
     ///
     /// Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI,
     /// for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do

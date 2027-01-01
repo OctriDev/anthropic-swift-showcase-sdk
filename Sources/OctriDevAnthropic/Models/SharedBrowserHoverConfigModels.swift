@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBrowser domain models
-
 /// ``hover``'s config overrides.
-public struct BrowserHoverConfig: Codable {
+public struct BrowserHoverConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -21,7 +19,7 @@ public struct BrowserHoverConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -51,7 +49,7 @@ extension BrowserHoverConfig {
 }
 
 /// ``find``'s config overrides.
-public struct BrowserFindConfig: Codable {
+public struct BrowserFindConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -66,7 +64,7 @@ public struct BrowserFindConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -96,7 +94,7 @@ extension BrowserFindConfig {
 }
 
 /// ``type``'s config overrides.
-public struct BrowserTypeConfig: Codable {
+public struct BrowserTypeConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -111,7 +109,7 @@ public struct BrowserTypeConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -141,7 +139,7 @@ extension BrowserTypeConfig {
 }
 
 /// ``mouse_move``'s config overrides.
-public struct BrowserMouseMoveConfig: Codable {
+public struct BrowserMouseMoveConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -156,7 +154,7 @@ public struct BrowserMouseMoveConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -186,7 +184,7 @@ extension BrowserMouseMoveConfig {
 }
 
 /// ``scroll_to``'s config overrides.
-public struct BrowserScrollToConfig: Codable {
+public struct BrowserScrollToConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -201,7 +199,7 @@ public struct BrowserScrollToConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -234,10 +232,10 @@ extension BrowserScrollToConfig {
 /// not an event log. Carries only the `tab_id`; the tab's `title` and `url` live on its `tabs` entry, which must
 /// include the same `tab_id`. A tab opened during a failed call gets no deferred `tab_opened`; it simply appears in
 /// the next result's `tabs` inventory.
-public struct BrowserStateChangeTabOpened: Codable {
+public struct BrowserStateChangeTabOpened: Codable, Sendable {
     /// The `tab_id` of the opened tab, present in `tabs`.
     public var tabId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BrowserStateChangeTabOpenedType
 
     enum CodingKeys: String, CodingKey {
@@ -266,7 +264,7 @@ extension BrowserStateChangeTabOpened {
 }
 
 /// ``screenshot``'s config overrides.
-public struct BrowserScreenshotConfig: Codable {
+public struct BrowserScreenshotConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -281,7 +279,7 @@ public struct BrowserScreenshotConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -311,7 +309,7 @@ extension BrowserScreenshotConfig {
 }
 
 /// ``close_tab``'s config overrides.
-public struct BrowserCloseTabConfig: Codable {
+public struct BrowserCloseTabConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -326,7 +324,7 @@ public struct BrowserCloseTabConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -356,7 +354,7 @@ extension BrowserCloseTabConfig {
 }
 
 /// ``key``'s config overrides.
-public struct BrowserKeyConfig: Codable {
+public struct BrowserKeyConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -371,7 +369,7 @@ public struct BrowserKeyConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -401,7 +399,7 @@ extension BrowserKeyConfig {
 }
 
 /// ``switch_tab``'s config overrides.
-public struct BrowserSwitchTabConfig: Codable {
+public struct BrowserSwitchTabConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -416,7 +414,7 @@ public struct BrowserSwitchTabConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }

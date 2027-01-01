@@ -96,7 +96,7 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsSpendLimitIncreaseRequestsPage {
+    public struct ListBetaOrganizationsSpendLimitIncreaseRequestsPage: Sendable {
         public let data: BetaSpendLimitIncreaseRequestListResponse
         public let items: [BetaSpendLimitIncreaseRequestSchema]
         public let hasMore: Bool

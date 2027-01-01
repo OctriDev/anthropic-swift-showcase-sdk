@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaBrowser domain models
-
 /// ``list_tabs``'s config overrides.
-public struct BetaBrowserListTabsConfig: Codable {
+public struct BetaBrowserListTabsConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -21,7 +19,7 @@ public struct BetaBrowserListTabsConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -51,7 +49,7 @@ extension BetaBrowserListTabsConfig {
 }
 
 /// ``zoom``'s config overrides.
-public struct BetaBrowserZoomConfig: Codable {
+public struct BetaBrowserZoomConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -66,7 +64,7 @@ public struct BetaBrowserZoomConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -99,68 +97,37 @@ extension BetaBrowserZoomConfig {
 /// member name — the same name the member's ``tool_use`` blocks carry. Every member is an accepted key, and a
 /// member's defaults apply wherever its key is absent. Unknown keys are rejected: the field set is this toolset
 /// version's complete member set.
-public struct BetaBrowserToolsetConfigs: Codable {
-    /// Optional API value serialized in the `close_tab` wire field.
+public struct BetaBrowserToolsetConfigs: Codable, Sendable {
     public var closeTab: BetaBrowserCloseTabConfig?
-    /// Optional API value serialized in the `double_click` wire field.
     public var doubleClick: BetaBrowserDoubleClickConfig?
-    /// Optional API value serialized in the `file_upload` wire field.
     public var fileUpload: BetaBrowserFileUploadConfig?
-    /// Optional API value serialized in the `find` wire field.
     public var find: BetaBrowserFindConfig?
-    /// Optional API value serialized in the `form_input` wire field.
     public var formInput: BetaBrowserFormInputConfig?
-    /// Optional API value serialized in the `get_page_text` wire field.
     public var getPageText: BetaBrowserGetPageTextConfig?
-    /// Optional API value serialized in the `hold_key` wire field.
     public var holdKey: BetaBrowserHoldKeyConfig?
-    /// Optional API value serialized in the `hover` wire field.
     public var hover: BetaBrowserHoverConfig?
-    /// Optional API value serialized in the `javascript_exec` wire field.
     public var javascriptExec: BetaBrowserJavascriptExecConfig?
-    /// Optional API value serialized in the `key` wire field.
     public var key: BetaBrowserKeyConfig?
-    /// Optional API value serialized in the `left_click` wire field.
     public var leftClick: BetaBrowserLeftClickConfig?
-    /// Optional API value serialized in the `left_click_drag` wire field.
     public var leftClickDrag: BetaBrowserLeftClickDragConfig?
-    /// Optional API value serialized in the `left_mouse_down` wire field.
     public var leftMouseDown: BetaBrowserLeftMouseDownConfig?
-    /// Optional API value serialized in the `left_mouse_up` wire field.
     public var leftMouseUp: BetaBrowserLeftMouseUpConfig?
-    /// Optional API value serialized in the `list_tabs` wire field.
     public var listTabs: BetaBrowserListTabsConfig?
-    /// Optional API value serialized in the `middle_click` wire field.
     public var middleClick: BetaBrowserMiddleClickConfig?
-    /// Optional API value serialized in the `mouse_move` wire field.
     public var mouseMove: BetaBrowserMouseMoveConfig?
-    /// Optional API value serialized in the `navigate` wire field.
     public var navigate: BetaBrowserNavigateConfig?
-    /// Optional API value serialized in the `new_tab` wire field.
     public var newTab: BetaBrowserNewTabConfig?
-    /// Optional API value serialized in the `read_console` wire field.
     public var readConsole: BetaBrowserReadConsoleConfig?
-    /// Optional API value serialized in the `read_network` wire field.
     public var readNetwork: BetaBrowserReadNetworkConfig?
-    /// Optional API value serialized in the `read_page` wire field.
     public var readPage: BetaBrowserReadPageConfig?
-    /// Optional API value serialized in the `right_click` wire field.
     public var rightClick: BetaBrowserRightClickConfig?
-    /// Optional API value serialized in the `screenshot` wire field.
     public var screenshot: BetaBrowserScreenshotConfig?
-    /// Optional API value serialized in the `scroll` wire field.
     public var scroll: BetaBrowserScrollConfig?
-    /// Optional API value serialized in the `scroll_to` wire field.
     public var scrollTo: BetaBrowserScrollToConfig?
-    /// Optional API value serialized in the `switch_tab` wire field.
     public var switchTab: BetaBrowserSwitchTabConfig?
-    /// Optional API value serialized in the `triple_click` wire field.
     public var tripleClick: BetaBrowserTripleClickConfig?
-    /// Optional API value serialized in the `type` wire field.
     public var type: BetaBrowserTypeConfig?
-    /// Optional API value serialized in the `wait` wire field.
     public var wait: BetaBrowserWaitConfig?
-    /// Optional API value serialized in the `zoom` wire field.
     public var zoom: BetaBrowserZoomConfig?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -200,7 +167,7 @@ public struct BetaBrowserToolsetConfigs: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case closeTab = "close_tab"
         case doubleClick = "double_click"
         case fileUpload = "file_upload"
@@ -379,7 +346,7 @@ extension BetaBrowserToolsetConfigs {
 }
 
 /// ``find``'s config overrides.
-public struct BetaBrowserFindConfig: Codable {
+public struct BetaBrowserFindConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -394,7 +361,7 @@ public struct BetaBrowserFindConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -424,10 +391,10 @@ extension BetaBrowserFindConfig {
 }
 
 /// A file download that started during this call.
-public struct BetaBrowserStateChangeDownloadStarted: Codable {
+public struct BetaBrowserStateChangeDownloadStarted: Codable, Sendable {
     /// The caller-assigned identifier for this download, stable across the state changes reporting it.
     public var downloadId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaBrowserStateChangeDownloadStartedType
     /// The final post-redirect URL the download was served from.
     public var url: String
@@ -473,7 +440,7 @@ extension BetaBrowserStateChangeDownloadStarted {
 }
 
 /// ``new_tab``'s config overrides.
-public struct BetaBrowserNewTabConfig: Codable {
+public struct BetaBrowserNewTabConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -488,7 +455,7 @@ public struct BetaBrowserNewTabConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -518,7 +485,7 @@ extension BetaBrowserNewTabConfig {
 }
 
 /// ``left_click``'s config overrides.
-public struct BetaBrowserLeftClickConfig: Codable {
+public struct BetaBrowserLeftClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -533,7 +500,7 @@ public struct BetaBrowserLeftClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -563,7 +530,7 @@ extension BetaBrowserLeftClickConfig {
 }
 
 /// ``mouse_move``'s config overrides.
-public struct BetaBrowserMouseMoveConfig: Codable {
+public struct BetaBrowserMouseMoveConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -578,7 +545,7 @@ public struct BetaBrowserMouseMoveConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -599,6 +566,51 @@ extension BetaBrowserMouseMoveConfig {
 }
 
 extension BetaBrowserMouseMoveConfig {
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
+        try container.encodeIfPresent(enabled, forKey: .enabled)
+        try encoder.sdkEncodeNulls(clear.map(\.rawValue))
+    }
+}
+
+/// ``left_mouse_down``'s config overrides.
+public struct BetaBrowserLeftMouseDownConfig: Codable, Sendable {
+    /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
+    public var deferLoading: Bool?
+    /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
+    /// member whose enabled resolves false is withheld from the served schema.
+    public var enabled: Bool?
+    /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
+    public var clear: Set<ClearableField> = []
+
+    enum CodingKeys: String, CodingKey {
+        case deferLoading = "defer_loading"
+        case enabled
+    }
+
+    /// The fields that may be cleared.
+    public enum ClearableField: String, Sendable {
+        case deferLoading = "defer_loading"
+        case enabled
+    }
+
+    public init(deferLoading: Bool? = nil, enabled: Bool? = nil, clear: Set<ClearableField> = []) {
+        self.deferLoading = deferLoading
+        self.enabled = enabled
+        self.clear = clear
+    }
+}
+
+extension BetaBrowserLeftMouseDownConfig {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.deferLoading = try container.sdkDecodeIfPresent(.deferLoading)
+        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+    }
+}
+
+extension BetaBrowserLeftMouseDownConfig {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)

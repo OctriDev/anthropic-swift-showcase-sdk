@@ -3,46 +3,27 @@
 
 import Foundation
 
-// SharedComputer domain models
-
 /// Per-member configuration for ``computer_toolset_20260801``: one optional field per member tool, keyed by the
 /// member name — the same name the member's ``tool_use`` blocks carry. Every member is an accepted key, and a
 /// member's defaults apply wherever its key is absent. Unknown keys are rejected: the field set is this toolset
 /// version's complete member set.
-public struct ComputerToolsetConfigs: Codable {
-    /// Optional API value serialized in the `cursor_position` wire field.
+public struct ComputerToolsetConfigs: Codable, Sendable {
     public var cursorPosition: ComputerCursorPositionConfig?
-    /// Optional API value serialized in the `double_click` wire field.
     public var doubleClick: ComputerDoubleClickConfig?
-    /// Optional API value serialized in the `hold_key` wire field.
     public var holdKey: ComputerHoldKeyConfig?
-    /// Optional API value serialized in the `key` wire field.
     public var key: ComputerKeyConfig?
-    /// Optional API value serialized in the `left_click` wire field.
     public var leftClick: ComputerLeftClickConfig?
-    /// Optional API value serialized in the `left_click_drag` wire field.
     public var leftClickDrag: ComputerLeftClickDragConfig?
-    /// Optional API value serialized in the `left_mouse_down` wire field.
     public var leftMouseDown: ComputerLeftMouseDownConfig?
-    /// Optional API value serialized in the `left_mouse_up` wire field.
     public var leftMouseUp: ComputerLeftMouseUpConfig?
-    /// Optional API value serialized in the `middle_click` wire field.
     public var middleClick: ComputerMiddleClickConfig?
-    /// Optional API value serialized in the `mouse_move` wire field.
     public var mouseMove: ComputerMouseMoveConfig?
-    /// Optional API value serialized in the `right_click` wire field.
     public var rightClick: ComputerRightClickConfig?
-    /// Optional API value serialized in the `screenshot` wire field.
     public var screenshot: ComputerScreenshotConfig?
-    /// Optional API value serialized in the `scroll` wire field.
     public var scroll: ComputerScrollConfig?
-    /// Optional API value serialized in the `triple_click` wire field.
     public var tripleClick: ComputerTripleClickConfig?
-    /// Optional API value serialized in the `type` wire field.
     public var type: ComputerTypeConfig?
-    /// Optional API value serialized in the `wait` wire field.
     public var wait: ComputerWaitConfig?
-    /// Optional API value serialized in the `zoom` wire field.
     public var zoom: ComputerZoomConfig?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -68,7 +49,7 @@ public struct ComputerToolsetConfigs: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cursorPosition = "cursor_position"
         case doubleClick = "double_click"
         case holdKey = "hold_key"
@@ -177,7 +158,7 @@ extension ComputerToolsetConfigs {
 }
 
 /// ``type``'s config overrides.
-public struct ComputerTypeConfig: Codable {
+public struct ComputerTypeConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -192,7 +173,7 @@ public struct ComputerTypeConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -222,7 +203,7 @@ extension ComputerTypeConfig {
 }
 
 /// ``double_click``'s config overrides.
-public struct ComputerDoubleClickConfig: Codable {
+public struct ComputerDoubleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -237,7 +218,7 @@ public struct ComputerDoubleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -267,7 +248,7 @@ extension ComputerDoubleClickConfig {
 }
 
 /// ``left_click``'s config overrides.
-public struct ComputerLeftClickConfig: Codable {
+public struct ComputerLeftClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -282,7 +263,7 @@ public struct ComputerLeftClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -312,7 +293,7 @@ extension ComputerLeftClickConfig {
 }
 
 /// ``wait``'s config overrides.
-public struct ComputerWaitConfig: Codable {
+public struct ComputerWaitConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -327,7 +308,7 @@ public struct ComputerWaitConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -356,7 +337,7 @@ extension ComputerWaitConfig {
     }
 }
 
-public indirect enum ComputerToolset20260801CacheControl {
+public indirect enum ComputerToolset20260801CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -397,7 +378,7 @@ extension ComputerToolset20260801CacheControl {
 }
 
 /// ``right_click``'s config overrides.
-public struct ComputerRightClickConfig: Codable {
+public struct ComputerRightClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -412,7 +393,7 @@ public struct ComputerRightClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -442,7 +423,7 @@ extension ComputerRightClickConfig {
 }
 
 /// ``hold_key``'s config overrides.
-public struct ComputerHoldKeyConfig: Codable {
+public struct ComputerHoldKeyConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -457,7 +438,7 @@ public struct ComputerHoldKeyConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -486,8 +467,7 @@ extension ComputerHoldKeyConfig {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ComputerToolset20260801Type: String, CaseIterable, Codable {
+public enum ComputerToolset20260801Type: String, CaseIterable, Codable, Sendable {
     case computerToolset20260801 = "computer_toolset_20260801"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -20,6 +20,7 @@ extension BetaOrganizationsTunnelsMethods {
     ///     `mcp-tunnels-2026-05-19` in this header.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func retrieveBetaOrganizationsTunnels(
         config: ClientConfig,
         tunnelId: String,

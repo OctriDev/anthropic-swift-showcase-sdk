@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SummariesBetaTrue domain models
-
 /// Per-day entry in the /summaries response.
-public struct BetaAnalyticsSingleDayActivitySummary: Codable {
+public struct BetaAnalyticsSingleDayActivitySummary: Codable, Sendable {
     /// Number of seats currently assigned to members. Null when the response is scoped to an RBAC group — seat
     /// assignment is org-wide and has no per-group analogue.
     public var assignedSeatCount: Int?
@@ -223,8 +221,8 @@ extension BetaAnalyticsSingleDayActivitySummary {
 }
 
 /// Response for GET /v1/organizations/analytics/summaries.
-public struct BetaAnalyticsActivitySummaryResponse: Codable, SdkResource {
-    /// Required array value serialized in the `summaries` wire field.
+public struct BetaAnalyticsActivitySummaryResponse: Codable, Sendable, SdkResource {
+    /// Summaries
     public var summaries: [BetaAnalyticsSingleDayActivitySummary]
     public var sdkResource = SdkResourceContext()
 

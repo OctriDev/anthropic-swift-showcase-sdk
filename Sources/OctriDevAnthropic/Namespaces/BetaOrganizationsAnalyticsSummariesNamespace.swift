@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsAnalyticsSummariesNamespace {
+public final class BetaOrganizationsAnalyticsSummariesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Get organization-wide activity summaries for a date range. Returns one entry per day from `starting_date`
-/// (inclusive) to `ending_date` (exclusive). Data is typically available with a 1-day lag and may be revised by a few
-/// percent over the following days: when `ending_date` is omitted it defaults to the most recent available day + 1, so
-/// the last entry covers the most recent available day. The series can be scoped to an RBAC group via
-/// `filter[]=rbac_group_id:{id}`. Available to organizations on a Claude Enterprise plan. Requires an API key with the
-/// `read:analytics` scope.
+    /// Get organization-wide activity summaries for a date range. Returns one entry per day from `starting_date`
+    /// (inclusive) to `ending_date` (exclusive). Data is typically available with a 1-day lag and may be revised by a
+    /// few percent over the following days: when `ending_date` is omitted it defaults to the most recent available day +
+    /// 1, so the last entry covers the most recent available day. The series can be scoped to an RBAC group via
+    /// `filter[]=rbac_group_id:{id}`. Available to organizations on a Claude Enterprise plan. Requires an API key with
+    /// the `read:analytics` scope.
     public func list(
         startingDate: String,
         endingDate: String? = nil,

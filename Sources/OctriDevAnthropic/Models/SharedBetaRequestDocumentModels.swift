@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestDocument domain models
-
-public indirect enum BetaRequestDocumentBlockSource {
+public indirect enum BetaRequestDocumentBlockSource: Sendable {
     case betaBase64PdfSource(BetaBase64PDFSource)
     case betaPlainTextSource(BetaPlainTextSource)
     case betaContentBlockSource(BetaContentBlockSource)
@@ -57,7 +55,7 @@ extension BetaRequestDocumentBlockSource {
     }
 }
 
-public indirect enum BetaRequestDocumentBlockCacheControl {
+public indirect enum BetaRequestDocumentBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -97,19 +95,17 @@ extension BetaRequestDocumentBlockCacheControl {
     }
 }
 
-/// Typed representation of the `BetaRequestDocumentBlock` API schema.
-public struct BetaRequestDocumentBlock: Codable {
-    /// Required API value serialized in the `source` wire field.
+public struct BetaRequestDocumentBlock: Codable, Sendable {
+    /// Source
     public var source: BetaRequestDocumentBlockSource
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestDocumentBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestDocumentBlockCacheControl?
-    /// Optional API value serialized in the `citations` wire field.
     public var citations: BetaRequestCitationsConfig?
-    /// Optional API value serialized in the `context` wire field.
+    /// Context
     public var context: String?
-    /// Optional API value serialized in the `title` wire field.
+    /// Title
     public var title: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -124,7 +120,7 @@ public struct BetaRequestDocumentBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case citations
         case context
@@ -177,8 +173,7 @@ extension BetaRequestDocumentBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestDocumentBlockType: String, CaseIterable, Codable {
+public enum BetaRequestDocumentBlockType: String, CaseIterable, Codable, Sendable {
     case document
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

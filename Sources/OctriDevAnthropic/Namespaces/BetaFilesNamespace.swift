@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaFilesNamespace {
+public final class BetaFilesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Uploads a file for use with the beta Files API. Send the file as multipart form data and optionally set
-/// `expires_in_seconds` to control when its bytes become unavailable; the value must be between 3600 and 7776000. The
-/// response includes the created file's metadata.
+    /// Uploads a file for use with the beta Files API. Send the file as multipart form data and optionally set
+    /// `expires_in_seconds` to control when its bytes become unavailable; the value must be between 3600 and 7776000.
+    /// The response includes the created file's metadata.
     public func upload(
         file: SdkUploadFile,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -33,8 +33,9 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate, or
-/// use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
+    /// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to
+    /// paginate, or use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or
+    /// `limit`.
     public func list(
         page: String? = nil,
         ids: [String]? = nil,
@@ -56,8 +57,9 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to paginate, or
-/// use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or `limit`.
+    /// Lists file metadata, with optional filtering by file IDs or scope. Use the `page` cursor and `limit` to
+    /// paginate, or use `ids[]` to retrieve a single page of selected files; `ids[]` cannot be combined with `page` or
+    /// `limit`.
     public func listPaginated(
         page: String? = nil,
         ids: [String]? = nil,
@@ -79,8 +81,8 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The response
-/// includes file details such as its filename, MIME type, size, and expiration time.
+    /// Retrieves metadata for a specific file. Use `file_id` to identify the file whose metadata you need. The response
+    /// includes file details such as its filename, MIME type, size, and expiration time.
     public func retrieve(
         fileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -96,8 +98,8 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A successful response confirms
-/// deletion by returning the deleted file's ID.
+    /// Deletes a file from the Files API. Supply `file_id` to identify the file to delete. A successful response
+    /// confirms deletion by returning the deleted file's ID.
     public func delete(
         fileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -113,8 +115,8 @@ public class BetaFilesNamespace {
         )
     }
 
-/// Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to retrieve. The
-/// successful response contains the file data as an octet stream.
+    /// Downloads the contents of a specific file. Supply `file_id` to identify which file's bytes to retrieve. The
+    /// successful response contains the file data as an octet stream.
     public func download(
         fileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,

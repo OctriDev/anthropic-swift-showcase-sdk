@@ -3,22 +3,19 @@
 
 import Foundation
 
-// SharedBetaText domain models
-
-/// Typed representation of the `BetaTextEditor_20241022` API schema.
-public struct BetaTextEditor20241022: Codable {
+public struct BetaTextEditor20241022: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaTextEditor20241022Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaTextEditor20241022Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaTextEditor20241022CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -36,7 +33,7 @@ public struct BetaTextEditor20241022: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -92,20 +89,19 @@ extension BetaTextEditor20241022 {
     }
 }
 
-/// Typed representation of the `BetaTextEditor_20250124` API schema.
-public struct BetaTextEditor20250124: Codable {
+public struct BetaTextEditor20250124: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaTextEditor20250124Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaTextEditor20250124Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaTextEditor20250124CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -123,7 +119,7 @@ public struct BetaTextEditor20250124: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -179,20 +175,19 @@ extension BetaTextEditor20250124 {
     }
 }
 
-/// Typed representation of the `BetaTextEditor_20250728` API schema.
-public struct BetaTextEditor20250728: Codable {
+public struct BetaTextEditor20250728: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaTextEditor20250728Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaTextEditor20250728Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaTextEditor20250728CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the
     /// full file.
@@ -214,7 +209,7 @@ public struct BetaTextEditor20250728: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case maxCharacters = "max_characters"
     }
@@ -275,7 +270,7 @@ extension BetaTextEditor20250728 {
     }
 }
 
-public indirect enum BetaTextEditor20250429CacheControl {
+public indirect enum BetaTextEditor20250429CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -315,20 +310,19 @@ extension BetaTextEditor20250429CacheControl {
     }
 }
 
-/// Typed representation of the `BetaTextEditor_20250429` API schema.
-public struct BetaTextEditor20250429: Codable {
+public struct BetaTextEditor20250429: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaTextEditor20250429Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaTextEditor20250429Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaTextEditor20250429CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -346,7 +340,7 @@ public struct BetaTextEditor20250429: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -402,7 +396,7 @@ extension BetaTextEditor20250429 {
     }
 }
 
-public indirect enum BetaTextEditor20250124CacheControl {
+public indirect enum BetaTextEditor20250124CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -442,7 +436,7 @@ extension BetaTextEditor20250124CacheControl {
     }
 }
 
-public indirect enum BetaTextEditor20250728CacheControl {
+public indirect enum BetaTextEditor20250728CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -482,7 +476,7 @@ extension BetaTextEditor20250728CacheControl {
     }
 }
 
-public indirect enum BetaTextEditor20241022CacheControl {
+public indirect enum BetaTextEditor20241022CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -522,8 +516,7 @@ extension BetaTextEditor20241022CacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaTextEditor20250728Type: String, CaseIterable, Codable {
+public enum BetaTextEditor20250728Type: String, CaseIterable, Codable, Sendable {
     case textEditor20250728 = "text_editor_20250728"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -541,7 +534,7 @@ public enum BetaTextEditor20250728Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaTextEditor20241022Name: String, CaseIterable, Codable {
+public enum BetaTextEditor20241022Name: String, CaseIterable, Codable, Sendable {
     case strReplaceEditor = "str_replace_editor"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -559,7 +552,7 @@ public enum BetaTextEditor20241022Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaTextEditor20250429Name: String, CaseIterable, Codable {
+public enum BetaTextEditor20250429Name: String, CaseIterable, Codable, Sendable {
     case strReplaceBasedEditTool = "str_replace_based_edit_tool"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -576,8 +569,7 @@ public enum BetaTextEditor20250429Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaTextEditor20250124Type: String, CaseIterable, Codable {
+public enum BetaTextEditor20250124Type: String, CaseIterable, Codable, Sendable {
     case textEditor20250124 = "text_editor_20250124"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -594,9 +586,26 @@ public enum BetaTextEditor20250124Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaTextEditor20250429Type: String, CaseIterable, Codable {
+public enum BetaTextEditor20250429Type: String, CaseIterable, Codable, Sendable {
     case textEditor20250429 = "text_editor_20250429"
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+/// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
+public enum BetaTextEditor20250728Name: String, CaseIterable, Codable, Sendable {
+    case strReplaceBasedEditTool = "str_replace_based_edit_tool"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

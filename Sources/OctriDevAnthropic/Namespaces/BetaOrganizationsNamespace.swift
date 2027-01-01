@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsNamespace {
+public final class BetaOrganizationsNamespace: Sendable {
     public let invites: BetaOrganizationsInvitesNamespace
     public let users: BetaOrganizationsUsersNamespace
     public let workspaces: BetaOrganizationsWorkspacesNamespace

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// EnvironmentsBetaTrue domain models
-
-public indirect enum BetaPublicEnvironmentCreateRequestConfig {
+public indirect enum BetaPublicEnvironmentCreateRequestConfig: Sendable {
     case betaCloudConfigParams(BetaCloudConfigParams)
     case betaSelfHostedConfigParams(BetaSelfHostedConfigParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -50,7 +48,7 @@ extension BetaPublicEnvironmentCreateRequestConfig {
 
 /// Response when listing environments. This response model uses opaque cursor-based pagination. Use the `page`
 /// query parameter with the value from `next_page` to fetch the next page.
-public struct BetaEnvironmentListResponse: Codable, SdkResource {
+public struct BetaEnvironmentListResponse: Codable, Sendable, SdkResource {
     /// List of environments.
     public var data: [BetaEnvironment]
     /// Token for fetching the next page of results. If `null`, there are no more results available. Pass this value
@@ -78,7 +76,7 @@ extension BetaEnvironmentListResponse {
 }
 
 /// Public API request to create a new environment (without org/account fields).
-public struct BetaPublicEnvironmentCreateRequest: Codable {
+public struct BetaPublicEnvironmentCreateRequest: Codable, Sendable {
     /// Human-readable name for the environment
     public var name: String
     /// Environment configuration
@@ -103,7 +101,7 @@ public struct BetaPublicEnvironmentCreateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case config
         case description
         case scope
@@ -151,7 +149,6 @@ extension BetaPublicEnvironmentCreateRequest {
     }
 }
 
-/// Optional enumerated value serialized in the `scope` wire field.
 public struct BetaPublicEnvironmentCreateRequestScopePreset: SdkOpenEnum {
     public let rawValue: String
 

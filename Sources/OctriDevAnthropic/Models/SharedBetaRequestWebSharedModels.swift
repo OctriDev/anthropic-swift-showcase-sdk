@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestWeb domain models
-
-public indirect enum BetaRequestWebFetchToolResultBlockCaller {
+public indirect enum BetaRequestWebFetchToolResultBlockCaller: Sendable {
     case betaDirectCaller(BetaDirectCaller)
     case betaServerToolCaller(BetaServerToolCaller)
     case betaServerToolCaller20260120(BetaServerToolCaller20260120)
@@ -53,7 +51,7 @@ extension BetaRequestWebFetchToolResultBlockCaller {
     }
 }
 
-public indirect enum BetaRequestWebFetchToolResultBlockContent {
+public indirect enum BetaRequestWebFetchToolResultBlockContent: Sendable {
     case betaRequestWebFetchToolResultError(BetaRequestWebFetchToolResultError)
     case betaRequestWebFetchResultBlock(BetaRequestWebFetchResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -99,7 +97,7 @@ extension BetaRequestWebFetchToolResultBlockContent {
     }
 }
 
-public indirect enum BetaRequestWebSearchToolResultBlockCaller {
+public indirect enum BetaRequestWebSearchToolResultBlockCaller: Sendable {
     case betaDirectCaller(BetaDirectCaller)
     case betaServerToolCaller(BetaServerToolCaller)
     case betaServerToolCaller20260120(BetaServerToolCaller20260120)
@@ -147,7 +145,7 @@ extension BetaRequestWebSearchToolResultBlockCaller {
     }
 }
 
-public indirect enum BetaRequestWebFetchToolResultBlockCacheControl {
+public indirect enum BetaRequestWebFetchToolResultBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -187,17 +185,16 @@ extension BetaRequestWebFetchToolResultBlockCacheControl {
     }
 }
 
-/// Typed representation of the `BetaRequestWebSearchToolResultBlock` API schema.
-public struct BetaRequestWebSearchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaRequestWebSearchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaRequestWebSearchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestWebSearchToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestWebSearchToolResultBlockCacheControl?
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: BetaRequestWebSearchToolResultBlockCaller?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -211,7 +208,7 @@ public struct BetaRequestWebSearchToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -259,17 +256,16 @@ extension BetaRequestWebSearchToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestWebSearchResultLocationCitation` API schema.
-public struct BetaRequestWebSearchResultLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct BetaRequestWebSearchResultLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `string` value serialized in the `encrypted_index` wire field.
+    /// Encrypted Index
     public var encryptedIndex: String
-    /// Required API value serialized in the `title` wire field.
+    /// Title
     public var title: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestWebSearchResultLocationCitationType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -329,11 +325,10 @@ extension BetaRequestWebSearchResultLocationCitation {
     }
 }
 
-/// Typed representation of the `BetaRequestWebFetchResultBlock` API schema.
-public struct BetaRequestWebFetchResultBlock: Codable {
-    /// Required object value serialized in the `content` wire field.
+public struct BetaRequestWebFetchResultBlock: Codable, Sendable {
+    /// RequestDocumentBlock
     public var content: BetaRequestDocumentBlock
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestWebFetchResultBlockType
     /// Fetched content URL
     public var url: String
@@ -350,7 +345,7 @@ public struct BetaRequestWebFetchResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case retrievedAt = "retrieved_at"
     }
 
@@ -392,17 +387,16 @@ extension BetaRequestWebFetchResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestWebSearchResultBlock` API schema.
-public struct BetaRequestWebSearchResultBlock: Codable {
-    /// Required `string` value serialized in the `encrypted_content` wire field.
+public struct BetaRequestWebSearchResultBlock: Codable, Sendable {
+    /// Encrypted Content
     public var encryptedContent: String
-    /// Required `string` value serialized in the `title` wire field.
+    /// Title
     public var title: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestWebSearchResultBlockType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
-    /// Optional `string` value serialized in the `page_age` wire field.
+    /// Page Age
     public var pageAge: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -416,7 +410,7 @@ public struct BetaRequestWebSearchResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case pageAge = "page_age"
     }
 
@@ -462,7 +456,7 @@ extension BetaRequestWebSearchResultBlock {
     }
 }
 
-public indirect enum BetaRequestWebSearchToolResultBlockContent {
+public indirect enum BetaRequestWebSearchToolResultBlockContent: Sendable {
     case betaRequestWebSearchResultBlockList([BetaRequestWebSearchResultBlock])
     case betaRequestWebSearchToolResultError(BetaRequestWebSearchToolResultError)
 }
@@ -491,11 +485,10 @@ extension BetaRequestWebSearchToolResultBlockContent: Codable {
     }
 }
 
-/// Typed representation of the `BetaRequestWebSearchToolResultError` API schema.
-public struct BetaRequestWebSearchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaRequestWebSearchToolResultError: Codable, Sendable {
+    /// WebSearchToolResultErrorCode
     public var errorCode: BetaWebSearchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestWebSearchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -519,11 +512,10 @@ extension BetaRequestWebSearchToolResultError {
     }
 }
 
-/// Typed representation of the `BetaRequestWebFetchToolResultError` API schema.
-public struct BetaRequestWebFetchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaRequestWebFetchToolResultError: Codable, Sendable {
+    /// WebFetchToolResultErrorCode
     public var errorCode: BetaWebFetchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestWebFetchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -547,17 +539,16 @@ extension BetaRequestWebFetchToolResultError {
     }
 }
 
-/// Typed representation of the `BetaRequestWebFetchToolResultBlock` API schema.
-public struct BetaRequestWebFetchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaRequestWebFetchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaRequestWebFetchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestWebFetchToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestWebFetchToolResultBlockCacheControl?
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: BetaRequestWebFetchToolResultBlockCaller?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -571,7 +562,7 @@ public struct BetaRequestWebFetchToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 

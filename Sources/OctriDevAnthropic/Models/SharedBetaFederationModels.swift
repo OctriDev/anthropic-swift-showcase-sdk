@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaFederation domain models
-
-public indirect enum BetaFederationIssuerJwks {
+public indirect enum BetaFederationIssuerJwks: Sendable {
     case betaJwksDiscovery(BetaJwksDiscovery)
     case betaJwksExplicitUrl(BetaJwksExplicitUrl)
     case betaJwksInline(BetaJwksInline)
@@ -56,7 +54,7 @@ extension BetaFederationIssuerJwks {
 /// the caller at exchange time when the rule is enabled for more than one). For rules enabled via `workspace_ids`
 /// or `applies_to_all_workspaces`, the target service account must be a member of that workspace (it is implicitly
 /// a member of the default workspace);…
-public struct BetaFederationRule: Codable, SdkResource {
+public struct BetaFederationRule: Codable, Sendable, SdkResource {
     /// When true, this rule is enabled for every workspace in the org (including ones created after the rule).
     /// `workspace_ids` is ignored at exchange time.
     public var appliesToAllWorkspaces: Bool
@@ -89,7 +87,7 @@ public struct BetaFederationRule: Codable, SdkResource {
     /// Lifetime in seconds of access tokens minted via this rule. Minted tokens are capped at `max(60, min(this
     /// value, 2 × remaining assertion validity))` seconds.
     public var tokenLifetimeSeconds: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaFederationRuleType
     /// When this rule was last updated.
     public var updatedAt: Date
@@ -206,7 +204,7 @@ extension BetaFederationRule {
 
 /// Registered external OIDC identity provider. Records an external IdP the organization trusts for the RFC 7523
 /// jwt-bearer grant. The `issuer_url` must match the JWT `iss` claim exactly.
-public struct BetaFederationIssuer: Codable, SdkResource {
+public struct BetaFederationIssuer: Codable, Sendable, SdkResource {
     /// If set, all rules referencing this issuer reject token exchange.
     public var archivedAt: Date?
     /// Tagged ID (`user_`/`svac_`) of the actor that archived this issuer.
@@ -239,7 +237,7 @@ public struct BetaFederationIssuer: Codable, SdkResource {
     /// responses, including archived issuers. Typically null for inline-key issuers (no polling), or when poll
     /// status is temporarily unavailable or polling has not started yet.
     public var pollStatus: BetaIssuerPollStatus?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaFederationIssuerType
     /// When this issuer was last updated.
     public var updatedAt: Date
@@ -327,8 +325,7 @@ extension BetaFederationIssuer {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaFederationIssuerType: String, CaseIterable, Codable {
+public enum BetaFederationIssuerType: String, CaseIterable, Codable, Sendable {
     case federationIssuer = "federation_issuer"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -345,8 +342,7 @@ public enum BetaFederationIssuerType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaFederationRuleType: String, CaseIterable, Codable {
+public enum BetaFederationRuleType: String, CaseIterable, Codable, Sendable {
     case federationRule = "federation_rule"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

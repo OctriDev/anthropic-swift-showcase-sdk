@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsUsageReportNamespace {
+public final class BetaOrganizationsUsageReportNamespace: Sendable {
     public let messages: BetaOrganizationsUsageReportMessagesNamespace
     public let claudeCode: BetaOrganizationsUsageReportClaudeCodeNamespace
     public init(config: ClientConfig) {

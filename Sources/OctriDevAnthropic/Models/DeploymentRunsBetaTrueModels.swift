@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DeploymentRunsBetaTrue domain models
-
 /// Paginated list of deployment runs. Sorted by `created_at` descending (most recent first).
-public struct BetaManagedAgentsListDeploymentRunsData: Codable, SdkResource {
+public struct BetaManagedAgentsListDeploymentRunsData: Codable, Sendable, SdkResource {
     /// List of deployment runs.
     public var data: [BetaManagedAgentsDeploymentRun]
     /// Opaque cursor for the next page. Null when no more results.

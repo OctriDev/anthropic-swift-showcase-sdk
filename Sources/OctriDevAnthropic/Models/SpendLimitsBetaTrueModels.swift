@@ -3,17 +3,14 @@
 
 import Foundation
 
-// SpendLimitsBetaTrue domain models
-
-/// Typed representation of the `BetaSetSpendLimitParams` API schema.
-public struct BetaSetSpendLimitParams: Codable {
+public struct BetaSetSpendLimitParams: Codable, Sendable {
     /// Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing
     /// currency (cents for USD): "50000" is $500.00. `null` sets an explicit no-limit override for this scope and
     /// `period` only — each period resolves independently, so caps for other periods still apply.
     public var amount: String?
     /// Scope selecting a single member of the organization.
     public var scope: BetaUserScope
-    /// Optional enumerated value serialized in the `period` wire field.
+    /// Period
     public var period: BetaSetSpendLimitParamsPeriod?
 
     enum CodingKeys: String, CodingKey {
@@ -47,7 +44,6 @@ extension BetaSetSpendLimitParams {
     }
 }
 
-/// Optional enumerated value serialized in the `period` wire field.
 public struct BetaSetSpendLimitParamsPeriod: SdkOpenEnum {
     public let rawValue: String
 

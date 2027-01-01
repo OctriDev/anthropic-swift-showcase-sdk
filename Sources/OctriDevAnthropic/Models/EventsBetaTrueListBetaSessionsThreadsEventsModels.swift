@@ -3,10 +3,8 @@
 
 import Foundation
 
-// EventsBetaTrue domain models
-
 /// Paginated list of events for a single thread within a `session`.
-public struct BetaManagedAgentsListSessionThreadEvents: Codable, SdkResource {
+public struct BetaManagedAgentsListSessionThreadEvents: Codable, Sendable, SdkResource {
     /// Events for the thread, ordered by `processed_at`.
     public var data: [BetaManagedAgentsSessionEvent]?
     /// Opaque cursor for the next page. Null when no more results.

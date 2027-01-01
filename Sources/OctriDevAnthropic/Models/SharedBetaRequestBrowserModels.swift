@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestBrowser domain models
-
-public indirect enum BetaRequestBrowserStateBlockStateChangesItem {
+public indirect enum BetaRequestBrowserStateBlockStateChangesItem: Sendable {
     case betaBrowserStateChangeTabOpened(BetaBrowserStateChangeTabOpened)
     case betaBrowserStateChangeDownloadStarted(BetaBrowserStateChangeDownloadStarted)
     case betaBrowserStateChangeDownloadCompleted(BetaBrowserStateChangeDownloadCompleted)
@@ -59,7 +57,7 @@ extension BetaRequestBrowserStateBlockStateChangesItem {
     }
 }
 
-public indirect enum BetaRequestBrowserStateBlockCacheControl {
+public indirect enum BetaRequestBrowserStateBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -103,11 +101,11 @@ extension BetaRequestBrowserStateBlockCacheControl {
 /// active, and any side effects (tabs opened, download state changes) the call produced. At most one per
 /// `tool_result`, only on a non-error result answering a browser toolset member `tool_use`. The server renders the
 /// model-visible text from it; the model never sees the raw fields.
-public struct BetaRequestBrowserStateBlock: Codable {
+public struct BetaRequestBrowserStateBlock: Codable, Sendable {
     /// All tabs open in the browser after this call — the full inventory, not a delta. May be empty. Whenever
     /// non-empty, exactly one entry carries `active: true`.
     public var tabs: [BetaBrowserStateTabEntry]
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestBrowserStateBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestBrowserStateBlockCacheControl?
@@ -125,7 +123,7 @@ public struct BetaRequestBrowserStateBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case stateChanges = "state_changes"
     }
@@ -176,8 +174,7 @@ extension BetaRequestBrowserStateBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestBrowserStateBlockType: String, CaseIterable, Codable {
+public enum BetaRequestBrowserStateBlockType: String, CaseIterable, Codable, Sendable {
     case browserState = "browser_state"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

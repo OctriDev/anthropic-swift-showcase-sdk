@@ -3,20 +3,16 @@
 
 import Foundation
 
-// SharedBetaJson domain models
-
-/// Typed representation of the `BetaJsonValue` API schema.
-public struct BetaJsonValue: Codable {
+public struct BetaJsonValue: Codable, Sendable {
 
     public init() {
     }
 }
 
-/// Typed representation of the `BetaJsonOutputFormat` API schema.
-public struct BetaJsonOutputFormat: Codable {
+public struct BetaJsonOutputFormat: Codable, Sendable {
     /// The JSON schema of the format
     public var schema: [String: JSONValue]
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaJsonOutputFormatType
 
     enum CodingKeys: String, CodingKey {
@@ -40,8 +36,7 @@ extension BetaJsonOutputFormat {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaJsonOutputFormatType: String, CaseIterable, Codable {
+public enum BetaJsonOutputFormatType: String, CaseIterable, Codable, Sendable {
     case jsonSchema = "json_schema"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

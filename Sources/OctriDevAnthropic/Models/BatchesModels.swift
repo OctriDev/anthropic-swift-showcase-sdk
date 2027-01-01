@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Batches domain models
-
-/// Typed representation of the `ListResponse_MessageBatch_` API schema.
-public struct ListResponseMessageBatch: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct ListResponseMessageBatch: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [MessageBatch]
     /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
     public var firstId: String?
@@ -42,8 +39,7 @@ extension ListResponseMessageBatch {
     }
 }
 
-/// Typed representation of the `CreateMessageBatchParams` API schema.
-public struct CreateMessageBatchParams: Codable {
+public struct CreateMessageBatchParams: Codable, Sendable {
     /// List of requests for prompt completion. Each is an individual request to create a Message.
     public var requests: [MessageBatchIndividualRequestParams]
 
@@ -65,8 +61,7 @@ extension CreateMessageBatchParams {
     }
 }
 
-/// Typed representation of the `DeleteMessageBatchResponse` API schema.
-public struct DeleteMessageBatchResponse: Codable, SdkResource {
+public struct DeleteMessageBatchResponse: Codable, Sendable, SdkResource {
     /// ID of the Message Batch.
     public var id: String
     /// Deleted object type. For Message Batches, this is always `"message_batch_deleted"`.
@@ -94,8 +89,7 @@ extension DeleteMessageBatchResponse {
     }
 }
 
-/// Typed representation of the `BetaDeleteMessageBatchResponse` API schema.
-public struct BetaDeleteMessageBatchResponse: Codable, SdkResource {
+public struct BetaDeleteMessageBatchResponse: Codable, Sendable, SdkResource {
     /// ID of the Message Batch.
     public var id: String
     /// Deleted object type. For Message Batches, this is always `"message_batch_deleted"`.
@@ -123,8 +117,7 @@ extension BetaDeleteMessageBatchResponse {
     }
 }
 
-/// Typed representation of the `MessageBatchIndividualRequestParams` API schema.
-public struct MessageBatchIndividualRequestParams: Codable {
+public struct MessageBatchIndividualRequestParams: Codable, Sendable {
     /// Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests,
     /// as results may be given out of request order. Must be unique for each request within the Message Batch.
     public var customId: String
@@ -157,7 +150,7 @@ extension MessageBatchIndividualRequestParams {
 }
 
 /// Deleted object type. For Message Batches, this is always `"message_batch_deleted"`.
-public enum BetaDeleteMessageBatchResponseType: String, CaseIterable, Codable {
+public enum BetaDeleteMessageBatchResponseType: String, CaseIterable, Codable, Sendable {
     case messageBatchDeleted = "message_batch_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -175,7 +168,7 @@ public enum BetaDeleteMessageBatchResponseType: String, CaseIterable, Codable {
 }
 
 /// Deleted object type. For Message Batches, this is always `"message_batch_deleted"`.
-public enum DeleteMessageBatchResponseType: String, CaseIterable, Codable {
+public enum DeleteMessageBatchResponseType: String, CaseIterable, Codable, Sendable {
     case messageBatchDeleted = "message_batch_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

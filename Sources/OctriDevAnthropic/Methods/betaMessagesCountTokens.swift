@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BetaMessagesMethods {
-    public struct CountBetaMessagesTokensOptions: Codable {
+    public struct CountBetaMessagesTokensOptions: Codable, Sendable {
         public var messages: [BetaInputMessage]
         public var model: Model
         public var anthropicBeta: [AnthropicBeta]?

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HeartbeatBetaTrue domain models
-
 /// Response after recording a heartbeat for a work item.
-public struct BetaSelfHostedWorkHeartbeatResponse: Codable, SdkResource {
+public struct BetaSelfHostedWorkHeartbeatResponse: Codable, Sendable, SdkResource {
     /// RFC 3339 timestamp of the actual heartbeat from DB
     public var lastHeartbeat: String
     /// Whether the heartbeat succeeded in extending the lease
@@ -69,7 +67,7 @@ public struct BetaSelfHostedWorkHeartbeatResponseState: SdkOpenEnum {
 }
 
 /// The type of response
-public enum BetaSelfHostedWorkHeartbeatResponseType: String, CaseIterable, Codable {
+public enum BetaSelfHostedWorkHeartbeatResponseType: String, CaseIterable, Codable, Sendable {
     case workHeartbeat = "work_heartbeat"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

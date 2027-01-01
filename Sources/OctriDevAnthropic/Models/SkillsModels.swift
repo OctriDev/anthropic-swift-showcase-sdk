@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Skills domain models
-
-/// Typed representation of the `Body_create_skill_v1_skills_post` API schema.
-public struct BodyCreateSkillV1SkillsPost: Codable {
+public struct BodyCreateSkillV1SkillsPost: Codable, Sendable {
     /// Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md
     /// file at the root of that directory.
     public var files: [Data]
@@ -22,7 +19,7 @@ public struct BodyCreateSkillV1SkillsPost: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case displayName = "display_name"
     }
 
@@ -50,8 +47,7 @@ extension BodyCreateSkillV1SkillsPost {
     }
 }
 
-/// Typed representation of the `ListSkillsResponse` API schema.
-public struct ListSkillsResponse: Codable, SdkResource {
+public struct ListSkillsResponse: Codable, Sendable, SdkResource {
     /// List of skills.
     public var data: [Skill]
     /// Token for fetching the next page of results. If `null`, there are no more results available. Pass this value
@@ -78,8 +74,7 @@ extension ListSkillsResponse {
     }
 }
 
-/// Typed representation of the `SkillSource` API schema.
-public struct SkillSource: Codable {
+public struct SkillSource: Codable, Sendable {
     /// Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their
     /// workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`:
     /// Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin
@@ -101,8 +96,7 @@ extension SkillSource {
     }
 }
 
-/// Typed representation of the `Skill` API schema.
-public struct Skill: Codable, SdkResource {
+public struct Skill: Codable, Sendable, SdkResource {
     /// ISO 8601 timestamp of when the skill was created.
     public var createdAt: Date
     /// Human-readable, single-line label for the Skill. Maximum 255 characters. Always set: derived from the
@@ -171,8 +165,7 @@ extension Skill {
     }
 }
 
-/// Typed representation of the `DeletedSkill` API schema.
-public struct DeletedSkill: Codable, SdkResource {
+public struct DeletedSkill: Codable, Sendable, SdkResource {
     /// Unique identifier for the skill. The format and length of IDs may change over time.
     public var id: String
     /// Deleted object type. For Skills, this is always `"skill_deleted"`.
@@ -200,8 +193,7 @@ extension DeletedSkill {
     }
 }
 
-/// Typed representation of the `BetaDeletedSkill` API schema.
-public struct BetaDeletedSkill: Codable, SdkResource {
+public struct BetaDeletedSkill: Codable, Sendable, SdkResource {
     /// Unique identifier for the skill. The format and length of IDs may change over time.
     public var id: String
     /// Deleted object type. For Skills, this is always `"skill_deleted"`.
@@ -230,7 +222,7 @@ extension BetaDeletedSkill {
 }
 
 /// Deleted object type. For Skills, this is always `"skill_deleted"`.
-public enum DeletedSkillType: String, CaseIterable, Codable {
+public enum DeletedSkillType: String, CaseIterable, Codable, Sendable {
     case skillDeleted = "skill_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -248,7 +240,7 @@ public enum DeletedSkillType: String, CaseIterable, Codable {
 }
 
 /// Object type. For Skills, this is always `"skill"`.
-public enum SkillType: String, CaseIterable, Codable {
+public enum SkillType: String, CaseIterable, Codable, Sendable {
     case skill
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -266,7 +258,7 @@ public enum SkillType: String, CaseIterable, Codable {
 }
 
 /// Deleted object type. For Skills, this is always `"skill_deleted"`.
-public enum BetaDeletedSkillType: String, CaseIterable, Codable {
+public enum BetaDeletedSkillType: String, CaseIterable, Codable, Sendable {
     case skillDeleted = "skill_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

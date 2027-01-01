@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaDiagnostics domain models
-
-public indirect enum BetaDiagnosticsCacheMissReason {
+public indirect enum BetaDiagnosticsCacheMissReason: Sendable {
     case betaCacheMissModelChanged(BetaCacheMissModelChanged)
     case betaCacheMissSystemChanged(BetaCacheMissSystemChanged)
     case betaCacheMissToolsChanged(BetaCacheMissToolsChanged)
@@ -62,7 +60,7 @@ extension BetaDiagnosticsCacheMissReason {
 }
 
 /// Request-level diagnostics. Currently carries the previous response id for prompt-cache divergence reporting.
-public struct BetaDiagnosticsParam: Codable {
+public struct BetaDiagnosticsParam: Codable, Sendable {
     /// The `id` (`msg_...`) from this client's previous /v1/messages response. The server compares that request's
     /// prompt fingerprint against this one and returns `diagnostics.cache_miss_reason` when the prompt-cache prefix
     /// could not be reused. Pass `null` on the first turn to opt in without a prior message to compare.
@@ -75,7 +73,7 @@ public struct BetaDiagnosticsParam: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case previousMessageId = "previous_message_id"
     }
 
@@ -102,7 +100,7 @@ extension BetaDiagnosticsParam {
 
 /// Response envelope for request-level diagnostics. Present (possibly null) whenever the caller supplied
 /// `diagnostics` on the request.
-public struct BetaDiagnostics: Codable {
+public struct BetaDiagnostics: Codable, Sendable {
     /// Explains why the prompt cache could not fully reuse the prefix from the request identified by
     /// `diagnostics.previous_message_id`. `null` means diagnosis is still pending — the response was serialized
     /// before the background comparison completed.

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaSessionsThreadsEventsNamespace {
+public final class BetaSessionsThreadsEventsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
-/// response's cursor and `limit` to control the number of events requested per page.
+    /// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
+    /// response's cursor and `limit` to control the number of events requested per page.
     public func list(
         sessionId: String,
         threadId: String,
@@ -36,8 +36,8 @@ public class BetaSessionsThreadsEventsNamespace {
         )
     }
 
-/// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
-/// response's cursor and `limit` to control the number of events requested per page.
+    /// Lists events for a specific execution thread, ordered by `processed_at`. Use `page` to continue from a previous
+    /// response's cursor and `limit` to control the number of events requested per page.
     public func listPaginated(
         sessionId: String,
         threadId: String,

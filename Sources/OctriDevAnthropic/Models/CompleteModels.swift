@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Complete domain models
-
-/// Typed representation of the `CompletionRequest` API schema.
-public struct CompletionRequest: Codable {
+public struct CompletionRequest: Codable, Sendable {
     /// The model that will complete your prompt. See models for additional details and options.
     public var model: Model
     /// The prompt that you want Claude to complete. For proper response generation you will need to format your
@@ -173,8 +170,7 @@ extension CompletionRequest {
     }
 }
 
-/// Typed representation of the `CompletionResponse` API schema.
-public struct CompletionResponse: Codable, SdkResource {
+public struct CompletionResponse: Codable, Sendable, SdkResource {
     /// The resulting completion up to and excluding the stop sequences.
     public var completion: String
     /// Unique object identifier. The format and length of IDs may change over time.
@@ -226,7 +222,7 @@ extension CompletionResponse {
 }
 
 /// Object type. For Text Completions, this is always `"completion"`.
-public enum CompletionResponseType: String, CaseIterable, Codable {
+public enum CompletionResponseType: String, CaseIterable, Codable, Sendable {
     case completion
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsAnalyticsUsageReportNamespace {
+public final class BetaOrganizationsAnalyticsUsageReportNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
-/// broken down by product, model, context window, inference region, or speed. Available to organizations on a Claude
-/// Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
+    /// broken down by product, model, context window, inference region, or speed. Available to organizations on a
+    /// Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func retrieve(
         options: BetaOrganizationsAnalyticsUsageReportMethods.RetrieveBetaOrganizationsAnalyticsUsageReportOptions,
         requestOptions: RequestOptions? = nil
@@ -27,9 +27,9 @@ public class BetaOrganizationsAnalyticsUsageReportNamespace {
         )
     }
 
-/// Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
-/// broken down by product, model, context window, inference region, or speed. Available to organizations on a Claude
-/// Enterprise plan. Requires an API key with the `read:analytics` scope.
+    /// Get token usage over time across a date range. Returns token usage bucketed by minute, hour, or day, optionally
+    /// broken down by product, model, context window, inference region, or speed. Available to organizations on a
+    /// Claude Enterprise plan. Requires an API key with the `read:analytics` scope.
     public func retrievePaginated(
         options: BetaOrganizationsAnalyticsUsageReportMethods.RetrieveBetaOrganizationsAnalyticsUsageReportOptions,
         requestOptions: RequestOptions? = nil

@@ -3,12 +3,10 @@
 
 import Foundation
 
-// SharedBetaSelf domain models
-
 /// Work resource representing a unit of work in a self-hosted environment. Work items are queued when sessions are
 /// created or when long-dormant sessions receive new messages. The environment worker polls for work to execute in
 /// a self-hosted sandbox.
-public struct BetaSelfHostedWork: Codable, SdkResource {
+public struct BetaSelfHostedWork: Codable, Sendable, SdkResource {
     /// RFC 3339 timestamp when the work item was acknowledged and assigned to a self-hosted sandbox
     public var acknowledgedAt: String?
     /// RFC 3339 timestamp when work was created
@@ -107,7 +105,7 @@ extension BetaSelfHostedWork {
 }
 
 /// Request params for `self_hosted` environment configuration.
-public struct BetaSelfHostedConfigParams: Codable {
+public struct BetaSelfHostedConfigParams: Codable, Sendable {
     /// Environment type
     public var type: BetaSelfHostedConfigParamsType
 
@@ -130,7 +128,7 @@ extension BetaSelfHostedConfigParams {
 }
 
 /// Configuration for self-hosted environments.
-public struct BetaSelfHostedConfig: Codable {
+public struct BetaSelfHostedConfig: Codable, Sendable {
     /// Environment type
     public var type: BetaSelfHostedConfigType
 
@@ -153,7 +151,7 @@ extension BetaSelfHostedConfig {
 }
 
 /// The type of object (always 'work')
-public enum BetaSelfHostedWorkType: String, CaseIterable, Codable {
+public enum BetaSelfHostedWorkType: String, CaseIterable, Codable, Sendable {
     case work
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -171,7 +169,7 @@ public enum BetaSelfHostedWorkType: String, CaseIterable, Codable {
 }
 
 /// Environment type
-public enum BetaSelfHostedConfigParamsType: String, CaseIterable, Codable {
+public enum BetaSelfHostedConfigParamsType: String, CaseIterable, Codable, Sendable {
     case selfHosted = "self_hosted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -202,7 +200,7 @@ public struct BetaSelfHostedWorkState: SdkOpenEnum {
 }
 
 /// Environment type
-public enum BetaSelfHostedConfigType: String, CaseIterable, Codable {
+public enum BetaSelfHostedConfigType: String, CaseIterable, Codable, Sendable {
     case selfHosted = "self_hosted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

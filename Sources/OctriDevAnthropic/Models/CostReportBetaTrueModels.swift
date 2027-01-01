@@ -3,10 +3,7 @@
 
 import Foundation
 
-// CostReportBetaTrue domain models
-
-/// Typed representation of the `BetaAnalyticsCostBucketedResult` API schema.
-public struct BetaAnalyticsCostBucketedResult: Codable {
+public struct BetaAnalyticsCostBucketedResult: Codable, Sendable {
     /// Amount (post-discount, pre-credit) in fractional cents.
     public var amount: String
     /// Context-window pricing tier of the usage or cost. Null unless `context_window` is in `group_by[]`; it can
@@ -124,8 +121,7 @@ extension BetaAnalyticsCostBucketedResult {
     }
 }
 
-/// Typed representation of the `BetaCostReportItem` API schema.
-public struct BetaCostReportItem: Codable {
+public struct BetaCostReportItem: Codable, Sendable {
     /// Currency code for the cost amount. Currently always `"USD"`.
     public var currency: String
     /// Cost amount in lowest currency units (e.g. cents) as a decimal string. For example, `"123.45"` in `"USD"`
@@ -205,8 +201,7 @@ extension BetaCostReportItem {
     }
 }
 
-/// Typed representation of the `BetaAnalyticsCostBucketedResponse` API schema.
-public struct BetaAnalyticsCostBucketedResponse: Codable, SdkResource {
+public struct BetaAnalyticsCostBucketedResponse: Codable, Sendable, SdkResource {
     /// Time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no data
     /// (their `results` list is empty). A page holds at most `limit` buckets.
     public var data: [BetaAnalyticsCostReportTimeBucket]
@@ -260,8 +255,7 @@ extension BetaAnalyticsCostBucketedResponse {
     }
 }
 
-/// Typed representation of the `BetaCostReportTimeBucket` API schema.
-public struct BetaCostReportTimeBucket: Codable {
+public struct BetaCostReportTimeBucket: Codable, Sendable {
     /// Start of the time bucket (inclusive) in RFC 3339 format.
     public var startingAt: Date
     /// End of the time bucket (exclusive) in RFC 3339 format.
@@ -296,8 +290,7 @@ extension BetaCostReportTimeBucket {
     }
 }
 
-/// Typed representation of the `BetaAnalyticsCostReportTimeBucket` API schema.
-public struct BetaAnalyticsCostReportTimeBucket: Codable {
+public struct BetaAnalyticsCostReportTimeBucket: Codable, Sendable {
     /// End of the time bucket (exclusive) in RFC 3339 format.
     public var endingAt: Date
     /// Rows for this time bucket. Empty when the bucket has no data; otherwise a single combined row when
@@ -333,8 +326,7 @@ extension BetaAnalyticsCostReportTimeBucket {
     }
 }
 
-/// Typed representation of the `BetaGetCostReportResponse` API schema.
-public struct BetaGetCostReportResponse: Codable, SdkResource {
+public struct BetaGetCostReportResponse: Codable, Sendable, SdkResource {
     /// List of time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with
     /// no costs (their `results` list is empty). A page holds at most `limit` buckets.
     public var data: [BetaCostReportTimeBucket]
@@ -368,7 +360,7 @@ extension BetaGetCostReportResponse {
 }
 
 /// Currency code for the cost amount. Currently always `"USD"`.
-public enum BetaAnalyticsCostBucketedResultCurrency: String, CaseIterable, Codable {
+public enum BetaAnalyticsCostBucketedResultCurrency: String, CaseIterable, Codable, Sendable {
     case usd = "USD"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -385,7 +377,6 @@ public enum BetaAnalyticsCostBucketedResultCurrency: String, CaseIterable, Codab
     }
 }
 
-/// Typed representation of the `BetaCostType` API schema.
 public struct BetaCostType: SdkOpenEnum {
     public let rawValue: String
 
@@ -397,7 +388,6 @@ public struct BetaCostType: SdkOpenEnum {
     public static let webSearch: Self = "web_search"
 }
 
-/// Typed representation of the `BetaCostReportTimeBucketWidth` API schema.
 public struct BetaCostReportTimeBucketWidth: SdkOpenEnum {
     public let rawValue: String
 
@@ -406,7 +396,6 @@ public struct BetaCostReportTimeBucketWidth: SdkOpenEnum {
     public static let value1d: Self = "1d"
 }
 
-/// Required enumerated value serialized in the `speed` wire field.
 public struct BetaAnalyticsCostBucketedResultSpeedPreset: SdkOpenEnum {
     public let rawValue: String
 
@@ -441,7 +430,6 @@ public struct RetrieveBetaOrganizationsAnalyticsCostReportSpeeds: SdkOpenEnum {
     public static let standard: Self = "standard"
 }
 
-/// Typed representation of the `BetaCostReportGroupBy` API schema.
 public struct BetaCostReportGroupBy: SdkOpenEnum {
     public let rawValue: String
 
@@ -451,7 +439,6 @@ public struct BetaCostReportGroupBy: SdkOpenEnum {
     public static let workspaceId: Self = "workspace_id"
 }
 
-/// Typed representation of the `BetaCostReportServiceTier` API schema.
 public struct BetaCostReportServiceTier: SdkOpenEnum {
     public let rawValue: String
 

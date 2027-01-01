@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaMessage domain models
-
 /// Token usage for a sampling iteration.
-public struct BetaMessageIterationUsage: Codable {
+public struct BetaMessageIterationUsage: Codable, Sendable {
     /// Breakdown of cached tokens by TTL
     public var cacheCreation: BetaCacheCreation?
     /// The number of input tokens used to create the cache entry.
@@ -138,8 +136,7 @@ extension BetaMessageIterationUsage {
     }
 }
 
-/// Typed representation of the `BetaMessage` API schema.
-public struct BetaMessage: Codable, SdkResource {
+public struct BetaMessage: Codable, Sendable, SdkResource {
     /// Unique object identifier. The format and length of IDs may change over time.
     public var id: String
     /// Object type. For Messages, this is always `"message"`.
@@ -258,8 +255,7 @@ extension BetaMessage {
     }
 }
 
-/// Typed representation of the `BetaMessageBatch` API schema.
-public struct BetaMessageBatch: Codable, SdkResource {
+public struct BetaMessageBatch: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string representing the time at which the Message Batch was archived and its results
     /// became unavailable.
     public var archivedAt: Date?
@@ -352,7 +348,7 @@ extension BetaMessageBatch {
 }
 
 /// Conversational role of the generated message. This will always be `"assistant"`.
-public enum BetaMessageRole: String, CaseIterable, Codable {
+public enum BetaMessageRole: String, CaseIterable, Codable, Sendable {
     case assistant
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -381,7 +377,7 @@ public struct BetaMessageBatchProcessingStatus: SdkOpenEnum {
 }
 
 /// Usage for a sampling iteration
-public enum BetaMessageIterationUsageType: String, CaseIterable, Codable {
+public enum BetaMessageIterationUsageType: String, CaseIterable, Codable, Sendable {
     case message
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -399,7 +395,7 @@ public enum BetaMessageIterationUsageType: String, CaseIterable, Codable {
 }
 
 /// Object type. For Message Batches, this is always `"message_batch"`.
-public enum BetaMessageBatchType: String, CaseIterable, Codable {
+public enum BetaMessageBatchType: String, CaseIterable, Codable, Sendable {
     case messageBatch = "message_batch"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -417,7 +413,7 @@ public enum BetaMessageBatchType: String, CaseIterable, Codable {
 }
 
 /// Object type. For Messages, this is always `"message"`.
-public enum BetaMessageType: String, CaseIterable, Codable {
+public enum BetaMessageType: String, CaseIterable, Codable, Sendable {
     case message
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

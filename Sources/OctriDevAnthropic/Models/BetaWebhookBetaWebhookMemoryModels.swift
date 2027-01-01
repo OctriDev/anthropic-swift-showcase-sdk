@@ -3,17 +3,11 @@
 
 import Foundation
 
-// BetaWebhookBetaWebhookMemory domain models
-
-/// Typed representation of the `BetaWebhookMemoryStoreCreatedEventData` API schema.
-public struct BetaWebhookMemoryStoreCreatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookMemoryStoreCreatedEventData: Codable, Sendable {
     public var type: BetaWebhookMemoryStoreCreatedEventDataType
     /// ID of the memory store that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -56,15 +50,11 @@ extension BetaWebhookMemoryStoreCreatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookMemoryStoreDeletedEventData` API schema.
-public struct BetaWebhookMemoryStoreDeletedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookMemoryStoreDeletedEventData: Codable, Sendable {
     public var type: BetaWebhookMemoryStoreDeletedEventDataType
     /// ID of the memory store that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -107,15 +97,11 @@ extension BetaWebhookMemoryStoreDeletedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookMemoryStoreArchivedEventData` API schema.
-public struct BetaWebhookMemoryStoreArchivedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookMemoryStoreArchivedEventData: Codable, Sendable {
     public var type: BetaWebhookMemoryStoreArchivedEventDataType
     /// ID of the memory store that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -158,8 +144,7 @@ extension BetaWebhookMemoryStoreArchivedEventData {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookMemoryStoreCreatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookMemoryStoreCreatedEventDataType: String, CaseIterable, Codable, Sendable {
     case memoryStoreCreated = "memory_store.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -176,8 +161,7 @@ public enum BetaWebhookMemoryStoreCreatedEventDataType: String, CaseIterable, Co
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookMemoryStoreArchivedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookMemoryStoreArchivedEventDataType: String, CaseIterable, Codable, Sendable {
     case memoryStoreArchived = "memory_store.archived"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -194,8 +178,7 @@ public enum BetaWebhookMemoryStoreArchivedEventDataType: String, CaseIterable, C
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookMemoryStoreDeletedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookMemoryStoreDeletedEventDataType: String, CaseIterable, Codable, Sendable {
     case memoryStoreDeleted = "memory_store.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

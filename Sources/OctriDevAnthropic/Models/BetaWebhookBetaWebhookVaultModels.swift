@@ -3,17 +3,11 @@
 
 import Foundation
 
-// BetaWebhookBetaWebhookVault domain models
-
-/// Typed representation of the `BetaWebhookVaultCredentialRefreshFailedEventData` API schema.
-public struct BetaWebhookVaultCredentialRefreshFailedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookVaultCredentialRefreshFailedEventData: Codable, Sendable {
     public var type: BetaWebhookVaultCredentialRefreshFailedEventDataType
     /// ID of the vault credential that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
     /// ID of the vault that owns this credential.
     public var vaultId: String
@@ -62,15 +56,11 @@ extension BetaWebhookVaultCredentialRefreshFailedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookVaultCredentialArchivedEventData` API schema.
-public struct BetaWebhookVaultCredentialArchivedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookVaultCredentialArchivedEventData: Codable, Sendable {
     public var type: BetaWebhookVaultCredentialArchivedEventDataType
     /// ID of the vault credential that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
     /// ID of the vault that owns this credential.
     public var vaultId: String
@@ -119,15 +109,11 @@ extension BetaWebhookVaultCredentialArchivedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookVaultArchivedEventData` API schema.
-public struct BetaWebhookVaultArchivedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookVaultArchivedEventData: Codable, Sendable {
     public var type: BetaWebhookVaultArchivedEventDataType
     /// ID of the vault that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -162,15 +148,11 @@ extension BetaWebhookVaultArchivedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookVaultCreatedEventData` API schema.
-public struct BetaWebhookVaultCreatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookVaultCreatedEventData: Codable, Sendable {
     public var type: BetaWebhookVaultCreatedEventDataType
     /// ID of the vault that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -205,15 +187,11 @@ extension BetaWebhookVaultCreatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookVaultCredentialDeletedEventData` API schema.
-public struct BetaWebhookVaultCredentialDeletedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookVaultCredentialDeletedEventData: Codable, Sendable {
     public var type: BetaWebhookVaultCredentialDeletedEventDataType
     /// ID of the vault credential that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
     /// ID of the vault that owns this credential.
     public var vaultId: String
@@ -262,15 +240,11 @@ extension BetaWebhookVaultCredentialDeletedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookVaultDeletedEventData` API schema.
-public struct BetaWebhookVaultDeletedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookVaultDeletedEventData: Codable, Sendable {
     public var type: BetaWebhookVaultDeletedEventDataType
     /// ID of the vault that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -305,15 +279,11 @@ extension BetaWebhookVaultDeletedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookVaultCredentialCreatedEventData` API schema.
-public struct BetaWebhookVaultCredentialCreatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookVaultCredentialCreatedEventData: Codable, Sendable {
     public var type: BetaWebhookVaultCredentialCreatedEventDataType
     /// ID of the vault credential that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
     /// ID of the vault that owns this credential.
     public var vaultId: String
@@ -362,8 +332,7 @@ extension BetaWebhookVaultCredentialCreatedEventData {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookVaultCredentialCreatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookVaultCredentialCreatedEventDataType: String, CaseIterable, Codable, Sendable {
     case vaultCredentialCreated = "vault_credential.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -380,8 +349,7 @@ public enum BetaWebhookVaultCredentialCreatedEventDataType: String, CaseIterable
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookVaultArchivedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookVaultArchivedEventDataType: String, CaseIterable, Codable, Sendable {
     case vaultArchived = "vault.archived"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -398,8 +366,7 @@ public enum BetaWebhookVaultArchivedEventDataType: String, CaseIterable, Codable
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookVaultCredentialDeletedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookVaultCredentialDeletedEventDataType: String, CaseIterable, Codable, Sendable {
     case vaultCredentialDeleted = "vault_credential.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -416,8 +383,7 @@ public enum BetaWebhookVaultCredentialDeletedEventDataType: String, CaseIterable
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookVaultCreatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookVaultCreatedEventDataType: String, CaseIterable, Codable, Sendable {
     case vaultCreated = "vault.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -434,8 +400,7 @@ public enum BetaWebhookVaultCreatedEventDataType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookVaultCredentialRefreshFailedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookVaultCredentialRefreshFailedEventDataType: String, CaseIterable, Codable, Sendable {
     case vaultCredentialRefreshFailed = "vault_credential.refresh_failed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -452,8 +417,7 @@ public enum BetaWebhookVaultCredentialRefreshFailedEventDataType: String, CaseIt
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookVaultDeletedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookVaultDeletedEventDataType: String, CaseIterable, Codable, Sendable {
     case vaultDeleted = "vault.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -470,8 +434,7 @@ public enum BetaWebhookVaultDeletedEventDataType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookVaultCredentialArchivedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookVaultCredentialArchivedEventDataType: String, CaseIterable, Codable, Sendable {
     case vaultCredentialArchived = "vault_credential.archived"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

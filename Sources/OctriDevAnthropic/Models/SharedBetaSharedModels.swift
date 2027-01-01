@@ -3,17 +3,14 @@
 
 import Foundation
 
-// SharedBeta domain models
-
 public typealias BetaIterationsUsage = [BetaUsageIterationsItem]
 
 public typealias BetaTimestamp = Date
 
-/// Typed representation of the `BetaURLImageSource` API schema.
-public struct BetaURLImageSource: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaURLImageSource: Codable, Sendable {
+    /// Type
     public var type: BetaURLImageSourceType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -37,11 +34,10 @@ extension BetaURLImageSource {
     }
 }
 
-/// Typed representation of the `BetaGcpExternalKeyConfig` API schema.
-public struct BetaGcpExternalKeyConfig: Codable {
+public struct BetaGcpExternalKeyConfig: Codable, Sendable {
     /// Full resource name of the Cloud KMS key.
     public var keyName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaGcpExternalKeyConfigType
 
     enum CodingKeys: String, CodingKey {
@@ -66,8 +62,8 @@ extension BetaGcpExternalKeyConfig {
 }
 
 /// Automatically compact older context when reaching the configured trigger threshold.
-public struct BetaCompact20260112: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaCompact20260112: Codable, Sendable {
+    /// Type
     public var type: BetaCompact20260112Type
     /// Additional instructions for summarization.
     public var instructions: String?
@@ -86,7 +82,7 @@ public struct BetaCompact20260112: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case instructions
         case trigger
     }
@@ -129,11 +125,10 @@ extension BetaCompact20260112 {
     }
 }
 
-/// Typed representation of the `BetaAuthenticationError` API schema.
-public struct BetaAuthenticationError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaAuthenticationError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaAuthenticationErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -158,8 +153,8 @@ extension BetaAuthenticationError {
 }
 
 /// Tool invocation directly from the model.
-public struct BetaDirectCaller: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaDirectCaller: Codable, Sendable {
+    /// Type
     public var type: BetaDirectCallerType
 
     enum CodingKeys: String, CodingKey {
@@ -180,11 +175,10 @@ extension BetaDirectCaller {
     }
 }
 
-/// Typed representation of the `BetaAPIError` API schema.
-public struct BetaAPIError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaAPIError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaAPIErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -209,7 +203,7 @@ extension BetaAPIError {
 }
 
 /// User-configurable total token budget across contexts.
-public struct BetaTokenTaskBudget: Codable {
+public struct BetaTokenTaskBudget: Codable, Sendable {
     /// Total token budget across all contexts in the session.
     public var total: Int
     /// The budget type. Currently only 'tokens' is supported.
@@ -227,7 +221,7 @@ public struct BetaTokenTaskBudget: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case remaining
     }
 
@@ -310,7 +304,7 @@ extension BetaTokenTaskBudget {
 }
 
 /// Indicates whether a capability is supported.
-public struct BetaCapabilitySupport: Codable {
+public struct BetaCapabilitySupport: Codable, Sendable {
     /// Whether this capability is supported by the model.
     public var supported: Bool
 
@@ -330,11 +324,10 @@ extension BetaCapabilitySupport {
     }
 }
 
-/// Typed representation of the `BetaRateLimitError` API schema.
-public struct BetaRateLimitError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaRateLimitError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRateLimitErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -361,7 +354,7 @@ extension BetaRateLimitError {
 /// Per-message output configuration on a role:"system" input message. Fields here apply per-turn; ``format``
 /// remains top-level only. An empty ``{}`` is accepted on a message that carries content; a message with neither
 /// content nor output_config fields is rejected.
-public struct BetaSystemMessageOutputConfig: Codable {
+public struct BetaSystemMessageOutputConfig: Codable, Sendable {
     /// How much effort the model should put into its response. Higher effort levels may result in more thorough
     /// analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
     public var effort: BetaEffortLevel?
@@ -373,7 +366,7 @@ public struct BetaSystemMessageOutputConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case effort
     }
 
@@ -398,11 +391,10 @@ extension BetaSystemMessageOutputConfig {
     }
 }
 
-/// Typed representation of the `BetaNotFoundError` API schema.
-public struct BetaNotFoundError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaNotFoundError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaNotFoundErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -427,7 +419,7 @@ extension BetaNotFoundError {
 }
 
 /// Unrestricted network access.
-public struct BetaUnrestrictedNetwork: Codable {
+public struct BetaUnrestrictedNetwork: Codable, Sendable {
     /// Network policy type
     public var type: BetaUnrestrictedNetworkType
 
@@ -449,11 +441,10 @@ extension BetaUnrestrictedNetwork {
     }
 }
 
-/// Typed representation of the `BetaOverloadedError` API schema.
-public struct BetaOverloadedError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaOverloadedError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaOverloadedErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -477,11 +468,10 @@ extension BetaOverloadedError {
     }
 }
 
-/// Typed representation of the `BetaPermissionError` API schema.
-public struct BetaPermissionError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaPermissionError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaPermissionErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -505,7 +495,7 @@ extension BetaPermissionError {
     }
 }
 
-public indirect enum BetaDataResidencyAllowedInferenceGeos {
+public indirect enum BetaDataResidencyAllowedInferenceGeos: Sendable {
     case stringList([String])
     case stringValue(String)
 }
@@ -542,12 +532,11 @@ extension BetaDataResidencyAllowedInferenceGeos: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Typed representation of the `BetaAwsExternalKeyConfig` API schema.
-public struct BetaAwsExternalKeyConfig: Codable {
+public struct BetaAwsExternalKeyConfig: Codable, Sendable {
     /// Full ARN of the AWS KMS key. On Claude Platform on AWS the key must be a single-Region key in your
     /// organization's own AWS account; cross-account keys, multi-Region keys, and alias ARNs are rejected.
     public var kmsArn: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaAwsExternalKeyConfigType
     /// AWS region. Derived from `kms_arn` if omitted.
     public var region: String?
@@ -565,7 +554,7 @@ public struct BetaAwsExternalKeyConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case region
         case roleArn = "role_arn"
     }

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// CredentialsBetaTrue domain models
-
-public indirect enum BetaManagedAgentsCredentialCreateAuth {
+public indirect enum BetaManagedAgentsCredentialCreateAuth: Sendable {
     case betaManagedAgentsMcpOauthCreateParams(BetaManagedAgentsMcpOauthCreateParams)
     case betaManagedAgentsStaticBearerCreateParams(BetaManagedAgentsStaticBearerCreateParams)
     case betaManagedAgentsEnvironmentVariableCreateParams(BetaManagedAgentsEnvironmentVariableCreateParams)
@@ -57,7 +55,7 @@ extension BetaManagedAgentsCredentialCreateAuth {
     }
 }
 
-public indirect enum BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth {
+public indirect enum BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth: Sendable {
     case betaManagedAgentsTokenEndpointAuthNoneParam(BetaManagedAgentsTokenEndpointAuthNoneParam)
     case betaManagedAgentsTokenEndpointAuthBasicParam(BetaManagedAgentsTokenEndpointAuthBasicParam)
     case betaManagedAgentsTokenEndpointAuthPostParam(BetaManagedAgentsTokenEndpointAuthPostParam)
@@ -112,8 +110,7 @@ extension BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth {
 }
 
 /// Parameters for creating a static bearer token credential.
-public struct BetaManagedAgentsStaticBearerCreateParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsStaticBearerCreateParams: Codable, Sendable {
     public var type: BetaManagedAgentsStaticBearerCreateParamsType
     /// Static bearer token value.
     public var token: String
@@ -157,7 +154,7 @@ extension BetaManagedAgentsStaticBearerCreateParams {
 }
 
 /// Where in the outbound request the secret value may be substituted.
-public struct BetaManagedAgentsInjectionLocationParams: Codable {
+public struct BetaManagedAgentsInjectionLocationParams: Codable, Sendable {
     /// Substitute when the placeholder appears in a request header value.
     public var header: Bool?
     /// Substitute when the placeholder appears in the request body.
@@ -183,8 +180,7 @@ extension BetaManagedAgentsInjectionLocationParams {
 }
 
 /// Parameters for creating an environment variable credential.
-public struct BetaManagedAgentsEnvironmentVariableCreateParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsEnvironmentVariableCreateParams: Codable, Sendable {
     public var type: BetaManagedAgentsEnvironmentVariableCreateParamsType
     /// Name of the environment variable. Immutable after create.
     public var secretName: String
@@ -244,14 +240,13 @@ extension BetaManagedAgentsEnvironmentVariableCreateParams {
 }
 
 /// OAuth refresh token parameters for creating a credential with refresh support.
-public struct BetaManagedAgentsMcpOauthRefreshParams: Codable {
+public struct BetaManagedAgentsMcpOauthRefreshParams: Codable, Sendable {
     /// OAuth refresh token.
     public var refreshToken: String
     /// Token endpoint URL used to refresh the access token.
     public var tokenEndpoint: String
     /// OAuth client ID.
     public var clientId: String
-    /// Required object value serialized in the `token_endpoint_auth` wire field.
     public var tokenEndpointAuth: BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
     /// OAuth scope for the refresh request.
     public var scope: String?
@@ -270,7 +265,7 @@ public struct BetaManagedAgentsMcpOauthRefreshParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case scope
         case resource
     }
@@ -326,8 +321,7 @@ extension BetaManagedAgentsMcpOauthRefreshParams {
 }
 
 /// Token endpoint uses POST body authentication with client credentials.
-public struct BetaManagedAgentsTokenEndpointAuthPostParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsTokenEndpointAuthPostParam: Codable, Sendable {
     public var type: BetaManagedAgentsTokenEndpointAuthPostParamType
     /// OAuth client secret.
     public var clientSecret: String
@@ -364,14 +358,12 @@ extension BetaManagedAgentsTokenEndpointAuthPostParam {
 }
 
 /// Parameters for creating an MCP OAuth credential.
-public struct BetaManagedAgentsMcpOauthCreateParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsMcpOauthCreateParams: Codable, Sendable {
     public var type: BetaManagedAgentsMcpOauthCreateParamsType
     /// URL of the MCP server this credential authenticates against.
     public var mcpServerUrl: String
     /// OAuth access token.
     public var accessToken: String
-    /// Optional API value serialized in the `expires_at` wire field.
     public var expiresAt: BetaTimestamp?
     /// Refresh token configuration, if the credential supports token refresh.
     public var refresh: BetaManagedAgentsMcpOauthRefreshParams?
@@ -387,7 +379,7 @@ public struct BetaManagedAgentsMcpOauthCreateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case expiresAt = "expires_at"
         case refresh
     }
@@ -446,8 +438,7 @@ extension BetaManagedAgentsMcpOauthCreateParams {
     }
 }
 
-/// Typed representation of the `BetaManagedAgentsCreateCredentialRequestBody` API schema.
-public struct BetaManagedAgentsCreateCredentialRequestBody: Codable {
+public struct BetaManagedAgentsCreateCredentialRequestBody: Codable, Sendable {
     /// Authentication configuration for the credential.
     public var auth: BetaManagedAgentsCredentialCreateAuth
     /// Human-readable name for the credential. Up to 255 characters.
@@ -465,7 +456,7 @@ public struct BetaManagedAgentsCreateCredentialRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case displayName = "display_name"
     }
 
@@ -502,8 +493,7 @@ extension BetaManagedAgentsCreateCredentialRequestBody {
 }
 
 /// Token endpoint uses HTTP Basic authentication with client credentials.
-public struct BetaManagedAgentsTokenEndpointAuthBasicParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsTokenEndpointAuthBasicParam: Codable, Sendable {
     public var type: BetaManagedAgentsTokenEndpointAuthBasicParamType
     /// OAuth client secret.
     public var clientSecret: String
@@ -540,8 +530,7 @@ extension BetaManagedAgentsTokenEndpointAuthBasicParam {
 }
 
 /// Token endpoint requires no client authentication.
-public struct BetaManagedAgentsTokenEndpointAuthNoneParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsTokenEndpointAuthNoneParam: Codable, Sendable {
     public var type: BetaManagedAgentsTokenEndpointAuthNoneParamType
 
     enum CodingKeys: String, CodingKey {
@@ -570,8 +559,7 @@ extension BetaManagedAgentsTokenEndpointAuthNoneParam {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsTokenEndpointAuthPostParamType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsTokenEndpointAuthPostParamType: String, CaseIterable, Codable, Sendable {
     case clientSecretPost = "client_secret_post"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -588,9 +576,25 @@ public enum BetaManagedAgentsTokenEndpointAuthPostParamType: String, CaseIterabl
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsStaticBearerCreateParamsType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsStaticBearerCreateParamsType: String, CaseIterable, Codable, Sendable {
     case staticBearer = "static_bearer"
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+public enum BetaManagedAgentsMcpOauthCreateParamsType: String, CaseIterable, Codable, Sendable {
+    case mcpOauth = "mcp_oauth"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

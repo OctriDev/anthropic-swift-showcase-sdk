@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaBrowser domain models
-
 /// ``javascript_exec``'s config overrides.
-public struct BetaBrowserJavascriptExecConfig: Codable {
+public struct BetaBrowserJavascriptExecConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -21,7 +19,7 @@ public struct BetaBrowserJavascriptExecConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -51,7 +49,7 @@ extension BetaBrowserJavascriptExecConfig {
 }
 
 /// ``right_click``'s config overrides.
-public struct BetaBrowserRightClickConfig: Codable {
+public struct BetaBrowserRightClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -66,7 +64,7 @@ public struct BetaBrowserRightClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -96,7 +94,7 @@ extension BetaBrowserRightClickConfig {
 }
 
 /// ``close_tab``'s config overrides.
-public struct BetaBrowserCloseTabConfig: Codable {
+public struct BetaBrowserCloseTabConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -111,7 +109,7 @@ public struct BetaBrowserCloseTabConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -141,7 +139,7 @@ extension BetaBrowserCloseTabConfig {
 }
 
 /// ``read_page``'s config overrides.
-public struct BetaBrowserReadPageConfig: Codable {
+public struct BetaBrowserReadPageConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -156,7 +154,7 @@ public struct BetaBrowserReadPageConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -186,7 +184,7 @@ extension BetaBrowserReadPageConfig {
 }
 
 /// ``middle_click``'s config overrides.
-public struct BetaBrowserMiddleClickConfig: Codable {
+public struct BetaBrowserMiddleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -201,7 +199,7 @@ public struct BetaBrowserMiddleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -231,7 +229,7 @@ extension BetaBrowserMiddleClickConfig {
 }
 
 /// ``file_upload``'s config overrides.
-public struct BetaBrowserFileUploadConfig: Codable {
+public struct BetaBrowserFileUploadConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -246,7 +244,7 @@ public struct BetaBrowserFileUploadConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -276,7 +274,7 @@ extension BetaBrowserFileUploadConfig {
 }
 
 /// ``left_click_drag``'s config overrides.
-public struct BetaBrowserLeftClickDragConfig: Codable {
+public struct BetaBrowserLeftClickDragConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -291,7 +289,7 @@ public struct BetaBrowserLeftClickDragConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -321,7 +319,7 @@ extension BetaBrowserLeftClickDragConfig {
 }
 
 /// ``wait``'s config overrides.
-public struct BetaBrowserWaitConfig: Codable {
+public struct BetaBrowserWaitConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -336,7 +334,7 @@ public struct BetaBrowserWaitConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -366,7 +364,7 @@ extension BetaBrowserWaitConfig {
 }
 
 /// ``screenshot``'s config overrides.
-public struct BetaBrowserScreenshotConfig: Codable {
+public struct BetaBrowserScreenshotConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -381,7 +379,7 @@ public struct BetaBrowserScreenshotConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -411,7 +409,7 @@ extension BetaBrowserScreenshotConfig {
 }
 
 /// ``hover``'s config overrides.
-public struct BetaBrowserHoverConfig: Codable {
+public struct BetaBrowserHoverConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -426,7 +424,7 @@ public struct BetaBrowserHoverConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -456,7 +454,7 @@ extension BetaBrowserHoverConfig {
 }
 
 /// ``hold_key``'s config overrides.
-public struct BetaBrowserHoldKeyConfig: Codable {
+public struct BetaBrowserHoldKeyConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -471,7 +469,7 @@ public struct BetaBrowserHoldKeyConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -502,8 +500,8 @@ extension BetaBrowserHoldKeyConfig {
 
 /// The browser toolset: a single ``tools[]`` entry (carrying no ``name``) that declares the browser tool family.
 /// The model is served the family's tool with any members disabled via ``configs`` removed from its schema.
-public struct BetaBrowserToolset20260801: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaBrowserToolset20260801: Codable, Sendable {
+    /// Type
     public var type: BetaBrowserToolset20260801Type
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaBrowserToolset20260801CacheControl?
@@ -520,7 +518,7 @@ public struct BetaBrowserToolset20260801: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case configs
     }
@@ -560,7 +558,7 @@ extension BetaBrowserToolset20260801 {
 }
 
 /// ``read_console``'s config overrides.
-public struct BetaBrowserReadConsoleConfig: Codable {
+public struct BetaBrowserReadConsoleConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -575,7 +573,7 @@ public struct BetaBrowserReadConsoleConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// FederationIssuers domain models
-
-public indirect enum BetaFederationIssuerUpdateParamsJwks {
+public indirect enum BetaFederationIssuerUpdateParamsJwks: Sendable {
     case betaJwksDiscovery(BetaJwksDiscovery)
     case betaJwksExplicitUrl(BetaJwksExplicitUrl)
     case betaJwksInline(BetaJwksInline)
@@ -53,7 +51,7 @@ extension BetaFederationIssuerUpdateParamsJwks {
 
 /// Partial update. Set fields are applied; omitted fields are unchanged. Setting `jwks` replaces the whole JWKS
 /// configuration at once.
-public struct BetaFederationIssuerUpdateParams: Codable {
+public struct BetaFederationIssuerUpdateParams: Codable, Sendable {
     /// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer.
     /// Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use
     /// enforcement.
@@ -87,7 +85,7 @@ public struct BetaFederationIssuerUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case checkJti = "check_jti"
         case issuerUrl = "issuer_url"
         case jwks

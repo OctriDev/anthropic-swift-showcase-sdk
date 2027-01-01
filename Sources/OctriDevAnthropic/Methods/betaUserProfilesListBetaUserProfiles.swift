@@ -88,7 +88,7 @@ extension BetaUserProfilesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaUserProfilesPage {
+    public struct ListBetaUserProfilesPage: Sendable {
         public let data: BetaListUserProfilesResponse
         public let items: [BetaUserProfile]
         public let hasMore: Bool

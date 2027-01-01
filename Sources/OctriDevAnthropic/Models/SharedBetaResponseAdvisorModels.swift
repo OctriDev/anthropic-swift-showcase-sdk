@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaResponseAdvisor domain models
-
-public indirect enum BetaResponseAdvisorToolResultBlockContent {
+public indirect enum BetaResponseAdvisorToolResultBlockContent: Sendable {
     case betaResponseAdvisorToolResultError(BetaResponseAdvisorToolResultError)
     case betaResponseAdvisorResultBlock(BetaResponseAdvisorResultBlock)
     case betaResponseAdvisorRedactedResultBlock(BetaResponseAdvisorRedactedResultBlock)
@@ -54,15 +52,14 @@ extension BetaResponseAdvisorToolResultBlockContent {
     }
 }
 
-/// Typed representation of the `BetaResponseAdvisorResultBlock` API schema.
-public struct BetaResponseAdvisorResultBlock: Codable {
+public struct BetaResponseAdvisorResultBlock: Codable, Sendable {
     /// The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`). `max_tokens`
     /// indicates the advisor's output was truncated at the tool's `max_tokens` value or the advisor model's policy
     /// cap.
     public var stopReason: String?
-    /// Required `string` value serialized in the `text` wire field.
+    /// Text
     public var text: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseAdvisorResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -89,11 +86,10 @@ extension BetaResponseAdvisorResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseAdvisorToolResultError` API schema.
-public struct BetaResponseAdvisorToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaResponseAdvisorToolResultError: Codable, Sendable {
+    /// AdvisorToolResultErrorCode
     public var errorCode: BetaAdvisorToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseAdvisorToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -117,13 +113,12 @@ extension BetaResponseAdvisorToolResultError {
     }
 }
 
-/// Typed representation of the `BetaResponseAdvisorToolResultBlock` API schema.
-public struct BetaResponseAdvisorToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaResponseAdvisorToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaResponseAdvisorToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseAdvisorToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -156,13 +151,12 @@ extension BetaResponseAdvisorToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseAdvisorRedactedResultBlock` API schema.
-public struct BetaResponseAdvisorRedactedResultBlock: Codable {
+public struct BetaResponseAdvisorRedactedResultBlock: Codable, Sendable {
     /// Opaque blob containing the advisor's output. Round-trip verbatim; do not inspect or modify.
     public var encryptedContent: String
     /// The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`).
     public var stopReason: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseAdvisorRedactedResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -201,8 +195,7 @@ extension BetaResponseAdvisorRedactedResultBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseAdvisorResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseAdvisorResultBlockType: String, CaseIterable, Codable, Sendable {
     case advisorResult = "advisor_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -219,8 +212,7 @@ public enum BetaResponseAdvisorResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseAdvisorToolResultErrorType: String, CaseIterable, Codable {
+public enum BetaResponseAdvisorToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case advisorToolResultError = "advisor_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -237,8 +229,7 @@ public enum BetaResponseAdvisorToolResultErrorType: String, CaseIterable, Codabl
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseAdvisorRedactedResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseAdvisorRedactedResultBlockType: String, CaseIterable, Codable, Sendable {
     case advisorRedactedResult = "advisor_redacted_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -255,8 +246,7 @@ public enum BetaResponseAdvisorRedactedResultBlockType: String, CaseIterable, Co
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseAdvisorToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseAdvisorToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case advisorToolResult = "advisor_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BetaDreamsMethods {
-    public struct ListBetaDreamsOptions: Codable {
+    public struct ListBetaDreamsOptions: Codable, Sendable {
         public var limit: Int?
         public var page: String?
         public var includeArchived: Bool?
@@ -134,7 +134,7 @@ extension BetaDreamsMethods {
         sdkItems(listBetaDreamsPages(config: config, options: options, requestOptions: requestOptions)) { $0.items }
     }
 
-    public struct ListBetaDreamsPage {
+    public struct ListBetaDreamsPage: Sendable {
         public let data: BetaListDreamsResponse
         public let items: [BetaDream]
         public let hasMore: Bool

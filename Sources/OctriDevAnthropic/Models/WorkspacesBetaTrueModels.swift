@@ -3,10 +3,7 @@
 
 import Foundation
 
-// WorkspacesBetaTrue domain models
-
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberCreateFromSAParams` API schema.
-public struct BetaServiceAccountWorkspaceMemberCreateFromSAParams: Codable {
+public struct BetaServiceAccountWorkspaceMemberCreateFromSAParams: Codable, Sendable {
     /// Tagged workspace ID to add the service account to.
     public var workspaceId: String
     /// Role to assign to the service account in this workspace.
@@ -31,8 +28,7 @@ extension BetaServiceAccountWorkspaceMemberCreateFromSAParams {
     }
 }
 
-/// Typed representation of the `BetaAddFederationRuleWorkspaceParams` API schema.
-public struct BetaAddFederationRuleWorkspaceParams: Codable {
+public struct BetaAddFederationRuleWorkspaceParams: Codable, Sendable {
     /// Tagged ID of the workspace to enable this rule for.
     public var workspaceId: String
 
@@ -52,15 +48,14 @@ extension BetaAddFederationRuleWorkspaceParams {
     }
 }
 
-/// Typed representation of the `BetaFederationRuleWorkspace` API schema.
-public struct BetaFederationRuleWorkspace: Codable, SdkResource {
+public struct BetaFederationRuleWorkspace: Codable, Sendable, SdkResource {
     /// When this workspace was enabled for the rule.
     public var createdAt: Date
     /// Tagged ID (`user_...` or `svac_...`) of the actor that enabled this workspace for the rule, if known.
     public var createdByActorId: String?
     /// Tagged ID of the federation rule.
     public var federationRuleId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaFederationRuleWorkspaceType
     /// Tagged ID of the workspace this rule is enabled for.
     public var workspaceId: String
@@ -110,7 +105,7 @@ extension BetaFederationRuleWorkspace {
     }
 }
 
-public indirect enum BetaDataResidencyCreateParamsAllowedInferenceGeos {
+public indirect enum BetaDataResidencyCreateParamsAllowedInferenceGeos: Sendable {
     case betaAllowedInferenceGeoList([BetaAllowedInferenceGeo])
     case stringValue(String)
 }
@@ -143,9 +138,8 @@ extension BetaDataResidencyCreateParamsAllowedInferenceGeos: ExpressibleByString
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `BetaListResponse_Workspace_` API schema.
-public struct BetaListResponseWorkspace: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaListResponseWorkspace: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaWorkspace]
     /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
     public var firstId: String?
@@ -180,8 +174,7 @@ extension BetaListResponseWorkspace {
     }
 }
 
-/// Typed representation of the `BetaDataResidencyCreateParams` API schema.
-public struct BetaDataResidencyCreateParams: Codable {
+public struct BetaDataResidencyCreateParams: Codable, Sendable {
     /// Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string
     /// 'unrestricted' to allow all geos, or a list of specific geos.
     public var allowedInferenceGeos: BetaDataResidencyCreateParamsAllowedInferenceGeos?
@@ -200,7 +193,7 @@ public struct BetaDataResidencyCreateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedInferenceGeos = "allowed_inference_geos"
         case defaultInferenceGeo = "default_inference_geo"
         case workspaceGeo = "workspace_geo"
@@ -238,8 +231,7 @@ extension BetaDataResidencyCreateParams {
     }
 }
 
-/// Typed representation of the `BetaWorkspaceCreateParams` API schema.
-public struct BetaWorkspaceCreateParams: Codable {
+public struct BetaWorkspaceCreateParams: Codable, Sendable {
     /// Name of the Workspace.
     public var name: String
     /// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`,
@@ -267,7 +259,7 @@ public struct BetaWorkspaceCreateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case dataResidency = "data_residency"
         case displayColor = "display_color"
         case externalKeyId = "external_key_id"
@@ -316,9 +308,8 @@ extension BetaWorkspaceCreateParams {
     }
 }
 
-/// Typed representation of the `BetaFederationRuleWorkspaceListResponse` API schema.
-public struct BetaFederationRuleWorkspaceListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaFederationRuleWorkspaceListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaFederationRuleWorkspace]
     /// Opaque cursor for the next page; null when there are no more results.
     public var nextPage: String?
@@ -343,8 +334,7 @@ extension BetaFederationRuleWorkspaceListResponse {
     }
 }
 
-/// Optional `string` value serialized in the `allowed_inference_geos` wire field.
-public enum UnrestrictedValue: String, CaseIterable, Codable {
+public enum UnrestrictedValue: String, CaseIterable, Codable, Sendable {
     case unrestricted
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -361,8 +351,7 @@ public enum UnrestrictedValue: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaFederationRuleWorkspaceType: String, CaseIterable, Codable {
+public enum BetaFederationRuleWorkspaceType: String, CaseIterable, Codable, Sendable {
     case federationRuleWorkspace = "federation_rule_workspace"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -379,7 +368,6 @@ public enum BetaFederationRuleWorkspaceType: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `BetaWorkspaceGeo` API schema.
 public struct BetaWorkspaceGeo: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedResponseDocument domain models
-
-public indirect enum ResponseDocumentBlockSource {
+public indirect enum ResponseDocumentBlockSource: Sendable {
     case base64PdfSource(Base64PDFSource)
     case plainTextSource(PlainTextSource)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,15 +46,14 @@ extension ResponseDocumentBlockSource {
     }
 }
 
-/// Typed representation of the `ResponseDocumentBlock` API schema.
-public struct ResponseDocumentBlock: Codable {
+public struct ResponseDocumentBlock: Codable, Sendable {
     /// Citation configuration for the document
     public var citations: ResponseCitationsConfig?
-    /// Required API value serialized in the `source` wire field.
+    /// Source
     public var source: ResponseDocumentBlockSource
     /// The title of the document
     public var title: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseDocumentBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -91,8 +88,7 @@ extension ResponseDocumentBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseDocumentBlockType: String, CaseIterable, Codable {
+public enum ResponseDocumentBlockType: String, CaseIterable, Codable, Sendable {
     case document
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

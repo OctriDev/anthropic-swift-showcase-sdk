@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaResponseTool domain models
-
-public indirect enum BetaResponseToolSearchToolResultBlockContent {
+public indirect enum BetaResponseToolSearchToolResultBlockContent: Sendable {
     case betaResponseToolSearchToolResultError(BetaResponseToolSearchToolResultError)
     case betaResponseToolSearchToolSearchResultBlock(BetaResponseToolSearchToolSearchResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -52,7 +50,7 @@ extension BetaResponseToolSearchToolResultBlockContent {
     }
 }
 
-public indirect enum BetaResponseToolUseBlockCaller {
+public indirect enum BetaResponseToolUseBlockCaller: Sendable {
     case betaDirectCaller(BetaDirectCaller)
     case betaServerToolCaller(BetaServerToolCaller)
     case betaServerToolCaller20260120(BetaServerToolCaller20260120)
@@ -100,11 +98,10 @@ extension BetaResponseToolUseBlockCaller {
     }
 }
 
-/// Typed representation of the `BetaResponseToolReferenceBlock` API schema.
-public struct BetaResponseToolReferenceBlock: Codable {
-    /// Required `string` value serialized in the `tool_name` wire field.
+public struct BetaResponseToolReferenceBlock: Codable, Sendable {
+    /// Tool Name
     public var toolName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseToolReferenceBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -132,17 +129,16 @@ extension BetaResponseToolReferenceBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseToolUseBlock` API schema.
-public struct BetaResponseToolUseBlock: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct BetaResponseToolUseBlock: Codable, Sendable {
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required `string` value serialized in the `name` wire field.
+    /// Name
     public var name: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseToolUseBlockType
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: BetaResponseToolUseBlockCaller?
     /// For a toolset member tool_use, the toolset family.
     public var toolsetName: String?
@@ -191,11 +187,10 @@ extension BetaResponseToolUseBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseToolSearchToolSearchResultBlock` API schema.
-public struct BetaResponseToolSearchToolSearchResultBlock: Codable {
-    /// Required array value serialized in the `tool_references` wire field.
+public struct BetaResponseToolSearchToolSearchResultBlock: Codable, Sendable {
+    /// Tool References
     public var toolReferences: [BetaResponseToolReferenceBlock]
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseToolSearchToolSearchResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -230,13 +225,12 @@ extension BetaResponseToolSearchToolSearchResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseToolSearchToolResultBlock` API schema.
-public struct BetaResponseToolSearchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaResponseToolSearchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaResponseToolSearchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseToolSearchToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -277,13 +271,12 @@ extension BetaResponseToolSearchToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseToolSearchToolResultError` API schema.
-public struct BetaResponseToolSearchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaResponseToolSearchToolResultError: Codable, Sendable {
+    /// ToolSearchToolResultErrorCode
     public var errorCode: BetaToolSearchToolResultErrorCode
-    /// Required `string` value serialized in the `error_message` wire field.
+    /// Error Message
     public var errorMessage: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseToolSearchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -322,8 +315,7 @@ extension BetaResponseToolSearchToolResultError {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseToolSearchToolResultErrorType: String, CaseIterable, Codable {
+public enum BetaResponseToolSearchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolResultError = "tool_search_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -340,8 +332,7 @@ public enum BetaResponseToolSearchToolResultErrorType: String, CaseIterable, Cod
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseToolUseBlockType: String, CaseIterable, Codable {
+public enum BetaResponseToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case toolUse = "tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -358,8 +349,7 @@ public enum BetaResponseToolUseBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseToolSearchToolSearchResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseToolSearchToolSearchResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolSearchResult = "tool_search_tool_search_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -376,8 +366,7 @@ public enum BetaResponseToolSearchToolSearchResultBlockType: String, CaseIterabl
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseToolSearchToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseToolSearchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolResult = "tool_search_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -394,8 +383,7 @@ public enum BetaResponseToolSearchToolResultBlockType: String, CaseIterable, Cod
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseToolReferenceBlockType: String, CaseIterable, Codable {
+public enum BetaResponseToolReferenceBlockType: String, CaseIterable, Codable, Sendable {
     case toolReference = "tool_reference"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

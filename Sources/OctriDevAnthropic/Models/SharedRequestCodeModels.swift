@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestCode domain models
-
-public indirect enum RequestCodeExecutionToolResultBlockContent {
+public indirect enum RequestCodeExecutionToolResultBlockContent: Sendable {
     case requestCodeExecutionToolResultError(RequestCodeExecutionToolResultError)
     case requestCodeExecutionResultBlock(RequestCodeExecutionResultBlock)
     case requestEncryptedCodeExecutionResultBlock(RequestEncryptedCodeExecutionResultBlock)
@@ -55,11 +53,10 @@ extension RequestCodeExecutionToolResultBlockContent {
     }
 }
 
-/// Typed representation of the `RequestCodeExecutionOutputBlock` API schema.
-public struct RequestCodeExecutionOutputBlock: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct RequestCodeExecutionOutputBlock: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestCodeExecutionOutputBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -83,17 +80,16 @@ extension RequestCodeExecutionOutputBlock {
     }
 }
 
-/// Typed representation of the `RequestCodeExecutionResultBlock` API schema.
-public struct RequestCodeExecutionResultBlock: Codable {
-    /// Required array value serialized in the `content` wire field.
+public struct RequestCodeExecutionResultBlock: Codable, Sendable {
+    /// Content
     public var content: [RequestCodeExecutionOutputBlock]
-    /// Required `integer` value serialized in the `return_code` wire field.
+    /// Return Code
     public var returnCode: Int
-    /// Required `string` value serialized in the `stderr` wire field.
+    /// Stderr
     public var stderr: String
-    /// Required `string` value serialized in the `stdout` wire field.
+    /// Stdout
     public var stdout: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestCodeExecutionResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -132,7 +128,7 @@ extension RequestCodeExecutionResultBlock {
     }
 }
 
-public indirect enum RequestCodeExecutionToolResultBlockCacheControl {
+public indirect enum RequestCodeExecutionToolResultBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -172,13 +168,12 @@ extension RequestCodeExecutionToolResultBlockCacheControl {
     }
 }
 
-/// Typed representation of the `RequestCodeExecutionToolResultBlock` API schema.
-public struct RequestCodeExecutionToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct RequestCodeExecutionToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: RequestCodeExecutionToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestCodeExecutionToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestCodeExecutionToolResultBlockCacheControl?
@@ -193,7 +188,7 @@ public struct RequestCodeExecutionToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -237,11 +232,10 @@ extension RequestCodeExecutionToolResultBlock {
     }
 }
 
-/// Typed representation of the `RequestCodeExecutionToolResultError` API schema.
-public struct RequestCodeExecutionToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct RequestCodeExecutionToolResultError: Codable, Sendable {
+    /// CodeExecutionToolResultErrorCode
     public var errorCode: CodeExecutionToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestCodeExecutionToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -265,8 +259,7 @@ extension RequestCodeExecutionToolResultError {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestCodeExecutionResultBlockType: String, CaseIterable, Codable {
+public enum RequestCodeExecutionResultBlockType: String, CaseIterable, Codable, Sendable {
     case codeExecutionResult = "code_execution_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -283,8 +276,7 @@ public enum RequestCodeExecutionResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestCodeExecutionToolResultBlockType: String, CaseIterable, Codable {
+public enum RequestCodeExecutionToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case codeExecutionToolResult = "code_execution_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -301,8 +293,7 @@ public enum RequestCodeExecutionToolResultBlockType: String, CaseIterable, Codab
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestCodeExecutionOutputBlockType: String, CaseIterable, Codable {
+public enum RequestCodeExecutionOutputBlockType: String, CaseIterable, Codable, Sendable {
     case codeExecutionOutput = "code_execution_output"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -319,8 +310,7 @@ public enum RequestCodeExecutionOutputBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestCodeExecutionToolResultErrorType: String, CaseIterable, Codable {
+public enum RequestCodeExecutionToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case codeExecutionToolResultError = "code_execution_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

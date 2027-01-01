@@ -3,10 +3,8 @@
 
 import Foundation
 
-// UsersBetaTrue domain models
-
 /// Cowork activity metrics for a single user on a given day.
-public struct BetaAnalyticsCoworkMetrics: Codable {
+public struct BetaAnalyticsCoworkMetrics: Codable, Sendable {
     /// Number of tool actions completed in Cowork sessions
     public var actionCount: Int
     /// Number of artifacts created in Cowork sessions: an artifact counts once, on the day a session first saves
@@ -141,7 +139,7 @@ extension BetaAnalyticsCoworkMetrics {
 }
 
 /// Per-tool accepted/rejected counts for Claude Code file modification tools.
-public struct BetaAnalyticsToolActions: Codable {
+public struct BetaAnalyticsToolActions: Codable, Sendable {
     /// Accepted/rejected counts for a single Claude Code tool type.
     public var editTool: BetaAnalyticsToolActionCounts
     /// Accepted/rejected counts for a single Claude Code tool type.
@@ -182,7 +180,7 @@ extension BetaAnalyticsToolActions {
 }
 
 /// Claude Science activity metrics for a single user on a given day.
-public struct BetaAnalyticsScienceMetrics: Codable {
+public struct BetaAnalyticsScienceMetrics: Codable, Sendable {
     /// Number of delegations (handoffs to a specialized agent) in Claude Science sessions
     public var delegationCount: Int
     /// Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on

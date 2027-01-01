@@ -3,13 +3,10 @@
 
 import Foundation
 
-// SharedBeta domain models
-
-/// Typed representation of the `BetaOrgServiceScope` API schema.
-public struct BetaOrgServiceScope: Codable {
-    /// Required `string` value serialized in the `service` wire field.
+public struct BetaOrgServiceScope: Codable, Sendable {
+    /// Service
     public var service: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaOrgServiceScopeType
 
     enum CodingKeys: String, CodingKey {
@@ -33,9 +30,8 @@ extension BetaOrgServiceScope {
     }
 }
 
-/// Typed representation of the `BetaAttachedAttachment` API schema.
-public struct BetaAttachedAttachment: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaAttachedAttachment: Codable, Sendable {
+    /// Type
     public var type: BetaAttachedAttachmentType
 
     enum CodingKeys: String, CodingKey {
@@ -57,10 +53,10 @@ extension BetaAttachedAttachment {
 }
 
 /// A scoped Admin API key acting on behalf of the organization.
-public struct BetaScopedApiKeyActorSchema: Codable {
-    /// Required `string` value serialized in the `scoped_api_key_id` wire field.
+public struct BetaScopedApiKeyActorSchema: Codable, Sendable {
+    /// Scoped Api Key Id
     public var scopedApiKeyId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaScopedApiKeyActorSchemaType
 
     enum CodingKeys: String, CodingKey {
@@ -84,9 +80,8 @@ extension BetaScopedApiKeyActorSchema {
     }
 }
 
-/// Typed representation of the `BetaAllThinkingTurns` API schema.
-public struct BetaAllThinkingTurns: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaAllThinkingTurns: Codable, Sendable {
+    /// Type
     public var type: BetaAllThinkingTurnsType
 
     enum CodingKeys: String, CodingKey {
@@ -107,13 +102,12 @@ extension BetaAllThinkingTurns {
     }
 }
 
-/// Typed representation of the `BetaPlainTextSource` API schema.
-public struct BetaPlainTextSource: Codable {
-    /// Required `string` value serialized in the `data` wire field.
+public struct BetaPlainTextSource: Codable, Sendable {
+    /// Data
     public var data: String
-    /// Required `string` value serialized in the `media_type` wire field.
+    /// Media Type
     public var mediaType: BetaPlainTextSourceMediaType
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaPlainTextSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -143,7 +137,7 @@ extension BetaPlainTextSource {
 }
 
 /// Token usage for a compaction iteration.
-public struct BetaCompactionIterationUsage: Codable {
+public struct BetaCompactionIterationUsage: Codable, Sendable {
     /// Breakdown of cached tokens by TTL
     public var cacheCreation: BetaCacheCreation?
     /// The number of input tokens used to create the cache entry.
@@ -269,8 +263,7 @@ extension BetaCompactionIterationUsage {
     }
 }
 
-/// Typed representation of the `BetaDataResidency` API schema.
-public struct BetaDataResidency: Codable {
+public struct BetaDataResidency: Codable, Sendable {
     /// Permitted inference geo values. 'unrestricted' means all geos are allowed.
     public var allowedInferenceGeos: BetaDataResidencyAllowedInferenceGeos
     /// Default inference geo applied when requests omit the parameter.
@@ -304,7 +297,7 @@ extension BetaDataResidency {
     }
 }
 
-public indirect enum BetaMCPToolsetCacheControl {
+public indirect enum BetaMCPToolsetCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -347,7 +340,7 @@ extension BetaMCPToolsetCacheControl {
 /// Does the incoming JWT qualify? All populated fields must pass; omitted fields are skipped. At least one of
 /// `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience`
 /// alone is not sufficient.
-public struct BetaRuleMatch: Codable {
+public struct BetaRuleMatch: Codable, Sendable {
     /// Exact match against the `aud` claim (any element if array). When omitted, the JWT's `aud` must still equal
     /// Anthropic's expected audience for the issuer; setting this field overrides that default.
     public var audience: String?
@@ -371,7 +364,7 @@ public struct BetaRuleMatch: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case audience
         case claims
         case condition
@@ -414,11 +407,10 @@ extension BetaRuleMatch {
     }
 }
 
-/// Typed representation of the `BetaSeatTierScope` API schema.
-public struct BetaSeatTierScope: Codable {
-    /// Required `string` value serialized in the `seat_tier` wire field.
+public struct BetaSeatTierScope: Codable, Sendable {
+    /// Seat Tier
     public var seatTier: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaSeatTierScopeType
 
     enum CodingKeys: String, CodingKey {
@@ -445,7 +437,7 @@ extension BetaSeatTierScope {
 /// Status of automatic JWKS polling for a federation issuer. Anthropic periodically fetches the issuer's signing
 /// keys in the background. These fields summarize the most recent fetches so the health of the JWKS endpoint can be
 /// monitored.
-public struct BetaIssuerPollStatus: Codable {
+public struct BetaIssuerPollStatus: Codable, Sendable {
     /// Consecutive fetch failures since the last success.
     public var consecutiveFailures: Int
     /// When the last successful fetch completed.
@@ -475,8 +467,7 @@ extension BetaIssuerPollStatus {
     }
 }
 
-/// Typed representation of the `BetaMetadata` API schema.
-public struct BetaMetadata: Codable {
+public struct BetaMetadata: Codable, Sendable {
     /// An external identifier for the user who is associated with the request. This should be a uuid, hash value,
     /// or other opaque identifier. Anthropic may use this id to help detect abuse. Do not include any identifying
     /// information such as name, email address, or phone number.
@@ -489,7 +480,7 @@ public struct BetaMetadata: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case userId = "user_id"
     }
 
@@ -514,11 +505,10 @@ extension BetaMetadata {
     }
 }
 
-/// Typed representation of the `BetaGatewayTimeoutError` API schema.
-public struct BetaGatewayTimeoutError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaGatewayTimeoutError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaGatewayTimeoutErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -547,8 +537,7 @@ extension BetaGatewayTimeoutError {
 /// just finished (`completed`/`failed`) and its execution is still closing; an immediate retry then almost always
 /// succeeds. The message names the holding dream when the server can identify it (rarely omitted); poll it to a
 /// terminal state or cancel it, then…
-public struct BetaTargetStoreHeldError: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaTargetStoreHeldError: Codable, Sendable {
     public var type: BetaTargetStoreHeldErrorType
     /// Human-readable description of the conflict, naming the dream that holds the target store when the server can
     /// identify it.
@@ -575,11 +564,10 @@ extension BetaTargetStoreHeldError {
     }
 }
 
-/// Typed representation of the `BetaInvalidRequestError` API schema.
-public struct BetaInvalidRequestError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaInvalidRequestError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaInvalidRequestErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -603,9 +591,8 @@ extension BetaInvalidRequestError {
     }
 }
 
-/// Typed representation of the `BetaUnattachedAttachment` API schema.
-public struct BetaUnattachedAttachment: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaUnattachedAttachment: Codable, Sendable {
+    /// Type
     public var type: BetaUnattachedAttachmentType
 
     enum CodingKeys: String, CodingKey {

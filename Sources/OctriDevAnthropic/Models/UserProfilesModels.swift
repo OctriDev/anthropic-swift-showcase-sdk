@@ -3,10 +3,7 @@
 
 import Foundation
 
-// UserProfiles domain models
-
-/// Typed representation of the `BetaUpdateUserProfileRequestBody` API schema.
-public struct BetaUpdateUserProfileRequestBody: Codable {
+public struct BetaUpdateUserProfileRequestBody: Codable, Sendable {
     /// If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters.
     public var externalId: String?
     /// Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key,
@@ -33,7 +30,7 @@ public struct BetaUpdateUserProfileRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case externalId = "external_id"
         case name
         case accessType = "access_type"

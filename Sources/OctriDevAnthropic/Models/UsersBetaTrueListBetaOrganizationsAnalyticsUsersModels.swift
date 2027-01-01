@@ -3,10 +3,8 @@
 
 import Foundation
 
-// UsersBetaTrue domain models
-
 /// Office Agent activity metrics for a single user on a given day, broken out by Office product.
-public struct BetaAnalyticsOfficeMetrics: Codable {
+public struct BetaAnalyticsOfficeMetrics: Codable, Sendable {
     /// Office Agent activity metrics for a single user on a given day within one Office product.
     public var excel: BetaAnalyticsOfficeProductMetrics
     /// Office Agent activity metrics for a single user on a given day within one Office product.
@@ -47,7 +45,7 @@ extension BetaAnalyticsOfficeMetrics {
 }
 
 /// Per-user activity data for a given day.
-public struct BetaAnalyticsUserActivity: Codable {
+public struct BetaAnalyticsUserActivity: Codable, Sendable {
     /// Claude.ai activity metrics for a single user on a given day.
     public var chatMetrics: BetaAnalyticsChatMetrics
     /// Claude Code activity metrics for a single user on a given day.
@@ -144,8 +142,8 @@ extension BetaAnalyticsUserActivity {
 }
 
 /// Response for GET /v1/organizations/analytics/users.
-public struct BetaAnalyticsUsersResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaAnalyticsUsersResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaAnalyticsUserActivity]
     /// Opaque cursor for the next page, or null if no more results
     public var nextPage: String?
@@ -171,7 +169,7 @@ extension BetaAnalyticsUsersResponse {
 }
 
 /// Office Agent activity metrics for a single user on a given day within one Office product.
-public struct BetaAnalyticsOfficeProductMetrics: Codable {
+public struct BetaAnalyticsOfficeProductMetrics: Codable, Sendable {
     /// Number of MCP connector invocations
     public var connectorsUsedCount: Int
     /// Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in date-range mode. Null on
@@ -227,7 +225,7 @@ extension BetaAnalyticsOfficeProductMetrics {
 }
 
 /// Claude.ai activity metrics for a single user on a given day.
-public struct BetaAnalyticsChatMetrics: Codable {
+public struct BetaAnalyticsChatMetrics: Codable, Sendable {
     /// Number of MCP connector invocations.
     public var connectorsUsedCount: Int
     /// Number of distinct artifacts created. Exact in date-range mode: a creation belongs to exactly one day, so
@@ -326,7 +324,7 @@ extension BetaAnalyticsChatMetrics {
 }
 
 /// Lines of code added and removed via Claude Code.
-public struct BetaAnalyticsLinesOfCode: Codable {
+public struct BetaAnalyticsLinesOfCode: Codable, Sendable {
     /// Lines of code added
     public var addedCount: Int
     /// Lines of code removed
@@ -352,7 +350,7 @@ extension BetaAnalyticsLinesOfCode {
 }
 
 /// Claude Design activity metrics for a single user on a given day.
-public struct BetaAnalyticsDesignMetrics: Codable {
+public struct BetaAnalyticsDesignMetrics: Codable, Sendable {
     /// Number of distinct Claude Design projects created. Exact in date-range mode: a creation belongs to exactly
     /// one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct
     /// creations in it.
@@ -397,7 +395,7 @@ extension BetaAnalyticsDesignMetrics {
 }
 
 /// Core Claude Code activity metrics for a single user on a given day.
-public struct BetaAnalyticsCoreCodeMetrics: Codable {
+public struct BetaAnalyticsCoreCodeMetrics: Codable, Sendable {
     /// Number of artifacts created in Claude Code sessions: an artifact counts once, on the day a session first
     /// saves it. Counted from 2026-08-17; 0 on earlier days. Exact in date-range mode: a creation belongs to
     /// exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of
@@ -448,7 +446,7 @@ extension BetaAnalyticsCoreCodeMetrics {
 }
 
 /// Accepted/rejected counts for a single Claude Code tool type.
-public struct BetaAnalyticsToolActionCounts: Codable {
+public struct BetaAnalyticsToolActionCounts: Codable, Sendable {
     /// Number of tool proposals accepted
     public var acceptedCount: Int
     /// Number of tool proposals rejected
@@ -474,7 +472,7 @@ extension BetaAnalyticsToolActionCounts {
 }
 
 /// Claude Code activity metrics for a single user on a given day.
-public struct BetaAnalyticsClaudeCodeMetrics: Codable {
+public struct BetaAnalyticsClaudeCodeMetrics: Codable, Sendable {
     /// Core Claude Code activity metrics for a single user on a given day.
     public var coreMetrics: BetaAnalyticsCoreCodeMetrics
     /// Per-tool accepted/rejected counts for Claude Code file modification tools.

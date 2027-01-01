@@ -3,10 +3,8 @@
 
 import Foundation
 
-// MemoryVersionsBetaTrue domain models
-
 /// Response payload for List memory versions.
-public struct BetaManagedAgentsListMemoryVersionsResult: Codable, SdkResource {
+public struct BetaManagedAgentsListMemoryVersionsResult: Codable, Sendable, SdkResource {
     /// One page of `memory_version` objects, ordered by `created_at` descending (newest first), with `id` as
     /// tiebreak.
     public var data: [BetaManagedAgentsMemoryVersion]?

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedResponseCode domain models
-
-public indirect enum ResponseCodeExecutionToolResultBlockContent {
+public indirect enum ResponseCodeExecutionToolResultBlockContent: Sendable {
     case responseCodeExecutionToolResultError(ResponseCodeExecutionToolResultError)
     case responseCodeExecutionResultBlock(ResponseCodeExecutionResultBlock)
     case responseEncryptedCodeExecutionResultBlock(ResponseEncryptedCodeExecutionResultBlock)
@@ -55,17 +53,16 @@ extension ResponseCodeExecutionToolResultBlockContent {
     }
 }
 
-/// Typed representation of the `ResponseCodeExecutionResultBlock` API schema.
-public struct ResponseCodeExecutionResultBlock: Codable {
-    /// Required array value serialized in the `content` wire field.
+public struct ResponseCodeExecutionResultBlock: Codable, Sendable {
+    /// Content
     public var content: [ResponseCodeExecutionOutputBlock]
-    /// Required `integer` value serialized in the `return_code` wire field.
+    /// Return Code
     public var returnCode: Int
-    /// Required `string` value serialized in the `stderr` wire field.
+    /// Stderr
     public var stderr: String
-    /// Required `string` value serialized in the `stdout` wire field.
+    /// Stdout
     public var stdout: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseCodeExecutionResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -104,13 +101,12 @@ extension ResponseCodeExecutionResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseCodeExecutionToolResultBlock` API schema.
-public struct ResponseCodeExecutionToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct ResponseCodeExecutionToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: ResponseCodeExecutionToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseCodeExecutionToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -143,11 +139,10 @@ extension ResponseCodeExecutionToolResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseCodeExecutionToolResultError` API schema.
-public struct ResponseCodeExecutionToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct ResponseCodeExecutionToolResultError: Codable, Sendable {
+    /// CodeExecutionToolResultErrorCode
     public var errorCode: CodeExecutionToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseCodeExecutionToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -171,11 +166,10 @@ extension ResponseCodeExecutionToolResultError {
     }
 }
 
-/// Typed representation of the `ResponseCodeExecutionOutputBlock` API schema.
-public struct ResponseCodeExecutionOutputBlock: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct ResponseCodeExecutionOutputBlock: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseCodeExecutionOutputBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -199,8 +193,7 @@ extension ResponseCodeExecutionOutputBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseCodeExecutionOutputBlockType: String, CaseIterable, Codable {
+public enum ResponseCodeExecutionOutputBlockType: String, CaseIterable, Codable, Sendable {
     case codeExecutionOutput = "code_execution_output"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -217,8 +210,7 @@ public enum ResponseCodeExecutionOutputBlockType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseCodeExecutionToolResultBlockType: String, CaseIterable, Codable {
+public enum ResponseCodeExecutionToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case codeExecutionToolResult = "code_execution_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -235,8 +227,7 @@ public enum ResponseCodeExecutionToolResultBlockType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseCodeExecutionToolResultErrorType: String, CaseIterable, Codable {
+public enum ResponseCodeExecutionToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case codeExecutionToolResultError = "code_execution_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -253,8 +244,7 @@ public enum ResponseCodeExecutionToolResultErrorType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseCodeExecutionResultBlockType: String, CaseIterable, Codable {
+public enum ResponseCodeExecutionResultBlockType: String, CaseIterable, Codable, Sendable {
     case codeExecutionResult = "code_execution_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

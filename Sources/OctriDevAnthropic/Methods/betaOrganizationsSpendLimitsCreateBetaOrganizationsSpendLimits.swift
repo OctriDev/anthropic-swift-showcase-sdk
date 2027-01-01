@@ -23,7 +23,6 @@ extension BetaOrganizationsSpendLimitsMethods {
     ///     `period` only — each period resolves independently, so caps for other
     ///     periods still apply.
     ///   - scope: Scope selecting a single member of the organization.
-    ///   - period: Optional enumerated value serialized in the `period` wire field.
     public static func createBetaOrganizationsSpendLimits(
         config: ClientConfig,
         amount: String?,

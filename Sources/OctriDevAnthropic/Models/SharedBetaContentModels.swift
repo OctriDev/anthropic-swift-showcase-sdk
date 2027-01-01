@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaContent domain models
-
-public indirect enum BetaContentBlock {
+public indirect enum BetaContentBlock: Sendable {
     case betaResponseTextBlock(BetaResponseTextBlock)
     case betaResponseThinkingBlock(BetaResponseThinkingBlock)
     case betaResponseRedactedThinkingBlock(BetaResponseRedactedThinkingBlock)
@@ -135,7 +133,7 @@ extension BetaContentBlock {
     }
 }
 
-public indirect enum BetaContentBlockSourceContentItem {
+public indirect enum BetaContentBlockSourceContentItem: Sendable {
     case betaRequestTextBlock(BetaRequestTextBlock)
     case betaRequestImageBlock(BetaRequestImageBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -178,11 +176,10 @@ extension BetaContentBlockSourceContentItem {
     }
 }
 
-/// Typed representation of the `BetaContentBlockSource` API schema.
-public struct BetaContentBlockSource: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaContentBlockSource: Codable, Sendable {
+    /// Content
     public var content: BetaContentBlockSourceContent
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaContentBlockSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -206,7 +203,7 @@ extension BetaContentBlockSource {
     }
 }
 
-public indirect enum BetaContentBlockSourceContent {
+public indirect enum BetaContentBlockSourceContent: Sendable {
     case stringValue(String)
     case betaContentBlockSourceContentItemList([BetaContentBlockSourceContentItem])
 }
@@ -239,8 +236,7 @@ extension BetaContentBlockSourceContent: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaContentBlockSourceType: String, CaseIterable, Codable {
+public enum BetaContentBlockSourceType: String, CaseIterable, Codable, Sendable {
     case content
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

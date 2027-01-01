@@ -3,10 +3,8 @@
 
 import Foundation
 
-// WorkBetaTrue domain models
-
 /// Response when listing work items with cursor-based pagination.
-public struct BetaSelfHostedWorkListResponse: Codable, SdkResource {
+public struct BetaSelfHostedWorkListResponse: Codable, Sendable, SdkResource {
     /// List of work items
     public var data: [BetaSelfHostedWork]
     /// Opaque cursor for fetching the next page of results

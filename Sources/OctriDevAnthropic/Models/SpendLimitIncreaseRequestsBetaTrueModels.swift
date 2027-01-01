@@ -3,13 +3,10 @@
 
 import Foundation
 
-// SpendLimitIncreaseRequestsBetaTrue domain models
-
-/// Typed representation of the `BetaSpendLimitIncreaseRequestListResponse` API schema.
-public struct BetaSpendLimitIncreaseRequestListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaSpendLimitIncreaseRequestListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaSpendLimitIncreaseRequestSchema]
-    /// Required `string` value serialized in the `next_page` wire field.
+    /// Next Page
     public var nextPage: String?
     public var sdkResource = SdkResourceContext()
 

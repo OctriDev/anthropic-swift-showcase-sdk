@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaUsage domain models
-
-public indirect enum BetaUsageIterationsItem {
+public indirect enum BetaUsageIterationsItem: Sendable {
     case betaMessageIterationUsage(BetaMessageIterationUsage)
     case betaCompactionIterationUsage(BetaCompactionIterationUsage)
     case betaAdvisorMessageIterationUsage(BetaAdvisorMessageIterationUsage)
@@ -58,8 +56,7 @@ extension BetaUsageIterationsItem {
     }
 }
 
-/// Typed representation of the `BetaUsage` API schema.
-public struct BetaUsage: Codable {
+public struct BetaUsage: Codable, Sendable {
     /// Breakdown of cached tokens by TTL
     public var cacheCreation: BetaCacheCreation?
     /// The number of input tokens used to create the cache entry.
@@ -192,7 +189,6 @@ extension BetaUsage {
     }
 }
 
-/// Required enumerated value serialized in the `service_tier` wire field.
 public struct BetaUsageServiceTierPreset: SdkOpenEnum {
     public let rawValue: String
 

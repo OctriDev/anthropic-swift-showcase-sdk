@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaDream domain models
-
-public indirect enum BetaDreamInput {
+public indirect enum BetaDreamInput: Sendable {
     case betaDreamMemoryStoreInput(BetaDreamMemoryStoreInput)
     case betaDreamSessionsInput(BetaDreamSessionsInput)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,7 +46,7 @@ extension BetaDreamInput {
     }
 }
 
-public indirect enum BetaDreamOutput {
+public indirect enum BetaDreamOutput: Sendable {
     case betaDreamMemoryStoreOutput(BetaDreamMemoryStoreOutput)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -92,35 +90,25 @@ extension BetaDreamOutput {
 /// consolidated memories into an output memory store — a new store by default, or an existing store chosen via
 /// output_behavior. The Dreams API is in research preview: the request and response shapes are volatile and may
 /// change without the deprecation period that applies to generally-available endpoints.
-public struct BetaDream: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaDream: Codable, Sendable, SdkResource {
     public var type: BetaDreamType
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required array value serialized in the `inputs` wire field.
     public var inputs: [BetaDreamInput]
-    /// Required array value serialized in the `outputs` wire field.
     public var outputs: [BetaDreamOutput]
     /// Lifecycle status of a Dream.
     public var status: BetaDreamStatus
     /// A timestamp in RFC 3339 format
     public var createdAt: BetaTimestamp
-    /// Required API value serialized in the `ended_at` wire field.
     public var endedAt: BetaTimestamp?
-    /// Required API value serialized in the `archived_at` wire field.
     public var archivedAt: BetaTimestamp?
-    /// Required API value serialized in the `error` wire field.
     public var error: BetaDreamError?
     /// Model identifier and configuration applied to every pipeline stage. Same wire shape as the Agents API
     /// ModelConfig.
     public var model: BetaDreamModelConfig
-    /// Required `string` value serialized in the `instructions` wire field.
     public var instructions: String?
-    /// Required `string` value serialized in the `session_id` wire field.
     public var sessionId: String?
     /// Cumulative token usage for the dream across every pipeline stage.
     public var usage: BetaDreamUsage
-    /// Required object value serialized in the `output_behavior` wire field.
     public var outputBehavior: BetaOutputBehavior
     public var sdkResource = SdkResourceContext()
 
@@ -197,10 +185,8 @@ extension BetaDream {
 }
 
 /// Input session transcripts the dream reads.
-public struct BetaDreamSessionsInput: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaDreamSessionsInput: Codable, Sendable {
     public var type: BetaDreamSessionsInputType
-    /// Required array value serialized in the `session_ids` wire field.
     public var sessionIds: [String]
 
     enum CodingKeys: String, CodingKey {
@@ -225,7 +211,7 @@ extension BetaDreamSessionsInput {
 }
 
 /// Cumulative token usage for the dream across every pipeline stage.
-public struct BetaDreamUsage: Codable {
+public struct BetaDreamUsage: Codable, Sendable {
     /// Total uncached input tokens consumed across every pipeline stage.
     public var inputTokens: Int
     /// Total output tokens generated across every pipeline stage.
@@ -261,10 +247,8 @@ extension BetaDreamUsage {
 }
 
 /// Failure detail for a Dream whose `status` is `failed`.
-public struct BetaDreamError: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaDreamError: Codable, Sendable {
     public var type: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
 
     enum CodingKeys: String, CodingKey {
@@ -288,7 +272,7 @@ extension BetaDreamError {
 
 /// Model identifier and configuration applied to every pipeline stage. Same wire shape as the Agents API
 /// ModelConfig.
-public struct BetaDreamModelConfig: Codable {
+public struct BetaDreamModelConfig: Codable, Sendable {
     /// Model identifier, e.g. "claude-opus-5". 1-256 characters.
     public var id: String
     /// Inference speed mode. Defaults to `standard`.
@@ -316,10 +300,8 @@ extension BetaDreamModelConfig {
 }
 
 /// An output memory store the dream writes consolidated memories into.
-public struct BetaDreamMemoryStoreOutput: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaDreamMemoryStoreOutput: Codable, Sendable {
     public var type: BetaDreamMemoryStoreOutputType
-    /// Required `string` value serialized in the `memory_store_id` wire field.
     public var memoryStoreId: String
 
     enum CodingKeys: String, CodingKey {
@@ -345,10 +327,8 @@ extension BetaDreamMemoryStoreOutput {
 
 /// An input memory store the dream reads from. The dream never mutates this store unless it is also the
 /// destination: with output_behavior {type: "update_existing"} the job consolidates this store in place.
-public struct BetaDreamMemoryStoreInput: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaDreamMemoryStoreInput: Codable, Sendable {
     public var type: BetaDreamMemoryStoreInputType
-    /// Required `string` value serialized in the `memory_store_id` wire field.
     public var memoryStoreId: String
 
     enum CodingKeys: String, CodingKey {
@@ -374,8 +354,7 @@ extension BetaDreamMemoryStoreInput {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaDreamSessionsInputType: String, CaseIterable, Codable {
+public enum BetaDreamSessionsInputType: String, CaseIterable, Codable, Sendable {
     case sessions
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -392,8 +371,7 @@ public enum BetaDreamSessionsInputType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaDreamMemoryStoreInputType: String, CaseIterable, Codable {
+public enum BetaDreamMemoryStoreInputType: String, CaseIterable, Codable, Sendable {
     case memoryStore = "memory_store"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -410,8 +388,7 @@ public enum BetaDreamMemoryStoreInputType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaDreamMemoryStoreOutputType: String, CaseIterable, Codable {
+public enum BetaDreamMemoryStoreOutputType: String, CaseIterable, Codable, Sendable {
     case memoryStore = "memory_store"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -441,7 +418,6 @@ public struct BetaDreamStatus: SdkOpenEnum {
     public static let canceled: Self = "canceled"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct BetaDreamType: SdkOpenEnum {
     public let rawValue: String
 

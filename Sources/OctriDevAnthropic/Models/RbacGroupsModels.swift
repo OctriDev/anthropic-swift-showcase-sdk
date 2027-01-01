@@ -3,10 +3,7 @@
 
 import Foundation
 
-// RbacGroups domain models
-
-/// Typed representation of the `BetaDeleteRbacGroupResponse` API schema.
-public struct BetaDeleteRbacGroupResponse: Codable, SdkResource {
+public struct BetaDeleteRbacGroupResponse: Codable, Sendable, SdkResource {
     /// ID of the RBAC Group.
     public var id: String
     /// Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`.
@@ -34,8 +31,7 @@ extension BetaDeleteRbacGroupResponse {
     }
 }
 
-/// Typed representation of the `BetaUpdateRbacGroupParams` API schema.
-public struct BetaUpdateRbacGroupParams: Codable {
+public struct BetaUpdateRbacGroupParams: Codable, Sendable {
     /// Name of the RBAC Group. Not uniqueness-enforced.
     public var name: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
@@ -46,7 +42,7 @@ public struct BetaUpdateRbacGroupParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case name
     }
 
@@ -72,7 +68,7 @@ extension BetaUpdateRbacGroupParams {
 }
 
 /// Deleted object type. For RBAC Groups, this is always `"rbac_group_deleted"`.
-public enum BetaDeleteRbacGroupResponseType: String, CaseIterable, Codable {
+public enum BetaDeleteRbacGroupResponseType: String, CaseIterable, Codable, Sendable {
     case rbacGroupDeleted = "rbac_group_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

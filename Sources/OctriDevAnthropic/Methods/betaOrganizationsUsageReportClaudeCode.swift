@@ -91,7 +91,7 @@ extension BetaOrganizationsUsageReportClaudeCodeMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsUsageReportClaudeCodePage {
+    public struct RetrieveBetaOrganizationsUsageReportClaudeCodePage: Sendable {
         public let data: BetaGetClaudeCodeUsageReportResponse
         public let items: [BetaClaudeCodeUsageReportItem]
         public let hasMore: Bool

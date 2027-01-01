@@ -3,17 +3,14 @@
 
 import Foundation
 
-// SharedBetaResponseMcptool domain models
-
-/// Typed representation of the `BetaResponseMCPToolResultBlock` API schema.
-public struct BetaResponseMCPToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaResponseMCPToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaResponseMCPToolResultBlockContent
-    /// Required `boolean` value serialized in the `is_error` wire field.
+    /// Is Error
     public var isError: Bool
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseMCPToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -50,17 +47,16 @@ extension BetaResponseMCPToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseMCPToolUseBlock` API schema.
-public struct BetaResponseMCPToolUseBlock: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct BetaResponseMCPToolUseBlock: Codable, Sendable {
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
     /// The name of the MCP tool
     public var name: String
     /// The name of the MCP server
     public var serverName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseMCPToolUseBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -101,7 +97,7 @@ extension BetaResponseMCPToolUseBlock {
     }
 }
 
-public indirect enum BetaResponseMCPToolResultBlockContent {
+public indirect enum BetaResponseMCPToolResultBlockContent: Sendable {
     case stringValue(String)
     case betaResponseTextBlockList([BetaResponseTextBlock])
 }
@@ -134,8 +130,7 @@ extension BetaResponseMCPToolResultBlockContent: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseMCPToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseMCPToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case mcpToolResult = "mcp_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -152,8 +147,7 @@ public enum BetaResponseMCPToolResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseMCPToolUseBlockType: String, CaseIterable, Codable {
+public enum BetaResponseMCPToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case mcpToolUse = "mcp_tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

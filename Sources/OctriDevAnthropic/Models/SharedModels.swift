@@ -3,15 +3,12 @@
 
 import Foundation
 
-// Shared domain models
-
 public typealias AnthropicBeta = String
 
-/// Typed representation of the `GatewayTimeoutError` API schema.
-public struct GatewayTimeoutError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct GatewayTimeoutError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: GatewayTimeoutErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -35,7 +32,7 @@ extension GatewayTimeoutError {
     }
 }
 
-public indirect enum MemoryTool20250818CacheControl {
+public indirect enum MemoryTool20250818CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -75,11 +72,10 @@ extension MemoryTool20250818CacheControl {
     }
 }
 
-/// Typed representation of the `BillingError` API schema.
-public struct BillingError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BillingError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BillingErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -103,11 +99,10 @@ extension BillingError {
     }
 }
 
-/// Typed representation of the `URLImageSource` API schema.
-public struct URLImageSource: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct URLImageSource: Codable, Sendable {
+    /// Type
     public var type: URLImageSourceType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -131,11 +126,10 @@ extension URLImageSource {
     }
 }
 
-/// Typed representation of the `RateLimitError` API schema.
-public struct RateLimitError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RateLimitError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RateLimitErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -159,11 +153,10 @@ extension RateLimitError {
     }
 }
 
-/// Typed representation of the `OverloadedError` API schema.
-public struct OverloadedError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct OverloadedError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: OverloadedErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -187,11 +180,10 @@ extension OverloadedError {
     }
 }
 
-/// Typed representation of the `NotFoundError` API schema.
-public struct NotFoundError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct NotFoundError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: NotFoundErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -215,11 +207,10 @@ extension NotFoundError {
     }
 }
 
-/// Typed representation of the `AuthenticationError` API schema.
-public struct AuthenticationError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct AuthenticationError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: AuthenticationErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -243,13 +234,12 @@ extension AuthenticationError {
     }
 }
 
-/// Typed representation of the `PlainTextSource` API schema.
-public struct PlainTextSource: Codable {
-    /// Required `string` value serialized in the `data` wire field.
+public struct PlainTextSource: Codable, Sendable {
+    /// Data
     public var data: String
-    /// Required `string` value serialized in the `media_type` wire field.
+    /// Media Type
     public var mediaType: PlainTextSourceMediaType
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: PlainTextSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -279,8 +269,8 @@ extension PlainTextSource {
 }
 
 /// Tool invocation directly from the model.
-public struct DirectCaller: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct DirectCaller: Codable, Sendable {
+    /// Type
     public var type: DirectCallerType
 
     enum CodingKeys: String, CodingKey {
@@ -302,7 +292,7 @@ extension DirectCaller {
 }
 
 /// Specification for a skill to be loaded in a container (request model).
-public struct SkillParams: Codable {
+public struct SkillParams: Codable, Sendable {
     /// Skill ID
     public var skillId: String
     /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)
@@ -340,8 +330,7 @@ extension SkillParams {
     }
 }
 
-/// Typed representation of the `Usage` API schema.
-public struct Usage: Codable {
+public struct Usage: Codable, Sendable {
     /// Breakdown of cached tokens by TTL
     public var cacheCreation: CacheCreation?
     /// The number of input tokens used to create the cache entry.
@@ -450,11 +439,10 @@ extension Usage {
     }
 }
 
-/// Typed representation of the `InvalidRequestError` API schema.
-public struct InvalidRequestError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct InvalidRequestError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: InvalidRequestErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -478,11 +466,10 @@ extension InvalidRequestError {
     }
 }
 
-/// Typed representation of the `APIError` API schema.
-public struct APIError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct APIError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: APIErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -506,11 +493,10 @@ extension APIError {
     }
 }
 
-/// Typed representation of the `URLPDFSource` API schema.
-public struct URLPDFSource: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct URLPDFSource: Codable, Sendable {
+    /// Type
     public var type: URLPDFSourceType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -534,9 +520,8 @@ extension URLPDFSource {
     }
 }
 
-/// Typed representation of the `UserLocation` API schema.
-public struct UserLocation: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct UserLocation: Codable, Sendable {
+    /// Type
     public var type: UserLocationType
     /// The city of the user.
     public var city: String?
@@ -558,7 +543,7 @@ public struct UserLocation: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case city
         case country
         case region

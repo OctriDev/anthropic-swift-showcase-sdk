@@ -3,11 +3,8 @@
 
 import Foundation
 
-// RbacGroupsBetaTrue domain models
-
-/// Typed representation of the `BetaRbacGroupList` API schema.
-public struct BetaRbacGroupList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaRbacGroupList: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaRbacGroup]
     /// Indicates if there are more results in the requested page direction.
     public var hasMore: Bool
@@ -37,8 +34,7 @@ extension BetaRbacGroupList {
     }
 }
 
-/// Typed representation of the `BetaCreateRbacGroupParams` API schema.
-public struct BetaCreateRbacGroupParams: Codable {
+public struct BetaCreateRbacGroupParams: Codable, Sendable {
     /// Name of the RBAC Group. Not uniqueness-enforced.
     public var name: String
 

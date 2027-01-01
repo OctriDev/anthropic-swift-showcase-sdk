@@ -110,7 +110,7 @@ extension BetaOrganizationsSpendLimitsEffectiveMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsSpendLimitsEffectivePage {
+    public struct RetrieveBetaOrganizationsSpendLimitsEffectivePage: Sendable {
         public let data: BetaListEffectiveSpendLimitsResponse
         public let items: [BetaSpendSummary]
         public let hasMore: Bool

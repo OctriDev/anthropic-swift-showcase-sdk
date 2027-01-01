@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsRbacGroupsMembersNamespace {
+public final class BetaOrganizationsRbacGroupsMembersNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`)
-/// cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is
-/// available to Claude Enterprise organizations only.
+    /// Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type
+    /// `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC
+    /// Groups API is available to Claude Enterprise organizations only.
     public func delete(
         groupId: String,
         userId: String,
@@ -29,7 +29,7 @@ public class BetaOrganizationsRbacGroupsMembersNamespace {
         )
     }
 
-/// List members of an RBAC Group. The RBAC Groups API is available to Claude Enterprise organizations only.
+    /// List members of an RBAC Group. The RBAC Groups API is available to Claude Enterprise organizations only.
     public func list(
         groupId: String,
         limit: Int? = nil,
@@ -45,7 +45,7 @@ public class BetaOrganizationsRbacGroupsMembersNamespace {
         )
     }
 
-/// List members of an RBAC Group. The RBAC Groups API is available to Claude Enterprise organizations only.
+    /// List members of an RBAC Group. The RBAC Groups API is available to Claude Enterprise organizations only.
     public func listPaginated(
         groupId: String,
         limit: Int? = nil,
@@ -61,9 +61,9 @@ public class BetaOrganizationsRbacGroupsMembersNamespace {
         )
     }
 
-/// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot
-/// be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API is available
-/// to Claude Enterprise organizations only.
+    /// Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`)
+    /// cannot be modified via the API while an organization in the tenant uses SCIM provisioning. The RBAC Groups API
+    /// is available to Claude Enterprise organizations only.
     public func create(
         groupId: String,
         userId: String,

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// RateLimitsBetaTrue domain models
-
-/// Typed representation of the `BetaWorkspaceRateLimit` API schema.
-public struct BetaWorkspaceRateLimit: Codable {
+public struct BetaWorkspaceRateLimit: Codable, Sendable {
     /// The kind of rate-limit group this entry represents. `model_group` entries apply to a family of models
     /// (listed in `models`); other values apply to an API-surface category and have `models` set to `null`.
     public var groupType: BetaWorkspaceRateLimitGroupType
@@ -63,8 +60,7 @@ extension BetaWorkspaceRateLimit {
     }
 }
 
-/// Typed representation of the `BetaRateLimitValue` API schema.
-public struct BetaRateLimitValue: Codable {
+public struct BetaRateLimitValue: Codable, Sendable {
     /// The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute`).
     public var type: String
     /// The configured limit value for this limiter type.
@@ -89,8 +85,7 @@ extension BetaRateLimitValue {
     }
 }
 
-/// Typed representation of the `BetaRateLimitListResponse` API schema.
-public struct BetaRateLimitListResponse: Codable, SdkResource {
+public struct BetaRateLimitListResponse: Codable, Sendable, SdkResource {
     /// Rate-limit entries for the organization, one per group.
     public var data: [BetaRateLimit]
     /// Opaque cursor for the next page of results, or `null` when no entries remain beyond this response.
@@ -116,8 +111,7 @@ extension BetaRateLimitListResponse {
     }
 }
 
-/// Typed representation of the `BetaWorkspaceRateLimitListResponse` API schema.
-public struct BetaWorkspaceRateLimitListResponse: Codable, SdkResource {
+public struct BetaWorkspaceRateLimitListResponse: Codable, Sendable, SdkResource {
     /// Rate-limit entries for the workspace, one per group that has at least one override.
     public var data: [BetaWorkspaceRateLimit]
     /// Opaque cursor for the next page of results, or `null` when no entries remain beyond this response.
@@ -143,8 +137,7 @@ extension BetaWorkspaceRateLimitListResponse {
     }
 }
 
-/// Typed representation of the `BetaRateLimit` API schema.
-public struct BetaRateLimit: Codable {
+public struct BetaRateLimit: Codable, Sendable {
     /// The kind of rate-limit group this entry represents. `model_group` entries apply to a family of models
     /// (listed in `models`); other values apply to an API-surface category and have `models` set to `null`.
     public var groupType: BetaRateLimitGroupType
@@ -194,8 +187,7 @@ extension BetaRateLimit {
     }
 }
 
-/// Typed representation of the `BetaWorkspaceRateLimitValue` API schema.
-public struct BetaWorkspaceRateLimitValue: Codable {
+public struct BetaWorkspaceRateLimitValue: Codable, Sendable {
     /// The organization-level value for the same limiter type, for reference. `null` when the organization has no
     /// limit configured for this limiter type.
     public var orgLimit: Int?
@@ -242,7 +234,7 @@ public struct BetaRateLimitGroupType: SdkOpenEnum {
 }
 
 /// Object type. Always `rate_limit` for organization rate-limit entries.
-public enum BetaRateLimitType: String, CaseIterable, Codable {
+public enum BetaRateLimitType: String, CaseIterable, Codable, Sendable {
     case rateLimit = "rate_limit"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -275,7 +267,7 @@ public struct BetaWorkspaceRateLimitGroupType: SdkOpenEnum {
 }
 
 /// Object type. Always `workspace_rate_limit` for workspace rate-limit entries.
-public enum BetaWorkspaceRateLimitType: String, CaseIterable, Codable {
+public enum BetaWorkspaceRateLimitType: String, CaseIterable, Codable, Sendable {
     case workspaceRateLimit = "workspace_rate_limit"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

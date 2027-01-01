@@ -54,7 +54,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -68,7 +68,7 @@ for try await item in client.files.listPaginated() {
 
 ### Read a stream
 
-Each event arrives as it is sent. The timeout limits the wait for the first answer, not a pause between events.
+Each event arrives as it is sent. The timeout limits the wait for the first answer, not a pause between events. Over HTTP/1.1 the system does not report a connection that closes early: the loop just ends, so look for the event the API ends with. `model`, `messages` stand for values of your own.
 
 ```swift
 for try await event in try await client.messages.createStream(options: .init(model: model, messages: messages, maxTokens: 1024)) {
@@ -82,9 +82,9 @@ An `SdkUploadFile` holds the content, the name and the type of a file.
 
 ```swift
 let file = SdkUploadFile(
-    data: try Data(contentsOf: URL(fileURLWithPath: "report.pdf")),
-    filename: "report.pdf",
-    contentType: "application/pdf"
+    data: try Data(contentsOf: URL(fileURLWithPath: "file.bin")),
+    filename: "file.bin",
+    contentType: "application/octet-stream"
 )
 _ = try await client.files.upload(file: file)
 ```
@@ -165,7 +165,7 @@ Pagination follows the cursor, offset, page-number, or next-URL contract declare
 Wrap any call in `withRawResponse` to read the HTTP response it came back in. `data` is the decoded result; `statusCode`, `headers`, `requestId`, `latency`, `attempt`, and `body` (the bytes as the server sent them) describe the response. It works the same for every client style and argument style:
 
 ```swift
-let response = try await withRawResponse { try await <call> }
+let response = try await withRawResponse { try await client.models.retrieve(modelId: "model-1") }
 print(response.statusCode, response.requestId)
 ```
 

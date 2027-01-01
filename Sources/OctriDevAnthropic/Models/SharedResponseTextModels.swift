@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedResponseText domain models
-
-public indirect enum ResponseTextBlockCitationsItem {
+public indirect enum ResponseTextBlockCitationsItem: Sendable {
     case responseCharLocationCitation(ResponseCharLocationCitation)
     case responsePageLocationCitation(ResponsePageLocationCitation)
     case responseContentBlockLocationCitation(ResponseContentBlockLocationCitation)
@@ -62,7 +60,7 @@ extension ResponseTextBlockCitationsItem {
     }
 }
 
-public indirect enum ResponseTextEditorCodeExecutionToolResultBlockContent {
+public indirect enum ResponseTextEditorCodeExecutionToolResultBlockContent: Sendable {
     case responseTextEditorCodeExecutionToolResultError(ResponseTextEditorCodeExecutionToolResultError)
     case responseTextEditorCodeExecutionViewResultBlock(ResponseTextEditorCodeExecutionViewResultBlock)
     case responseTextEditorCodeExecutionCreateResultBlock(ResponseTextEditorCodeExecutionCreateResultBlock)
@@ -123,15 +121,14 @@ extension ResponseTextEditorCodeExecutionToolResultBlockContent {
     }
 }
 
-/// Typed representation of the `ResponseTextBlock` API schema.
-public struct ResponseTextBlock: Codable {
+public struct ResponseTextBlock: Codable, Sendable {
     /// Citations supporting the text block. The type of citation returned will depend on the type of document being
     /// cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document
     /// results in `content_block_location`.
     public var citations: [ResponseTextBlockCitationsItem]?
-    /// Required `string` value serialized in the `text` wire field.
+    /// Text
     public var text: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseTextBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -160,11 +157,10 @@ extension ResponseTextBlock {
     }
 }
 
-/// Typed representation of the `ResponseTextEditorCodeExecutionCreateResultBlock` API schema.
-public struct ResponseTextEditorCodeExecutionCreateResultBlock: Codable {
-    /// Required `boolean` value serialized in the `is_file_update` wire field.
+public struct ResponseTextEditorCodeExecutionCreateResultBlock: Codable, Sendable {
+    /// Is File Update
     public var isFileUpdate: Bool
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseTextEditorCodeExecutionCreateResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -196,13 +192,12 @@ extension ResponseTextEditorCodeExecutionCreateResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseTextEditorCodeExecutionToolResultError` API schema.
-public struct ResponseTextEditorCodeExecutionToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct ResponseTextEditorCodeExecutionToolResultError: Codable, Sendable {
+    /// TextEditorCodeExecutionToolResultErrorCode
     public var errorCode: TextEditorCodeExecutionToolResultErrorCode
-    /// Required `string` value serialized in the `error_message` wire field.
+    /// Error Message
     public var errorMessage: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseTextEditorCodeExecutionToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -241,13 +236,12 @@ extension ResponseTextEditorCodeExecutionToolResultError {
     }
 }
 
-/// Typed representation of the `ResponseTextEditorCodeExecutionToolResultBlock` API schema.
-public struct ResponseTextEditorCodeExecutionToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct ResponseTextEditorCodeExecutionToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: ResponseTextEditorCodeExecutionToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseTextEditorCodeExecutionToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -288,19 +282,18 @@ extension ResponseTextEditorCodeExecutionToolResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseTextEditorCodeExecutionViewResultBlock` API schema.
-public struct ResponseTextEditorCodeExecutionViewResultBlock: Codable {
-    /// Required `string` value serialized in the `content` wire field.
+public struct ResponseTextEditorCodeExecutionViewResultBlock: Codable, Sendable {
+    /// Content
     public var content: String
-    /// Required enumerated value serialized in the `file_type` wire field.
+    /// File Type
     public var fileType: ResponseTextEditorCodeExecutionViewResultBlockFileType
-    /// Required `integer` value serialized in the `num_lines` wire field.
+    /// Num Lines
     public var numLines: Int?
-    /// Required `integer` value serialized in the `start_line` wire field.
+    /// Start Line
     public var startLine: Int?
-    /// Required `integer` value serialized in the `total_lines` wire field.
+    /// Total Lines
     public var totalLines: Int?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseTextEditorCodeExecutionViewResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -351,19 +344,18 @@ extension ResponseTextEditorCodeExecutionViewResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseTextEditorCodeExecutionStrReplaceResultBlock` API schema.
-public struct ResponseTextEditorCodeExecutionStrReplaceResultBlock: Codable {
-    /// Required array value serialized in the `lines` wire field.
+public struct ResponseTextEditorCodeExecutionStrReplaceResultBlock: Codable, Sendable {
+    /// Lines
     public var lines: [String]?
-    /// Required `integer` value serialized in the `new_lines` wire field.
+    /// New Lines
     public var newLines: Int?
-    /// Required `integer` value serialized in the `new_start` wire field.
+    /// New Start
     public var newStart: Int?
-    /// Required `integer` value serialized in the `old_lines` wire field.
+    /// Old Lines
     public var oldLines: Int?
-    /// Required `integer` value serialized in the `old_start` wire field.
+    /// Old Start
     public var oldStart: Int?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseTextEditorCodeExecutionStrReplaceResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -414,8 +406,7 @@ extension ResponseTextEditorCodeExecutionStrReplaceResultBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseTextEditorCodeExecutionCreateResultBlockType: String, CaseIterable, Codable {
+public enum ResponseTextEditorCodeExecutionCreateResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionCreateResult = "text_editor_code_execution_create_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -432,8 +423,7 @@ public enum ResponseTextEditorCodeExecutionCreateResultBlockType: String, CaseIt
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseTextEditorCodeExecutionToolResultBlockType: String, CaseIterable, Codable {
+public enum ResponseTextEditorCodeExecutionToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionToolResult = "text_editor_code_execution_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -450,8 +440,7 @@ public enum ResponseTextEditorCodeExecutionToolResultBlockType: String, CaseIter
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseTextEditorCodeExecutionViewResultBlockType: String, CaseIterable, Codable {
+public enum ResponseTextEditorCodeExecutionViewResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionViewResult = "text_editor_code_execution_view_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -468,8 +457,7 @@ public enum ResponseTextEditorCodeExecutionViewResultBlockType: String, CaseIter
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseTextEditorCodeExecutionToolResultErrorType: String, CaseIterable, Codable {
+public enum ResponseTextEditorCodeExecutionToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionToolResultError = "text_editor_code_execution_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -486,7 +474,6 @@ public enum ResponseTextEditorCodeExecutionToolResultErrorType: String, CaseIter
     }
 }
 
-/// Required enumerated value serialized in the `file_type` wire field.
 public struct ResponseTextEditorCodeExecutionViewResultBlockFileType: SdkOpenEnum {
     public let rawValue: String
 
@@ -497,8 +484,7 @@ public struct ResponseTextEditorCodeExecutionViewResultBlockFileType: SdkOpenEnu
     public static let pdf: Self = "pdf"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseTextBlockType: String, CaseIterable, Codable {
+public enum ResponseTextBlockType: String, CaseIterable, Codable, Sendable {
     case text
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -515,8 +501,7 @@ public enum ResponseTextBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseTextEditorCodeExecutionStrReplaceResultBlockType: String, CaseIterable, Codable {
+public enum ResponseTextEditorCodeExecutionStrReplaceResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionStrReplaceResult = "text_editor_code_execution_str_replace_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

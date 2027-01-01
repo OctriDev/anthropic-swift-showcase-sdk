@@ -3,10 +3,7 @@
 
 import Foundation
 
-// EnrollmentUrlBetaTrue domain models
-
-/// Typed representation of the `BetaEnrollmentUrl` API schema.
-public struct BetaEnrollmentUrl: Codable, SdkResource {
+public struct BetaEnrollmentUrl: Codable, Sendable, SdkResource {
     /// Enrollment URL to send to the end user. Valid until `expires_at`.
     public var url: String
     /// When this enrollment URL expires, in RFC 3339 format.

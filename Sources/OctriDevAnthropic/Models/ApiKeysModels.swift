@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ApiKeys domain models
-
-/// Typed representation of the `BetaApiKeyUpdateParams` API schema.
-public struct BetaApiKeyUpdateParams: Codable {
+public struct BetaApiKeyUpdateParams: Codable, Sendable {
     /// Name of the API key.
     public var name: String?
     /// Status of the API key.
@@ -20,7 +17,7 @@ public struct BetaApiKeyUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case name
         case status
     }
@@ -53,7 +50,6 @@ extension BetaApiKeyUpdateParams {
     }
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct BetaApiKeyUpdateParamsStatusPreset: SdkOpenEnum {
     public let rawValue: String
 

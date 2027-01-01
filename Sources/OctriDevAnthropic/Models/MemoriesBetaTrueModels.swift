@@ -3,9 +3,7 @@
 
 import Foundation
 
-// MemoriesBetaTrue domain models
-
-public indirect enum BetaManagedAgentsMemoryListItem {
+public indirect enum BetaManagedAgentsMemoryListItem: Sendable {
     case betaManagedAgentsMemory(BetaManagedAgentsMemory)
     case betaManagedAgentsMemoryPrefix(BetaManagedAgentsMemoryPrefix)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -52,7 +50,7 @@ extension BetaManagedAgentsMemoryListItem {
 /// the path is an ancestor or descendant of an existing memory's path, the request returns
 /// `memory_path_conflict_error` (HTTP 409). Create never overwrites; to modify an existing memory, use Update a
 /// memory.
-public struct BetaManagedAgentsCreateMemoryParams: Codable {
+public struct BetaManagedAgentsCreateMemoryParams: Codable, Sendable {
     /// Hierarchical path for the new memory, e.g. `/projects/foo/notes.md`. Must start with `/`, contain at least
     /// one non-empty segment, and be at most 1,024 bytes. Must not contain empty segments, `.` or `..` segments,
     /// control or format characters, or the Unicode line and paragraph separators (U+2028, U+2029), and must be
@@ -95,8 +93,7 @@ extension BetaManagedAgentsCreateMemoryParams {
 /// exist deeper than the requested depth under this prefix. This is a list-time rollup, not a stored resource; it
 /// has no ID and no lifecycle. Each prefix counts toward the page `limit` and interleaves with `memory` items in
 /// path order.
-public struct BetaManagedAgentsMemoryPrefix: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsMemoryPrefix: Codable, Sendable {
     public var type: BetaManagedAgentsMemoryPrefixType
     /// The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as
     /// `path_prefix` on a subsequent list call to drill into the directory.
@@ -124,7 +121,7 @@ extension BetaManagedAgentsMemoryPrefix {
 }
 
 /// Response payload for List memories.
-public struct BetaManagedAgentsListMemoriesResult: Codable, SdkResource {
+public struct BetaManagedAgentsListMemoriesResult: Codable, Sendable, SdkResource {
     /// One page of results. Each item is either a `memory` object or, when `depth` was set, a `memory_prefix`
     /// rollup marker. Items are returned in a stable, server-defined order.
     public var data: [BetaManagedAgentsMemoryListItem]?
@@ -152,8 +149,7 @@ extension BetaManagedAgentsListMemoriesResult {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsMemoryPrefixType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsMemoryPrefixType: String, CaseIterable, Codable, Sendable {
     case memoryPrefix = "memory_prefix"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

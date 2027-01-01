@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VersionsBetaTrue domain models
-
-/// Typed representation of the `BetaListSkillVersionsResponse` API schema.
-public struct BetaListSkillVersionsResponse: Codable, SdkResource {
+public struct BetaListSkillVersionsResponse: Codable, Sendable, SdkResource {
     /// List of skills.
     public var data: [BetaSkillVersion]
     /// Token for fetching the next page of results. If `null`, there are no more results available. Pass this value
@@ -33,8 +30,7 @@ extension BetaListSkillVersionsResponse {
     }
 }
 
-/// Typed representation of the `BetaBody_create_skill_version_v1_skills__skill_id__versions_post` API schema.
-public struct BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost: Codable {
+public struct BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost: Codable, Sendable {
     /// Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md
     /// file at the root of that directory.
     public var files: [Data]
@@ -56,7 +52,7 @@ extension BetaBodyCreateSkillVersionV1SkillsSkillIdVersionsPost {
 }
 
 /// Paginated list of agent versions.
-public struct BetaManagedAgentsListAgentVersions: Codable, SdkResource {
+public struct BetaManagedAgentsListAgentVersions: Codable, Sendable, SdkResource {
     /// Agent versions.
     public var data: [BetaManagedAgentsAgent]
     /// Opaque cursor for the next page. Null when no more results.

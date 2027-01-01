@@ -3,10 +3,8 @@
 
 import Foundation
 
-// PluginsBetaTrue domain models
-
 /// Claude Code activity metrics for a single plugin on a given day.
-public struct BetaAnalyticsPluginClaudeCodeMetrics: Codable {
+public struct BetaAnalyticsPluginClaudeCodeMetrics: Codable, Sendable {
     /// Number of distinct Claude Code sessions in which the plugin was invoked. Null on aggregated rows where a
     /// distinct count cannot be computed.
     public var distinctSessionPluginUsedCount: Int?
@@ -28,7 +26,7 @@ extension BetaAnalyticsPluginClaudeCodeMetrics {
 }
 
 /// Cowork activity metrics for a single plugin on a given day.
-public struct BetaAnalyticsPluginCoworkMetrics: Codable {
+public struct BetaAnalyticsPluginCoworkMetrics: Codable, Sendable {
     /// Number of distinct Cowork sessions in which the plugin was invoked. Null on aggregated rows where a distinct
     /// count cannot be computed.
     public var distinctSessionPluginUsedCount: Int?
@@ -50,8 +48,8 @@ extension BetaAnalyticsPluginCoworkMetrics {
 }
 
 /// Response for GET /v1/organizations/analytics/plugins.
-public struct BetaAnalyticsPluginsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaAnalyticsPluginsResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaAnalyticsPluginActivity]
     /// Opaque cursor for the next page, or null if no more results
     public var nextPage: String?
@@ -80,7 +78,7 @@ extension BetaAnalyticsPluginsResponse {
 /// `product` (`cowork` / `claude_code` only on this endpoint) each row is one (plugin, user), (plugin, group), or
 /// (plugin, product) cut: the flat `user_id` / `rbac_group_id` / `product` keys carry the cut and the counts are
 /// scoped to it.
-public struct BetaAnalyticsPluginActivity: Codable {
+public struct BetaAnalyticsPluginActivity: Codable, Sendable {
     /// Claude Code activity metrics for a single plugin on a given day.
     public var claudeCodeMetrics: BetaAnalyticsPluginClaudeCodeMetrics
     /// Cowork activity metrics for a single plugin on a given day.

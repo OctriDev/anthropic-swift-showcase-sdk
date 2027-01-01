@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedResponseTool domain models
-
-public indirect enum ResponseToolSearchToolResultBlockContent {
+public indirect enum ResponseToolSearchToolResultBlockContent: Sendable {
     case responseToolSearchToolResultError(ResponseToolSearchToolResultError)
     case responseToolSearchToolSearchResultBlock(ResponseToolSearchToolSearchResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -50,7 +48,7 @@ extension ResponseToolSearchToolResultBlockContent {
     }
 }
 
-public indirect enum ResponseToolUseBlockCaller {
+public indirect enum ResponseToolUseBlockCaller: Sendable {
     case directCaller(DirectCaller)
     case serverToolCaller(ServerToolCaller)
     case serverToolCaller20260120(ServerToolCaller20260120)
@@ -96,13 +94,12 @@ extension ResponseToolUseBlockCaller {
     }
 }
 
-/// Typed representation of the `ResponseToolSearchToolResultError` API schema.
-public struct ResponseToolSearchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct ResponseToolSearchToolResultError: Codable, Sendable {
+    /// ToolSearchToolResultErrorCode
     public var errorCode: ToolSearchToolResultErrorCode
-    /// Required `string` value serialized in the `error_message` wire field.
+    /// Error Message
     public var errorMessage: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseToolSearchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -133,11 +130,10 @@ extension ResponseToolSearchToolResultError {
     }
 }
 
-/// Typed representation of the `ResponseToolSearchToolSearchResultBlock` API schema.
-public struct ResponseToolSearchToolSearchResultBlock: Codable {
-    /// Required array value serialized in the `tool_references` wire field.
+public struct ResponseToolSearchToolSearchResultBlock: Codable, Sendable {
+    /// Tool References
     public var toolReferences: [ResponseToolReferenceBlock]
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseToolSearchToolSearchResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -172,17 +168,16 @@ extension ResponseToolSearchToolSearchResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseToolUseBlock` API schema.
-public struct ResponseToolUseBlock: Codable {
-    /// Required API value serialized in the `caller` wire field.
+public struct ResponseToolUseBlock: Codable, Sendable {
+    /// Caller
     public var caller: ResponseToolUseBlockCaller
-    /// Required `string` value serialized in the `id` wire field.
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required `string` value serialized in the `name` wire field.
+    /// Name
     public var name: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseToolUseBlockType
     /// For a toolset member tool_use, the toolset family.
     public var toolsetName: String?
@@ -231,11 +226,10 @@ extension ResponseToolUseBlock {
     }
 }
 
-/// Typed representation of the `ResponseToolReferenceBlock` API schema.
-public struct ResponseToolReferenceBlock: Codable {
-    /// Required `string` value serialized in the `tool_name` wire field.
+public struct ResponseToolReferenceBlock: Codable, Sendable {
+    /// Tool Name
     public var toolName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseToolReferenceBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -263,13 +257,12 @@ extension ResponseToolReferenceBlock {
     }
 }
 
-/// Typed representation of the `ResponseToolSearchToolResultBlock` API schema.
-public struct ResponseToolSearchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct ResponseToolSearchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: ResponseToolSearchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseToolSearchToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -302,8 +295,7 @@ extension ResponseToolSearchToolResultBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseToolSearchToolResultBlockType: String, CaseIterable, Codable {
+public enum ResponseToolSearchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolResult = "tool_search_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -320,8 +312,7 @@ public enum ResponseToolSearchToolResultBlockType: String, CaseIterable, Codable
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseToolUseBlockType: String, CaseIterable, Codable {
+public enum ResponseToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case toolUse = "tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -338,8 +329,7 @@ public enum ResponseToolUseBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseToolSearchToolSearchResultBlockType: String, CaseIterable, Codable {
+public enum ResponseToolSearchToolSearchResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolSearchResult = "tool_search_tool_search_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -356,8 +346,7 @@ public enum ResponseToolSearchToolSearchResultBlockType: String, CaseIterable, C
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseToolReferenceBlockType: String, CaseIterable, Codable {
+public enum ResponseToolReferenceBlockType: String, CaseIterable, Codable, Sendable {
     case toolReference = "tool_reference"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -374,8 +363,7 @@ public enum ResponseToolReferenceBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseToolSearchToolResultErrorType: String, CaseIterable, Codable {
+public enum ResponseToolSearchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolResultError = "tool_search_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

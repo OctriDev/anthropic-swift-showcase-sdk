@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaResponseText domain models
-
-public indirect enum BetaResponseTextBlockCitationsItem {
+public indirect enum BetaResponseTextBlockCitationsItem: Sendable {
     case betaResponseCharLocationCitation(BetaResponseCharLocationCitation)
     case betaResponsePageLocationCitation(BetaResponsePageLocationCitation)
     case betaResponseContentBlockLocationCitation(BetaResponseContentBlockLocationCitation)
@@ -66,7 +64,7 @@ extension BetaResponseTextBlockCitationsItem {
     }
 }
 
-public indirect enum BetaResponseTextEditorCodeExecutionToolResultBlockContent {
+public indirect enum BetaResponseTextEditorCodeExecutionToolResultBlockContent: Sendable {
     case betaResponseTextEditorCodeExecutionToolResultError(BetaResponseTextEditorCodeExecutionToolResultError)
     case betaResponseTextEditorCodeExecutionViewResultBlock(BetaResponseTextEditorCodeExecutionViewResultBlock)
     case betaResponseTextEditorCodeExecutionCreateResultBlock(BetaResponseTextEditorCodeExecutionCreateResultBlock)
@@ -129,11 +127,10 @@ extension BetaResponseTextEditorCodeExecutionToolResultBlockContent {
     }
 }
 
-/// Typed representation of the `BetaResponseTextEditorCodeExecutionCreateResultBlock` API schema.
-public struct BetaResponseTextEditorCodeExecutionCreateResultBlock: Codable {
-    /// Required `boolean` value serialized in the `is_file_update` wire field.
+public struct BetaResponseTextEditorCodeExecutionCreateResultBlock: Codable, Sendable {
+    /// Is File Update
     public var isFileUpdate: Bool
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseTextEditorCodeExecutionCreateResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -165,19 +162,18 @@ extension BetaResponseTextEditorCodeExecutionCreateResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseTextEditorCodeExecutionStrReplaceResultBlock` API schema.
-public struct BetaResponseTextEditorCodeExecutionStrReplaceResultBlock: Codable {
-    /// Required array value serialized in the `lines` wire field.
+public struct BetaResponseTextEditorCodeExecutionStrReplaceResultBlock: Codable, Sendable {
+    /// Lines
     public var lines: [String]?
-    /// Required `integer` value serialized in the `new_lines` wire field.
+    /// New Lines
     public var newLines: Int?
-    /// Required `integer` value serialized in the `new_start` wire field.
+    /// New Start
     public var newStart: Int?
-    /// Required `integer` value serialized in the `old_lines` wire field.
+    /// Old Lines
     public var oldLines: Int?
-    /// Required `integer` value serialized in the `old_start` wire field.
+    /// Old Start
     public var oldStart: Int?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseTextEditorCodeExecutionStrReplaceResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -228,13 +224,12 @@ extension BetaResponseTextEditorCodeExecutionStrReplaceResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseTextEditorCodeExecutionToolResultBlock` API schema.
-public struct BetaResponseTextEditorCodeExecutionToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaResponseTextEditorCodeExecutionToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaResponseTextEditorCodeExecutionToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseTextEditorCodeExecutionToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -275,19 +270,18 @@ extension BetaResponseTextEditorCodeExecutionToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseTextEditorCodeExecutionViewResultBlock` API schema.
-public struct BetaResponseTextEditorCodeExecutionViewResultBlock: Codable {
-    /// Required `string` value serialized in the `content` wire field.
+public struct BetaResponseTextEditorCodeExecutionViewResultBlock: Codable, Sendable {
+    /// Content
     public var content: String
-    /// Required enumerated value serialized in the `file_type` wire field.
+    /// File Type
     public var fileType: BetaResponseTextEditorCodeExecutionViewResultBlockFileType
-    /// Required `integer` value serialized in the `num_lines` wire field.
+    /// Num Lines
     public var numLines: Int?
-    /// Required `integer` value serialized in the `start_line` wire field.
+    /// Start Line
     public var startLine: Int?
-    /// Required `integer` value serialized in the `total_lines` wire field.
+    /// Total Lines
     public var totalLines: Int?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseTextEditorCodeExecutionViewResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -338,13 +332,12 @@ extension BetaResponseTextEditorCodeExecutionViewResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseTextEditorCodeExecutionToolResultError` API schema.
-public struct BetaResponseTextEditorCodeExecutionToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaResponseTextEditorCodeExecutionToolResultError: Codable, Sendable {
+    /// TextEditorCodeExecutionToolResultErrorCode
     public var errorCode: BetaTextEditorCodeExecutionToolResultErrorCode
-    /// Required `string` value serialized in the `error_message` wire field.
+    /// Error Message
     public var errorMessage: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseTextEditorCodeExecutionToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -383,15 +376,14 @@ extension BetaResponseTextEditorCodeExecutionToolResultError {
     }
 }
 
-/// Typed representation of the `BetaResponseTextBlock` API schema.
-public struct BetaResponseTextBlock: Codable {
+public struct BetaResponseTextBlock: Codable, Sendable {
     /// Citations supporting the text block. The type of citation returned will depend on the type of document being
     /// cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document
     /// results in `content_block_location`.
     public var citations: [BetaResponseTextBlockCitationsItem]?
-    /// Required `string` value serialized in the `text` wire field.
+    /// Text
     public var text: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseTextBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -424,8 +416,7 @@ extension BetaResponseTextBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseTextEditorCodeExecutionStrReplaceResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseTextEditorCodeExecutionStrReplaceResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionStrReplaceResult = "text_editor_code_execution_str_replace_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -442,8 +433,7 @@ public enum BetaResponseTextEditorCodeExecutionStrReplaceResultBlockType: String
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseTextEditorCodeExecutionViewResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseTextEditorCodeExecutionViewResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionViewResult = "text_editor_code_execution_view_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -460,8 +450,7 @@ public enum BetaResponseTextEditorCodeExecutionViewResultBlockType: String, Case
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseTextEditorCodeExecutionCreateResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseTextEditorCodeExecutionCreateResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionCreateResult = "text_editor_code_execution_create_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -478,7 +467,6 @@ public enum BetaResponseTextEditorCodeExecutionCreateResultBlockType: String, Ca
     }
 }
 
-/// Required enumerated value serialized in the `file_type` wire field.
 public struct BetaResponseTextEditorCodeExecutionViewResultBlockFileType: SdkOpenEnum {
     public let rawValue: String
 
@@ -489,8 +477,7 @@ public struct BetaResponseTextEditorCodeExecutionViewResultBlockFileType: SdkOpe
     public static let pdf: Self = "pdf"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseTextBlockType: String, CaseIterable, Codable {
+public enum BetaResponseTextBlockType: String, CaseIterable, Codable, Sendable {
     case text
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -507,8 +494,7 @@ public enum BetaResponseTextBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseTextEditorCodeExecutionToolResultErrorType: String, CaseIterable, Codable {
+public enum BetaResponseTextEditorCodeExecutionToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionToolResultError = "text_editor_code_execution_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -525,8 +511,7 @@ public enum BetaResponseTextEditorCodeExecutionToolResultErrorType: String, Case
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseTextEditorCodeExecutionToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseTextEditorCodeExecutionToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case textEditorCodeExecutionToolResult = "text_editor_code_execution_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -96,7 +96,7 @@ extension SkillsVersionsMethods {
         ) { $0.items }
     }
 
-    public struct ListSkillsVersionsPage {
+    public struct ListSkillsVersionsPage: Sendable {
         public let data: ListSkillVersionsResponse
         public let items: [SkillVersion]
         public let hasMore: Bool

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// MembersBetaTrue domain models
-
-/// Typed representation of the `BetaRbacGroupMember` API schema.
-public struct BetaRbacGroupMember: Codable, SdkResource {
+public struct BetaRbacGroupMember: Codable, Sendable, SdkResource {
     /// RFC 3339 timestamp of when the User was added to the RBAC Group.
     public var createdAt: Date
     /// Email of the User.
@@ -51,9 +48,8 @@ extension BetaRbacGroupMember {
     }
 }
 
-/// Typed representation of the `BetaRbacGroupMemberList` API schema.
-public struct BetaRbacGroupMemberList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaRbacGroupMemberList: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaRbacGroupMember]
     /// Indicates if there are more results in the requested page direction.
     public var hasMore: Bool
@@ -83,9 +79,8 @@ extension BetaRbacGroupMemberList {
     }
 }
 
-/// Typed representation of the `BetaListResponse_WorkspaceMemberSchema_` API schema.
-public struct BetaListResponseWorkspaceMemberSchema: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaListResponseWorkspaceMemberSchema: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaWorkspaceMemberSchema]
     /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
     public var firstId: String?
@@ -120,8 +115,7 @@ extension BetaListResponseWorkspaceMemberSchema {
     }
 }
 
-/// Typed representation of the `BetaCreateWorkspaceMemberParams` API schema.
-public struct BetaCreateWorkspaceMemberParams: Codable {
+public struct BetaCreateWorkspaceMemberParams: Codable, Sendable {
     /// ID of the User.
     public var userId: String
     /// Role of the new Workspace Member. Cannot be `workspace_billing`.
@@ -146,8 +140,7 @@ extension BetaCreateWorkspaceMemberParams {
     }
 }
 
-/// Typed representation of the `BetaAddRbacGroupMemberParams` API schema.
-public struct BetaAddRbacGroupMemberParams: Codable {
+public struct BetaAddRbacGroupMemberParams: Codable, Sendable {
     /// ID of the User.
     public var userId: String
 
@@ -168,7 +161,7 @@ extension BetaAddRbacGroupMemberParams {
 }
 
 /// Object type. For RBAC Group Members, this is always `"rbac_group_member"`.
-public enum BetaRbacGroupMemberType: String, CaseIterable, Codable {
+public enum BetaRbacGroupMemberType: String, CaseIterable, Codable, Sendable {
     case rbacGroupMember = "rbac_group_member"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

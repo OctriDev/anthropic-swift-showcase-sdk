@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestAdvisor domain models
-
-public indirect enum BetaRequestAdvisorToolResultBlockContent {
+public indirect enum BetaRequestAdvisorToolResultBlockContent: Sendable {
     case betaRequestAdvisorToolResultError(BetaRequestAdvisorToolResultError)
     case betaRequestAdvisorResultBlock(BetaRequestAdvisorResultBlock)
     case betaRequestAdvisorRedactedResultBlock(BetaRequestAdvisorRedactedResultBlock)
@@ -54,11 +52,10 @@ extension BetaRequestAdvisorToolResultBlockContent {
     }
 }
 
-/// Typed representation of the `BetaRequestAdvisorToolResultError` API schema.
-public struct BetaRequestAdvisorToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaRequestAdvisorToolResultError: Codable, Sendable {
+    /// AdvisorToolResultErrorCode
     public var errorCode: BetaAdvisorToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestAdvisorToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -82,7 +79,7 @@ extension BetaRequestAdvisorToolResultError {
     }
 }
 
-public indirect enum BetaRequestAdvisorToolResultBlockCacheControl {
+public indirect enum BetaRequestAdvisorToolResultBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -122,13 +119,12 @@ extension BetaRequestAdvisorToolResultBlockCacheControl {
     }
 }
 
-/// Typed representation of the `BetaRequestAdvisorToolResultBlock` API schema.
-public struct BetaRequestAdvisorToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaRequestAdvisorToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaRequestAdvisorToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestAdvisorToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestAdvisorToolResultBlockCacheControl?
@@ -143,7 +139,7 @@ public struct BetaRequestAdvisorToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -187,13 +183,12 @@ extension BetaRequestAdvisorToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestAdvisorRedactedResultBlock` API schema.
-public struct BetaRequestAdvisorRedactedResultBlock: Codable {
+public struct BetaRequestAdvisorRedactedResultBlock: Codable, Sendable {
     /// Opaque blob produced by a prior response; must be round-tripped verbatim.
     public var encryptedContent: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestAdvisorRedactedResultBlockType
-    /// Optional `string` value serialized in the `stop_reason` wire field.
+    /// Stop Reason
     public var stopReason: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -205,7 +200,7 @@ public struct BetaRequestAdvisorRedactedResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case stopReason = "stop_reason"
     }
 
@@ -251,13 +246,12 @@ extension BetaRequestAdvisorRedactedResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestAdvisorResultBlock` API schema.
-public struct BetaRequestAdvisorResultBlock: Codable {
-    /// Required `string` value serialized in the `text` wire field.
+public struct BetaRequestAdvisorResultBlock: Codable, Sendable {
+    /// Text
     public var text: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestAdvisorResultBlockType
-    /// Optional `string` value serialized in the `stop_reason` wire field.
+    /// Stop Reason
     public var stopReason: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -269,7 +263,7 @@ public struct BetaRequestAdvisorResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case stopReason = "stop_reason"
     }
 
@@ -307,8 +301,7 @@ extension BetaRequestAdvisorResultBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestAdvisorToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestAdvisorToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case advisorToolResult = "advisor_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -325,8 +318,7 @@ public enum BetaRequestAdvisorToolResultBlockType: String, CaseIterable, Codable
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestAdvisorResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestAdvisorResultBlockType: String, CaseIterable, Codable, Sendable {
     case advisorResult = "advisor_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -343,8 +335,7 @@ public enum BetaRequestAdvisorResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestAdvisorRedactedResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestAdvisorRedactedResultBlockType: String, CaseIterable, Codable, Sendable {
     case advisorRedactedResult = "advisor_redacted_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -361,8 +352,7 @@ public enum BetaRequestAdvisorRedactedResultBlockType: String, CaseIterable, Cod
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestAdvisorToolResultErrorType: String, CaseIterable, Codable {
+public enum BetaRequestAdvisorToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case advisorToolResultError = "advisor_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

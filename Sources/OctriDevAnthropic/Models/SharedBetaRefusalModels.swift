@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaRefusal domain models
-
 /// Structured information about a refusal.
-public struct BetaRefusalStopDetails: Codable {
+public struct BetaRefusalStopDetails: Codable, Sendable {
     /// The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
     public var category: BetaRefusalCategory?
     /// Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no
@@ -28,7 +26,7 @@ public struct BetaRefusalStopDetails: Codable {
     /// (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller
     /// can retry directly. Null otherwise.
     public var recommendedModel: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRefusalStopDetailsType
 
     enum CodingKeys: String, CodingKey {
@@ -71,8 +69,7 @@ extension BetaRefusalStopDetails {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRefusalStopDetailsType: String, CaseIterable, Codable {
+public enum BetaRefusalStopDetailsType: String, CaseIterable, Codable, Sendable {
     case refusal
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

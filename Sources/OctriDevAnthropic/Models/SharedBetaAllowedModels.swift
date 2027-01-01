@@ -3,9 +3,6 @@
 
 import Foundation
 
-// SharedBetaAllowed domain models
-
-/// Typed representation of the `BetaAllowedInferenceGeo` API schema.
 public struct BetaAllowedInferenceGeo: SdkOpenEnum {
     public let rawValue: String
 

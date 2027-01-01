@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsExternalKeysNamespace {
+public final class BetaOrganizationsExternalKeysNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Create an external key config owned by the caller's organization.
+    /// Create an external key config owned by the caller's organization.
     public func create(
         providerConfig: BetaExternalKeyCreateParamsProviderConfig,
         displayName: String? = nil,
@@ -29,8 +29,8 @@ public class BetaOrganizationsExternalKeysNamespace {
         )
     }
 
-/// List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use the
-/// `next_page` cursor from the response to fetch subsequent pages.
+    /// List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use
+    /// the `next_page` cursor from the response to fetch subsequent pages.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -44,8 +44,8 @@ public class BetaOrganizationsExternalKeysNamespace {
         )
     }
 
-/// List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use the
-/// `next_page` cursor from the response to fetch subsequent pages.
+    /// List external key configs in the caller's organization. Results are ordered by creation time (newest first). Use
+    /// the `next_page` cursor from the response to fetch subsequent pages.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -59,7 +59,7 @@ public class BetaOrganizationsExternalKeysNamespace {
         )
     }
 
-/// Retrieve a single external key config in the caller's organization by ID.
+    /// Retrieve a single external key config in the caller's organization by ID.
     public func retrieve(externalKeyId: String, requestOptions: RequestOptions? = nil) async throws -> BetaExternalKey {
         return try await BetaOrganizationsExternalKeysMethods.retrieveBetaOrganizationsExternalKeys(
             config: config,
@@ -68,9 +68,9 @@ public class BetaOrganizationsExternalKeysNamespace {
         )
     }
 
-/// Partially update an external key config. Omitted fields are left unchanged. `display_name` is always editable. `geo`
-/// and `provider_config` cannot be changed once any workspace references this config, because previously encrypted data
-/// requires the original key identity to decrypt.
+    /// Partially update an external key config. Omitted fields are left unchanged. `display_name` is always editable.
+    /// `geo` and `provider_config` cannot be changed once any workspace references this config, because previously
+    /// encrypted data requires the original key identity to decrypt.
     public func update(
         externalKeyId: String,
         displayName: String? = nil,
@@ -88,7 +88,7 @@ public class BetaOrganizationsExternalKeysNamespace {
         )
     }
 
-/// Delete an external key config. The request is rejected if any workspace still references this config.
+    /// Delete an external key config. The request is rejected if any workspace still references this config.
     public func delete(
         externalKeyId: String,
         requestOptions: RequestOptions? = nil
@@ -100,9 +100,9 @@ public class BetaOrganizationsExternalKeysNamespace {
         )
     }
 
-/// Validate an external key config against the customer's KMS. Anthropic performs an encrypt/decrypt roundtrip against
-/// the configured KMS key and waits up to 30 seconds for the result. The response status is `success` if the roundtrip
-/// succeeded, or `failure` with an error message if it failed or timed out.
+    /// Validate an external key config against the customer's KMS. Anthropic performs an encrypt/decrypt roundtrip
+    /// against the configured KMS key and waits up to 30 seconds for the result. The response status is `success` if
+    /// the roundtrip succeeded, or `failure` with an error message if it failed or timed out.
     public func validate(
         externalKeyId: String,
         requestOptions: RequestOptions? = nil

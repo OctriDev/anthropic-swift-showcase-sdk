@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaSpend domain models
-
-public indirect enum BetaSpendLimitIncreaseRequestSchemaResolvedBy {
+public indirect enum BetaSpendLimitIncreaseRequestSchemaResolvedBy: Sendable {
     case betaUserActorSchema(BetaUserActorSchema)
     case betaScopedApiKeyActorSchema(BetaScopedApiKeyActorSchema)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,7 +46,7 @@ extension BetaSpendLimitIncreaseRequestSchemaResolvedBy {
     }
 }
 
-public indirect enum BetaSpendLimitScope {
+public indirect enum BetaSpendLimitScope: Sendable {
     case betaUserScope(BetaUserScope)
     case betaSeatTierScope(BetaSeatTierScope)
     case betaRbacGroupScope(BetaRbacGroupScope)
@@ -100,7 +98,7 @@ extension BetaSpendLimitScope {
     }
 }
 
-public indirect enum BetaSpendSummarySource {
+public indirect enum BetaSpendSummarySource: Sendable {
     case betaUserScope(BetaUserScope)
     case betaSeatTierScope(BetaSeatTierScope)
     case betaRbacGroupScope(BetaRbacGroupScope)
@@ -152,26 +150,24 @@ extension BetaSpendSummarySource {
     }
 }
 
-/// Typed representation of the `BetaSpendLimitIncreaseRequestSchema` API schema.
-public struct BetaSpendLimitIncreaseRequestSchema: Codable, SdkResource {
+public struct BetaSpendLimitIncreaseRequestSchema: Codable, Sendable, SdkResource {
     /// A user within the organization. `name` and `email_address` are null when the underlying account is
     /// unavailable or has been deleted; `deleted` is true only for deleted accounts.
     public var actor: BetaUserActorSchema
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
+    /// Created At
     public var createdAt: Date
-    /// Required `string` value serialized in the `id` wire field.
+    /// Id
     public var id: String
-    /// Required enumerated value serialized in the `period` wire field.
+    /// Period
     public var period: BetaSpendLimitIncreaseRequestSchemaPeriod
-    /// Required API value serialized in the `resolved_at` wire field.
+    /// Resolved At
     public var resolvedAt: Date?
-    /// Required API value serialized in the `resolved_by` wire field.
+    /// Resolved By
     public var resolvedBy: BetaSpendLimitIncreaseRequestSchemaResolvedBy?
-    /// Required API value serialized in the `spend_summary` wire field.
     public var spendSummary: BetaSpendSummary?
-    /// Required enumerated value serialized in the `status` wire field.
+    /// Status
     public var status: BetaSpendLimitIncreaseRequestSchemaStatus
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaSpendLimitIncreaseRequestSchemaType
     public var sdkResource = SdkResourceContext()
 
@@ -230,7 +226,7 @@ extension BetaSpendLimitIncreaseRequestSchema {
 }
 
 /// A configured spend limit: a cap on metered spend for one scope and period.
-public struct BetaSpendLimit: Codable, SdkResource {
+public struct BetaSpendLimit: Codable, Sendable, SdkResource {
     /// Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD):
     /// "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for
     /// whether a limit applies.
@@ -304,7 +300,7 @@ extension BetaSpendLimit {
 }
 
 /// Per-member effective-limit report row (`GET /spend_limits/effective`).
-public struct BetaSpendSummary: Codable {
+public struct BetaSpendSummary: Codable, Sendable {
     /// A user within the organization. `name` and `email_address` are null when the underlying account is
     /// unavailable or has been deleted; `deleted` is true only for deleted accounts.
     public var actor: BetaUserActorSchema
@@ -323,9 +319,9 @@ public struct BetaSpendSummary: Codable {
     public var periodToDateSpend: String
     /// Scope selecting a single member of the organization.
     public var scope: BetaUserScope
-    /// Required API value serialized in the `source` wire field.
+    /// Source
     public var source: BetaSpendSummarySource
-    /// Required `string` value serialized in the `spend_limit_id` wire field.
+    /// Spend Limit Id
     public var spendLimitId: String
 
     enum CodingKeys: String, CodingKey {
@@ -374,8 +370,7 @@ extension BetaSpendSummary {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaSpendLimitIncreaseRequestSchemaType: String, CaseIterable, Codable {
+public enum BetaSpendLimitIncreaseRequestSchemaType: String, CaseIterable, Codable, Sendable {
     case spendLimitIncreaseRequest = "spend_limit_increase_request"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -403,7 +398,6 @@ public struct BetaSpendSummaryPeriod: SdkOpenEnum {
     public static let weekly: Self = "weekly"
 }
 
-/// Required enumerated value serialized in the `period` wire field.
 public struct BetaSpendLimitIncreaseRequestSchemaPeriod: SdkOpenEnum {
     public let rawValue: String
 
@@ -415,7 +409,7 @@ public struct BetaSpendLimitIncreaseRequestSchemaPeriod: SdkOpenEnum {
 }
 
 /// Object type. Always `spend_limit`.
-public enum BetaSpendLimitType: String, CaseIterable, Codable {
+public enum BetaSpendLimitType: String, CaseIterable, Codable, Sendable {
     case spendLimit = "spend_limit"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -432,7 +426,6 @@ public enum BetaSpendLimitType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct BetaSpendLimitIncreaseRequestSchemaStatus: SdkOpenEnum {
     public let rawValue: String
 

@@ -26,6 +26,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
     ///     certificates are excluded by default.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listBetaOrganizationsTunnelsCertificates(
         config: ClientConfig,
         tunnelId: String,
@@ -90,6 +91,7 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
     ///     certificates are excluded by default.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listBetaOrganizationsTunnelsCertificatesPaginated(
         config: ClientConfig,
         tunnelId: String,
@@ -112,12 +114,13 @@ extension BetaOrganizationsTunnelsCertificatesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsTunnelsCertificatesPage {
+    public struct ListBetaOrganizationsTunnelsCertificatesPage: Sendable {
         public let data: BetaTunnelCertificateListResponse
         public let items: [BetaOrganizationTunnelCertificate]
         public let hasMore: Bool
     }
 
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listBetaOrganizationsTunnelsCertificatesPages(
         config: ClientConfig,
         tunnelId: String,

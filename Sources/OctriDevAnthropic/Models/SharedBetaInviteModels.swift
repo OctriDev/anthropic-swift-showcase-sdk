@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBetaInvite domain models
-
-/// Typed representation of the `BetaInviteSchema` API schema.
-public struct BetaInviteSchema: Codable, SdkResource {
+public struct BetaInviteSchema: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string indicating when the Invite was accepted, or null.
     public var acceptedAt: Date?
     /// Email of the User being invited.
@@ -85,7 +82,7 @@ extension BetaInviteSchema {
 }
 
 /// Object type. For Invites, this is always `"invite"`.
-public enum BetaInviteSchemaType: String, CaseIterable, Codable {
+public enum BetaInviteSchemaType: String, CaseIterable, Codable, Sendable {
     case invite
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -102,7 +99,6 @@ public enum BetaInviteSchemaType: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `BetaInviteStatusSchema` API schema.
 public struct BetaInviteStatusSchema: SdkOpenEnum {
     public let rawValue: String
 

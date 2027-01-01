@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaEnvironment domain models
-
-public indirect enum BetaEnvironmentConfig {
+public indirect enum BetaEnvironmentConfig: Sendable {
     case betaCloudConfig(BetaCloudConfig)
     case betaSelfHostedConfig(BetaSelfHostedConfig)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -49,7 +47,7 @@ extension BetaEnvironmentConfig {
 }
 
 /// Unified Environment resource for both cloud and self-hosted environments.
-public struct BetaEnvironment: Codable, SdkResource {
+public struct BetaEnvironment: Codable, Sendable, SdkResource {
     /// RFC 3339 timestamp when environment was archived, or null if not archived
     public var archivedAt: String?
     /// Environment configuration (either Anthropic Cloud or self-hosted)
@@ -141,7 +139,7 @@ public struct BetaEnvironmentScope: SdkOpenEnum {
 }
 
 /// The type of object (always 'environment')
-public enum BetaEnvironmentType: String, CaseIterable, Codable {
+public enum BetaEnvironmentType: String, CaseIterable, Codable, Sendable {
     case environment
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

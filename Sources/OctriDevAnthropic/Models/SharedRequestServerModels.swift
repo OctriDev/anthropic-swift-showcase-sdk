@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestServer domain models
-
-public indirect enum RequestServerToolUseBlockCaller {
+public indirect enum RequestServerToolUseBlockCaller: Sendable {
     case directCaller(DirectCaller)
     case serverToolCaller(ServerToolCaller)
     case serverToolCaller20260120(ServerToolCaller20260120)
@@ -51,7 +49,7 @@ extension RequestServerToolUseBlockCaller {
     }
 }
 
-public indirect enum RequestServerToolUseBlockCacheControl {
+public indirect enum RequestServerToolUseBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -91,19 +89,18 @@ extension RequestServerToolUseBlockCacheControl {
     }
 }
 
-/// Typed representation of the `RequestServerToolUseBlock` API schema.
-public struct RequestServerToolUseBlock: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct RequestServerToolUseBlock: Codable, Sendable {
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required enumerated value serialized in the `name` wire field.
+    /// Name
     public var name: RequestServerToolUseBlockName
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestServerToolUseBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestServerToolUseBlockCacheControl?
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: RequestServerToolUseBlockCaller?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -118,7 +115,7 @@ public struct RequestServerToolUseBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -170,7 +167,6 @@ extension RequestServerToolUseBlock {
     }
 }
 
-/// Required enumerated value serialized in the `name` wire field.
 public struct RequestServerToolUseBlockName: SdkOpenEnum {
     public let rawValue: String
 
@@ -185,8 +181,7 @@ public struct RequestServerToolUseBlockName: SdkOpenEnum {
     public static let toolSearchToolBm25: Self = "tool_search_tool_bm25"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestServerToolUseBlockType: String, CaseIterable, Codable {
+public enum RequestServerToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case serverToolUse = "server_tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

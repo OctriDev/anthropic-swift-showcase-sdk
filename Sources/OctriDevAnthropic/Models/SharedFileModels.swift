@@ -3,13 +3,10 @@
 
 import Foundation
 
-// SharedFile domain models
-
-/// Typed representation of the `FileImageSource` API schema.
-public struct FileImageSource: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct FileImageSource: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: FileImageSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -33,11 +30,10 @@ extension FileImageSource {
     }
 }
 
-/// Typed representation of the `FileDocumentSource` API schema.
-public struct FileDocumentSource: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct FileDocumentSource: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: FileDocumentSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -61,8 +57,7 @@ extension FileDocumentSource {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum FileDocumentSourceType: String, CaseIterable, Codable {
+public enum FileDocumentSourceType: String, CaseIterable, Codable, Sendable {
     case file
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -79,8 +74,7 @@ public enum FileDocumentSourceType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum FileImageSourceType: String, CaseIterable, Codable {
+public enum FileImageSourceType: String, CaseIterable, Codable, Sendable {
     case file
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

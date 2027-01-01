@@ -3,10 +3,7 @@
 
 import Foundation
 
-// UsageReportBetaTrue domain models
-
-/// Typed representation of the `BetaAnalyticsUsageReportTimeBucket` API schema.
-public struct BetaAnalyticsUsageReportTimeBucket: Codable {
+public struct BetaAnalyticsUsageReportTimeBucket: Codable, Sendable {
     /// End of the time bucket (exclusive) in RFC 3339 format.
     public var endingAt: Date
     /// Rows for this time bucket. Empty when the bucket has no data; otherwise a single combined row when
@@ -42,8 +39,7 @@ extension BetaAnalyticsUsageReportTimeBucket {
     }
 }
 
-/// Typed representation of the `BetaAnalyticsUsageBucketedResponse` API schema.
-public struct BetaAnalyticsUsageBucketedResponse: Codable, SdkResource {
+public struct BetaAnalyticsUsageBucketedResponse: Codable, Sendable, SdkResource {
     /// Time buckets for this page, oldest first: one per `bucket_width` interval, including intervals with no data
     /// (their `results` list is empty). A page holds at most `limit` buckets.
     public var data: [BetaAnalyticsUsageReportTimeBucket]
@@ -97,8 +93,7 @@ extension BetaAnalyticsUsageBucketedResponse {
     }
 }
 
-/// Typed representation of the `BetaAnalyticsUsageBucketedResult` API schema.
-public struct BetaAnalyticsUsageBucketedResult: Codable {
+public struct BetaAnalyticsUsageBucketedResult: Codable, Sendable {
     /// The number of input tokens for cache creation.
     public var cacheCreation: BetaCacheCreation
     /// The number of input tokens read from the cache.
@@ -205,7 +200,6 @@ extension BetaAnalyticsUsageBucketedResult {
     }
 }
 
-/// Required enumerated value serialized in the `speed` wire field.
 public struct BetaAnalyticsUsageBucketedResultSpeedPreset: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestBash domain models
-
-public indirect enum BetaRequestBashCodeExecutionToolResultBlockContent {
+public indirect enum BetaRequestBashCodeExecutionToolResultBlockContent: Sendable {
     case betaRequestBashCodeExecutionToolResultError(BetaRequestBashCodeExecutionToolResultError)
     case betaRequestBashCodeExecutionResultBlock(BetaRequestBashCodeExecutionResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -52,11 +50,10 @@ extension BetaRequestBashCodeExecutionToolResultBlockContent {
     }
 }
 
-/// Typed representation of the `BetaRequestBashCodeExecutionToolResultError` API schema.
-public struct BetaRequestBashCodeExecutionToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaRequestBashCodeExecutionToolResultError: Codable, Sendable {
+    /// BashCodeExecutionToolResultErrorCode
     public var errorCode: BetaBashCodeExecutionToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestBashCodeExecutionToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -91,13 +88,12 @@ extension BetaRequestBashCodeExecutionToolResultError {
     }
 }
 
-/// Typed representation of the `BetaRequestBashCodeExecutionToolResultBlock` API schema.
-public struct BetaRequestBashCodeExecutionToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaRequestBashCodeExecutionToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaRequestBashCodeExecutionToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestBashCodeExecutionToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestBashCodeExecutionToolResultBlockCacheControl?
@@ -112,7 +108,7 @@ public struct BetaRequestBashCodeExecutionToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -164,17 +160,16 @@ extension BetaRequestBashCodeExecutionToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestBashCodeExecutionResultBlock` API schema.
-public struct BetaRequestBashCodeExecutionResultBlock: Codable {
-    /// Required array value serialized in the `content` wire field.
+public struct BetaRequestBashCodeExecutionResultBlock: Codable, Sendable {
+    /// Content
     public var content: [BetaRequestBashCodeExecutionOutputBlock]
-    /// Required `integer` value serialized in the `return_code` wire field.
+    /// Return Code
     public var returnCode: Int
-    /// Required `string` value serialized in the `stderr` wire field.
+    /// Stderr
     public var stderr: String
-    /// Required `string` value serialized in the `stdout` wire field.
+    /// Stdout
     public var stdout: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestBashCodeExecutionResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -221,7 +216,7 @@ extension BetaRequestBashCodeExecutionResultBlock {
     }
 }
 
-public indirect enum BetaRequestBashCodeExecutionToolResultBlockCacheControl {
+public indirect enum BetaRequestBashCodeExecutionToolResultBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -261,11 +256,10 @@ extension BetaRequestBashCodeExecutionToolResultBlockCacheControl {
     }
 }
 
-/// Typed representation of the `BetaRequestBashCodeExecutionOutputBlock` API schema.
-public struct BetaRequestBashCodeExecutionOutputBlock: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct BetaRequestBashCodeExecutionOutputBlock: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestBashCodeExecutionOutputBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -297,8 +291,7 @@ extension BetaRequestBashCodeExecutionOutputBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestBashCodeExecutionResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestBashCodeExecutionResultBlockType: String, CaseIterable, Codable, Sendable {
     case bashCodeExecutionResult = "bash_code_execution_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -315,8 +308,7 @@ public enum BetaRequestBashCodeExecutionResultBlockType: String, CaseIterable, C
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestBashCodeExecutionOutputBlockType: String, CaseIterable, Codable {
+public enum BetaRequestBashCodeExecutionOutputBlockType: String, CaseIterable, Codable, Sendable {
     case bashCodeExecutionOutput = "bash_code_execution_output"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -333,8 +325,7 @@ public enum BetaRequestBashCodeExecutionOutputBlockType: String, CaseIterable, C
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestBashCodeExecutionToolResultErrorType: String, CaseIterable, Codable {
+public enum BetaRequestBashCodeExecutionToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case bashCodeExecutionToolResultError = "bash_code_execution_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -351,8 +342,7 @@ public enum BetaRequestBashCodeExecutionToolResultErrorType: String, CaseIterabl
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestBashCodeExecutionToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestBashCodeExecutionToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case bashCodeExecutionToolResult = "bash_code_execution_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

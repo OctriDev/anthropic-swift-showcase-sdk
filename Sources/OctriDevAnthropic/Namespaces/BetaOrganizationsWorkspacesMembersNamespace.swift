@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsWorkspacesMembersNamespace {
+public final class BetaOrganizationsWorkspacesMembersNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves a user's membership in a workspace. Supply both `workspace_id` and `user_id` to identify the membership.
-/// The response includes the user's workspace role.
+    /// Retrieves a user's membership in a workspace. Supply both `workspace_id` and `user_id` to identify the
+    /// membership. The response includes the user's workspace role.
     public func retrieve(
         workspaceId: String,
         userId: String,
@@ -28,8 +28,8 @@ public class BetaOrganizationsWorkspacesMembersNamespace {
         )
     }
 
-/// Updates a user's role in a workspace. Supply `workspace_role` with the new role and use the path parameters to
-/// identify the workspace membership. The role must be one of the defined workspace roles.
+    /// Updates a user's role in a workspace. Supply `workspace_role` with the new role and use the path parameters to
+    /// identify the workspace membership. The role must be one of the defined workspace roles.
     public func update(
         userId: String,
         workspaceId: String,
@@ -45,9 +45,9 @@ public class BetaOrganizationsWorkspacesMembersNamespace {
         )
     }
 
-/// Removes a user's membership from a workspace. Identify the membership with `workspace_id` and `user_id`, and
-/// authenticate with an Admin API key in the `x-api-key` header. The response identifies the deleted workspace
-/// membership.
+    /// Removes a user's membership from a workspace. Identify the membership with `workspace_id` and `user_id`, and
+    /// authenticate with an Admin API key in the `x-api-key` header. The response identifies the deleted workspace
+    /// membership.
     public func delete(
         userId: String,
         workspaceId: String,
@@ -61,8 +61,8 @@ public class BetaOrganizationsWorkspacesMembersNamespace {
         )
     }
 
-/// Lists members of a specified workspace. Use `before_id` or `after_id` to navigate the results, and `limit` to
-/// control the page size. The response includes cursor IDs and a `has_more` flag.
+    /// Lists members of a specified workspace. Use `before_id` or `after_id` to navigate the results, and `limit` to
+    /// control the page size. The response includes cursor IDs and a `has_more` flag.
     public func list(
         workspaceId: String,
         beforeId: String? = nil,
@@ -80,9 +80,9 @@ public class BetaOrganizationsWorkspacesMembersNamespace {
         )
     }
 
-/// Creates a membership for a user in a specified workspace. Supply `user_id` and `workspace_role`; the role must be
-/// one of the supported non-billing workspace roles. The response contains the new workspace member and its assigned
-/// role.
+    /// Creates a membership for a user in a specified workspace. Supply `user_id` and `workspace_role`; the role must
+    /// be one of the supported non-billing workspace roles. The response contains the new workspace member and its
+    /// assigned role.
     public func create(
         workspaceId: String,
         userId: String,

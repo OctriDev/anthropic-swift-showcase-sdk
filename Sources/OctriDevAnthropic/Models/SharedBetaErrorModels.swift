@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaError domain models
-
-public indirect enum BetaErrorResponseError {
+public indirect enum BetaErrorResponseError: Sendable {
     case betaInvalidRequestError(BetaInvalidRequestError)
     case betaAuthenticationError(BetaAuthenticationError)
     case betaBillingError(BetaBillingError)
@@ -69,13 +67,12 @@ extension BetaErrorResponseError {
     }
 }
 
-/// Typed representation of the `BetaErrorResponse` API schema.
-public struct BetaErrorResponse: Codable {
-    /// Required API value serialized in the `error` wire field.
+public struct BetaErrorResponse: Codable, Sendable {
+    /// Error
     public var error: BetaErrorResponseError
-    /// Required `string` value serialized in the `request_id` wire field.
+    /// Request Id
     public var requestId: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaErrorResponseType
 
     enum CodingKeys: String, CodingKey {
@@ -102,8 +99,7 @@ extension BetaErrorResponse {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaErrorResponseType: String, CaseIterable, Codable {
+public enum BetaErrorResponseType: String, CaseIterable, Codable, Sendable {
     case error
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

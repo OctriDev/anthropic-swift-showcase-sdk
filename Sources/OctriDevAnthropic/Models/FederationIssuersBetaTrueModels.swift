@@ -3,9 +3,7 @@
 
 import Foundation
 
-// FederationIssuersBetaTrue domain models
-
-public indirect enum BetaFederationIssuerCreateParamsJwks {
+public indirect enum BetaFederationIssuerCreateParamsJwks: Sendable {
     case betaJwksDiscovery(BetaJwksDiscovery)
     case betaJwksExplicitUrl(BetaJwksExplicitUrl)
     case betaJwksInline(BetaJwksInline)
@@ -51,9 +49,8 @@ extension BetaFederationIssuerCreateParamsJwks {
     }
 }
 
-/// Typed representation of the `BetaFederationIssuerListResponse` API schema.
-public struct BetaFederationIssuerListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaFederationIssuerListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaFederationIssuer]
     /// Opaque cursor for the next page, or null if no more results.
     public var nextPage: String?
@@ -78,8 +75,7 @@ extension BetaFederationIssuerListResponse {
     }
 }
 
-/// Typed representation of the `BetaFederationIssuerCreateParams` API schema.
-public struct BetaFederationIssuerCreateParams: Codable {
+public struct BetaFederationIssuerCreateParams: Codable, Sendable {
     /// The `iss` claim value to match against.
     public var issuerUrl: String
     /// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
@@ -105,7 +101,7 @@ public struct BetaFederationIssuerCreateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case checkJti = "check_jti"
         case maxJwtLifetimeSeconds = "max_jwt_lifetime_seconds"
     }

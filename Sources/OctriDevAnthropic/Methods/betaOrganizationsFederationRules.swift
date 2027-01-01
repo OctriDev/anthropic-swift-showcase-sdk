@@ -10,7 +10,7 @@ import Foundation
 public enum BetaOrganizationsFederationRulesMethods {}
 
 extension BetaOrganizationsFederationRulesMethods {
-    public struct CreateBetaOrganizationsFederationRulesOptions: Codable {
+    public struct CreateBetaOrganizationsFederationRulesOptions: Codable, Sendable {
         public var issuerId: String
         public var match: BetaRuleMatch
         public var name: String

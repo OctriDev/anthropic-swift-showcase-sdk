@@ -3,11 +3,9 @@
 
 import Foundation
 
-// ProjectsBetaTrue domain models
-
 /// Response for GET /v1/organizations/analytics/apps/chat/projects.
-public struct BetaAnalyticsProjectsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaAnalyticsProjectsResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaAnalyticsProjectActivity]
     /// Opaque cursor for the next page, or null if no more results
     public var nextPage: String?
@@ -33,7 +31,7 @@ extension BetaAnalyticsProjectsResponse {
 }
 
 /// Per-project activity data for a given day.
-public struct BetaAnalyticsProjectActivity: Codable {
+public struct BetaAnalyticsProjectActivity: Codable, Sendable {
     /// Number of distinct users who used the project on the requested day, or, in date-range mode, over the
     /// requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a
     /// sum of per-day values.

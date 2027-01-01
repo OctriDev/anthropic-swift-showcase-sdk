@@ -3,11 +3,9 @@
 
 import Foundation
 
-// SharedBetaJwks domain models
-
 /// JWKS fetched from a fixed endpoint.
-public struct BetaJwksExplicitUrl: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaJwksExplicitUrl: Codable, Sendable {
+    /// Type
     public var type: BetaJwksExplicitUrlType
     /// JWKS endpoint.
     public var url: String
@@ -23,7 +21,7 @@ public struct BetaJwksExplicitUrl: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case caCertPem = "ca_cert_pem"
     }
 
@@ -64,8 +62,8 @@ extension BetaJwksExplicitUrl {
 }
 
 /// JWKS via the issuer's OIDC discovery document.
-public struct BetaJwksDiscovery: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaJwksDiscovery: Codable, Sendable {
+    /// Type
     public var type: BetaJwksDiscoveryType
     /// Optional custom CA (PEM) for TLS verification of the JWKS fetch.
     public var caCertPem: String?
@@ -81,7 +79,7 @@ public struct BetaJwksDiscovery: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case caCertPem = "ca_cert_pem"
         case discoveryBase = "discovery_base"
     }
@@ -121,10 +119,10 @@ extension BetaJwksDiscovery {
 }
 
 /// JWKS supplied directly; no network fetch.
-public struct BetaJwksInline: Codable {
+public struct BetaJwksInline: Codable, Sendable {
     /// Inline JWK objects.
     public var keys: [[String: JSONValue]]
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaJwksInlineType
 
     enum CodingKeys: String, CodingKey {
@@ -150,8 +148,7 @@ extension BetaJwksInline {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaJwksInlineType: String, CaseIterable, Codable {
+public enum BetaJwksInlineType: String, CaseIterable, Codable, Sendable {
     case inline
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -168,8 +165,7 @@ public enum BetaJwksInlineType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaJwksDiscoveryType: String, CaseIterable, Codable {
+public enum BetaJwksDiscoveryType: String, CaseIterable, Codable, Sendable {
     case discovery
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -186,8 +182,7 @@ public enum BetaJwksDiscoveryType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaJwksExplicitUrlType: String, CaseIterable, Codable {
+public enum BetaJwksExplicitUrlType: String, CaseIterable, Codable, Sendable {
     case explicitUrl = "explicit_url"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

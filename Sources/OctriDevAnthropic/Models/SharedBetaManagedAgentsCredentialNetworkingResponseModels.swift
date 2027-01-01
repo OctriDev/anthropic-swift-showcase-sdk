@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaManagedAgents domain models
-
-public indirect enum BetaManagedAgentsCredentialNetworkingResponse {
+public indirect enum BetaManagedAgentsCredentialNetworkingResponse: Sendable {
     case betaManagedAgentsUnrestrictedCredentialNetworkingResponse(
         BetaManagedAgentsUnrestrictedCredentialNetworkingResponse
     )
@@ -56,7 +54,7 @@ extension BetaManagedAgentsCredentialNetworkingResponse {
     }
 }
 
-public indirect enum BetaManagedAgentsDeploymentInitialEvent {
+public indirect enum BetaManagedAgentsDeploymentInitialEvent: Sendable {
     case betaManagedAgentsDeploymentUserMessageEvent(BetaManagedAgentsDeploymentUserMessageEvent)
     case betaManagedAgentsDeploymentUserDefineOutcomeEvent(BetaManagedAgentsDeploymentUserDefineOutcomeEvent)
     case betaManagedAgentsDeploymentSystemMessageEvent(BetaManagedAgentsDeploymentSystemMessageEvent)
@@ -111,7 +109,7 @@ extension BetaManagedAgentsDeploymentInitialEvent {
     }
 }
 
-public indirect enum BetaManagedAgentsDeploymentInitialEventParams {
+public indirect enum BetaManagedAgentsDeploymentInitialEventParams: Sendable {
     case betaManagedAgentsUserMessageEventParams(BetaManagedAgentsUserMessageEventParams)
     case betaManagedAgentsUserDefineOutcomeEventParams(BetaManagedAgentsUserDefineOutcomeEventParams)
     case betaManagedAgentsSystemMessageEventParams(BetaManagedAgentsSystemMessageEventParams)
@@ -163,7 +161,7 @@ extension BetaManagedAgentsDeploymentInitialEventParams {
     }
 }
 
-public indirect enum BetaManagedAgentsDeploymentPausedReason {
+public indirect enum BetaManagedAgentsDeploymentPausedReason: Sendable {
     case betaManagedAgentsManualDeploymentPausedReason(BetaManagedAgentsManualDeploymentPausedReason)
     case betaManagedAgentsErrorDeploymentPausedReason(BetaManagedAgentsErrorDeploymentPausedReason)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -211,7 +209,7 @@ extension BetaManagedAgentsDeploymentPausedReason {
     }
 }
 
-public indirect enum BetaManagedAgentsDeploymentPausedReasonError {
+public indirect enum BetaManagedAgentsDeploymentPausedReasonError: Sendable {
     case betaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError(
         BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError
     )
@@ -382,7 +380,7 @@ extension BetaManagedAgentsDeploymentPausedReasonError {
     }
 }
 
-public indirect enum BetaManagedAgentsDocumentSource {
+public indirect enum BetaManagedAgentsDocumentSource: Sendable {
     case betaManagedAgentsBase64DocumentSource(BetaManagedAgentsBase64DocumentSource)
     case betaManagedAgentsPlainTextDocumentSource(BetaManagedAgentsPlainTextDocumentSource)
     case betaManagedAgentsUrlDocumentSource(BetaManagedAgentsURLDocumentSource)
@@ -435,7 +433,7 @@ extension BetaManagedAgentsDocumentSource {
     }
 }
 
-public indirect enum BetaManagedAgentsEffort {
+public indirect enum BetaManagedAgentsEffort: Sendable {
     case betaManagedAgentsEffortLow(BetaManagedAgentsEffortLow)
     case betaManagedAgentsEffortMedium(BetaManagedAgentsEffortMedium)
     case betaManagedAgentsEffortHigh(BetaManagedAgentsEffortHigh)
@@ -487,7 +485,7 @@ extension BetaManagedAgentsEffort {
     }
 }
 
-public indirect enum BetaManagedAgentsEffortParams {
+public indirect enum BetaManagedAgentsEffortParams: Sendable {
     case betaManagedAgentsEffortLevel(BetaManagedAgentsEffortLevel)
     case betaManagedAgentsEffort(BetaManagedAgentsEffort)
 }
@@ -496,9 +494,10 @@ extension BetaManagedAgentsEffortParams: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -519,14 +518,9 @@ extension BetaManagedAgentsEffortParams: Codable {
 }
 
 extension BetaManagedAgentsEffortParams {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(BetaManagedAgentsEffortLevel.self), sdkKeepsEveryKey(value, of: raw) {
-            return .betaManagedAgentsEffortLevel(value)
-        }
-        if let value = try? container.decode(BetaManagedAgentsEffort.self), sdkKeepsEveryKey(value, of: raw) {
-            return .betaManagedAgentsEffort(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(BetaManagedAgentsEffortLevel.self, as: Self.betaManagedAgentsEffortLevel)
+        closest.offer(BetaManagedAgentsEffort.self, as: Self.betaManagedAgentsEffort)
     }
 }
 

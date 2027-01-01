@@ -3,9 +3,7 @@
 
 import Foundation
 
-// BetaMessage domain models
-
-public indirect enum BetaMessageStreamEvent {
+public indirect enum BetaMessageStreamEvent: Sendable {
     case betaMessageStartEvent(BetaMessageStartEvent)
     case betaMessageDeltaEvent(BetaMessageDeltaEvent)
     case betaMessageStopEvent(BetaMessageStopEvent)
@@ -60,11 +58,10 @@ extension BetaMessageStreamEvent {
     }
 }
 
-/// Typed representation of the `BetaMessageStartEvent` API schema.
-public struct BetaMessageStartEvent: Codable {
-    /// Required object value serialized in the `message` wire field.
+public struct BetaMessageStartEvent: Codable, Sendable {
+    /// Message
     public var message: BetaMessage
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaMessageStartEventType
 
     enum CodingKeys: String, CodingKey {
@@ -88,8 +85,7 @@ extension BetaMessageStartEvent {
     }
 }
 
-/// Typed representation of the `BetaMessageDeltaUsage` API schema.
-public struct BetaMessageDeltaUsage: Codable {
+public struct BetaMessageDeltaUsage: Codable, Sendable {
     /// The cumulative number of input tokens used to create the cache entry.
     public var cacheCreationInputTokens: Int?
     /// The cumulative number of input tokens read from the cache.
@@ -162,9 +158,8 @@ extension BetaMessageDeltaUsage {
     }
 }
 
-/// Typed representation of the `BetaMessageStopEvent` API schema.
-public struct BetaMessageStopEvent: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaMessageStopEvent: Codable, Sendable {
+    /// Type
     public var type: BetaMessageStopEventType
 
     enum CodingKeys: String, CodingKey {
@@ -185,17 +180,16 @@ extension BetaMessageStopEvent {
     }
 }
 
-/// Typed representation of the `BetaMessageDelta` API schema.
-public struct BetaMessageDelta: Codable {
+public struct BetaMessageDelta: Codable, Sendable {
     /// Information about the container used in this request. This will be non-null if a container tool (e.g. code
     /// execution) was used.
     public var container: BetaContainer?
     /// Structured information about why model output stopped. This is `null` when the `stop_reason` has no
     /// additional detail to report.
     public var stopDetails: BetaRefusalStopDetails?
-    /// Required API value serialized in the `stop_reason` wire field.
+    /// Stop Reason
     public var stopReason: BetaStopReason?
-    /// Required `string` value serialized in the `stop_sequence` wire field.
+    /// Stop Sequence
     public var stopSequence: String?
 
     enum CodingKeys: String, CodingKey {
@@ -228,13 +222,12 @@ extension BetaMessageDelta {
     }
 }
 
-/// Typed representation of the `BetaMessageDeltaEvent` API schema.
-public struct BetaMessageDeltaEvent: Codable {
+public struct BetaMessageDeltaEvent: Codable, Sendable {
     /// Information about context management strategies applied during the request
     public var contextManagement: BetaResponseContextManagement?
-    /// Required object value serialized in the `delta` wire field.
+    /// MessageDelta
     public var delta: BetaMessageDelta
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaMessageDeltaEventType
     /// Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the
     /// underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the
@@ -285,8 +278,7 @@ extension BetaMessageDeltaEvent {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaMessageStartEventType: String, CaseIterable, Codable {
+public enum BetaMessageStartEventType: String, CaseIterable, Codable, Sendable {
     case messageStart = "message_start"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -303,8 +295,7 @@ public enum BetaMessageStartEventType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaMessageDeltaEventType: String, CaseIterable, Codable {
+public enum BetaMessageDeltaEventType: String, CaseIterable, Codable, Sendable {
     case messageDelta = "message_delta"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -321,8 +312,7 @@ public enum BetaMessageDeltaEventType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaMessageStopEventType: String, CaseIterable, Codable {
+public enum BetaMessageStopEventType: String, CaseIterable, Codable, Sendable {
     case messageStop = "message_stop"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BetaMemoryStoresMemoriesMethods {
-    public struct ListBetaMemoryStoresMemoriesOptions: Codable {
+    public struct ListBetaMemoryStoresMemoriesOptions: Codable, Sendable {
         public var memoryStoreId: String
         public var pathPrefix: String?
         public var depth: Int?
@@ -147,7 +147,7 @@ extension BetaMemoryStoresMemoriesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaMemoryStoresMemoriesPage {
+    public struct ListBetaMemoryStoresMemoriesPage: Sendable {
         public let data: BetaManagedAgentsListMemoriesResult
         public let items: [BetaManagedAgentsMemoryListItem]
         public let hasMore: Bool

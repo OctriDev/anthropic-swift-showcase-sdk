@@ -3,13 +3,11 @@
 
 import Foundation
 
-// SharedBrowser domain models
-
 /// A file download that started during this call.
-public struct BrowserStateChangeDownloadStarted: Codable {
+public struct BrowserStateChangeDownloadStarted: Codable, Sendable {
     /// The caller-assigned identifier for this download, stable across the state changes reporting it.
     public var downloadId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BrowserStateChangeDownloadStartedType
     /// The final post-redirect URL the download was served from.
     public var url: String
@@ -47,10 +45,10 @@ extension BrowserStateChangeDownloadStarted {
 }
 
 /// A file download that failed — or was cancelled — during this call.
-public struct BrowserStateChangeDownloadFailed: Codable {
+public struct BrowserStateChangeDownloadFailed: Codable, Sendable {
     /// The caller-assigned identifier for this download, stable across the state changes reporting it.
     public var downloadId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BrowserStateChangeDownloadFailedType
     /// The final post-redirect URL the download was served from.
     public var url: String
@@ -67,7 +65,7 @@ public struct BrowserStateChangeDownloadFailed: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case error
     }
 
@@ -126,10 +124,10 @@ extension BrowserStateChangeDownloadFailed {
 /// A file download that finished during this call, reported with the same `download_id` as its `download_started` —
 /// or without a prior `download_started`, when the download finished during the call that started it (at most one
 /// state change per `download_id` per result).
-public struct BrowserStateChangeDownloadCompleted: Codable {
+public struct BrowserStateChangeDownloadCompleted: Codable, Sendable {
     /// The caller-assigned identifier for this download, stable across the state changes reporting it.
     public var downloadId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BrowserStateChangeDownloadCompletedType
     /// The final post-redirect URL the download was served from.
     public var url: String
@@ -150,7 +148,7 @@ public struct BrowserStateChangeDownloadCompleted: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case path
         case sizeBytes = "size_bytes"
     }
@@ -212,7 +210,7 @@ extension BrowserStateChangeDownloadCompleted {
 }
 
 /// ``double_click``'s config overrides.
-public struct BrowserDoubleClickConfig: Codable {
+public struct BrowserDoubleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -227,7 +225,7 @@ public struct BrowserDoubleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -257,7 +255,7 @@ extension BrowserDoubleClickConfig {
 }
 
 /// ``wait``'s config overrides.
-public struct BrowserWaitConfig: Codable {
+public struct BrowserWaitConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -272,7 +270,7 @@ public struct BrowserWaitConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -302,7 +300,7 @@ extension BrowserWaitConfig {
 }
 
 /// ``middle_click``'s config overrides.
-public struct BrowserMiddleClickConfig: Codable {
+public struct BrowserMiddleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -317,7 +315,7 @@ public struct BrowserMiddleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -347,7 +345,7 @@ extension BrowserMiddleClickConfig {
 }
 
 /// ``read_page``'s config overrides.
-public struct BrowserReadPageConfig: Codable {
+public struct BrowserReadPageConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -362,7 +360,7 @@ public struct BrowserReadPageConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -392,7 +390,7 @@ extension BrowserReadPageConfig {
 }
 
 /// ``new_tab``'s config overrides.
-public struct BrowserNewTabConfig: Codable {
+public struct BrowserNewTabConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -407,7 +405,7 @@ public struct BrowserNewTabConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -437,7 +435,7 @@ extension BrowserNewTabConfig {
 }
 
 /// ``read_network``'s config overrides.
-public struct BrowserReadNetworkConfig: Codable {
+public struct BrowserReadNetworkConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -452,7 +450,7 @@ public struct BrowserReadNetworkConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -481,7 +479,7 @@ extension BrowserReadNetworkConfig {
     }
 }
 
-public indirect enum BrowserToolset20260801CacheControl {
+public indirect enum BrowserToolset20260801CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -522,7 +520,7 @@ extension BrowserToolset20260801CacheControl {
 }
 
 /// ``javascript_exec``'s config overrides.
-public struct BrowserJavascriptExecConfig: Codable {
+public struct BrowserJavascriptExecConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -537,7 +535,7 @@ public struct BrowserJavascriptExecConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -567,7 +565,7 @@ extension BrowserJavascriptExecConfig {
 }
 
 /// ``left_mouse_up``'s config overrides.
-public struct BrowserLeftMouseUpConfig: Codable {
+public struct BrowserLeftMouseUpConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -582,7 +580,7 @@ public struct BrowserLeftMouseUpConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }

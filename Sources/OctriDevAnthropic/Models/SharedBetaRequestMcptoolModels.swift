@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestMcptool domain models
-
-public indirect enum BetaRequestMCPToolResultBlockContent {
+public indirect enum BetaRequestMCPToolResultBlockContent: Sendable {
     case stringValue(String)
     case betaRequestTextBlockList([BetaRequestTextBlock])
 }
@@ -38,7 +36,7 @@ extension BetaRequestMCPToolResultBlockContent: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum BetaRequestMCPToolResultBlockCacheControl {
+public indirect enum BetaRequestMCPToolResultBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -78,17 +76,16 @@ extension BetaRequestMCPToolResultBlockCacheControl {
     }
 }
 
-/// Typed representation of the `BetaRequestMCPToolResultBlock` API schema.
-public struct BetaRequestMCPToolResultBlock: Codable {
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+public struct BetaRequestMCPToolResultBlock: Codable, Sendable {
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestMCPToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestMCPToolResultBlockCacheControl?
-    /// Optional API value serialized in the `content` wire field.
+    /// Content
     public var content: BetaRequestMCPToolResultBlockContent?
-    /// Optional `boolean` value serialized in the `is_error` wire field.
+    /// Is Error
     public var isError: Bool?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -102,7 +99,7 @@ public struct BetaRequestMCPToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -150,17 +147,16 @@ extension BetaRequestMCPToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestMCPToolUseBlock` API schema.
-public struct BetaRequestMCPToolUseBlock: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct BetaRequestMCPToolUseBlock: Codable, Sendable {
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required `string` value serialized in the `name` wire field.
+    /// Name
     public var name: String
     /// The name of the MCP server
     public var serverName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestMCPToolUseBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestMCPToolUseBlockCacheControl?
@@ -177,7 +173,7 @@ public struct BetaRequestMCPToolUseBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -229,7 +225,7 @@ extension BetaRequestMCPToolUseBlock {
     }
 }
 
-public indirect enum BetaRequestMCPToolUseBlockCacheControl {
+public indirect enum BetaRequestMCPToolUseBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -269,8 +265,7 @@ extension BetaRequestMCPToolUseBlockCacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestMCPToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestMCPToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case mcpToolResult = "mcp_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -287,8 +282,7 @@ public enum BetaRequestMCPToolResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestMCPToolUseBlockType: String, CaseIterable, Codable {
+public enum BetaRequestMCPToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case mcpToolUse = "mcp_tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

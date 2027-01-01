@@ -3,9 +3,7 @@
 
 import Foundation
 
-// StreamBetaTrue domain models
-
-public indirect enum BetaManagedAgentsStreamSessionEvents {
+public indirect enum BetaManagedAgentsStreamSessionEvents: Sendable {
     case betaManagedAgentsUserMessageEvent(BetaManagedAgentsUserMessageEvent)
     case betaManagedAgentsUserInterruptEvent(BetaManagedAgentsUserInterruptEvent)
     case betaManagedAgentsUserToolConfirmationEvent(BetaManagedAgentsUserToolConfirmationEvent)

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Messages domain models
-
-public indirect enum CitationsDeltaCitation {
+public indirect enum CitationsDeltaCitation: Sendable {
     case responseCharLocationCitation(ResponseCharLocationCitation)
     case responsePageLocationCitation(ResponsePageLocationCitation)
     case responseContentBlockLocationCitation(ResponseContentBlockLocationCitation)
@@ -62,7 +60,7 @@ extension CitationsDeltaCitation {
     }
 }
 
-public indirect enum ContentBlockDeltaEventDelta {
+public indirect enum ContentBlockDeltaEventDelta: Sendable {
     case textContentBlockDelta(TextContentBlockDelta)
     case inputJsonContentBlockDelta(InputJsonContentBlockDelta)
     case citationsDelta(CitationsDelta)
@@ -114,7 +112,7 @@ extension ContentBlockDeltaEventDelta {
     }
 }
 
-public indirect enum ContentBlockStartEventContentBlock {
+public indirect enum ContentBlockStartEventContentBlock: Sendable {
     case responseTextBlock(ResponseTextBlock)
     case responseThinkingBlock(ResponseThinkingBlock)
     case responseRedactedThinkingBlock(ResponseRedactedThinkingBlock)
@@ -200,7 +198,7 @@ extension ContentBlockStartEventContentBlock {
     }
 }
 
-public indirect enum MessageStreamEvent {
+public indirect enum MessageStreamEvent: Sendable {
     case messageStartEvent(MessageStartEvent)
     case messageDeltaEvent(MessageDeltaEvent)
     case messageStopEvent(MessageStopEvent)
@@ -255,8 +253,7 @@ extension MessageStreamEvent {
     }
 }
 
-/// Typed representation of the `MessageDeltaUsage` API schema.
-public struct MessageDeltaUsage: Codable {
+public struct MessageDeltaUsage: Codable, Sendable {
     /// The cumulative number of input tokens used to create the cache entry.
     public var cacheCreationInputTokens: Int?
     /// The cumulative number of input tokens read from the cache.
@@ -311,11 +308,10 @@ extension MessageDeltaUsage {
     }
 }
 
-/// Typed representation of the `MessageDeltaEvent` API schema.
-public struct MessageDeltaEvent: Codable {
-    /// Required object value serialized in the `delta` wire field.
+public struct MessageDeltaEvent: Codable, Sendable {
+    /// MessageDelta
     public var delta: MessageDelta
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: MessageDeltaEventType
     /// Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the
     /// underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the
@@ -348,11 +344,10 @@ extension MessageDeltaEvent {
     }
 }
 
-/// Typed representation of the `TextContentBlockDelta` API schema.
-public struct TextContentBlockDelta: Codable {
-    /// Required `string` value serialized in the `text` wire field.
+public struct TextContentBlockDelta: Codable, Sendable {
+    /// Text
     public var text: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: TextContentBlockDeltaType
 
     enum CodingKeys: String, CodingKey {
@@ -376,13 +371,12 @@ extension TextContentBlockDelta {
     }
 }
 
-/// Typed representation of the `ContentBlockStartEvent` API schema.
-public struct ContentBlockStartEvent: Codable {
-    /// Required API value serialized in the `content_block` wire field.
+public struct ContentBlockStartEvent: Codable, Sendable {
+    /// Content Block
     public var contentBlock: ContentBlockStartEventContentBlock
-    /// Required `integer` value serialized in the `index` wire field.
+    /// Index
     public var index: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ContentBlockStartEventType
 
     enum CodingKeys: String, CodingKey {
@@ -409,9 +403,8 @@ extension ContentBlockStartEvent {
     }
 }
 
-/// Typed representation of the `MessageStopEvent` API schema.
-public struct MessageStopEvent: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct MessageStopEvent: Codable, Sendable {
+    /// Type
     public var type: MessageStopEventType
 
     enum CodingKeys: String, CodingKey {
@@ -432,11 +425,10 @@ extension MessageStopEvent {
     }
 }
 
-/// Typed representation of the `InputJsonContentBlockDelta` API schema.
-public struct InputJsonContentBlockDelta: Codable {
-    /// Required `string` value serialized in the `partial_json` wire field.
+public struct InputJsonContentBlockDelta: Codable, Sendable {
+    /// Partial Json
     public var partialJson: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: InputJsonContentBlockDeltaType
 
     enum CodingKeys: String, CodingKey {
@@ -460,13 +452,12 @@ extension InputJsonContentBlockDelta {
     }
 }
 
-/// Typed representation of the `ContentBlockDeltaEvent` API schema.
-public struct ContentBlockDeltaEvent: Codable {
-    /// Required API value serialized in the `delta` wire field.
+public struct ContentBlockDeltaEvent: Codable, Sendable {
+    /// Delta
     public var delta: ContentBlockDeltaEventDelta
-    /// Required `integer` value serialized in the `index` wire field.
+    /// Index
     public var index: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ContentBlockDeltaEventType
 
     enum CodingKeys: String, CodingKey {
@@ -493,12 +484,11 @@ extension ContentBlockDeltaEvent {
     }
 }
 
-/// Typed representation of the `ThinkingContentBlockDelta` API schema.
-public struct ThinkingContentBlockDelta: Codable {
+public struct ThinkingContentBlockDelta: Codable, Sendable {
     /// The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive
     /// `thinking_delta` events to assemble the block's full `thinking` value.
     public var thinking: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ThinkingContentBlockDeltaType
 
     enum CodingKeys: String, CodingKey {
@@ -522,11 +512,10 @@ extension ThinkingContentBlockDelta {
     }
 }
 
-/// Typed representation of the `MessageStartEvent` API schema.
-public struct MessageStartEvent: Codable {
-    /// Required object value serialized in the `message` wire field.
+public struct MessageStartEvent: Codable, Sendable {
+    /// Message
     public var message: Message
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: MessageStartEventType
 
     enum CodingKeys: String, CodingKey {
@@ -550,17 +539,16 @@ extension MessageStartEvent {
     }
 }
 
-/// Typed representation of the `MessageDelta` API schema.
-public struct MessageDelta: Codable {
+public struct MessageDelta: Codable, Sendable {
     /// Information about the container used in this request. This will be non-null if a container tool (e.g. code
     /// execution) was used.
     public var container: Container?
     /// Structured information about why model output stopped. This is `null` when the `stop_reason` has no
     /// additional detail to report.
     public var stopDetails: RefusalStopDetails?
-    /// Required API value serialized in the `stop_reason` wire field.
+    /// Stop Reason
     public var stopReason: StopReason?
-    /// Required `string` value serialized in the `stop_sequence` wire field.
+    /// Stop Sequence
     public var stopSequence: String?
 
     enum CodingKeys: String, CodingKey {
@@ -590,5 +578,32 @@ extension MessageDelta {
         self.stopDetails = try container.sdkDecodeIfPresent(.stopDetails)
         self.stopReason = try container.sdkDecodeIfPresent(.stopReason)
         self.stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
+    }
+}
+
+public struct CitationsDelta: Codable, Sendable {
+    /// Citation
+    public var citation: CitationsDeltaCitation
+    /// Type
+    public var type: CitationsDeltaType
+
+    enum CodingKeys: String, CodingKey {
+        case citation
+        case type
+    }
+
+    public init(citation: CitationsDeltaCitation, type: CitationsDeltaType) throws {
+        self.citation = citation
+        self.type = type
+            try sdkValidateRawEnum("type", self.type, CitationsDeltaType.allCases.map(\.rawValue))
+    }
+}
+
+extension CitationsDelta {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.citation = try container.sdkDecodeRequired(.citation)
+        self.type = try container.sdkDecodeRequired(.type)
+            try sdkValidateRawEnum("type", self.type, CitationsDeltaType.allCases.map(\.rawValue))
     }
 }

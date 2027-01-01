@@ -97,7 +97,7 @@ extension BetaOrganizationsServiceAccountsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsServiceAccountsPage {
+    public struct ListBetaOrganizationsServiceAccountsPage: Sendable {
         public let data: BetaServiceAccountListResponse
         public let items: [BetaServiceAccount]
         public let hasMore: Bool

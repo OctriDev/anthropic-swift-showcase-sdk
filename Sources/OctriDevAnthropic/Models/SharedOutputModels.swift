@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedOutput domain models
-
-/// Typed representation of the `OutputConfig` API schema.
-public struct OutputConfig: Codable {
+public struct OutputConfig: Codable, Sendable {
     /// How much effort the model should put into its response. Higher effort levels may result in more thorough
     /// analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
     public var effort: EffortLevel?
@@ -21,7 +18,7 @@ public struct OutputConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case effort
         case format
     }
@@ -50,8 +47,7 @@ extension OutputConfig {
     }
 }
 
-/// Typed representation of the `OutputTokensDetails` API schema.
-public struct OutputTokensDetails: Codable {
+public struct OutputTokensDetails: Codable, Sendable {
     /// Number of output tokens the model generated as internal reasoning, including the thinking-block delimiter
     /// tokens. Reflects the raw reasoning the model produced, not the (possibly shorter) summarized thinking text
     /// returned in the response body. Computed by re-tokenizing the raw reasoning text, so it may differ from the

@@ -103,7 +103,7 @@ extension BetaOrganizationsFederationRulesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsFederationRulesPage {
+    public struct ListBetaOrganizationsFederationRulesPage: Sendable {
         public let data: BetaFederationRuleListResponse
         public let items: [BetaFederationRule]
         public let hasMore: Bool

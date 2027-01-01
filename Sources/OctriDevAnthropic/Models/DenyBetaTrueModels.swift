@@ -3,11 +3,8 @@
 
 import Foundation
 
-// DenyBetaTrue domain models
-
-/// Typed representation of the `BetaDenySpendLimitIncreaseRequestParams` API schema.
-public struct BetaDenySpendLimitIncreaseRequestParams: Codable {
-    /// Optional `boolean` value serialized in the `suppress_notification` wire field.
+public struct BetaDenySpendLimitIncreaseRequestParams: Codable, Sendable {
+    /// Suppress Notification
     public var suppressNotification: Bool?
 
     enum CodingKeys: String, CodingKey {

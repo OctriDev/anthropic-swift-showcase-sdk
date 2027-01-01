@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaAnalytics domain models
-
 /// A user in the organization, identified by tagged id and email address.
-public struct BetaAnalyticsUser: Codable {
+public struct BetaAnalyticsUser: Codable, Sendable {
     /// Email address of the user
     public var emailAddress: String
     /// Tagged user identifier (e.g. `user_...`)
@@ -38,8 +36,7 @@ extension BetaAnalyticsUser {
     }
 }
 
-/// Typed representation of the `BetaAnalyticsUserActor` API schema.
-public struct BetaAnalyticsUserActor: Codable {
+public struct BetaAnalyticsUserActor: Codable, Sendable {
     /// True when the account has been deleted, or when the user is no longer a member of the organization or its
     /// associated organizations (for example, their membership was removed or they were deprovisioned via your
     /// identity provider). `email` stays populated for removed users and is null when the account has been deleted.
@@ -90,7 +87,6 @@ extension BetaAnalyticsUserActor {
     }
 }
 
-/// Typed representation of the `BetaAnalyticsSortOrder` API schema.
 public struct BetaAnalyticsSortOrder: SdkOpenEnum {
     public let rawValue: String
 
@@ -115,7 +111,6 @@ public struct BetaAnalyticsProductFilter: SdkOpenEnum {
     public static let officeAgent: Self = "office_agent"
 }
 
-/// Typed representation of the `BetaAnalyticsCostType` API schema.
 public struct BetaAnalyticsCostType: SdkOpenEnum {
     public let rawValue: String
 
@@ -127,7 +122,7 @@ public struct BetaAnalyticsCostType: SdkOpenEnum {
 }
 
 /// Object type. Always `user`.
-public enum BetaAnalyticsUserType: String, CaseIterable, Codable {
+public enum BetaAnalyticsUserType: String, CaseIterable, Codable, Sendable {
     case user
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -145,7 +140,7 @@ public enum BetaAnalyticsUserType: String, CaseIterable, Codable {
 }
 
 /// Actor type. Always `"user_actor"`.
-public enum BetaAnalyticsUserActorType: String, CaseIterable, Codable {
+public enum BetaAnalyticsUserActorType: String, CaseIterable, Codable, Sendable {
     case userActor = "user_actor"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

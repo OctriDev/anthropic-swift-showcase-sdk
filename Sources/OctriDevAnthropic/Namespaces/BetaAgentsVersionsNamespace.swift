@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaAgentsVersionsNamespace {
+public final class BetaAgentsVersionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-/// control the page size; the response provides a `next_page` cursor when more versions are available.
+    /// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
+    /// control the page size; the response provides a `next_page` cursor when more versions are available.
     public func list(
         agentId: String,
         limit: Int? = nil,
@@ -34,8 +34,8 @@ public class BetaAgentsVersionsNamespace {
         )
     }
 
-/// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
-/// control the page size; the response provides a `next_page` cursor when more versions are available.
+    /// Lists the versions recorded for a specific agent. Use `page` to continue from a previous response and `limit` to
+    /// control the page size; the response provides a `next_page` cursor when more versions are available.
     public func listPaginated(
         agentId: String,
         limit: Int? = nil,

@@ -7,17 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class Anthropic {
-    var config: ClientConfig
-    public internal(set) lazy var messages: MessagesNamespace = MessagesNamespace(config: config)
-    public internal(set) lazy var completions: CompletionsNamespace = CompletionsNamespace(config: config)
-    public internal(set) lazy var models: ModelsNamespace = ModelsNamespace(config: config)
-    public internal(set) lazy var files: FilesNamespace = FilesNamespace(config: config)
-    public internal(set) lazy var skills: SkillsNamespace = SkillsNamespace(config: config)
-    public internal(set) lazy var beta: BetaNamespace = BetaNamespace(config: config)
+public final class Anthropic: Sendable {
+    private let sdkSettings: SdkLocked<ClientConfig>
+    var config: ClientConfig { sdkSettings.value }
+
     public init(config: ClientConfig) {
-        self.config = config
-        sdkRebuildNamespaces()
+        sdkSettings = SdkLocked(config)
     }
 
     /// Turns SDK logging on and configures it. Logging is OFF by default — this
@@ -27,30 +22,13 @@ public class Anthropic {
     /// sent. Pass `LoggingConfig(enabled: false)` to turn logging back off.
     @discardableResult
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
-        var current = config.logging ?? LoggingConfig()
-        if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
-            current.filterPii = overrides.filterPii
-        }
-        // Opting in IS the point of this call, so enabled flips to true unless the
-        // caller explicitly said false — which makes this the off switch too.
-        current.enabled = logging?.enabled ?? true
-        config.logging = current
-        sdkRebuildNamespaces()
-        return current
+        sdkSettings.update { $0.changeLogging(logging) }
     }
 
-    private func sdkRebuildNamespaces() {
-        self.messages = MessagesNamespace(config: self.config)
-        self.completions = CompletionsNamespace(config: self.config)
-        self.models = ModelsNamespace(config: self.config)
-        self.files = FilesNamespace(config: self.config)
-        self.skills = SkillsNamespace(config: self.config)
-        self.beta = BetaNamespace(config: self.config)
-    }
+    public var messages: MessagesNamespace { MessagesNamespace(config: config) }
+    public var completions: CompletionsNamespace { CompletionsNamespace(config: config) }
+    public var models: ModelsNamespace { ModelsNamespace(config: config) }
+    public var files: FilesNamespace { FilesNamespace(config: config) }
+    public var skills: SkillsNamespace { SkillsNamespace(config: config) }
+    public var beta: BetaNamespace { BetaNamespace(config: config) }
 }

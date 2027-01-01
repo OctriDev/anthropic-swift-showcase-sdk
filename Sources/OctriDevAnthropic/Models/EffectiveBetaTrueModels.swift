@@ -3,13 +3,10 @@
 
 import Foundation
 
-// EffectiveBetaTrue domain models
-
-/// Typed representation of the `BetaListEffectiveSpendLimitsResponse` API schema.
-public struct BetaListEffectiveSpendLimitsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaListEffectiveSpendLimitsResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaSpendSummary]
-    /// Required `string` value serialized in the `next_page` wire field.
+    /// Next Page
     public var nextPage: String?
     public var sdkResource = SdkResourceContext()
 

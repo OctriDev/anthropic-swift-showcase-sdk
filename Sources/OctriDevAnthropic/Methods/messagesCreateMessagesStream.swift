@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension MessagesMethods {
-    public struct CreateMessagesStreamOptions {
+    public struct CreateMessagesStreamOptions: Sendable {
         public var model: Model
         public var messages: [InputMessage]
         public var maxTokens: Int
@@ -195,8 +195,7 @@ extension MessagesMethods {
         options: CreateMessagesStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<MessageStreamEvent, Swift.Error> {
-        let requestBody = CreateMessagesStreamStreamRequestBody(options: options)
-
+        let requestBody = CreateMessagesStreamRequestBody(options: options)
 
         let upstream = try await sdkStream(
             "POST",
@@ -232,11 +231,11 @@ extension MessagesMethods {
             ]
         )
         return sdkDecodedStream(upstream) { event in
-            try sdkDecodeEvent(MessageStreamEvent.self, event)
+            try sdkDecodeEvent(MessageStreamEvent.self, event, errorFrames: true)
         }
     }
 
-    private struct CreateMessagesStreamStreamRequestBody: SdkClearableBody {
+    private struct CreateMessagesStreamRequestBody: SdkClearableBody {
         static let clearableFields: Set<String> = [
             "cache_control",
             "container",

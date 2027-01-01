@@ -3,10 +3,8 @@
 
 import Foundation
 
-// StopBetaTrue domain models
-
 /// Request to stop a work item.
-public struct BetaSelfHostedWorkStopRequest: Codable {
+public struct BetaSelfHostedWorkStopRequest: Codable, Sendable {
     /// If true, immediately stop work without graceful shutdown
     public var force: Bool?
 

@@ -78,7 +78,7 @@ extension BetaOrganizationsExternalKeysMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsExternalKeysPage {
+    public struct ListBetaOrganizationsExternalKeysPage: Sendable {
         public let data: BetaExternalKeyListResponse
         public let items: [BetaExternalKey]
         public let hasMore: Bool

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BetaOrganizationsFederationRulesMethods {
-    public struct UpdateBetaOrganizationsFederationRulesOptions: Codable {
+    public struct UpdateBetaOrganizationsFederationRulesOptions: Codable, Sendable {
         public var federationRuleId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var appliesToAllWorkspaces: Bool?

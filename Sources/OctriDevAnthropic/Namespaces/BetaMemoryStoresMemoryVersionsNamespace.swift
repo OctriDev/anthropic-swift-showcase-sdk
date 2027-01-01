@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaMemoryStoresMemoryVersionsNamespace {
+public final class BetaMemoryStoresMemoryVersionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
-/// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the history.
-/// Set `view` to choose whether version content is populated.
+    /// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
+    /// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the
+    /// history. Set `view` to choose whether version content is populated.
     public func list(
         options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
@@ -27,9 +27,9 @@ public class BetaMemoryStoresMemoryVersionsNamespace {
         )
     }
 
-/// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
-/// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the history.
-/// Set `view` to choose whether version content is populated.
+    /// Lists a memory store's version history, with optional filters for memory, actor, operation, and creation time.
+    /// Results are ordered newest first; use `page` with the response's `next_page` cursor to continue through the
+    /// history. Set `view` to choose whether version content is populated.
     public func listPaginated(
         options: BetaMemoryStoresMemoryVersionsMethods.ListBetaMemoryStoresMemoryVersionsOptions,
         requestOptions: RequestOptions? = nil
@@ -41,8 +41,9 @@ public class BetaMemoryStoresMemoryVersionsNamespace {
         )
     }
 
-/// Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the response
-/// includes the version's content; deleted or redacted versions can have content and related fields set to null.
+    /// Retrieves a specific immutable memory-version record from a memory store. Use `view` to choose whether the
+    /// response includes the version's content; deleted or redacted versions can have content and related fields set to
+    /// null.
     public func retrieve(
         memoryStoreId: String,
         memoryVersionId: String,
@@ -62,9 +63,9 @@ public class BetaMemoryStoresMemoryVersionsNamespace {
         )
     }
 
-/// Redacts a memory version in a memory store, removing its content and path-related data from the version record. Use
-/// this operation when you need to redact a specific historical version; the response returns the updated version
-/// record with redaction details.
+    /// Redacts a memory version in a memory store, removing its content and path-related data from the version record.
+    /// Use this operation when you need to redact a specific historical version; the response returns the updated
+    /// version record with redaction details.
     public func redact(
         memoryStoreId: String,
         memoryVersionId: String,

@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaSessionsResourcesNamespace {
+public final class BetaSessionsResourcesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists resources attached to a session, ordered by creation time. Use `page` to continue from a previous response's
-/// cursor; omit `limit` to return all resources, or set it to request a bounded page of up to 1000 resources.
+    /// Lists resources attached to a session, ordered by creation time. Use `page` to continue from a previous
+    /// response's cursor; omit `limit` to return all resources, or set it to request a bounded page of up to 1000
+    /// resources.
     public func list(
         sessionId: String,
         limit: Int? = nil,
@@ -34,8 +35,9 @@ public class BetaSessionsResourcesNamespace {
         )
     }
 
-/// Lists resources attached to a session, ordered by creation time. Use `page` to continue from a previous response's
-/// cursor; omit `limit` to return all resources, or set it to request a bounded page of up to 1000 resources.
+    /// Lists resources attached to a session, ordered by creation time. Use `page` to continue from a previous
+    /// response's cursor; omit `limit` to return all resources, or set it to request a bounded page of up to 1000
+    /// resources.
     public func listPaginated(
         sessionId: String,
         limit: Int? = nil,
@@ -55,8 +57,8 @@ public class BetaSessionsResourcesNamespace {
         )
     }
 
-/// Adds a previously uploaded file as a resource attached to a session. Provide the file's `file_id` and optionally set
-/// `mount_path`; if omitted, the file is mounted at `/mnt/session/uploads/<file_id>`.
+    /// Adds a previously uploaded file as a resource attached to a session. Provide the file's `file_id` and optionally
+    /// set `mount_path`; if omitted, the file is mounted at `/mnt/session/uploads/<file_id>`.
     public func create(
         sessionId: String,
         body: BetaManagedAgentsAddSessionResourceParams,
@@ -74,8 +76,8 @@ public class BetaSessionsResourcesNamespace {
         )
     }
 
-/// Retrieves a specific resource attached to a session. Use `session_id` and `resource_id` to identify the resource;
-/// the response may describe a file, a URL-based resource, or an attached memory store.
+    /// Retrieves a specific resource attached to a session. Use `session_id` and `resource_id` to identify the
+    /// resource; the response may describe a file, a URL-based resource, or an attached memory store.
     public func retrieve(
         sessionId: String,
         resourceId: String,
@@ -93,8 +95,8 @@ public class BetaSessionsResourcesNamespace {
         )
     }
 
-/// Deletes a resource attached to a session. Use `session_id` and `resource_id` to identify the resource to remove; the
-/// response confirms deletion with the resource identifier.
+    /// Deletes a resource attached to a session. Use `session_id` and `resource_id` to identify the resource to remove;
+    /// the response confirms deletion with the resource identifier.
     public func delete(
         sessionId: String,
         resourceId: String,
@@ -112,8 +114,8 @@ public class BetaSessionsResourcesNamespace {
         )
     }
 
-/// Updates the authorization token for a resource attached to an agent session. Supply the new `authorization_token`;
-/// token rotation is currently supported only for `github_repository` resources.
+    /// Updates the authorization token for a resource attached to an agent session. Supply the new
+    /// `authorization_token`; token rotation is currently supported only for `github_repository` resources.
     public func update(
         sessionId: String,
         resourceId: String,

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedComputer domain models
-
 /// ``scroll``'s config overrides.
-public struct ComputerScrollConfig: Codable {
+public struct ComputerScrollConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -21,7 +19,7 @@ public struct ComputerScrollConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -51,7 +49,7 @@ extension ComputerScrollConfig {
 }
 
 /// ``left_mouse_up``'s config overrides.
-public struct ComputerLeftMouseUpConfig: Codable {
+public struct ComputerLeftMouseUpConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -66,7 +64,7 @@ public struct ComputerLeftMouseUpConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -96,7 +94,7 @@ extension ComputerLeftMouseUpConfig {
 }
 
 /// ``zoom``'s config overrides.
-public struct ComputerZoomConfig: Codable {
+public struct ComputerZoomConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -111,7 +109,7 @@ public struct ComputerZoomConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -145,8 +143,8 @@ extension ComputerZoomConfig {
 /// member is enabled by default, zoom included. The single-tool options ``display_number`` and ``enable_zoom`` are
 /// not fields of a toolset entry — it carries only ``type``, ``configs``, and ``cache_control``; zoom is controlled
 /// via ``configs.zoom.enabled``.
-public struct ComputerToolset20260801: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct ComputerToolset20260801: Codable, Sendable {
+    /// Type
     public var type: ComputerToolset20260801Type
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: ComputerToolset20260801CacheControl?
@@ -163,7 +161,7 @@ public struct ComputerToolset20260801: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case configs
     }
@@ -203,7 +201,7 @@ extension ComputerToolset20260801 {
 }
 
 /// ``left_click_drag``'s config overrides.
-public struct ComputerLeftClickDragConfig: Codable {
+public struct ComputerLeftClickDragConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -218,7 +216,7 @@ public struct ComputerLeftClickDragConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -248,7 +246,7 @@ extension ComputerLeftClickDragConfig {
 }
 
 /// ``cursor_position``'s config overrides.
-public struct ComputerCursorPositionConfig: Codable {
+public struct ComputerCursorPositionConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -263,7 +261,7 @@ public struct ComputerCursorPositionConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -293,7 +291,7 @@ extension ComputerCursorPositionConfig {
 }
 
 /// ``key``'s config overrides.
-public struct ComputerKeyConfig: Codable {
+public struct ComputerKeyConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -308,7 +306,7 @@ public struct ComputerKeyConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -338,7 +336,7 @@ extension ComputerKeyConfig {
 }
 
 /// ``mouse_move``'s config overrides.
-public struct ComputerMouseMoveConfig: Codable {
+public struct ComputerMouseMoveConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -353,7 +351,7 @@ public struct ComputerMouseMoveConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -383,7 +381,7 @@ extension ComputerMouseMoveConfig {
 }
 
 /// ``screenshot``'s config overrides.
-public struct ComputerScreenshotConfig: Codable {
+public struct ComputerScreenshotConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -398,7 +396,7 @@ public struct ComputerScreenshotConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -428,7 +426,7 @@ extension ComputerScreenshotConfig {
 }
 
 /// ``left_mouse_down``'s config overrides.
-public struct ComputerLeftMouseDownConfig: Codable {
+public struct ComputerLeftMouseDownConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -443,7 +441,7 @@ public struct ComputerLeftMouseDownConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -473,7 +471,7 @@ extension ComputerLeftMouseDownConfig {
 }
 
 /// ``triple_click``'s config overrides.
-public struct ComputerTripleClickConfig: Codable {
+public struct ComputerTripleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -488,7 +486,7 @@ public struct ComputerTripleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -518,7 +516,7 @@ extension ComputerTripleClickConfig {
 }
 
 /// ``middle_click``'s config overrides.
-public struct ComputerMiddleClickConfig: Codable {
+public struct ComputerMiddleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -533,7 +531,7 @@ public struct ComputerMiddleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }

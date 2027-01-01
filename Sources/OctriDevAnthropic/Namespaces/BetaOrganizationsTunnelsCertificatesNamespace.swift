@@ -7,21 +7,22 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsTunnelsCertificatesNamespace {
+public final class BetaOrganizationsTunnelsCertificatesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. Register a public CA
-/// certificate for the tunnel. Anthropic verifies the gateway's server certificate against this CA when it terminates
-/// the inner TLS session. The PEM body must contain exactly one X.509 certificate and no private-key material. A tunnel
-/// holds at most two non-archived certificates.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. Register a public CA certificate for the tunnel. Anthropic verifies the gateway's server
+    /// certificate against this CA when it terminates the inner TLS session. The PEM body must contain exactly one
+    /// X.509 certificate and no private-key material. A tunnel holds at most two non-archived certificates.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func create(
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -37,13 +38,15 @@ public class BetaOrganizationsTunnelsCertificatesNamespace {
         )
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. List the certificates
-/// registered on a tunnel. Archived certificates are excluded unless `include_archived` is set.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. List the certificates registered on a tunnel. Archived certificates are excluded unless
+    /// `include_archived` is set.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func list(
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -63,13 +66,15 @@ public class BetaOrganizationsTunnelsCertificatesNamespace {
         )
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. List the certificates
-/// registered on a tunnel. Archived certificates are excluded unless `include_archived` is set.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. List the certificates registered on a tunnel. Archived certificates are excluded unless
+    /// `include_archived` is set.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func listPaginated(
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -89,13 +94,14 @@ public class BetaOrganizationsTunnelsCertificatesNamespace {
         )
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. Retrieve a single
-/// certificate registered on a tunnel by ID.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. Retrieve a single certificate registered on a tunnel by ID.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func retrieve(
         tunnelId: String,
         certificateId: String,
@@ -111,14 +117,16 @@ public class BetaOrganizationsTunnelsCertificatesNamespace {
         )
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. Archive a certificate,
-/// removing it from the set Anthropic trusts for this tunnel. The certificate record is retained. Archiving the last
-/// non-archived certificate is permitted; the tunnel rejects MCP traffic until a new certificate is added.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. Archive a certificate, removing it from the set Anthropic trusts for this tunnel. The
+    /// certificate record is retained. Archiving the last non-archived certificate is permitted; the tunnel rejects MCP
+    /// traffic until a new certificate is added.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func archive(
         tunnelId: String,
         certificateId: String,

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaDreaming domain models
-
-public indirect enum BetaDreamingError {
+public indirect enum BetaDreamingError: Sendable {
     case betaInvalidRequestError(BetaInvalidRequestError)
     case betaAuthenticationError(BetaAuthenticationError)
     case betaBillingError(BetaBillingError)
@@ -72,11 +70,9 @@ extension BetaDreamingError {
     }
 }
 
-/// Typed representation of the `BetaDreamingErrorResponse` API schema.
-public struct BetaDreamingErrorResponse: Codable {
+public struct BetaDreamingErrorResponse: Codable, Sendable {
     /// Always "error" for error responses
     public var type: BetaDreamingErrorResponseType
-    /// Required API value serialized in the `error` wire field.
     public var error: BetaDreamingError
 
     enum CodingKeys: String, CodingKey {
@@ -101,7 +97,7 @@ extension BetaDreamingErrorResponse {
 }
 
 /// Always "error" for error responses
-public enum BetaDreamingErrorResponseType: String, CaseIterable, Codable {
+public enum BetaDreamingErrorResponseType: String, CaseIterable, Codable, Sendable {
     case error
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

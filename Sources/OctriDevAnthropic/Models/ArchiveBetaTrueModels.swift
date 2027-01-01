@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ArchiveBetaTrue domain models
-
-public indirect enum BetaManagedAgentsArchiveMemoryStoreResponse {
+public indirect enum BetaManagedAgentsArchiveMemoryStoreResponse: Sendable {
     case betaManagedAgentsMemoryStore(BetaManagedAgentsMemoryStore)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)

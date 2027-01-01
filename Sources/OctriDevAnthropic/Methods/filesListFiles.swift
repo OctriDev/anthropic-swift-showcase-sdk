@@ -111,7 +111,7 @@ extension FilesMethods {
         ) { $0.items }
     }
 
-    public struct ListFilesPage {
+    public struct ListFilesPage: Sendable {
         public let data: FileListResponse
         public let items: [FileMetadataSchema]
         public let hasMore: Bool

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Models domain models
-
 /// Model capability information.
-public struct ModelCapabilities: Codable {
+public struct ModelCapabilities: Codable, Sendable {
     /// Whether the model supports the Batch API.
     public var batch: CapabilitySupport
     /// Whether the model supports citation generation.
@@ -77,7 +75,7 @@ extension ModelCapabilities {
 }
 
 /// Thinking capability details.
-public struct ThinkingCapability: Codable {
+public struct ThinkingCapability: Codable, Sendable {
     /// Whether this capability is supported by the model.
     public var supported: Bool
     /// Supported thinking type configurations.
@@ -103,7 +101,7 @@ extension ThinkingCapability {
 }
 
 /// Effort (reasoning_effort) capability details.
-public struct EffortCapability: Codable {
+public struct EffortCapability: Codable, Sendable {
     /// Whether the model supports high effort level.
     public var high: CapabilitySupport
     /// Whether the model supports low effort level.
@@ -156,7 +154,7 @@ extension EffortCapability {
 }
 
 /// Indicates whether a capability is supported.
-public struct CapabilitySupport: Codable {
+public struct CapabilitySupport: Codable, Sendable {
     /// Whether this capability is supported by the model.
     public var supported: Bool
 
@@ -176,8 +174,7 @@ extension CapabilitySupport {
     }
 }
 
-/// Typed representation of the `ModelInfo` API schema.
-public struct ModelInfo: Codable, SdkResource {
+public struct ModelInfo: Codable, Sendable, SdkResource {
     /// Object mapping capability names to their support details. Keys are always present for all known
     /// capabilities.
     public var capabilities: ModelCapabilities?
@@ -242,9 +239,8 @@ extension ModelInfo {
     }
 }
 
-/// Typed representation of the `ListResponse_ModelInfo_` API schema.
-public struct ListResponseModelInfo: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct ListResponseModelInfo: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [ModelInfo]
     /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
     public var firstId: String?
@@ -280,7 +276,7 @@ extension ListResponseModelInfo {
 }
 
 /// Supported thinking type configurations.
-public struct ThinkingTypes: Codable {
+public struct ThinkingTypes: Codable, Sendable {
     /// Whether the model supports thinking with type 'adaptive' (auto).
     public var adaptive: CapabilitySupport
     /// Whether the model supports thinking with type 'enabled'.
@@ -306,7 +302,7 @@ extension ThinkingTypes {
 }
 
 /// Context management capability details.
-public struct ContextManagementCapability: Codable {
+public struct ContextManagementCapability: Codable, Sendable {
     /// Whether the clear_thinking_20251015 strategy is supported.
     public var clearThinking20251015: CapabilitySupport?
     /// Whether the clear_tool_uses_20250919 strategy is supported.
@@ -347,7 +343,7 @@ extension ContextManagementCapability {
 }
 
 /// Object type. For Models, this is always `"model"`.
-public enum ModelInfoType: String, CaseIterable, Codable {
+public enum ModelInfoType: String, CaseIterable, Codable, Sendable {
     case model
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

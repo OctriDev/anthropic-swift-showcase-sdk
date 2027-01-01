@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestTool domain models
-
-public indirect enum BetaRequestToolAdditionBlockTool {
+public indirect enum BetaRequestToolAdditionBlockTool: Sendable {
     case betaToolChangeToolReference(BetaToolChangeToolReference)
     case betaToolChangeMcpToolReference(BetaToolChangeMCPToolReference)
     case betaToolChangeMcpToolsetReference(BetaToolChangeMCPToolsetReference)
@@ -55,7 +53,7 @@ extension BetaRequestToolAdditionBlockTool {
     }
 }
 
-public indirect enum BetaRequestToolRemovalBlockTool {
+public indirect enum BetaRequestToolRemovalBlockTool: Sendable {
     case betaToolChangeToolReference(BetaToolChangeToolReference)
     case betaToolChangeMcpToolReference(BetaToolChangeMCPToolReference)
     case betaToolChangeMcpToolsetReference(BetaToolChangeMCPToolsetReference)
@@ -105,7 +103,7 @@ extension BetaRequestToolRemovalBlockTool {
     }
 }
 
-public indirect enum BetaRequestToolResultBlockContentItem {
+public indirect enum BetaRequestToolResultBlockContentItem: Sendable {
     case betaRequestTextBlock(BetaRequestTextBlock)
     case betaRequestImageBlock(BetaRequestImageBlock)
     case betaRequestSearchResultBlock(BetaRequestSearchResultBlock)
@@ -160,7 +158,7 @@ extension BetaRequestToolResultBlockContentItem {
     }
 }
 
-public indirect enum BetaRequestToolSearchToolResultBlockContent {
+public indirect enum BetaRequestToolSearchToolResultBlockContent: Sendable {
     case betaRequestToolSearchToolResultError(BetaRequestToolSearchToolResultError)
     case betaRequestToolSearchToolSearchResultBlock(BetaRequestToolSearchToolSearchResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -207,7 +205,7 @@ extension BetaRequestToolSearchToolResultBlockContent {
     }
 }
 
-public indirect enum BetaRequestToolUseBlockCaller {
+public indirect enum BetaRequestToolUseBlockCaller: Sendable {
     case betaDirectCaller(BetaDirectCaller)
     case betaServerToolCaller(BetaServerToolCaller)
     case betaServerToolCaller20260120(BetaServerToolCaller20260120)
@@ -257,10 +255,10 @@ extension BetaRequestToolUseBlockCaller {
 
 /// Mid-conversation directive to surface a declared tool. ``tool`` references a tool (or MCP toolset) by name from
 /// the request's ``tools``; it is offered to the model from this point in the conversation onward.
-public struct BetaRequestToolAdditionBlock: Codable {
-    /// Required API value serialized in the `tool` wire field.
+public struct BetaRequestToolAdditionBlock: Codable, Sendable {
+    /// Tool
     public var tool: BetaRequestToolAdditionBlockTool
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestToolAdditionBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestToolAdditionBlockCacheControl?
@@ -274,7 +272,7 @@ public struct BetaRequestToolAdditionBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -312,19 +310,18 @@ extension BetaRequestToolAdditionBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestToolUseBlock` API schema.
-public struct BetaRequestToolUseBlock: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct BetaRequestToolUseBlock: Codable, Sendable {
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required `string` value serialized in the `name` wire field.
+    /// Name
     public var name: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestToolUseBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestToolUseBlockCacheControl?
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: BetaRequestToolUseBlockCaller?
     /// For a toolset member tool_use, the toolset family this member belongs to.
     public var toolsetName: String?
@@ -342,7 +339,7 @@ public struct BetaRequestToolUseBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case toolsetName = "toolset_name"
     }
@@ -401,7 +398,7 @@ extension BetaRequestToolUseBlock {
     }
 }
 
-public indirect enum BetaRequestToolSearchToolResultBlockCacheControl {
+public indirect enum BetaRequestToolSearchToolResultBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -442,10 +439,10 @@ extension BetaRequestToolSearchToolResultBlockCacheControl {
 }
 
 /// Tool reference block that can be included in tool_result content.
-public struct BetaRequestToolReferenceBlock: Codable {
-    /// Required `string` value serialized in the `tool_name` wire field.
+public struct BetaRequestToolReferenceBlock: Codable, Sendable {
+    /// Tool Name
     public var toolName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestToolReferenceBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestToolReferenceBlockCacheControl?
@@ -459,7 +456,7 @@ public struct BetaRequestToolReferenceBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -501,7 +498,7 @@ extension BetaRequestToolReferenceBlock {
     }
 }
 
-public indirect enum BetaRequestToolAdditionBlockCacheControl {
+public indirect enum BetaRequestToolAdditionBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -541,13 +538,12 @@ extension BetaRequestToolAdditionBlockCacheControl {
     }
 }
 
-/// Typed representation of the `BetaRequestToolSearchToolResultError` API schema.
-public struct BetaRequestToolSearchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaRequestToolSearchToolResultError: Codable, Sendable {
+    /// ToolSearchToolResultErrorCode
     public var errorCode: BetaToolSearchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestToolSearchToolResultErrorType
-    /// Optional `string` value serialized in the `error_message` wire field.
+    /// Error Message
     public var errorMessage: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -559,7 +555,7 @@ public struct BetaRequestToolSearchToolResultError: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case errorMessage = "error_message"
     }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaVaultsNamespace {
+public final class BetaVaultsNamespace: Sendable {
     let config: ClientConfig
     public let credentials: BetaVaultsCredentialsNamespace
     public init(config: ClientConfig) {
@@ -15,8 +15,9 @@ public class BetaVaultsNamespace {
         credentials = BetaVaultsCredentialsNamespace(config: config)
     }
 
-/// Creates a vault for storing credentials that agents can use during sessions. Supply a `display_name` and optionally
-/// attach metadata to describe the vault. The response contains the created vault and its generated identifier.
+    /// Creates a vault for storing credentials that agents can use during sessions. Supply a `display_name` and
+    /// optionally attach metadata to describe the vault. The response contains the created vault and its generated
+    /// identifier.
     public func create(
         displayName: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -34,9 +35,9 @@ public class BetaVaultsNamespace {
         )
     }
 
-/// Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
-/// archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
-/// records and a next-page token when more results are available.
+    /// Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
+    /// archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
+    /// records and a next-page token when more results are available.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -56,9 +57,9 @@ public class BetaVaultsNamespace {
         )
     }
 
-/// Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
-/// archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
-/// records and a next-page token when more results are available.
+    /// Lists vaults in the selected Workspace, with pagination for large result sets. Use `include_archived` to include
+    /// archived vaults and pass the returned `next_page` token to retrieve another page. The response includes vault
+    /// records and a next-page token when more results are available.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -78,8 +79,8 @@ public class BetaVaultsNamespace {
         )
     }
 
-/// Retrieves a vault by its identifier. Use `vault_id` to select the vault whose display name, metadata, and archive
-/// state you need. The response contains the vault record and its timestamps.
+    /// Retrieves a vault by its identifier. Use `vault_id` to select the vault whose display name, metadata, and
+    /// archive state you need. The response contains the vault record and its timestamps.
     public func retrieve(
         vaultId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -95,8 +96,9 @@ public class BetaVaultsNamespace {
         )
     }
 
-/// Updates a vault's display name or metadata. Supply `display_name` to change the name, or use `metadata` to add,
-/// replace, or delete individual metadata keys; omitted keys are preserved. A 200 response returns the updated vault.
+    /// Updates a vault's display name or metadata. Supply `display_name` to change the name, or use `metadata` to add,
+    /// replace, or delete individual metadata keys; omitted keys are preserved. A 200 response returns the updated
+    /// vault.
     public func update(
         vaultId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -116,8 +118,8 @@ public class BetaVaultsNamespace {
         )
     }
 
-/// Deletes a vault. Use the vault identifier to select the vault to remove; a successful response confirms the deletion
-/// and includes the deleted vault's identifier.
+    /// Deletes a vault. Use the vault identifier to select the vault to remove; a successful response confirms the
+    /// deletion and includes the deleted vault's identifier.
     public func delete(
         vaultId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -133,8 +135,8 @@ public class BetaVaultsNamespace {
         )
     }
 
-/// Archives a vault that stores credentials for use by agents during sessions. Use the vault identifier to select the
-/// vault to archive; the response returns the vault record, including its archive timestamp.
+    /// Archives a vault that stores credentials for use by agents during sessions. Use the vault identifier to select
+    /// the vault to archive; the response returns the vault record, including its archive timestamp.
     public func archive(
         vaultId: String,
         anthropicBeta: [AnthropicBeta]? = nil,

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// BetaMemoryTool domain models
-
-public indirect enum BetaMemoryTool20250818Command {
+public indirect enum BetaMemoryTool20250818Command: Sendable {
     case betaMemoryTool20250818ViewCommand(BetaMemoryTool20250818ViewCommand)
     case betaMemoryTool20250818CreateCommand(BetaMemoryTool20250818CreateCommand)
     case betaMemoryTool20250818StrReplaceCommand(BetaMemoryTool20250818StrReplaceCommand)
@@ -70,8 +68,7 @@ extension BetaMemoryTool20250818Command {
     }
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_ViewCommand` API schema.
-public struct BetaMemoryTool20250818ViewCommand: Codable {
+public struct BetaMemoryTool20250818ViewCommand: Codable, Sendable {
     /// Command type identifier
     public var command: BetaMemoryTool20250818ViewCommandCommand
     /// Path to directory or file to view
@@ -119,8 +116,7 @@ extension BetaMemoryTool20250818ViewCommand {
     }
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_StrReplaceCommand` API schema.
-public struct BetaMemoryTool20250818StrReplaceCommand: Codable {
+public struct BetaMemoryTool20250818StrReplaceCommand: Codable, Sendable {
     /// Command type identifier
     public var command: BetaMemoryTool20250818StrReplaceCommandCommand
     /// Path to the file where text should be replaced
@@ -173,8 +169,7 @@ extension BetaMemoryTool20250818StrReplaceCommand {
     }
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_DeleteCommand` API schema.
-public struct BetaMemoryTool20250818DeleteCommand: Codable {
+public struct BetaMemoryTool20250818DeleteCommand: Codable, Sendable {
     /// Command type identifier
     public var command: BetaMemoryTool20250818DeleteCommandCommand
     /// Path to the file or directory to delete
@@ -210,8 +205,7 @@ extension BetaMemoryTool20250818DeleteCommand {
     }
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_InsertCommand` API schema.
-public struct BetaMemoryTool20250818InsertCommand: Codable {
+public struct BetaMemoryTool20250818InsertCommand: Codable, Sendable {
     /// Command type identifier
     public var command: BetaMemoryTool20250818InsertCommandCommand
     /// Path to the file where text should be inserted
@@ -282,8 +276,7 @@ extension BetaMemoryTool20250818InsertCommand {
     }
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_CreateCommand` API schema.
-public struct BetaMemoryTool20250818CreateCommand: Codable {
+public struct BetaMemoryTool20250818CreateCommand: Codable, Sendable {
     /// Command type identifier
     public var command: BetaMemoryTool20250818CreateCommandCommand
     /// Path where the file should be created
@@ -325,8 +318,7 @@ extension BetaMemoryTool20250818CreateCommand {
     }
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818_RenameCommand` API schema.
-public struct BetaMemoryTool20250818RenameCommand: Codable {
+public struct BetaMemoryTool20250818RenameCommand: Codable, Sendable {
     /// Command type identifier
     public var command: BetaMemoryTool20250818RenameCommandCommand
     /// Current path of the file or directory
@@ -369,7 +361,7 @@ extension BetaMemoryTool20250818RenameCommand {
 }
 
 /// Command type identifier
-public enum BetaMemoryTool20250818InsertCommandCommand: String, CaseIterable, Codable {
+public enum BetaMemoryTool20250818InsertCommandCommand: String, CaseIterable, Codable, Sendable {
     case insert
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -387,7 +379,7 @@ public enum BetaMemoryTool20250818InsertCommandCommand: String, CaseIterable, Co
 }
 
 /// Command type identifier
-public enum BetaMemoryTool20250818CreateCommandCommand: String, CaseIterable, Codable {
+public enum BetaMemoryTool20250818CreateCommandCommand: String, CaseIterable, Codable, Sendable {
     case create
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -405,7 +397,7 @@ public enum BetaMemoryTool20250818CreateCommandCommand: String, CaseIterable, Co
 }
 
 /// Command type identifier
-public enum BetaMemoryTool20250818DeleteCommandCommand: String, CaseIterable, Codable {
+public enum BetaMemoryTool20250818DeleteCommandCommand: String, CaseIterable, Codable, Sendable {
     case delete
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -423,7 +415,7 @@ public enum BetaMemoryTool20250818DeleteCommandCommand: String, CaseIterable, Co
 }
 
 /// Command type identifier
-public enum BetaMemoryTool20250818StrReplaceCommandCommand: String, CaseIterable, Codable {
+public enum BetaMemoryTool20250818StrReplaceCommandCommand: String, CaseIterable, Codable, Sendable {
     case strReplace = "str_replace"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -441,7 +433,7 @@ public enum BetaMemoryTool20250818StrReplaceCommandCommand: String, CaseIterable
 }
 
 /// Command type identifier
-public enum BetaMemoryTool20250818RenameCommandCommand: String, CaseIterable, Codable {
+public enum BetaMemoryTool20250818RenameCommandCommand: String, CaseIterable, Codable, Sendable {
     case rename
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -459,7 +451,7 @@ public enum BetaMemoryTool20250818RenameCommandCommand: String, CaseIterable, Co
 }
 
 /// Command type identifier
-public enum BetaMemoryTool20250818ViewCommandCommand: String, CaseIterable, Codable {
+public enum BetaMemoryTool20250818ViewCommandCommand: String, CaseIterable, Codable, Sendable {
     case view
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

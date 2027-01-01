@@ -100,7 +100,7 @@ extension BetaVaultsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaVaultsPage {
+    public struct ListBetaVaultsPage: Sendable {
         public let data: BetaManagedAgentsListVaultsResponse
         public let items: [BetaManagedAgentsVault]
         public let hasMore: Bool

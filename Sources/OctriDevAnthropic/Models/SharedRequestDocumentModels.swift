@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestDocument domain models
-
-public indirect enum RequestDocumentBlockSource {
+public indirect enum RequestDocumentBlockSource: Sendable {
     case base64PdfSource(Base64PDFSource)
     case plainTextSource(PlainTextSource)
     case contentBlockSource(ContentBlockSource)
@@ -57,19 +55,17 @@ extension RequestDocumentBlockSource {
     }
 }
 
-/// Typed representation of the `RequestDocumentBlock` API schema.
-public struct RequestDocumentBlock: Codable {
-    /// Required API value serialized in the `source` wire field.
+public struct RequestDocumentBlock: Codable, Sendable {
+    /// Source
     public var source: RequestDocumentBlockSource
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestDocumentBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestDocumentBlockCacheControl?
-    /// Optional API value serialized in the `citations` wire field.
     public var citations: RequestCitationsConfig?
-    /// Optional API value serialized in the `context` wire field.
+    /// Context
     public var context: String?
-    /// Optional API value serialized in the `title` wire field.
+    /// Title
     public var title: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -84,7 +80,7 @@ public struct RequestDocumentBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case citations
         case context
@@ -137,7 +133,7 @@ extension RequestDocumentBlock {
     }
 }
 
-public indirect enum RequestDocumentBlockCacheControl {
+public indirect enum RequestDocumentBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -177,8 +173,7 @@ extension RequestDocumentBlockCacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestDocumentBlockType: String, CaseIterable, Codable {
+public enum RequestDocumentBlockType: String, CaseIterable, Codable, Sendable {
     case document
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

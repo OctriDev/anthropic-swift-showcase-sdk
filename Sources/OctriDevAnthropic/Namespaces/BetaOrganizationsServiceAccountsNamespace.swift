@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsServiceAccountsNamespace {
+public final class BetaOrganizationsServiceAccountsNamespace: Sendable {
     let config: ClientConfig
     public let workspaces: BetaOrganizationsServiceAccountsWorkspacesNamespace
     public init(config: ClientConfig) {
@@ -15,12 +15,13 @@ public class BetaOrganizationsServiceAccountsNamespace {
         workspaces = BetaOrganizationsServiceAccountsWorkspacesNamespace(config: config)
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Create a service
-/// account. A service account is a named workload identity that federation rules target. `organization_role` is
-/// `developer` (default) or `admin`; a rule may only be created or retargeted to grant `org:admin` scope when the
-/// target's `organization_role` is `admin`. Creating an `admin`-role service account requires an interactive credential
-/// (a user OAuth token or a Console session) — a workload may only create `developer`-role service accounts.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Create a
+    /// service account. A service account is a named workload identity that federation rules target.
+    /// `organization_role` is `developer` (default) or `admin`; a rule may only be created or retargeted to grant
+    /// `org:admin` scope when the target's `organization_role` is `admin`. Creating an `admin`-role service account
+    /// requires an interactive credential (a user OAuth token or a Console session) — a workload may only create
+    /// `developer`-role service accounts.
     public func create(
         name: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -38,10 +39,10 @@ public class BetaOrganizationsServiceAccountsNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List service accounts
-/// in the caller's organization. Results are ordered by creation time, newest first. Use `limit` and the `next_page`
-/// cursor to paginate; set `include_archived=true` to include archived service accounts.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
+    /// service accounts in the caller's organization. Results are ordered by creation time, newest first. Use `limit`
+    /// and the `next_page` cursor to paginate; set `include_archived=true` to include archived service accounts.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -59,10 +60,10 @@ public class BetaOrganizationsServiceAccountsNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List service accounts
-/// in the caller's organization. Results are ordered by creation time, newest first. Use `limit` and the `next_page`
-/// cursor to paginate; set `include_archived=true` to include archived service accounts.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. List
+    /// service accounts in the caller's organization. Results are ordered by creation time, newest first. Use `limit`
+    /// and the `next_page` cursor to paginate; set `include_archived=true` to include archived service accounts.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -80,9 +81,9 @@ public class BetaOrganizationsServiceAccountsNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve a service
-/// account by its ID (`svac_...`).
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Retrieve
+    /// a service account by its ID (`svac_...`).
     public func retrieve(
         serviceAccountId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -96,11 +97,11 @@ public class BetaOrganizationsServiceAccountsNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Update a service
-/// account. Only `description` and `organization_role` are mutable; `name` cannot be changed. Archived service accounts
-/// cannot be updated; this returns 400. Setting `organization_role` to `admin` (even when unchanged) requires an
-/// interactive credential (a user OAuth token or a Console session).
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Update a
+    /// service account. Only `description` and `organization_role` are mutable; `name` cannot be changed. Archived
+    /// service accounts cannot be updated; this returns 400. Setting `organization_role` to `admin` (even when
+    /// unchanged) requires an interactive credential (a user OAuth token or a Console session).
     public func update(
         serviceAccountId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -118,11 +119,11 @@ public class BetaOrganizationsServiceAccountsNamespace {
         )
     }
 
-/// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a workload
-/// identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a service
-/// account. Idempotent; re-archiving returns the service account with its original `archived_at`. Rejected with 400 if
-/// any live (non-archived) federation rule still targets this service account, same as issuer archival; archive those
-/// rules first or change their target to another service account.
+    /// **Requires an OAuth access token with the `org:admin` scope**, from `ant auth login --scope org:admin` or a
+    /// workload identity federation rule; Admin API keys are not accepted. See Manage WIF with the Admin API. Archive a
+    /// service account. Idempotent; re-archiving returns the service account with its original `archived_at`. Rejected
+    /// with 400 if any live (non-archived) federation rule still targets this service account, same as issuer archival;
+    /// archive those rules first or change their target to another service account.
     public func archive(
         serviceAccountId: String,
         anthropicBeta: [AnthropicBeta]? = nil,

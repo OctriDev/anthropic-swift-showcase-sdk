@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ConnectorsBetaTrue domain models
-
 /// Cowork activity metrics for a single connector on a given day.
-public struct BetaAnalyticsConnectorCoworkMetrics: Codable {
+public struct BetaAnalyticsConnectorCoworkMetrics: Codable, Sendable {
     /// Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in
     /// date-range mode. Null on aggregated rows where a distinct count cannot be computed.
     public var distinctSessionConnectorUsedCount: Int?
@@ -28,8 +26,8 @@ extension BetaAnalyticsConnectorCoworkMetrics {
 }
 
 /// Response for GET /v1/organizations/analytics/connectors.
-public struct BetaAnalyticsConnectorsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaAnalyticsConnectorsResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaAnalyticsConnectorActivity]
     /// Opaque cursor for the next page, or null if no more results
     public var nextPage: String?
@@ -55,7 +53,7 @@ extension BetaAnalyticsConnectorsResponse {
 }
 
 /// Claude.ai activity metrics for a single connector on a given day.
-public struct BetaAnalyticsConnectorChatMetrics: Codable {
+public struct BetaAnalyticsConnectorChatMetrics: Codable, Sendable {
     /// Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in
     /// date-range mode. Null on aggregated rows where a distinct count cannot be computed.
     public var distinctConversationConnectorUsedCount: Int?
@@ -78,7 +76,7 @@ extension BetaAnalyticsConnectorChatMetrics {
 }
 
 /// Office Agent activity metrics for a single connector on a given day, broken out by Office product.
-public struct BetaAnalyticsConnectorOfficeMetrics: Codable {
+public struct BetaAnalyticsConnectorOfficeMetrics: Codable, Sendable {
     /// Office Agent activity metrics for a single connector on a given day within one Office product.
     public var excel: BetaAnalyticsConnectorOfficeProductMetrics
     /// Office Agent activity metrics for a single connector on a given day within one Office product.
@@ -119,7 +117,7 @@ extension BetaAnalyticsConnectorOfficeMetrics {
 }
 
 /// Per-connector activity data for a given day.
-public struct BetaAnalyticsConnectorActivity: Codable {
+public struct BetaAnalyticsConnectorActivity: Codable, Sendable {
     /// Claude.ai activity metrics for a single connector on a given day.
     public var chatMetrics: BetaAnalyticsConnectorChatMetrics
     /// Claude Code activity metrics for a single connector on a given day.
@@ -262,7 +260,7 @@ extension BetaAnalyticsConnectorActivity {
 }
 
 /// Claude Code activity metrics for a single connector on a given day.
-public struct BetaAnalyticsConnectorClaudeCodeMetrics: Codable {
+public struct BetaAnalyticsConnectorClaudeCodeMetrics: Codable, Sendable {
     /// Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error
     /// <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
     public var distinctSessionConnectorUsedCount: Int?
@@ -284,7 +282,7 @@ extension BetaAnalyticsConnectorClaudeCodeMetrics {
 }
 
 /// Office Agent activity metrics for a single connector on a given day within one Office product.
-public struct BetaAnalyticsConnectorOfficeProductMetrics: Codable {
+public struct BetaAnalyticsConnectorOfficeProductMetrics: Codable, Sendable {
     /// Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error
     /// <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
     public var distinctSessionConnectorUsedCount: Int?

@@ -113,7 +113,7 @@ extension BetaEnvironmentsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaEnvironmentsPage {
+    public struct ListBetaEnvironmentsPage: Sendable {
         public let data: BetaEnvironmentListResponse
         public let items: [BetaEnvironment]
         public let hasMore: Bool

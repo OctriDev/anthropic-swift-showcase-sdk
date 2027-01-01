@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBetaWorkspace domain models
-
-/// Typed representation of the `BetaWorkspaceMemberSchema` API schema.
-public struct BetaWorkspaceMemberSchema: Codable, SdkResource {
+public struct BetaWorkspaceMemberSchema: Codable, Sendable, SdkResource {
     /// Object type. For Workspace Members, this is always `"workspace_member"`.
     public var type: BetaWorkspaceMemberSchemaType
     /// ID of the User.
@@ -49,8 +46,7 @@ extension BetaWorkspaceMemberSchema {
     }
 }
 
-/// Typed representation of the `BetaWorkspace` API schema.
-public struct BetaWorkspace: Codable, SdkResource {
+public struct BetaWorkspace: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not
     /// archived.
     public var archivedAt: Date?
@@ -141,7 +137,7 @@ extension BetaWorkspace {
 }
 
 /// Object type. For Workspace Members, this is always `"workspace_member"`.
-public enum BetaWorkspaceMemberSchemaType: String, CaseIterable, Codable {
+public enum BetaWorkspaceMemberSchemaType: String, CaseIterable, Codable, Sendable {
     case workspaceMember = "workspace_member"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -159,7 +155,7 @@ public enum BetaWorkspaceMemberSchemaType: String, CaseIterable, Codable {
 }
 
 /// Object type. For Workspaces, this is always `"workspace"`.
-public enum BetaWorkspaceType: String, CaseIterable, Codable {
+public enum BetaWorkspaceType: String, CaseIterable, Codable, Sendable {
     case workspace
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -176,7 +172,6 @@ public enum BetaWorkspaceType: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `BetaWorkspaceRoleSchema` API schema.
 public struct BetaWorkspaceRoleSchema: SdkOpenEnum {
     public let rawValue: String
 

@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testArchiveBetaOrganizationsTunnelsCertificates() async throws {
         let client = try mockClient()
         let example = try MethodExample("archiveBetaOrganizationsTunnelsCertificates")
@@ -17,6 +18,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testArchiveBetaOrganizationsTunnelsCertificates400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("archiveBetaOrganizationsTunnelsCertificates", "400")
@@ -29,6 +31,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testCreateBetaOrganizationsTunnelsCertificates() async throws {
         let client = try mockClient()
         let example = try MethodExample("createBetaOrganizationsTunnelsCertificates")
@@ -40,6 +43,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testCreateBetaOrganizationsTunnelsCertificates400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createBetaOrganizationsTunnelsCertificates", "400")
@@ -52,6 +56,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testListBetaOrganizationsTunnelsCertificates() async throws {
         let client = try mockClient()
         let example = try MethodExample("listBetaOrganizationsTunnelsCertificates")
@@ -65,6 +70,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testListBetaOrganizationsTunnelsCertificates400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listBetaOrganizationsTunnelsCertificates", "400")
@@ -79,6 +85,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRetrieveBetaOrganizationsTunnelsCertificates() async throws {
         let client = try mockClient()
         let example = try MethodExample("retrieveBetaOrganizationsTunnelsCertificates")
@@ -90,6 +97,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRetrieveBetaOrganizationsTunnelsCertificates400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveBetaOrganizationsTunnelsCertificates", "400")

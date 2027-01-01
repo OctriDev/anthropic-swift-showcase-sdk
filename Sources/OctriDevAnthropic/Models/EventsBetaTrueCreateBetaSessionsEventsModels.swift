@@ -3,9 +3,7 @@
 
 import Foundation
 
-// EventsBetaTrue domain models
-
-public indirect enum BetaManagedAgentsEventParams {
+public indirect enum BetaManagedAgentsEventParams: Sendable {
     case betaManagedAgentsUserMessageEventParams(BetaManagedAgentsUserMessageEventParams)
     case betaManagedAgentsUserInterruptEventParams(BetaManagedAgentsUserInterruptEventParams)
     case betaManagedAgentsUserToolConfirmationEventParams(BetaManagedAgentsUserToolConfirmationEventParams)
@@ -79,7 +77,7 @@ extension BetaManagedAgentsEventParams {
     }
 }
 
-public indirect enum BetaManagedAgentsInputEvent {
+public indirect enum BetaManagedAgentsInputEvent: Sendable {
     case betaManagedAgentsUserMessageEvent(BetaManagedAgentsUserMessageEvent)
     case betaManagedAgentsUserInterruptEvent(BetaManagedAgentsUserInterruptEvent)
     case betaManagedAgentsUserToolConfirmationEvent(BetaManagedAgentsUserToolConfirmationEvent)
@@ -153,8 +151,7 @@ extension BetaManagedAgentsInputEvent {
 }
 
 /// Parameters for confirming or denying a tool execution request.
-public struct BetaManagedAgentsUserToolConfirmationEventParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsUserToolConfirmationEventParams: Codable, Sendable {
     public var type: BetaManagedAgentsUserToolConfirmationEventParamsType
     /// The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found
     /// in the last `session.status_idle` event's `stop_reason.event_ids` field.
@@ -174,7 +171,7 @@ public struct BetaManagedAgentsUserToolConfirmationEventParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case denyMessage = "deny_message"
     }
 
@@ -228,8 +225,7 @@ extension BetaManagedAgentsUserToolConfirmationEventParams {
 
 /// Parameters for providing the result of an agent-toolset tool execution. Only valid on `self_hosted`
 /// environments, where sandbox-routed tools are executed by the client rather than the server.
-public struct BetaManagedAgentsUserToolResultEventParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsUserToolResultEventParams: Codable, Sendable {
     public var type: BetaManagedAgentsUserToolResultEventParamsType
     /// The id of the `agent.tool_use` event this result corresponds to, which can be found in the last
     /// `session.status_idle` event's `stop_reason.event_ids` field.
@@ -249,7 +245,7 @@ public struct BetaManagedAgentsUserToolResultEventParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case isError = "is_error"
     }
 
@@ -302,7 +298,7 @@ extension BetaManagedAgentsUserToolResultEventParams {
 }
 
 /// Events that were successfully sent to the session.
-public struct BetaManagedAgentsSendSessionEvents: Codable, SdkResource {
+public struct BetaManagedAgentsSendSessionEvents: Codable, Sendable, SdkResource {
     /// Sent events
     public var data: [BetaManagedAgentsInputEvent]?
     public var sdkResource = SdkResourceContext()
@@ -324,7 +320,7 @@ extension BetaManagedAgentsSendSessionEvents {
 }
 
 /// Request parameters for sending events to a `session`.
-public struct BetaManagedAgentsSendSessionEventsParams: Codable {
+public struct BetaManagedAgentsSendSessionEventsParams: Codable, Sendable {
     /// Events to send to the `session`.
     public var events: [BetaManagedAgentsEventParams]
 
@@ -345,8 +341,7 @@ extension BetaManagedAgentsSendSessionEventsParams {
 }
 
 /// Parameters for providing the result of a custom tool execution.
-public struct BetaManagedAgentsUserCustomToolResultEventParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsUserCustomToolResultEventParams: Codable, Sendable {
     public var type: BetaManagedAgentsUserCustomToolResultEventParamsType
     /// The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in the last
     /// `session.status_idle` event's `stop_reason.event_ids` field.
@@ -366,7 +361,7 @@ public struct BetaManagedAgentsUserCustomToolResultEventParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case isError = "is_error"
     }
 
@@ -419,8 +414,7 @@ extension BetaManagedAgentsUserCustomToolResultEventParams {
 }
 
 /// Parameters for sending an interrupt to pause the agent.
-public struct BetaManagedAgentsUserInterruptEventParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsUserInterruptEventParams: Codable, Sendable {
     public var type: BetaManagedAgentsUserInterruptEventParamsType
     /// If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a
     /// single-agent session). If present, interrupts only the named thread.
@@ -434,7 +428,7 @@ public struct BetaManagedAgentsUserInterruptEventParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case sessionThreadId = "session_thread_id"
     }
 
@@ -476,8 +470,7 @@ extension BetaManagedAgentsUserInterruptEventParams {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsUserCustomToolResultEventParamsType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsUserCustomToolResultEventParamsType: String, CaseIterable, Codable, Sendable {
     case userCustomToolResult = "user.custom_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -494,8 +487,7 @@ public enum BetaManagedAgentsUserCustomToolResultEventParamsType: String, CaseIt
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsUserToolConfirmationEventParamsType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsUserToolConfirmationEventParamsType: String, CaseIterable, Codable, Sendable {
     case userToolConfirmation = "user.tool_confirmation"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -512,8 +504,7 @@ public enum BetaManagedAgentsUserToolConfirmationEventParamsType: String, CaseIt
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsUserInterruptEventParamsType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsUserInterruptEventParamsType: String, CaseIterable, Codable, Sendable {
     case userInterrupt = "user.interrupt"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -530,8 +521,7 @@ public enum BetaManagedAgentsUserInterruptEventParamsType: String, CaseIterable,
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsUserToolResultEventParamsType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsUserToolResultEventParamsType: String, CaseIterable, Codable, Sendable {
     case userToolResult = "user.tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

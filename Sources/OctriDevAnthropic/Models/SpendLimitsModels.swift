@@ -3,13 +3,10 @@
 
 import Foundation
 
-// SpendLimits domain models
-
-/// Typed representation of the `BetaDeleteSpendLimitResponse` API schema.
-public struct BetaDeleteSpendLimitResponse: Codable, SdkResource {
-    /// Required `string` value serialized in the `id` wire field.
+public struct BetaDeleteSpendLimitResponse: Codable, Sendable, SdkResource {
+    /// Id
     public var id: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaDeleteSpendLimitResponseType
     public var sdkResource = SdkResourceContext()
 
@@ -34,8 +31,7 @@ extension BetaDeleteSpendLimitResponse {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaDeleteSpendLimitResponseType: String, CaseIterable, Codable {
+public enum BetaDeleteSpendLimitResponseType: String, CaseIterable, Codable, Sendable {
     case spendLimitDeleted = "spend_limit_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

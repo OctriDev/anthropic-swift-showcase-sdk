@@ -3,9 +3,7 @@
 
 import Foundation
 
-// PermissionsBetaTrue domain models
-
-public indirect enum BetaRbacRolePermissionResource {
+public indirect enum BetaRbacRolePermissionResource: Sendable {
     case betaOrganizationPermissionResource(BetaOrganizationPermissionResource)
     case betaConnectorToolPermissionResource(BetaConnectorToolPermissionResource)
     case betaConnectorScopePermissionResource(BetaConnectorScopePermissionResource)
@@ -65,8 +63,7 @@ extension BetaRbacRolePermissionResource {
     }
 }
 
-/// Typed representation of the `BetaOrganizationPermissionResource` API schema.
-public struct BetaOrganizationPermissionResource: Codable {
+public struct BetaOrganizationPermissionResource: Codable, Sendable {
     /// UUID of the organization the permission applies to.
     public var organizationId: String
     /// Kind of resource the permission applies to.
@@ -93,8 +90,7 @@ extension BetaOrganizationPermissionResource {
     }
 }
 
-/// Typed representation of the `BetaConnectorPermissionResource` API schema.
-public struct BetaConnectorPermissionResource: Codable {
+public struct BetaConnectorPermissionResource: Codable, Sendable {
     /// ID of the connector the permission applies to.
     public var connectorId: String
     /// Kind of resource the permission applies to.
@@ -121,8 +117,7 @@ extension BetaConnectorPermissionResource {
     }
 }
 
-/// Typed representation of the `BetaRbacRolePermission` API schema.
-public struct BetaRbacRolePermission: Codable {
+public struct BetaRbacRolePermission: Codable, Sendable {
     /// Action the permission grants on the resource. The vocabulary follows the resource: an `organization` grant
     /// carries a product-feature entitlement (for example `chat`), an admin-panel permission entitlement
     /// (`permission_*`), or a blanket capability-access mode — `capability_access_all` grants every product-feature
@@ -159,8 +154,7 @@ extension BetaRbacRolePermission {
     }
 }
 
-/// Typed representation of the `BetaConnectorToolPermissionResource` API schema.
-public struct BetaConnectorToolPermissionResource: Codable {
+public struct BetaConnectorToolPermissionResource: Codable, Sendable {
     /// ID of the connector the permission applies to.
     public var connectorId: String
     /// Published name of the connector tool the permission applies to. When the published name contains characters
@@ -195,9 +189,8 @@ extension BetaConnectorToolPermissionResource {
     }
 }
 
-/// Typed representation of the `BetaRbacRolePermissionList` API schema.
-public struct BetaRbacRolePermissionList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaRbacRolePermissionList: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaRbacRolePermission]
     /// Indicates whether there are more results beyond this page.
     public var hasMore: Bool
@@ -227,8 +220,7 @@ extension BetaRbacRolePermissionList {
     }
 }
 
-/// Typed representation of the `BetaAllConnectorsPermissionResource` API schema.
-public struct BetaAllConnectorsPermissionResource: Codable {
+public struct BetaAllConnectorsPermissionResource: Codable, Sendable {
     /// Kind of resource the permission applies to.
     public var type: BetaAllConnectorsPermissionResourceType
 
@@ -250,8 +242,7 @@ extension BetaAllConnectorsPermissionResource {
     }
 }
 
-/// Typed representation of the `BetaConnectorScopePermissionResource` API schema.
-public struct BetaConnectorScopePermissionResource: Codable {
+public struct BetaConnectorScopePermissionResource: Codable, Sendable {
     /// ID of the connector the permission applies to.
     public var connectorId: String
     /// OAuth scope the permission names — the role may receive this scope when tokens are minted for the connector.
@@ -287,7 +278,7 @@ extension BetaConnectorScopePermissionResource {
 }
 
 /// Kind of resource the permission applies to.
-public enum BetaConnectorToolPermissionResourceType: String, CaseIterable, Codable {
+public enum BetaConnectorToolPermissionResourceType: String, CaseIterable, Codable, Sendable {
     case connectorTool = "connector_tool"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -305,7 +296,7 @@ public enum BetaConnectorToolPermissionResourceType: String, CaseIterable, Codab
 }
 
 /// Kind of resource the permission applies to.
-public enum BetaConnectorScopePermissionResourceType: String, CaseIterable, Codable {
+public enum BetaConnectorScopePermissionResourceType: String, CaseIterable, Codable, Sendable {
     case connectorScope = "connector_scope"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -323,7 +314,7 @@ public enum BetaConnectorScopePermissionResourceType: String, CaseIterable, Coda
 }
 
 /// Kind of resource the permission applies to.
-public enum BetaOrganizationPermissionResourceType: String, CaseIterable, Codable {
+public enum BetaOrganizationPermissionResourceType: String, CaseIterable, Codable, Sendable {
     case organization
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -341,7 +332,7 @@ public enum BetaOrganizationPermissionResourceType: String, CaseIterable, Codabl
 }
 
 /// Kind of resource the permission applies to.
-public enum BetaAllConnectorsPermissionResourceType: String, CaseIterable, Codable {
+public enum BetaAllConnectorsPermissionResourceType: String, CaseIterable, Codable, Sendable {
     case allConnectors = "all_connectors"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -359,7 +350,7 @@ public enum BetaAllConnectorsPermissionResourceType: String, CaseIterable, Codab
 }
 
 /// Object type. For RBAC Role Permissions, this is always `"rbac_role_permission"`.
-public enum BetaRbacRolePermissionType: String, CaseIterable, Codable {
+public enum BetaRbacRolePermissionType: String, CaseIterable, Codable, Sendable {
     case rbacRolePermission = "rbac_role_permission"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -377,7 +368,7 @@ public enum BetaRbacRolePermissionType: String, CaseIterable, Codable {
 }
 
 /// Kind of resource the permission applies to.
-public enum BetaConnectorPermissionResourceType: String, CaseIterable, Codable {
+public enum BetaConnectorPermissionResourceType: String, CaseIterable, Codable, Sendable {
     case connector
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

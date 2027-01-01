@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaManagedAgents domain models
-
-public indirect enum BetaManagedAgentsActor {
+public indirect enum BetaManagedAgentsActor: Sendable {
     case betaManagedAgentsSessionActor(BetaManagedAgentsSessionActor)
     case betaManagedAgentsApiActor(BetaManagedAgentsApiActor)
     case betaManagedAgentsUserActor(BetaManagedAgentsUserActor)
@@ -56,7 +54,7 @@ extension BetaManagedAgentsActor {
     }
 }
 
-public indirect enum BetaManagedAgentsAgentMessageContentBlock {
+public indirect enum BetaManagedAgentsAgentMessageContentBlock: Sendable {
     case betaManagedAgentsTextBlock(BetaManagedAgentsTextBlock)
     case betaManagedAgentsRedactedBlock(BetaManagedAgentsRedactedBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -99,7 +97,7 @@ extension BetaManagedAgentsAgentMessageContentBlock {
     }
 }
 
-public indirect enum BetaManagedAgentsAgentTool {
+public indirect enum BetaManagedAgentsAgentTool: Sendable {
     case betaManagedAgentsAgentToolset20260401(BetaManagedAgentsAgentToolset20260401)
     case betaManagedAgentsMcpToolset(BetaManagedAgentsMCPToolset)
     case betaManagedAgentsCustomTool(BetaManagedAgentsCustomTool)
@@ -146,7 +144,7 @@ extension BetaManagedAgentsAgentTool {
     }
 }
 
-public indirect enum BetaManagedAgentsAgentToolConfigUnion {
+public indirect enum BetaManagedAgentsAgentToolConfigUnion: Sendable {
     case betaManagedAgentsBashToolConfig(BetaManagedAgentsBashToolConfig)
     case betaManagedAgentsEditToolConfig(BetaManagedAgentsEditToolConfig)
     case betaManagedAgentsReadToolConfig(BetaManagedAgentsReadToolConfig)
@@ -211,7 +209,7 @@ extension BetaManagedAgentsAgentToolConfigUnion {
     }
 }
 
-public indirect enum BetaManagedAgentsAgentToolConfigUnionParams {
+public indirect enum BetaManagedAgentsAgentToolConfigUnionParams: Sendable {
     case betaManagedAgentsBashToolConfigParams(BetaManagedAgentsBashToolConfigParams)
     case betaManagedAgentsEditToolConfigParams(BetaManagedAgentsEditToolConfigParams)
     case betaManagedAgentsReadToolConfigParams(BetaManagedAgentsReadToolConfigParams)
@@ -345,7 +343,7 @@ extension BetaManagedAgentsAgentToolConfigUnionParams {
     }
 }
 
-public indirect enum BetaManagedAgentsAgentToolParams {
+public indirect enum BetaManagedAgentsAgentToolParams: Sendable {
     case betaManagedAgentsAgentToolset20260401Params(BetaManagedAgentsAgentToolset20260401Params)
     case betaManagedAgentsMcpToolsetParams(BetaManagedAgentsMCPToolsetParams)
     case betaManagedAgentsCustomToolParams(BetaManagedAgentsCustomToolParams)
@@ -396,7 +394,7 @@ extension BetaManagedAgentsAgentToolParams {
     }
 }
 
-public indirect enum BetaManagedAgentsAgentUnionParams {
+public indirect enum BetaManagedAgentsAgentUnionParams: Sendable {
     case stringValue(String)
     case betaManagedAgentsAgentUnionParamsObject(BetaManagedAgentsAgentUnionParamsObject)
 }
@@ -429,7 +427,7 @@ extension BetaManagedAgentsAgentUnionParams: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum BetaManagedAgentsBudget {
+public indirect enum BetaManagedAgentsBudget: Sendable {
     case betaManagedAgentsBudgetLimit(BetaManagedAgentsBudgetLimit)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -469,7 +467,7 @@ extension BetaManagedAgentsBudget {
     }
 }
 
-public indirect enum BetaManagedAgentsCredentialAuth {
+public indirect enum BetaManagedAgentsCredentialAuth: Sendable {
     case betaManagedAgentsMcpOauthAuthResponse(BetaManagedAgentsMcpOauthAuthResponse)
     case betaManagedAgentsStaticBearerAuthResponse(BetaManagedAgentsStaticBearerAuthResponse)
     case betaManagedAgentsEnvironmentVariableAuthResponse(BetaManagedAgentsEnvironmentVariableAuthResponse)
@@ -521,7 +519,7 @@ extension BetaManagedAgentsCredentialAuth {
     }
 }
 
-public indirect enum BetaManagedAgentsCredentialNetworkingParams {
+public indirect enum BetaManagedAgentsCredentialNetworkingParams: Sendable {
     case betaManagedAgentsUnrestrictedCredentialNetworkingParams(
         BetaManagedAgentsUnrestrictedCredentialNetworkingParams
     )

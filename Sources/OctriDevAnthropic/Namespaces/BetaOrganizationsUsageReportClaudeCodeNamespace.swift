@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsUsageReportClaudeCodeNamespace {
+public final class BetaOrganizationsUsageReportClaudeCodeNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
-/// productivity and build custom dashboards.
+    /// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
+    /// productivity and build custom dashboards.
     public func retrieve(
         startingAt: String,
         limit: Int? = nil,
@@ -30,8 +30,8 @@ public class BetaOrganizationsUsageReportClaudeCodeNamespace {
         )
     }
 
-/// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
-/// productivity and build custom dashboards.
+    /// Retrieve daily aggregated usage metrics for Claude Code users. Enables organizations to analyze developer
+    /// productivity and build custom dashboards.
     public func retrievePaginated(
         startingAt: String,
         limit: Int? = nil,

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ApproveBetaTrue domain models
-
-public indirect enum BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
+public indirect enum BetaApproveSpendLimitIncreaseRequestResponseResolvedBy: Sendable {
     case betaUserActorSchema(BetaUserActorSchema)
     case betaScopedApiKeyActorSchema(BetaScopedApiKeyActorSchema)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,13 +46,12 @@ extension BetaApproveSpendLimitIncreaseRequestResponseResolvedBy {
     }
 }
 
-/// Typed representation of the `BetaApproveSpendLimitIncreaseRequestParams` API schema.
-public struct BetaApproveSpendLimitIncreaseRequestParams: Codable {
+public struct BetaApproveSpendLimitIncreaseRequestParams: Codable, Sendable {
     /// New per-user spend limit as a non-negative integer decimal string (minor units).
     public var amount: String
-    /// Optional API value serialized in the `period` wire field.
+    /// Period
     public var period: BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset?
-    /// Optional `boolean` value serialized in the `suppress_notification` wire field.
+    /// Suppress Notification
     public var suppressNotification: Bool?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -66,7 +63,7 @@ public struct BetaApproveSpendLimitIncreaseRequestParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case period
     }
 
@@ -102,28 +99,26 @@ extension BetaApproveSpendLimitIncreaseRequestParams {
     }
 }
 
-/// Typed representation of the `BetaApproveSpendLimitIncreaseRequestResponse` API schema.
-public struct BetaApproveSpendLimitIncreaseRequestResponse: Codable, SdkResource {
+public struct BetaApproveSpendLimitIncreaseRequestResponse: Codable, Sendable, SdkResource {
     /// A user within the organization. `name` and `email_address` are null when the underlying account is
     /// unavailable or has been deleted; `deleted` is true only for deleted accounts.
     public var actor: BetaUserActorSchema
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
+    /// Created At
     public var createdAt: Date
-    /// Required `string` value serialized in the `id` wire field.
+    /// Id
     public var id: String
-    /// Required enumerated value serialized in the `period` wire field.
+    /// Period
     public var period: BetaApproveSpendLimitIncreaseRequestResponsePeriod
-    /// Required API value serialized in the `resolved_at` wire field.
+    /// Resolved At
     public var resolvedAt: Date?
-    /// Required API value serialized in the `resolved_by` wire field.
+    /// Resolved By
     public var resolvedBy: BetaApproveSpendLimitIncreaseRequestResponseResolvedBy?
     /// A configured spend limit: a cap on metered spend for one scope and period.
     public var spendLimit: BetaSpendLimit
-    /// Required API value serialized in the `spend_summary` wire field.
     public var spendSummary: BetaSpendSummary?
-    /// Required enumerated value serialized in the `status` wire field.
+    /// Status
     public var status: BetaApproveSpendLimitIncreaseRequestResponseStatus
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaApproveSpendLimitIncreaseRequestResponseType
     public var sdkResource = SdkResourceContext()
 
@@ -193,7 +188,6 @@ extension BetaApproveSpendLimitIncreaseRequestResponse {
     }
 }
 
-/// Optional enumerated value serialized in the `period` wire field.
 public struct BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset: SdkOpenEnum {
     public let rawValue: String
 
@@ -204,7 +198,6 @@ public struct BetaApproveSpendLimitIncreaseRequestParamsPeriodPreset: SdkOpenEnu
     public static let weekly: Self = "weekly"
 }
 
-/// Required enumerated value serialized in the `period` wire field.
 public struct BetaApproveSpendLimitIncreaseRequestResponsePeriod: SdkOpenEnum {
     public let rawValue: String
 
@@ -215,8 +208,7 @@ public struct BetaApproveSpendLimitIncreaseRequestResponsePeriod: SdkOpenEnum {
     public static let weekly: Self = "weekly"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaApproveSpendLimitIncreaseRequestResponseType: String, CaseIterable, Codable {
+public enum BetaApproveSpendLimitIncreaseRequestResponseType: String, CaseIterable, Codable, Sendable {
     case spendLimitIncreaseRequest = "spend_limit_increase_request"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -233,7 +225,6 @@ public enum BetaApproveSpendLimitIncreaseRequestResponseType: String, CaseIterab
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct BetaApproveSpendLimitIncreaseRequestResponseStatus: SdkOpenEnum {
     public let rawValue: String
 

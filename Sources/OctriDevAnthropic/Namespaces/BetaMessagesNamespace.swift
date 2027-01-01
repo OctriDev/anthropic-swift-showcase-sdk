@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaMessagesNamespace {
+public final class BetaMessagesNamespace: Sendable {
     let config: ClientConfig
     public let batches: BetaMessagesBatchesNamespace
     public init(config: ClientConfig) {
@@ -15,10 +15,10 @@ public class BetaMessagesNamespace {
         batches = BetaMessagesBatchesNamespace(config: config)
     }
 
-/// Send a structured list of input messages with text and/or image content, and the model will generate the next
-/// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
-/// conversations. Learn more about the Messages API in our [user
-/// guide](https://platform.claude.com/docs/en/get-started)
+    /// Send a structured list of input messages with text and/or image content, and the model will generate the next
+    /// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
+    /// conversations. Learn more about the Messages API in our [user
+    /// guide](https://platform.claude.com/docs/en/get-started)
     public func create(
         options: BetaMessagesMethods.CreateBetaMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -30,9 +30,9 @@ public class BetaMessagesNamespace {
         )
     }
 
-/// Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a Message,
-/// including tools, images, and documents, without creating it. Learn more about token counting in our [user
-/// guide](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+    /// Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a
+    /// Message, including tools, images, and documents, without creating it. Learn more about token counting in our
+    /// [user guide](https://platform.claude.com/docs/en/build-with-claude/token-counting)
     public func countTokens(
         options: BetaMessagesMethods.CountBetaMessagesTokensOptions,
         requestOptions: RequestOptions? = nil

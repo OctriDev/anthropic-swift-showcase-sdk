@@ -3,14 +3,11 @@
 
 import Foundation
 
-// SharedBetaService domain models
-
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberDeleteResponse` API schema.
-public struct BetaServiceAccountWorkspaceMemberDeleteResponse: Codable, SdkResource {
+public struct BetaServiceAccountWorkspaceMemberDeleteResponse: Codable, Sendable, SdkResource {
     /// Tagged service account ID (`svac_...`) named in the delete request. Removal is idempotent; see the endpoint
     /// description for the implicit-membership no-op.
     public var serviceAccountId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaServiceAccountWorkspaceMemberDeleteResponseType
     /// Tagged workspace ID (`wrkspc_...`) named in the delete request.
     public var workspaceId: String
@@ -52,8 +49,7 @@ extension BetaServiceAccountWorkspaceMemberDeleteResponse {
     }
 }
 
-/// Typed representation of the `BetaServiceAccountWorkspaceMember` API schema.
-public struct BetaServiceAccountWorkspaceMember: Codable, SdkResource {
+public struct BetaServiceAccountWorkspaceMember: Codable, Sendable, SdkResource {
     /// Tagged ID (`user_...`/`svac_...`) of the actor who created this membership.
     public var createdByActorId: String?
     /// True when this is the implicit default-workspace membership every service account has when no explicit
@@ -61,7 +57,7 @@ public struct BetaServiceAccountWorkspaceMember: Codable, SdkResource {
     public var implicit: Bool?
     /// Tagged service account ID (`svac_...`).
     public var serviceAccountId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaServiceAccountWorkspaceMemberType
     /// Tagged workspace ID (`wrkspc_...`).
     public var workspaceId: String
@@ -110,10 +106,10 @@ extension BetaServiceAccountWorkspaceMember {
 }
 
 /// Bind to a fixed service account by ID.
-public struct BetaServiceAccountTarget: Codable {
+public struct BetaServiceAccountTarget: Codable, Sendable {
     /// Tagged ID of the service account to mint tokens for.
     public var serviceAccountId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaServiceAccountTargetType
     /// Service account's display name at read time. Ignored on writes.
     public var serviceAccountName: String?
@@ -127,7 +123,7 @@ public struct BetaServiceAccountTarget: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case serviceAccountName = "service_account_name"
     }
 
@@ -167,7 +163,7 @@ extension BetaServiceAccountTarget {
 
 /// Named non-human identity within the caller's organization. A service account is a pure identity: name + org.
 /// Authorization lives on whatever references it (federation rules).
-public struct BetaServiceAccount: Codable, SdkResource {
+public struct BetaServiceAccount: Codable, Sendable, SdkResource {
     /// If set, this service account is archived.
     public var archivedAt: Date?
     /// Tagged ID (`user_`/`svac_`) of the actor that archived this service account.
@@ -186,7 +182,7 @@ public struct BetaServiceAccount: Codable, SdkResource {
     /// `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token
     /// exchange. Rules granting `org:admin` are managed in the Console.
     public var organizationRole: BetaServiceAccountOrganizationRole
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaServiceAccountType
     /// When this service account was last updated.
     public var updatedAt: Date
@@ -258,9 +254,8 @@ extension BetaServiceAccount {
     }
 }
 
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberListResponse` API schema.
-public struct BetaServiceAccountWorkspaceMemberListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaServiceAccountWorkspaceMemberListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaServiceAccountWorkspaceMember]
     /// Opaque cursor for the next page, or null if no more results.
     public var nextPage: String?
@@ -297,8 +292,7 @@ public struct BetaServiceAccountOrganizationRole: SdkOpenEnum {
     public static let developer: Self = "developer"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaServiceAccountWorkspaceMemberType: String, CaseIterable, Codable {
+public enum BetaServiceAccountWorkspaceMemberType: String, CaseIterable, Codable, Sendable {
     case serviceAccountWorkspaceMember = "service_account_workspace_member"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -315,8 +309,7 @@ public enum BetaServiceAccountWorkspaceMemberType: String, CaseIterable, Codable
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaServiceAccountWorkspaceMemberDeleteResponseType: String, CaseIterable, Codable {
+public enum BetaServiceAccountWorkspaceMemberDeleteResponseType: String, CaseIterable, Codable, Sendable {
     case serviceAccountWorkspaceMemberDeleted = "service_account_workspace_member_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -333,8 +326,7 @@ public enum BetaServiceAccountWorkspaceMemberDeleteResponseType: String, CaseIte
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaServiceAccountType: String, CaseIterable, Codable {
+public enum BetaServiceAccountType: String, CaseIterable, Codable, Sendable {
     case serviceAccount = "service_account"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -351,8 +343,7 @@ public enum BetaServiceAccountType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaServiceAccountTargetType: String, CaseIterable, Codable {
+public enum BetaServiceAccountTargetType: String, CaseIterable, Codable, Sendable {
     case serviceAccount = "service_account"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

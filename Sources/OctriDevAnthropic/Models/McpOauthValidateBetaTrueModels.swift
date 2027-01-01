@@ -3,11 +3,8 @@
 
 import Foundation
 
-// McpOauthValidateBetaTrue domain models
-
 /// Result of live-probing a credential against its configured MCP server.
-public struct BetaManagedAgentsCredentialValidation: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsCredentialValidation: Codable, Sendable, SdkResource {
     public var type: BetaManagedAgentsCredentialValidationType
     /// Unique identifier of the credential that was validated.
     public var credentialId: String
@@ -72,7 +69,7 @@ extension BetaManagedAgentsCredentialValidation {
 }
 
 /// The failing step of an MCP validation probe.
-public struct BetaManagedAgentsMcpProbe: Codable {
+public struct BetaManagedAgentsMcpProbe: Codable, Sendable {
     /// The MCP method that failed (for example `initialize` or `tools/list`).
     public var method: String
     /// The captured HTTP error response. Null when no HTTP response was received (timeout, DNS, TLS).
@@ -98,7 +95,7 @@ extension BetaManagedAgentsMcpProbe {
 }
 
 /// Outcome of a refresh-token exchange attempted during credential validation.
-public struct BetaManagedAgentsRefreshObject: Codable {
+public struct BetaManagedAgentsRefreshObject: Codable, Sendable {
     /// Outcome of the refresh attempt.
     public var status: BetaManagedAgentsCredentialRefreshStatus
     /// The captured HTTP error response from the token endpoint. Populated only when `status` is `failed`.
@@ -124,7 +121,7 @@ extension BetaManagedAgentsRefreshObject {
 }
 
 /// An HTTP response captured during a credential validation probe.
-public struct BetaManagedAgentsRefreshHttpResponse: Codable {
+public struct BetaManagedAgentsRefreshHttpResponse: Codable, Sendable {
     /// HTTP status code.
     public var statusCode: Int
     /// Value of the `Content-Type` response header.
@@ -182,7 +179,6 @@ public struct BetaManagedAgentsCredentialValidationStatus: SdkOpenEnum {
     public static let unknown: Self = "unknown"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct BetaManagedAgentsCredentialValidationType: SdkOpenEnum {
     public let rawValue: String
 

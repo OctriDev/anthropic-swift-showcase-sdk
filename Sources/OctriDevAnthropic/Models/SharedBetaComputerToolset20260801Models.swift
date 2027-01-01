@@ -3,15 +3,13 @@
 
 import Foundation
 
-// SharedBetaComputer domain models
-
 /// The computer toolset: a single ``tools[]`` entry (carrying no ``name``) that declares the computer tool family.
 /// The model is served the family's tool with any members disabled via ``configs`` removed from its schema. Every
 /// member is enabled by default, zoom included. The single-tool options ``display_number`` and ``enable_zoom`` are
 /// not fields of a toolset entry — it carries only ``type``, ``configs``, and ``cache_control``; zoom is controlled
 /// via ``configs.zoom.enabled``.
-public struct BetaComputerToolset20260801: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaComputerToolset20260801: Codable, Sendable {
+    /// Type
     public var type: BetaComputerToolset20260801Type
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaComputerToolset20260801CacheControl?
@@ -28,7 +26,7 @@ public struct BetaComputerToolset20260801: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case configs
     }
@@ -67,17 +65,16 @@ extension BetaComputerToolset20260801 {
     }
 }
 
-/// Typed representation of the `BetaComputerUseTool_20241022` API schema.
-public struct BetaComputerUseTool20241022: Codable {
+public struct BetaComputerUseTool20241022: Codable, Sendable {
     /// The height of the display in pixels.
     public var displayHeightPx: Int
     /// The width of the display in pixels.
     public var displayWidthPx: Int
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaComputerUseTool20241022Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaComputerUseTool20241022Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaComputerUseTool20241022CacheControl?
@@ -86,7 +83,7 @@ public struct BetaComputerUseTool20241022: Codable {
     public var deferLoading: Bool?
     /// The X11 display number (e.g. 0, 1) for the display.
     public var displayNumber: Int?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -107,7 +104,7 @@ public struct BetaComputerUseTool20241022: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case displayNumber = "display_number"
     }
@@ -213,7 +210,7 @@ extension BetaComputerUseTool20241022 {
 }
 
 /// ``type``'s config overrides.
-public struct BetaComputerTypeConfig: Codable {
+public struct BetaComputerTypeConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -228,7 +225,7 @@ public struct BetaComputerTypeConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -257,17 +254,16 @@ extension BetaComputerTypeConfig {
     }
 }
 
-/// Typed representation of the `BetaComputerUseTool_20251124` API schema.
-public struct BetaComputerUseTool20251124: Codable {
+public struct BetaComputerUseTool20251124: Codable, Sendable {
     /// The height of the display in pixels.
     public var displayHeightPx: Int
     /// The width of the display in pixels.
     public var displayWidthPx: Int
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaComputerUseTool20251124Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaComputerUseTool20251124Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaComputerUseTool20251124CacheControl?
@@ -278,7 +274,7 @@ public struct BetaComputerUseTool20251124: Codable {
     public var displayNumber: Int?
     /// Whether to enable an action to take a zoomed-in screenshot of the screen.
     public var enableZoom: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -300,7 +296,7 @@ public struct BetaComputerUseTool20251124: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case displayNumber = "display_number"
     }
@@ -413,40 +409,23 @@ extension BetaComputerUseTool20251124 {
 /// member name — the same name the member's ``tool_use`` blocks carry. Every member is an accepted key, and a
 /// member's defaults apply wherever its key is absent. Unknown keys are rejected: the field set is this toolset
 /// version's complete member set.
-public struct BetaComputerToolsetConfigs: Codable {
-    /// Optional API value serialized in the `cursor_position` wire field.
+public struct BetaComputerToolsetConfigs: Codable, Sendable {
     public var cursorPosition: BetaComputerCursorPositionConfig?
-    /// Optional API value serialized in the `double_click` wire field.
     public var doubleClick: BetaComputerDoubleClickConfig?
-    /// Optional API value serialized in the `hold_key` wire field.
     public var holdKey: BetaComputerHoldKeyConfig?
-    /// Optional API value serialized in the `key` wire field.
     public var key: BetaComputerKeyConfig?
-    /// Optional API value serialized in the `left_click` wire field.
     public var leftClick: BetaComputerLeftClickConfig?
-    /// Optional API value serialized in the `left_click_drag` wire field.
     public var leftClickDrag: BetaComputerLeftClickDragConfig?
-    /// Optional API value serialized in the `left_mouse_down` wire field.
     public var leftMouseDown: BetaComputerLeftMouseDownConfig?
-    /// Optional API value serialized in the `left_mouse_up` wire field.
     public var leftMouseUp: BetaComputerLeftMouseUpConfig?
-    /// Optional API value serialized in the `middle_click` wire field.
     public var middleClick: BetaComputerMiddleClickConfig?
-    /// Optional API value serialized in the `mouse_move` wire field.
     public var mouseMove: BetaComputerMouseMoveConfig?
-    /// Optional API value serialized in the `right_click` wire field.
     public var rightClick: BetaComputerRightClickConfig?
-    /// Optional API value serialized in the `screenshot` wire field.
     public var screenshot: BetaComputerScreenshotConfig?
-    /// Optional API value serialized in the `scroll` wire field.
     public var scroll: BetaComputerScrollConfig?
-    /// Optional API value serialized in the `triple_click` wire field.
     public var tripleClick: BetaComputerTripleClickConfig?
-    /// Optional API value serialized in the `type` wire field.
     public var type: BetaComputerTypeConfig?
-    /// Optional API value serialized in the `wait` wire field.
     public var wait: BetaComputerWaitConfig?
-    /// Optional API value serialized in the `zoom` wire field.
     public var zoom: BetaComputerZoomConfig?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -472,7 +451,7 @@ public struct BetaComputerToolsetConfigs: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cursorPosition = "cursor_position"
         case doubleClick = "double_click"
         case holdKey = "hold_key"
@@ -581,7 +560,7 @@ extension BetaComputerToolsetConfigs {
 }
 
 /// ``right_click``'s config overrides.
-public struct BetaComputerRightClickConfig: Codable {
+public struct BetaComputerRightClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -596,7 +575,7 @@ public struct BetaComputerRightClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }

@@ -3,15 +3,12 @@
 
 import Foundation
 
-// SharedBetaAzure domain models
-
-/// Typed representation of the `BetaAzureExternalKeyConfig` API schema.
-public struct BetaAzureExternalKeyConfig: Codable {
+public struct BetaAzureExternalKeyConfig: Codable, Sendable {
     /// Name of the key within the vault.
     public var keyName: String
     /// Azure AD tenant ID.
     public var tenantId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaAzureExternalKeyConfigType
     /// Key Vault data-plane URI — `{vault-name}.vault.azure.net` or `{hsm-name}.managedhsm.azure.net`.
     public var vaultUri: String
@@ -56,12 +53,12 @@ extension BetaAzureExternalKeyConfig {
 }
 
 /// Azure Key Vault provider configuration.
-public struct BetaAzureExternalKeyConfigParams: Codable {
+public struct BetaAzureExternalKeyConfigParams: Codable, Sendable {
     /// Name of the key within the vault.
     public var keyName: String
     /// Azure AD tenant ID.
     public var tenantId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaAzureExternalKeyConfigParamsType
     /// Key Vault data-plane URI — `{vault-name}.vault.azure.net` or `{hsm-name}.managedhsm.azure.net`.
     public var vaultUri: String
@@ -80,7 +77,7 @@ public struct BetaAzureExternalKeyConfigParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case clientId = "client_id"
     }
 
@@ -126,8 +123,7 @@ extension BetaAzureExternalKeyConfigParams {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaAzureExternalKeyConfigType: String, CaseIterable, Codable {
+public enum BetaAzureExternalKeyConfigType: String, CaseIterable, Codable, Sendable {
     case azure
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -144,8 +140,7 @@ public enum BetaAzureExternalKeyConfigType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaAzureExternalKeyConfigParamsType: String, CaseIterable, Codable {
+public enum BetaAzureExternalKeyConfigParamsType: String, CaseIterable, Codable, Sendable {
     case azure
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

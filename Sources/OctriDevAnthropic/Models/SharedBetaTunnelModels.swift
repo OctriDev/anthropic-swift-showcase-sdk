@@ -3,11 +3,8 @@
 
 import Foundation
 
-// SharedBetaTunnel domain models
-
 /// An MCP tunnel.
-public struct BetaTunnel: Codable, SdkResource {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaTunnel: Codable, Sendable, SdkResource {
     public var type: BetaTunnelType
     /// Unique identifier for the tunnel, prefixed with `tnl_`.
     public var id: String
@@ -63,8 +60,7 @@ extension BetaTunnel {
 }
 
 /// A tunnel's connector token.
-public struct BetaTunnelToken: Codable, SdkResource {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaTunnelToken: Codable, Sendable, SdkResource {
     public var type: BetaTunnelTokenType
     /// Stable identifier for the current token value. Changes when the token is rotated.
     public var id: String
@@ -97,8 +93,7 @@ extension BetaTunnelToken {
 }
 
 /// A CA certificate attached to a tunnel.
-public struct BetaTunnelCertificate: Codable, SdkResource {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaTunnelCertificate: Codable, Sendable, SdkResource {
     public var type: BetaTunnelCertificateType
     /// Unique identifier for the certificate, prefixed with `tcrt_`.
     public var id: String
@@ -159,8 +154,7 @@ extension BetaTunnelCertificate {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaTunnelTokenType: String, CaseIterable, Codable {
+public enum BetaTunnelTokenType: String, CaseIterable, Codable, Sendable {
     case tunnelToken = "tunnel_token"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -177,8 +171,7 @@ public enum BetaTunnelTokenType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaTunnelCertificateType: String, CaseIterable, Codable {
+public enum BetaTunnelCertificateType: String, CaseIterable, Codable, Sendable {
     case tunnelCertificate = "tunnel_certificate"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -195,8 +188,7 @@ public enum BetaTunnelCertificateType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaTunnelType: String, CaseIterable, Codable {
+public enum BetaTunnelType: String, CaseIterable, Codable, Sendable {
     case tunnel
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

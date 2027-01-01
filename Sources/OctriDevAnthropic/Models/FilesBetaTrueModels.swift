@@ -3,10 +3,7 @@
 
 import Foundation
 
-// FilesBetaTrue domain models
-
-/// Typed representation of the `BetaFileListResponse` API schema.
-public struct BetaFileListResponse: Codable, SdkResource {
+public struct BetaFileListResponse: Codable, Sendable, SdkResource {
     /// List of file metadata objects.
     public var data: [BetaFileMetadataSchema]
     /// Opaque cursor for the next page. Supply as `?page=` to fetch the next page; null when there are no more

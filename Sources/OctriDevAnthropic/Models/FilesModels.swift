@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Files domain models
-
-/// Typed representation of the `FileDeleteResponse` API schema.
-public struct FileDeleteResponse: Codable, SdkResource {
+public struct FileDeleteResponse: Codable, Sendable, SdkResource {
     /// ID of the deleted file.
     public var id: String
     /// Deleted object type. For file deletion, this is always `"file_deleted"`.
@@ -38,8 +35,7 @@ extension FileDeleteResponse {
     }
 }
 
-/// Typed representation of the `BetaFileDeleteResponse` API schema.
-public struct BetaFileDeleteResponse: Codable, SdkResource {
+public struct BetaFileDeleteResponse: Codable, Sendable, SdkResource {
     /// ID of the deleted file.
     public var id: String
     /// Deleted object type. For file deletion, this is always `"file_deleted"`.
@@ -71,8 +67,7 @@ extension BetaFileDeleteResponse {
     }
 }
 
-/// Typed representation of the `FileMetadataSchema` API schema.
-public struct FileMetadataSchema: Codable, SdkResource {
+public struct FileMetadataSchema: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string representing when the file was created.
     public var createdAt: Date
     /// Original filename of the uploaded file.
@@ -165,8 +160,7 @@ extension FileMetadataSchema {
     }
 }
 
-/// Typed representation of the `FileListResponse` API schema.
-public struct FileListResponse: Codable, SdkResource {
+public struct FileListResponse: Codable, Sendable, SdkResource {
     /// List of file metadata objects.
     public var data: [FileMetadataSchema]
     /// Opaque cursor for the next page. Supply as `?page=` to fetch the next page; null when there are no more
@@ -194,7 +188,7 @@ extension FileListResponse {
 }
 
 /// Deleted object type. For file deletion, this is always `"file_deleted"`.
-public enum FileDeleteResponseType: String, CaseIterable, Codable {
+public enum FileDeleteResponseType: String, CaseIterable, Codable, Sendable {
     case fileDeleted = "file_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -212,7 +206,7 @@ public enum FileDeleteResponseType: String, CaseIterable, Codable {
 }
 
 /// Object type. For files, this is always `"file"`.
-public enum FileMetadataSchemaType: String, CaseIterable, Codable {
+public enum FileMetadataSchemaType: String, CaseIterable, Codable, Sendable {
     case file
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -230,7 +224,7 @@ public enum FileMetadataSchemaType: String, CaseIterable, Codable {
 }
 
 /// Deleted object type. For file deletion, this is always `"file_deleted"`.
-public enum BetaFileDeleteResponseType: String, CaseIterable, Codable {
+public enum BetaFileDeleteResponseType: String, CaseIterable, Codable, Sendable {
     case fileDeleted = "file_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

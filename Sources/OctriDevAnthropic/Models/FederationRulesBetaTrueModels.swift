@@ -3,10 +3,7 @@
 
 import Foundation
 
-// FederationRulesBetaTrue domain models
-
-/// Typed representation of the `BetaFederationRuleCreateParams` API schema.
-public struct BetaFederationRuleCreateParams: Codable {
+public struct BetaFederationRuleCreateParams: Codable, Sendable {
     /// Tagged ID of the federation issuer.
     public var issuerId: String
     /// Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other
@@ -50,7 +47,7 @@ public struct BetaFederationRuleCreateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case attributes
         case description
         case workspaceId = "workspace_id"
@@ -142,9 +139,8 @@ extension BetaFederationRuleCreateParams {
     }
 }
 
-/// Typed representation of the `BetaFederationRuleListResponse` API schema.
-public struct BetaFederationRuleListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaFederationRuleListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaFederationRule]
     /// Opaque cursor for the next page, or null if no more results.
     public var nextPage: String?

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BetaMemoryStoresMemoriesMethods {
-    public struct UpdateBetaMemoryStoresMemoriesOptions: Codable {
+    public struct UpdateBetaMemoryStoresMemoriesOptions: Codable, Sendable {
         public var memoryStoreId: String
         public var memoryId: String
         public var view: BetaManagedAgentsMemoryView?

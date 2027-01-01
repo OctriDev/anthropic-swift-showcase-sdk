@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Invites domain models
-
-/// Typed representation of the `BetaDeleteInviteResponse` API schema.
-public struct BetaDeleteInviteResponse: Codable, SdkResource {
+public struct BetaDeleteInviteResponse: Codable, Sendable, SdkResource {
     /// ID of the Invite.
     public var id: String
     /// Deleted object type. For Invites, this is always `"invite_deleted"`.
@@ -35,7 +32,7 @@ extension BetaDeleteInviteResponse {
 }
 
 /// Deleted object type. For Invites, this is always `"invite_deleted"`.
-public enum BetaDeleteInviteResponseType: String, CaseIterable, Codable {
+public enum BetaDeleteInviteResponseType: String, CaseIterable, Codable, Sendable {
     case inviteDeleted = "invite_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

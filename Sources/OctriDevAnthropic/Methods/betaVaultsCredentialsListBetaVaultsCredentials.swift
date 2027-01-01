@@ -103,7 +103,7 @@ extension BetaVaultsCredentialsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaVaultsCredentialsPage {
+    public struct ListBetaVaultsCredentialsPage: Sendable {
         public let data: BetaManagedAgentsListCredentialsResponse
         public let items: [BetaManagedAgentsCredential]
         public let hasMore: Bool

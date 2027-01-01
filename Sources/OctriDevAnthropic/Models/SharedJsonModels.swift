@@ -3,20 +3,16 @@
 
 import Foundation
 
-// SharedJson domain models
-
-/// Typed representation of the `JsonValue` API schema.
-public struct JsonValue: Codable {
+public struct JsonValue: Codable, Sendable {
 
     public init() {
     }
 }
 
-/// Typed representation of the `JsonOutputFormat` API schema.
-public struct JsonOutputFormat: Codable {
+public struct JsonOutputFormat: Codable, Sendable {
     /// The JSON schema of the format
     public var schema: [String: JSONValue]
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: JsonOutputFormatType
 
     enum CodingKeys: String, CodingKey {
@@ -40,8 +36,7 @@ extension JsonOutputFormat {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum JsonOutputFormatType: String, CaseIterable, Codable {
+public enum JsonOutputFormatType: String, CaseIterable, Codable, Sendable {
     case jsonSchema = "json_schema"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

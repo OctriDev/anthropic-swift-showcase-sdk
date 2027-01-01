@@ -3,15 +3,12 @@
 
 import Foundation
 
-// SharedWeb domain models
-
-/// Typed representation of the `WebSearchTool_20250305` API schema.
-public struct WebSearchTool20250305: Codable {
+public struct WebSearchTool20250305: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: WebSearchTool20250305Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: WebSearchTool20250305Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
     public var allowedDomains: [String]?
@@ -45,7 +42,7 @@ public struct WebSearchTool20250305: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -117,7 +114,7 @@ extension WebSearchTool20250305 {
     }
 }
 
-public indirect enum WebSearchTool20250305CacheControl {
+public indirect enum WebSearchTool20250305CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -157,13 +154,12 @@ extension WebSearchTool20250305CacheControl {
     }
 }
 
-/// Typed representation of the `WebSearchTool_20260209` API schema.
-public struct WebSearchTool20260209: Codable {
+public struct WebSearchTool20260209: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: WebSearchTool20260209Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: WebSearchTool20260209Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
     public var allowedDomains: [String]?
@@ -197,7 +193,7 @@ public struct WebSearchTool20260209: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -269,7 +265,7 @@ extension WebSearchTool20260209 {
     }
 }
 
-public indirect enum WebSearchTool20260209CacheControl {
+public indirect enum WebSearchTool20260209CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -309,13 +305,12 @@ extension WebSearchTool20260209CacheControl {
     }
 }
 
-/// Typed representation of the `WebFetchTool_20260209` API schema.
-public struct WebFetchTool20260209: Codable {
+public struct WebFetchTool20260209: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: WebFetchTool20260209Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: WebFetchTool20260209Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// List of domains to allow fetching from
     public var allowedDomains: [String]?
@@ -353,7 +348,7 @@ public struct WebFetchTool20260209: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -430,13 +425,12 @@ extension WebFetchTool20260209 {
     }
 }
 
-/// Typed representation of the `WebSearchTool_20260318` API schema.
-public struct WebSearchTool20260318: Codable {
+public struct WebSearchTool20260318: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: WebSearchTool20260318Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: WebSearchTool20260318Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
     public var allowedDomains: [String]?
@@ -476,7 +470,7 @@ public struct WebSearchTool20260318: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -552,7 +546,7 @@ extension WebSearchTool20260318 {
     }
 }
 
-public indirect enum WebFetchTool20260209CacheControl {
+public indirect enum WebFetchTool20260209CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)

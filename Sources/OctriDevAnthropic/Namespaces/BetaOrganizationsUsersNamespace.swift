@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsUsersNamespace {
+public final class BetaOrganizationsUsersNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves an organization member by user ID. Use this endpoint to inspect the member's email address, name,
-/// organization role, and join timestamp. The returned role identifies the member's permissions within the
-/// organization.
+    /// Retrieves an organization member by user ID. Use this endpoint to inspect the member's email address, name,
+    /// organization role, and join timestamp. The returned role identifies the member's permissions within the
+    /// organization.
     ///
     /// Retrieve a member of the organization by user ID.
     public func retrieve(userId: String, requestOptions: RequestOptions? = nil) async throws -> BetaUser {
@@ -26,9 +26,9 @@ public class BetaOrganizationsUsersNamespace {
         )
     }
 
-/// Updates an organization member's role. Provide the new `role` in the request body; accepted values depend on the
-/// organization type, and the API does not allow assigning the admin role. The response returns the updated
-/// organization user object.
+    /// Updates an organization member's role. Provide the new `role` in the request body; accepted values depend on the
+    /// organization type, and the API does not allow assigning the admin role. The response returns the updated
+    /// organization user object.
     ///
     /// Update a member's organization role.
     public func update(
@@ -44,8 +44,8 @@ public class BetaOrganizationsUsersNamespace {
         )
     }
 
-/// Removes a user from the organization. Supply the user's `user_id` and authenticate with an Admin API key in the
-/// `x-api-key` header. The response identifies the deleted user.
+    /// Removes a user from the organization. Supply the user's `user_id` and authenticate with an Admin API key in the
+    /// `x-api-key` header. The response identifies the deleted user.
     ///
     /// Remove a member from the organization.
     public func delete(userId: String, requestOptions: RequestOptions? = nil) async throws -> BetaDeleteUserResponse {
@@ -56,9 +56,9 @@ public class BetaOrganizationsUsersNamespace {
         )
     }
 
-/// Lists members of the organization, with cursor-based pagination and optional filters. Use `before_id` or `after_id`
-/// to navigate pages, and filter by `email` or one or more `roles[]` values. The response includes pagination cursors
-/// and a `has_more` flag.
+    /// Lists members of the organization, with cursor-based pagination and optional filters. Use `before_id` or
+    /// `after_id` to navigate pages, and filter by `email` or one or more `roles[]` values. The response includes
+    /// pagination cursors and a `has_more` flag.
     ///
     /// List the organization's members.
     public func list(

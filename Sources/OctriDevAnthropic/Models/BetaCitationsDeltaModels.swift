@@ -3,9 +3,7 @@
 
 import Foundation
 
-// BetaCitationsDelta domain models
-
-public indirect enum BetaCitationsDeltaCitation {
+public indirect enum BetaCitationsDeltaCitation: Sendable {
     case betaResponseCharLocationCitation(BetaResponseCharLocationCitation)
     case betaResponsePageLocationCitation(BetaResponsePageLocationCitation)
     case betaResponseContentBlockLocationCitation(BetaResponseContentBlockLocationCitation)
@@ -66,11 +64,10 @@ extension BetaCitationsDeltaCitation {
     }
 }
 
-/// Typed representation of the `BetaCitationsDelta` API schema.
-public struct BetaCitationsDelta: Codable {
-    /// Required API value serialized in the `citation` wire field.
+public struct BetaCitationsDelta: Codable, Sendable {
+    /// Citation
     public var citation: BetaCitationsDeltaCitation
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCitationsDeltaType
 
     enum CodingKeys: String, CodingKey {
@@ -94,8 +91,7 @@ extension BetaCitationsDelta {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCitationsDeltaType: String, CaseIterable, Codable {
+public enum BetaCitationsDeltaType: String, CaseIterable, Codable, Sendable {
     case citationsDelta = "citations_delta"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

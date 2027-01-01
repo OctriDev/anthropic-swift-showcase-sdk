@@ -3,10 +3,7 @@
 
 import Foundation
 
-// UserProfilesBetaTrue domain models
-
-/// Typed representation of the `BetaListUserProfilesResponse` API schema.
-public struct BetaListUserProfilesResponse: Codable, SdkResource {
+public struct BetaListUserProfilesResponse: Codable, Sendable, SdkResource {
     /// User profiles on this page.
     public var data: [BetaUserProfile]
     /// Cursor for the next page, or `null` when there are no more results.
@@ -32,8 +29,7 @@ extension BetaListUserProfilesResponse {
     }
 }
 
-/// Typed representation of the `BetaCreateUserProfileRequest` API schema.
-public struct BetaCreateUserProfileRequest: Codable {
+public struct BetaCreateUserProfileRequest: Codable, Sendable {
     /// Platform's own identifier for this user. Not enforced unique. Maximum 255 characters.
     public var externalId: String?
     /// Optional for all profiles. Real-world name of the entity this profile represents (company or individual);
@@ -63,7 +59,7 @@ public struct BetaCreateUserProfileRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case externalId = "external_id"
         case name
     }

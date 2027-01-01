@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaSkillsNamespace {
+public final class BetaSkillsNamespace: Sendable {
     let config: ClientConfig
     public let versions: BetaSkillsVersionsNamespace
     public init(config: ClientConfig) {
@@ -15,9 +15,9 @@ public class BetaSkillsNamespace {
         versions = BetaSkillsVersionsNamespace(config: config)
     }
 
-/// Creates a skill by uploading its files. Include all skill files in the same top-level directory, with `SKILL.md` at
-/// that directory's root; you can also provide a display name. The response returns the created skill and its latest
-/// version identifier.
+    /// Creates a skill by uploading its files. Include all skill files in the same top-level directory, with `SKILL.md`
+    /// at that directory's root; you can also provide a display name. The response returns the created skill and its
+    /// latest version identifier.
     public func create(
         files: [SdkUploadFile],
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -35,9 +35,9 @@ public class BetaSkillsNamespace {
         )
     }
 
-/// Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
-/// Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
-/// skills.
+    /// Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
+    /// Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
+    /// skills.
     public func list(
         page: String? = nil,
         limit: Int? = nil,
@@ -57,9 +57,9 @@ public class BetaSkillsNamespace {
         )
     }
 
-/// Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
-/// Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
-/// skills.
+    /// Lists skills available in the selected workspace, with cursor-based pagination and optional filtering by source.
+    /// Pass `page` from a previous response to continue, and use `source` to return only custom or Anthropic-created
+    /// skills.
     public func listPaginated(
         page: String? = nil,
         limit: Int? = nil,
@@ -79,8 +79,8 @@ public class BetaSkillsNamespace {
         )
     }
 
-/// Retrieves a skill by its unique identifier. Use `skill_id` to select the skill; the response includes its display
-/// name, source, latest version identifier, and timestamps.
+    /// Retrieves a skill by its unique identifier. Use `skill_id` to select the skill; the response includes its
+    /// display name, source, latest version identifier, and timestamps.
     public func retrieve(
         skillId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -96,8 +96,8 @@ public class BetaSkillsNamespace {
         )
     }
 
-/// Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill to remove; the response
-/// confirms deletion with the deleted skill's identifier.
+    /// Deletes a skill from the workspace. Supply the skill's `skill_id` to identify the skill to remove; the response
+    /// confirms deletion with the deleted skill's identifier.
     public func delete(
         skillId: String,
         anthropicBeta: [AnthropicBeta]? = nil,

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// UserCostReportBetaTrue domain models
-
-/// Typed representation of the `BetaAnalyticsCostUsersResponse` API schema.
-public struct BetaAnalyticsCostUsersResponse: Codable, SdkResource {
+public struct BetaAnalyticsCostUsersResponse: Codable, Sendable, SdkResource {
     /// Rows for this page, ranked by `order_by` in the `order` direction. One row per user, or several per user
     /// when `group_by[]` or `bucket_width` breaks that user's usage or cost out across rows. Rows split out by
     /// `cost_type` or `token_type` (cost endpoint only) stay adjacent and are ranked as one unit.
@@ -60,8 +57,7 @@ extension BetaAnalyticsCostUsersResponse {
     }
 }
 
-/// Typed representation of the `BetaAnalyticsCostUsersItem` API schema.
-public struct BetaAnalyticsCostUsersItem: Codable {
+public struct BetaAnalyticsCostUsersItem: Codable, Sendable {
     /// The user this row's usage or cost is attributed to. Always a `user_actor`.
     public var actor: BetaAnalyticsUserActor
     /// Amount (post-discount, pre-credit) in fractional cents (minor units).
@@ -224,7 +220,6 @@ public struct RetrieveBetaOrganizationsAnalyticsUserCostReportSpeeds: SdkOpenEnu
     public static let standard: Self = "standard"
 }
 
-/// Required enumerated value serialized in the `speed` wire field.
 public struct BetaAnalyticsCostUsersItemSpeedPreset: SdkOpenEnum {
     public let rawValue: String
 
@@ -234,7 +229,6 @@ public struct BetaAnalyticsCostUsersItemSpeedPreset: SdkOpenEnum {
     public static let standard: Self = "standard"
 }
 
-/// Typed representation of the `BetaAnalyticsCostUsersOrderBy` API schema.
 public struct BetaAnalyticsCostUsersOrderBy: SdkOpenEnum {
     public let rawValue: String
 
@@ -245,7 +239,7 @@ public struct BetaAnalyticsCostUsersOrderBy: SdkOpenEnum {
 }
 
 /// Currency code for the cost amount. Currently always `"USD"`.
-public enum BetaAnalyticsCostUsersItemCurrency: String, CaseIterable, Codable {
+public enum BetaAnalyticsCostUsersItemCurrency: String, CaseIterable, Codable, Sendable {
     case usd = "USD"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

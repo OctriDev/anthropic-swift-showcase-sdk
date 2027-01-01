@@ -3,12 +3,9 @@
 
 import Foundation
 
-// SharedBetaManagedAgents domain models
-
 /// A session thread hit a transient error and is retrying automatically. Emitted on the thread's own stream and
 /// cross-posted to the primary stream for child threads.
-public struct BetaManagedAgentsSessionThreadStatusRescheduledEvent: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsSessionThreadStatusRescheduledEvent: Codable, Sendable {
     public var type: BetaManagedAgentsSessionThreadStatusRescheduledEventType
     /// Unique identifier for this event.
     public var id: String
@@ -65,27 +62,18 @@ extension BetaManagedAgentsSessionThreadStatusRescheduledEvent {
 
 /// Resolved `agent` definition for a single `session_thread`. Snapshot of the agent at thread creation time. The
 /// multiagent roster is not repeated here; read it from `Session.agent`.
-public struct BetaManagedAgentsSessionThreadAgent: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsSessionThreadAgent: Codable, Sendable {
     public var type: BetaManagedAgentsSessionThreadAgentType
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `int32`-formatted value serialized in the `version` wire field.
     public var version: Int
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
     /// Model identifier and configuration.
     /// - Example: {"id":"claude-opus-5","speed":"standard"}
     public var model: BetaManagedAgentsModelConfig
-    /// Required `string` value serialized in the `system` wire field.
     public var system: String?
-    /// Required array value serialized in the `tools` wire field.
     public var tools: [BetaManagedAgentsAgentTool]
-    /// Required array value serialized in the `mcp_servers` wire field.
     public var mcpServers: [BetaManagedAgentsMCPServer]
-    /// Required array value serialized in the `skills` wire field.
     public var skills: [BetaManagedAgentsSkill]
 
     enum CodingKeys: String, CodingKey {
@@ -145,12 +133,10 @@ extension BetaManagedAgentsSessionThreadAgent {
 }
 
 /// OAuth credential details for an MCP server.
-public struct BetaManagedAgentsMcpOauthAuthResponse: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsMcpOauthAuthResponse: Codable, Sendable {
     public var type: BetaManagedAgentsMcpOauthAuthResponseType
     /// URL of the MCP server this credential authenticates against.
     public var mcpServerUrl: String
-    /// Optional API value serialized in the `expires_at` wire field.
     public var expiresAt: BetaTimestamp?
     /// Refresh token configuration, if the credential supports token refresh.
     public var refresh: BetaManagedAgentsMcpOauthRefreshResponse?
@@ -196,8 +182,7 @@ extension BetaManagedAgentsMcpOauthAuthResponse {
 }
 
 /// The caller invoked the pause endpoint on the deployment.
-public struct BetaManagedAgentsManualDeploymentPausedReason: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsManualDeploymentPausedReason: Codable, Sendable {
     public var type: BetaManagedAgentsManualDeploymentPausedReasonType
 
     enum CodingKeys: String, CodingKey {
@@ -227,8 +212,7 @@ extension BetaManagedAgentsManualDeploymentPausedReason {
 }
 
 /// Parameters for attaching a memory store to an agent session.
-public struct BetaManagedAgentsMemoryStoreResourceParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsMemoryStoreResourceParam: Codable, Sendable {
     public var type: BetaManagedAgentsMemoryStoreResourceParamType
     /// The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
     public var memoryStoreId: String
@@ -249,7 +233,7 @@ public struct BetaManagedAgentsMemoryStoreResourceParam: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case access
         case instructions
     }
@@ -304,8 +288,7 @@ extension BetaManagedAgentsMemoryStoreResourceParam {
 /// as a `role: "system"` turn rather than replacing the top-level system prompt. At most one per request: it must
 /// be the final event and immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result`
 /// it accompanies. Only supported on models that accept mid-conversation system messages.
-public struct BetaManagedAgentsSystemMessageEventParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsSystemMessageEventParams: Codable, Sendable {
     public var type: BetaManagedAgentsSystemMessageEventParamsType
     /// System content blocks to append. Text-only.
     public var content: [BetaManagedAgentsSystemContentBlock]
@@ -342,21 +325,15 @@ extension BetaManagedAgentsSystemMessageEventParams {
     }
 }
 
-/// Typed representation of the `BetaManagedAgentsGitHubRepositoryResource` API schema.
-public struct BetaManagedAgentsGitHubRepositoryResource: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsGitHubRepositoryResource: Codable, Sendable {
     public var type: BetaManagedAgentsGitHubRepositoryResourceType
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
-    /// Required `string` value serialized in the `mount_path` wire field.
     public var mountPath: String
     /// A timestamp in RFC 3339 format
     public var createdAt: BetaTimestamp
     /// A timestamp in RFC 3339 format
     public var updatedAt: BetaTimestamp
-    /// Optional API value serialized in the `checkout` wire field.
     public var checkout: BetaManagedAgentsRepositoryCheckout?
 
     enum CodingKeys: String, CodingKey {
@@ -416,7 +393,7 @@ extension BetaManagedAgentsGitHubRepositoryResource {
 }
 
 /// Citation settings for a search result.
-public struct BetaManagedAgentsSearchResultCitations: Codable {
+public struct BetaManagedAgentsSearchResultCitations: Codable, Sendable {
     /// Whether citations are enabled for this search result.
     public var enabled: Bool
 
@@ -437,8 +414,7 @@ extension BetaManagedAgentsSearchResultCitations {
 }
 
 /// The secret is substituted only on requests to the listed hosts.
-public struct BetaManagedAgentsLimitedCredentialNetworkingResponse: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsLimitedCredentialNetworkingResponse: Codable, Sendable {
     public var type: BetaManagedAgentsLimitedCredentialNetworkingResponseType
     /// Hostnames on which the secret will be substituted. An entry matches the request host exactly; a
     /// `*.`-prefixed entry matches any subdomain of the named domain but not the domain itself.
@@ -474,8 +450,7 @@ extension BetaManagedAgentsLimitedCredentialNetworkingResponse {
 }
 
 /// The deployment's workspace was archived.
-public struct BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError: Codable, Sendable {
     public var type: BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -505,8 +480,7 @@ extension BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError {
 }
 
 /// Indicates that context compaction (summarization) occurred during the session.
-public struct BetaManagedAgentsAgentThreadContextCompactedEvent: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsAgentThreadContextCompactedEvent: Codable, Sendable {
     public var type: BetaManagedAgentsAgentThreadContextCompactedEventType
     /// Unique identifier for this event.
     public var id: String
@@ -552,8 +526,7 @@ extension BetaManagedAgentsAgentThreadContextCompactedEvent {
 /// The agent stopped because the session's tracked list cost reached its budget, or because its usage includes a
 /// model with no list price (which the budget cannot measure). Raise the budget to continue — or, if raising is
 /// rejected because a model has no list price, remove the budget.
-public struct BetaManagedAgentsSessionBudgetReached: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsSessionBudgetReached: Codable, Sendable {
     public var type: BetaManagedAgentsSessionBudgetReachedType
 
     enum CodingKeys: String, CodingKey {
@@ -583,7 +556,7 @@ extension BetaManagedAgentsSessionBudgetReached {
 }
 
 /// Cumulative count of server-executed tool invocations, broken down by tool.
-public struct BetaManagedAgentsServerToolUsage: Codable {
+public struct BetaManagedAgentsServerToolUsage: Codable, Sendable {
     /// Number of server-executed web search requests.
     public var webSearchRequests: Int?
     /// Number of server-executed web fetch requests.
@@ -605,5 +578,40 @@ extension BetaManagedAgentsServerToolUsage {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.webSearchRequests = try container.sdkDecodeIfPresent(.webSearchRequests)
         self.webFetchRequests = try container.sdkDecodeIfPresent(.webFetchRequests)
+    }
+}
+
+/// The deployment's organization is disabled.
+public struct BetaManagedAgentsOrganizationDisabledRunError: Codable, Sendable {
+    public var type: BetaManagedAgentsOrganizationDisabledRunErrorType
+    /// Human-readable error description.
+    public var message: String
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case message
+    }
+
+    public init(type: BetaManagedAgentsOrganizationDisabledRunErrorType, message: String) throws {
+        self.type = type
+        self.message = message
+            try sdkValidateRawEnum(
+                "type",
+                self.type,
+                BetaManagedAgentsOrganizationDisabledRunErrorType.allCases.map(\.rawValue)
+            )
+    }
+}
+
+extension BetaManagedAgentsOrganizationDisabledRunError {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.message = try container.sdkDecodeRequired(.message)
+            try sdkValidateRawEnum(
+                "type",
+                self.type,
+                BetaManagedAgentsOrganizationDisabledRunErrorType.allCases.map(\.rawValue)
+            )
     }
 }

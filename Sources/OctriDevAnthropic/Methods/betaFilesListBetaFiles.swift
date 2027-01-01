@@ -129,7 +129,7 @@ extension BetaFilesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaFilesPage {
+    public struct ListBetaFilesPage: Sendable {
         public let data: BetaFileListResponse
         public let items: [BetaFileMetadataSchema]
         public let hasMore: Bool

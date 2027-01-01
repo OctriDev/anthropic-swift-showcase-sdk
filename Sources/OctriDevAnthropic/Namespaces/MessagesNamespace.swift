@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class MessagesNamespace {
+public final class MessagesNamespace: Sendable {
     let config: ClientConfig
     public let batches: MessagesBatchesNamespace
     public init(config: ClientConfig) {
@@ -15,10 +15,10 @@ public class MessagesNamespace {
         batches = MessagesBatchesNamespace(config: config)
     }
 
-/// Send a structured list of input messages with text and/or image content, and the model will generate the next
-/// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
-/// conversations. Learn more about the Messages API in our [user
-/// guide](https://platform.claude.com/docs/en/get-started)
+    /// Send a structured list of input messages with text and/or image content, and the model will generate the next
+    /// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
+    /// conversations. Learn more about the Messages API in our [user
+    /// guide](https://platform.claude.com/docs/en/get-started)
     public func create(
         options: MessagesMethods.CreateMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -30,10 +30,10 @@ public class MessagesNamespace {
         )
     }
 
-/// Send a structured list of input messages with text and/or image content, and the model will generate the next
-/// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
-/// conversations. Learn more about the Messages API in our [user
-/// guide](https://platform.claude.com/docs/en/get-started)
+    /// Send a structured list of input messages with text and/or image content, and the model will generate the next
+    /// message in the conversation. The Messages API can be used for either single queries or stateless multi-turn
+    /// conversations. Learn more about the Messages API in our [user
+    /// guide](https://platform.claude.com/docs/en/get-started)
     public func createStream(
         options: MessagesMethods.CreateMessagesStreamOptions,
         requestOptions: RequestOptions? = nil
@@ -45,9 +45,9 @@ public class MessagesNamespace {
         )
     }
 
-/// Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a Message,
-/// including tools, images, and documents, without creating it. Learn more about token counting in our [user
-/// guide](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+    /// Count the number of tokens in a Message. The Token Count API can be used to count the number of tokens in a
+    /// Message, including tools, images, and documents, without creating it. Learn more about token counting in our
+    /// [user guide](https://platform.claude.com/docs/en/build-with-claude/token-counting)
     public func countTokens(
         options: MessagesMethods.CountMessagesTokensOptions,
         requestOptions: RequestOptions? = nil

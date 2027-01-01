@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Members domain models
-
-/// Typed representation of the `BetaUpdateWorkspaceMemberParams` API schema.
-public struct BetaUpdateWorkspaceMemberParams: Codable {
+public struct BetaUpdateWorkspaceMemberParams: Codable, Sendable {
     /// New workspace role for the User.
     public var workspaceRole: BetaWorkspaceRoleSchema
 
@@ -26,8 +23,7 @@ extension BetaUpdateWorkspaceMemberParams {
     }
 }
 
-/// Typed representation of the `BetaDeleteWorkspaceMemberResponse` API schema.
-public struct BetaDeleteWorkspaceMemberResponse: Codable, SdkResource {
+public struct BetaDeleteWorkspaceMemberResponse: Codable, Sendable, SdkResource {
     /// Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`.
     public var type: BetaDeleteWorkspaceMemberResponseType
     /// ID of the User.
@@ -60,8 +56,7 @@ extension BetaDeleteWorkspaceMemberResponse {
     }
 }
 
-/// Typed representation of the `BetaDeleteRbacGroupMemberResponse` API schema.
-public struct BetaDeleteRbacGroupMemberResponse: Codable, SdkResource {
+public struct BetaDeleteRbacGroupMemberResponse: Codable, Sendable, SdkResource {
     /// ID of the RBAC Group.
     public var groupId: String
     /// Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`.
@@ -95,7 +90,7 @@ extension BetaDeleteRbacGroupMemberResponse {
 }
 
 /// Deleted object type. For RBAC Group Members, this is always `"rbac_group_member_deleted"`.
-public enum BetaDeleteRbacGroupMemberResponseType: String, CaseIterable, Codable {
+public enum BetaDeleteRbacGroupMemberResponseType: String, CaseIterable, Codable, Sendable {
     case rbacGroupMemberDeleted = "rbac_group_member_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -113,7 +108,7 @@ public enum BetaDeleteRbacGroupMemberResponseType: String, CaseIterable, Codable
 }
 
 /// Deleted object type. For Workspace Members, this is always `"workspace_member_deleted"`.
-public enum BetaDeleteWorkspaceMemberResponseType: String, CaseIterable, Codable {
+public enum BetaDeleteWorkspaceMemberResponseType: String, CaseIterable, Codable, Sendable {
     case workspaceMemberDeleted = "workspace_member_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

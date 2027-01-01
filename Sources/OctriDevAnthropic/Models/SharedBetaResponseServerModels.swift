@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaResponseServer domain models
-
-public indirect enum BetaResponseServerToolUseBlockCaller {
+public indirect enum BetaResponseServerToolUseBlockCaller: Sendable {
     case betaDirectCaller(BetaDirectCaller)
     case betaServerToolCaller(BetaServerToolCaller)
     case betaServerToolCaller20260120(BetaServerToolCaller20260120)
@@ -53,17 +51,16 @@ extension BetaResponseServerToolUseBlockCaller {
     }
 }
 
-/// Typed representation of the `BetaResponseServerToolUseBlock` API schema.
-public struct BetaResponseServerToolUseBlock: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct BetaResponseServerToolUseBlock: Codable, Sendable {
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required enumerated value serialized in the `name` wire field.
+    /// Name
     public var name: BetaResponseServerToolUseBlockName
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseServerToolUseBlockType
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: BetaResponseServerToolUseBlockCaller?
 
     enum CodingKeys: String, CodingKey {
@@ -104,8 +101,7 @@ extension BetaResponseServerToolUseBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseServerToolUseBlockType: String, CaseIterable, Codable {
+public enum BetaResponseServerToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case serverToolUse = "server_tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -122,7 +118,6 @@ public enum BetaResponseServerToolUseBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `name` wire field.
 public struct BetaResponseServerToolUseBlockName: SdkOpenEnum {
     public let rawValue: String
 

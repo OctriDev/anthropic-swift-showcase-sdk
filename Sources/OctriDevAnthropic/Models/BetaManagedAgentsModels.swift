@@ -3,11 +3,9 @@
 
 import Foundation
 
-// BetaManagedAgents domain models
-
 /// Input payload for the `edit` tool. Performs a string replacement in the named file; by default `old_string` must
 /// occur exactly once.
-public struct BetaManagedAgentsAgentToolset20260401EditInput: Codable {
+public struct BetaManagedAgentsAgentToolset20260401EditInput: Codable, Sendable {
     /// Path of the file to edit.
     public var filePath: String
     /// Substring to find and replace.
@@ -43,7 +41,7 @@ extension BetaManagedAgentsAgentToolset20260401EditInput {
 }
 
 /// Input payload for the `glob` tool. Returns paths matching a doublestar glob pattern, newest first.
-public struct BetaManagedAgentsAgentToolset20260401GlobInput: Codable {
+public struct BetaManagedAgentsAgentToolset20260401GlobInput: Codable, Sendable {
     /// Doublestar glob pattern (e.g. `**/*.go`). Absolute patterns are only permitted when the runner is configured
     /// to allow them.
     public var pattern: String
@@ -71,7 +69,7 @@ extension BetaManagedAgentsAgentToolset20260401GlobInput {
 
 /// Input payload for the `read` tool. Reads file contents relative to the runner's working directory (or absolute
 /// when the runner permits).
-public struct BetaManagedAgentsAgentToolset20260401ReadInput: Codable {
+public struct BetaManagedAgentsAgentToolset20260401ReadInput: Codable, Sendable {
     /// Path of the file to read.
     public var filePath: String
     /// Optional `[start_line, end_line]` 1-indexed inclusive range. When omitted the entire file is returned.
@@ -104,7 +102,7 @@ extension BetaManagedAgentsAgentToolset20260401ReadInput {
 }
 
 /// Input payload for the `write` tool. Writes (overwriting) the entire file contents.
-public struct BetaManagedAgentsAgentToolset20260401WriteInput: Codable {
+public struct BetaManagedAgentsAgentToolset20260401WriteInput: Codable, Sendable {
     /// Path of the file to write.
     public var filePath: String
     /// Full file contents to write.
@@ -130,7 +128,7 @@ extension BetaManagedAgentsAgentToolset20260401WriteInput {
 }
 
 /// Input payload for the `grep` tool. Searches file contents for a regular expression, returning matching lines.
-public struct BetaManagedAgentsAgentToolset20260401GrepInput: Codable {
+public struct BetaManagedAgentsAgentToolset20260401GrepInput: Codable, Sendable {
     /// Regular expression to search for.
     public var pattern: String
     /// Optional directory root to search under. Defaults to the runner's working directory.
@@ -157,7 +155,7 @@ extension BetaManagedAgentsAgentToolset20260401GrepInput {
 
 /// Input payload for the `bash` tool of the `agent_toolset_20260401` toolset. All fields are optional; a normal
 /// invocation supplies `command`, while `restart=true` (with no `command`) reboots the runner-side bash session.
-public struct BetaManagedAgentsAgentToolset20260401BashInput: Codable {
+public struct BetaManagedAgentsAgentToolset20260401BashInput: Codable, Sendable {
     /// Shell command to execute. Omit only when `restart` is true.
     public var command: String?
     /// When true, restart the persistent bash session instead of running a command. Subsequent calls without

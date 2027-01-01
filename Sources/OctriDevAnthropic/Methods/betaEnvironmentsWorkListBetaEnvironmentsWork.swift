@@ -104,7 +104,7 @@ extension BetaEnvironmentsWorkMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaEnvironmentsWorkPage {
+    public struct ListBetaEnvironmentsWorkPage: Sendable {
         public let data: BetaSelfHostedWorkListResponse
         public let items: [BetaSelfHostedWork]
         public let hasMore: Bool

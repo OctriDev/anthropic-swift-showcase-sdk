@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBetaResponseClear domain models
-
-/// Typed representation of the `BetaResponseClearToolUses20250919Edit` API schema.
-public struct BetaResponseClearToolUses20250919Edit: Codable {
+public struct BetaResponseClearToolUses20250919Edit: Codable, Sendable {
     /// Number of input tokens cleared by this edit.
     public var clearedInputTokens: Int
     /// Number of tool uses that were cleared.
@@ -82,8 +79,7 @@ extension BetaResponseClearToolUses20250919Edit {
     }
 }
 
-/// Typed representation of the `BetaResponseClearThinking20251015Edit` API schema.
-public struct BetaResponseClearThinking20251015Edit: Codable {
+public struct BetaResponseClearThinking20251015Edit: Codable, Sendable {
     /// Number of input tokens cleared by this edit.
     public var clearedInputTokens: Int
     /// Number of thinking turns that were cleared.
@@ -164,7 +160,7 @@ extension BetaResponseClearThinking20251015Edit {
 }
 
 /// The type of context management edit applied.
-public enum BetaResponseClearToolUses20250919EditType: String, CaseIterable, Codable {
+public enum BetaResponseClearToolUses20250919EditType: String, CaseIterable, Codable, Sendable {
     case clearToolUses20250919 = "clear_tool_uses_20250919"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -182,7 +178,7 @@ public enum BetaResponseClearToolUses20250919EditType: String, CaseIterable, Cod
 }
 
 /// The type of context management edit applied.
-public enum BetaResponseClearThinking20251015EditType: String, CaseIterable, Codable {
+public enum BetaResponseClearThinking20251015EditType: String, CaseIterable, Codable, Sendable {
     case clearThinking20251015 = "clear_thinking_20251015"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -3,9 +3,6 @@
 
 import Foundation
 
-// SharedBetaInference domain models
-
-/// Typed representation of the `BetaInferenceGeoFilter` API schema.
 public struct BetaInferenceGeoFilter: SdkOpenEnum {
     public let rawValue: String
 
@@ -16,7 +13,6 @@ public struct BetaInferenceGeoFilter: SdkOpenEnum {
     public static let us: Self = "us"
 }
 
-/// Typed representation of the `BetaInferenceGeo` API schema.
 public struct BetaInferenceGeo: SdkOpenEnum {
     public let rawValue: String
 

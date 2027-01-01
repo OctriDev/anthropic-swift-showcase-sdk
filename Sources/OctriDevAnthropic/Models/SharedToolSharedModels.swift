@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedTool domain models
-
-public indirect enum ToolChoice {
+public indirect enum ToolChoice: Sendable {
     case toolChoiceAuto(ToolChoiceAuto)
     case toolChoiceAny(ToolChoiceAny)
     case toolChoiceTool(ToolChoiceTool)
@@ -54,14 +52,13 @@ extension ToolChoice {
     }
 }
 
-/// Typed representation of the `Tool` API schema.
-public struct Tool: Codable {
+public struct Tool: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: String
     /// JSON schema for this tool's input. This defines the shape of the `input` that your tool accepts and that the
     /// model will produce.
     public var inputSchema: InputSchema
-    /// Optional API value serialized in the `type` wire field.
+    /// Type
     public var type: ToolTypeCustom?
     /// Description of what this tool does. Tool descriptions should be as detailed as possible. The more
     /// information that the model has about what the tool is and how to use it, the better it will perform. You can
@@ -76,12 +73,12 @@ public struct Tool: Codable {
     /// When false, streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When
     /// null (default), uses the default behavior based on beta headers.
     public var eagerInputStreaming: Bool?
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: JsonValue]]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -100,7 +97,7 @@ public struct Tool: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case type
         case cacheControl = "cache_control"
         case eagerInputStreaming = "eager_input_streaming"
@@ -170,7 +167,7 @@ extension Tool {
     }
 }
 
-public indirect enum ToolSearchToolRegex20251119CacheControl {
+public indirect enum ToolSearchToolRegex20251119CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -211,8 +208,8 @@ extension ToolSearchToolRegex20251119CacheControl {
 }
 
 /// The model will use any available tools.
-public struct ToolChoiceAny: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct ToolChoiceAny: Codable, Sendable {
+    /// Type
     public var type: ToolChoiceAnyType
     /// Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly
     /// one tool use.
@@ -240,8 +237,8 @@ extension ToolChoiceAny {
 }
 
 /// The model will not be allowed to use tools.
-public struct ToolChoiceNone: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct ToolChoiceNone: Codable, Sendable {
+    /// Type
     public var type: ToolChoiceNoneType
 
     enum CodingKeys: String, CodingKey {
@@ -262,13 +259,12 @@ extension ToolChoiceNone {
     }
 }
 
-/// Typed representation of the `ToolSearchToolBM25_20251119` API schema.
-public struct ToolSearchToolBM2520251119: Codable {
+public struct ToolSearchToolBM2520251119: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: ToolSearchToolBM2520251119Name
-    /// Required enumerated value serialized in the `type` wire field.
+    /// Type
     public var type: ToolSearchToolBM2520251119Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: ToolSearchToolBM2520251119CacheControl?
@@ -290,7 +286,7 @@ public struct ToolSearchToolBM2520251119: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -340,7 +336,7 @@ extension ToolSearchToolBM2520251119 {
     }
 }
 
-public indirect enum ToolSearchToolBM2520251119CacheControl {
+public indirect enum ToolSearchToolBM2520251119CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -381,10 +377,10 @@ extension ToolSearchToolBM2520251119CacheControl {
 }
 
 /// The model will use the specified tool with `tool_choice.name`.
-public struct ToolChoiceTool: Codable {
+public struct ToolChoiceTool: Codable, Sendable {
     /// The name of the tool to use.
     public var name: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ToolChoiceToolType
     /// Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly
     /// one tool use.
@@ -415,8 +411,8 @@ extension ToolChoiceTool {
 }
 
 /// The model will automatically decide whether to use tools.
-public struct ToolChoiceAuto: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct ToolChoiceAuto: Codable, Sendable {
+    /// Type
     public var type: ToolChoiceAutoType
     /// Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output at most
     /// one tool use.
@@ -443,13 +439,12 @@ extension ToolChoiceAuto {
     }
 }
 
-/// Typed representation of the `ToolSearchToolRegex_20251119` API schema.
-public struct ToolSearchToolRegex20251119: Codable {
+public struct ToolSearchToolRegex20251119: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: ToolSearchToolRegex20251119Name
-    /// Required enumerated value serialized in the `type` wire field.
+    /// Type
     public var type: ToolSearchToolRegex20251119Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: ToolSearchToolRegex20251119CacheControl?
@@ -471,7 +466,7 @@ public struct ToolSearchToolRegex20251119: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -521,7 +516,7 @@ extension ToolSearchToolRegex20251119 {
     }
 }
 
-public indirect enum ToolCacheControl {
+public indirect enum ToolCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -561,7 +556,6 @@ extension ToolCacheControl {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct ToolSearchToolBM2520251119Type: SdkOpenEnum {
     public let rawValue: String
 
@@ -572,7 +566,7 @@ public struct ToolSearchToolBM2520251119Type: SdkOpenEnum {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum ToolSearchToolBM2520251119Name: String, CaseIterable, Codable {
+public enum ToolSearchToolBM2520251119Name: String, CaseIterable, Codable, Sendable {
     case toolSearchToolBm25 = "tool_search_tool_bm25"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -589,9 +583,25 @@ public enum ToolSearchToolBM2520251119Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ToolChoiceAutoType: String, CaseIterable, Codable {
+public enum ToolChoiceAutoType: String, CaseIterable, Codable, Sendable {
     case auto
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+public enum ToolTypeCustom: String, CaseIterable, Codable, Sendable {
+    case custom
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

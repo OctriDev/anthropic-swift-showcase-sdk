@@ -3,15 +3,12 @@
 
 import Foundation
 
-// SharedBetaRequestTool domain models
-
-/// Typed representation of the `BetaRequestToolSearchToolResultBlock` API schema.
-public struct BetaRequestToolSearchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaRequestToolSearchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaRequestToolSearchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestToolSearchToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestToolSearchToolResultBlockCacheControl?
@@ -26,7 +23,7 @@ public struct BetaRequestToolSearchToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -70,17 +67,16 @@ extension BetaRequestToolSearchToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestToolResultBlock` API schema.
-public struct BetaRequestToolResultBlock: Codable {
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+public struct BetaRequestToolResultBlock: Codable, Sendable {
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestToolResultBlockCacheControl?
-    /// Optional API value serialized in the `content` wire field.
+    /// Content
     public var content: BetaRequestToolResultBlockContent?
-    /// Optional `boolean` value serialized in the `is_error` wire field.
+    /// Is Error
     public var isError: Bool?
     /// For a toolset member tool_result, the toolset family of the paired tool_use.
     public var toolsetName: String?
@@ -97,7 +93,7 @@ public struct BetaRequestToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case toolsetName = "toolset_name"
     }
@@ -150,7 +146,7 @@ extension BetaRequestToolResultBlock {
     }
 }
 
-public indirect enum BetaRequestToolReferenceBlockCacheControl {
+public indirect enum BetaRequestToolReferenceBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -190,7 +186,7 @@ extension BetaRequestToolReferenceBlockCacheControl {
     }
 }
 
-public indirect enum BetaRequestToolResultBlockCacheControl {
+public indirect enum BetaRequestToolResultBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -230,7 +226,7 @@ extension BetaRequestToolResultBlockCacheControl {
     }
 }
 
-public indirect enum BetaRequestToolUseBlockCacheControl {
+public indirect enum BetaRequestToolUseBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -272,10 +268,10 @@ extension BetaRequestToolUseBlockCacheControl {
 
 /// Mid-conversation directive to withdraw a tool. ``tool`` references a tool (or MCP toolset) by name from the
 /// request's ``tools``; it is no longer offered to the model from this point in the conversation onward.
-public struct BetaRequestToolRemovalBlock: Codable {
-    /// Required API value serialized in the `tool` wire field.
+public struct BetaRequestToolRemovalBlock: Codable, Sendable {
+    /// Tool
     public var tool: BetaRequestToolRemovalBlockTool
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestToolRemovalBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestToolRemovalBlockCacheControl?
@@ -289,7 +285,7 @@ public struct BetaRequestToolRemovalBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -327,11 +323,10 @@ extension BetaRequestToolRemovalBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestToolSearchToolSearchResultBlock` API schema.
-public struct BetaRequestToolSearchToolSearchResultBlock: Codable {
-    /// Required array value serialized in the `tool_references` wire field.
+public struct BetaRequestToolSearchToolSearchResultBlock: Codable, Sendable {
+    /// Tool References
     public var toolReferences: [BetaRequestToolReferenceBlock]
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestToolSearchToolSearchResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -366,7 +361,7 @@ extension BetaRequestToolSearchToolSearchResultBlock {
     }
 }
 
-public indirect enum BetaRequestToolResultBlockContent {
+public indirect enum BetaRequestToolResultBlockContent: Sendable {
     case stringValue(String)
     case betaRequestToolResultBlockContentItemList([BetaRequestToolResultBlockContentItem])
 }
@@ -399,7 +394,7 @@ extension BetaRequestToolResultBlockContent: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum BetaRequestToolRemovalBlockCacheControl {
+public indirect enum BetaRequestToolRemovalBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -439,8 +434,7 @@ extension BetaRequestToolRemovalBlockCacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestToolUseBlockType: String, CaseIterable, Codable {
+public enum BetaRequestToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case toolUse = "tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -457,8 +451,7 @@ public enum BetaRequestToolUseBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestToolSearchToolResultErrorType: String, CaseIterable, Codable {
+public enum BetaRequestToolSearchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolResultError = "tool_search_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -475,8 +468,7 @@ public enum BetaRequestToolSearchToolResultErrorType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestToolRemovalBlockType: String, CaseIterable, Codable {
+public enum BetaRequestToolRemovalBlockType: String, CaseIterable, Codable, Sendable {
     case toolRemoval = "tool_removal"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -493,8 +485,7 @@ public enum BetaRequestToolRemovalBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestToolReferenceBlockType: String, CaseIterable, Codable {
+public enum BetaRequestToolReferenceBlockType: String, CaseIterable, Codable, Sendable {
     case toolReference = "tool_reference"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -511,8 +502,7 @@ public enum BetaRequestToolReferenceBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestToolAdditionBlockType: String, CaseIterable, Codable {
+public enum BetaRequestToolAdditionBlockType: String, CaseIterable, Codable, Sendable {
     case toolAddition = "tool_addition"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -529,8 +519,7 @@ public enum BetaRequestToolAdditionBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolResult = "tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -547,8 +536,7 @@ public enum BetaRequestToolResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestToolSearchToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestToolSearchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolResult = "tool_search_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -565,8 +553,7 @@ public enum BetaRequestToolSearchToolResultBlockType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestToolSearchToolSearchResultBlockType: String, CaseIterable, Codable {
+public enum BetaRequestToolSearchToolSearchResultBlockType: String, CaseIterable, Codable, Sendable {
     case toolSearchToolSearchResult = "tool_search_tool_search_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

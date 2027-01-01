@@ -10,7 +10,7 @@ import Foundation
 public enum BetaOrganizationsAnalyticsCostReportMethods {}
 
 extension BetaOrganizationsAnalyticsCostReportMethods {
-    public struct RetrieveBetaOrganizationsAnalyticsCostReportOptions: Codable {
+    public struct RetrieveBetaOrganizationsAnalyticsCostReportOptions: Codable, Sendable {
         public var startingAt: Date
         public var endingAt: Date?
         public var bucketWidth: RetrieveBetaOrganizationsAnalyticsCostReportBucketWidth?
@@ -234,7 +234,7 @@ extension BetaOrganizationsAnalyticsCostReportMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsAnalyticsCostReportPage {
+    public struct RetrieveBetaOrganizationsAnalyticsCostReportPage: Sendable {
         public let data: BetaAnalyticsCostBucketedResponse
         public let items: [BetaAnalyticsCostReportTimeBucket]
         public let hasMore: Bool

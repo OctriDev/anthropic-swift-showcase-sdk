@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SkillsBetaTrue domain models
-
-/// Typed representation of the `BetaBody_create_skill_v1_skills_post` API schema.
-public struct BetaBodyCreateSkillV1SkillsPost: Codable {
+public struct BetaBodyCreateSkillV1SkillsPost: Codable, Sendable {
     /// Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md
     /// file at the root of that directory.
     public var files: [Data]
@@ -22,7 +19,7 @@ public struct BetaBodyCreateSkillV1SkillsPost: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case displayName = "display_name"
     }
 
@@ -51,7 +48,7 @@ extension BetaBodyCreateSkillV1SkillsPost {
 }
 
 /// Claude.ai activity metrics for a single skill on a given day.
-public struct BetaAnalyticsSkillChatMetrics: Codable {
+public struct BetaAnalyticsSkillChatMetrics: Codable, Sendable {
     /// Number of distinct conversations in which the skill was used. A skill counts as used only when it is
     /// explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its
     /// instructions into context as part of that activation. Skills that are merely installed or listed as
@@ -76,7 +73,7 @@ extension BetaAnalyticsSkillChatMetrics {
 }
 
 /// Office Agent activity metrics for a single skill on a given day within one Office product.
-public struct BetaAnalyticsSkillOfficeProductMetrics: Codable {
+public struct BetaAnalyticsSkillOfficeProductMetrics: Codable, Sendable {
     /// Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is
     /// explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its
     /// instructions into context as part of that activation. Skills that are merely installed or listed as
@@ -100,8 +97,7 @@ extension BetaAnalyticsSkillOfficeProductMetrics {
     }
 }
 
-/// Typed representation of the `BetaListSkillsResponse` API schema.
-public struct BetaListSkillsResponse: Codable, SdkResource {
+public struct BetaListSkillsResponse: Codable, Sendable, SdkResource {
     /// List of skills.
     public var data: [BetaSkill]
     /// Token for fetching the next page of results. If `null`, there are no more results available. Pass this value
@@ -129,7 +125,7 @@ extension BetaListSkillsResponse {
 }
 
 /// Per-skill activity data for a given day.
-public struct BetaAnalyticsSkillActivity: Codable {
+public struct BetaAnalyticsSkillActivity: Codable, Sendable {
     /// Claude.ai activity metrics for a single skill on a given day.
     public var chatMetrics: BetaAnalyticsSkillChatMetrics
     /// Claude Code activity metrics for a single skill on a given day.
@@ -281,7 +277,7 @@ extension BetaAnalyticsSkillActivity {
 }
 
 /// Cowork activity metrics for a single skill on a given day.
-public struct BetaAnalyticsSkillCoworkMetrics: Codable {
+public struct BetaAnalyticsSkillCoworkMetrics: Codable, Sendable {
     /// Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is
     /// explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its
     /// instructions into context as part of that activation. Skills that are merely installed or listed as
@@ -306,8 +302,8 @@ extension BetaAnalyticsSkillCoworkMetrics {
 }
 
 /// Response for GET /v1/organizations/analytics/skills.
-public struct BetaAnalyticsSkillsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaAnalyticsSkillsResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaAnalyticsSkillActivity]
     /// Opaque cursor for the next page, or null if no more results
     public var nextPage: String?
@@ -333,7 +329,7 @@ extension BetaAnalyticsSkillsResponse {
 }
 
 /// Office Agent activity metrics for a single skill on a given day, broken out by Office product.
-public struct BetaAnalyticsSkillOfficeMetrics: Codable {
+public struct BetaAnalyticsSkillOfficeMetrics: Codable, Sendable {
     /// Office Agent activity metrics for a single skill on a given day within one Office product.
     public var excel: BetaAnalyticsSkillOfficeProductMetrics
     /// Office Agent activity metrics for a single skill on a given day within one Office product.
@@ -374,7 +370,7 @@ extension BetaAnalyticsSkillOfficeMetrics {
 }
 
 /// Claude Code activity metrics for a single skill on a given day.
-public struct BetaAnalyticsSkillClaudeCodeMetrics: Codable {
+public struct BetaAnalyticsSkillClaudeCodeMetrics: Codable, Sendable {
     /// Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is
     /// explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its
     /// instructions into context as part of that activation. Skills that are merely installed or listed as
@@ -398,7 +394,6 @@ extension BetaAnalyticsSkillClaudeCodeMetrics {
     }
 }
 
-/// Optional enumerated value serialized in the `share_status` wire field.
 public struct BetaAnalyticsSkillActivityShareStatusPreset: SdkOpenEnum {
     public let rawValue: String
 
@@ -419,8 +414,7 @@ public struct ListBetaOrganizationsAnalyticsSkillsGroupBy: SdkOpenEnum {
     public static let userId: Self = "user_id"
 }
 
-/// Optional `string` value serialized in the `currency` wire field.
-public enum BetaAnalyticsSkillActivityCurrencyUsd: String, CaseIterable, Codable {
+public enum BetaAnalyticsSkillActivityCurrencyUsd: String, CaseIterable, Codable, Sendable {
     case usd = "USD"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

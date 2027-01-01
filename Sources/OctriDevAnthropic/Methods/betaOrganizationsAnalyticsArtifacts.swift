@@ -154,7 +154,7 @@ extension BetaOrganizationsAnalyticsArtifactsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsAnalyticsArtifactsPage {
+    public struct ListBetaOrganizationsAnalyticsArtifactsPage: Sendable {
         public let data: BetaAnalyticsArtifactsResponse
         public let items: [BetaAnalyticsArtifactActivity]
         public let hasMore: Bool

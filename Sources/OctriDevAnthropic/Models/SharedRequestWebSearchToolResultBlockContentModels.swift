@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestWeb domain models
-
-public indirect enum RequestWebSearchToolResultBlockContent {
+public indirect enum RequestWebSearchToolResultBlockContent: Sendable {
     case requestWebSearchResultBlockList([RequestWebSearchResultBlock])
     case requestWebSearchToolResultError(RequestWebSearchToolResultError)
 }
@@ -34,8 +32,7 @@ extension RequestWebSearchToolResultBlockContent: Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestWebFetchToolResultErrorType: String, CaseIterable, Codable {
+public enum RequestWebFetchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case webFetchToolResultError = "web_fetch_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -52,8 +49,7 @@ public enum RequestWebFetchToolResultErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestWebSearchToolResultBlockType: String, CaseIterable, Codable {
+public enum RequestWebSearchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case webSearchToolResult = "web_search_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -70,8 +66,7 @@ public enum RequestWebSearchToolResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestWebFetchToolResultBlockType: String, CaseIterable, Codable {
+public enum RequestWebFetchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case webFetchToolResult = "web_fetch_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -88,8 +83,7 @@ public enum RequestWebFetchToolResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestWebSearchToolResultErrorType: String, CaseIterable, Codable {
+public enum RequestWebSearchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case webSearchToolResultError = "web_search_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -106,8 +100,7 @@ public enum RequestWebSearchToolResultErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestWebFetchResultBlockType: String, CaseIterable, Codable {
+public enum RequestWebFetchResultBlockType: String, CaseIterable, Codable, Sendable {
     case webFetchResult = "web_fetch_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -124,8 +117,7 @@ public enum RequestWebFetchResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestWebSearchResultBlockType: String, CaseIterable, Codable {
+public enum RequestWebSearchResultBlockType: String, CaseIterable, Codable, Sendable {
     case webSearchResult = "web_search_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -142,8 +134,7 @@ public enum RequestWebSearchResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestWebSearchResultLocationCitationType: String, CaseIterable, Codable {
+public enum RequestWebSearchResultLocationCitationType: String, CaseIterable, Codable, Sendable {
     case webSearchResultLocation = "web_search_result_location"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

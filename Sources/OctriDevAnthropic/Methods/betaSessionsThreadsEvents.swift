@@ -108,7 +108,7 @@ extension BetaSessionsThreadsEventsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaSessionsThreadsEventsPage {
+    public struct ListBetaSessionsThreadsEventsPage: Sendable {
         public let data: BetaManagedAgentsListSessionThreadEvents
         public let items: [BetaManagedAgentsSessionEvent]
         public let hasMore: Bool

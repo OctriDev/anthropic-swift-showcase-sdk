@@ -119,7 +119,7 @@ extension BetaTunnelsCertificatesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaTunnelsCertificatesPage {
+    public struct ListBetaTunnelsCertificatesPage: Sendable {
         public let data: BetaListTunnelCertificatesResponse
         public let items: [BetaTunnelCertificate]
         public let hasMore: Bool

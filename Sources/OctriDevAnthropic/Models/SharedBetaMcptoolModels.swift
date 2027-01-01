@@ -3,13 +3,11 @@
 
 import Foundation
 
-// SharedBetaMcptool domain models
-
 /// Configuration for a specific tool in an MCP toolset.
-public struct BetaMCPToolConfig: Codable {
-    /// Optional `boolean` value serialized in the `defer_loading` wire field.
+public struct BetaMCPToolConfig: Codable, Sendable {
+    /// Defer Loading
     public var deferLoading: Bool?
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+    /// Enabled
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -32,10 +30,10 @@ extension BetaMCPToolConfig {
 }
 
 /// Default configuration for tools in an MCP toolset.
-public struct BetaMCPToolDefaultConfig: Codable {
-    /// Optional `boolean` value serialized in the `defer_loading` wire field.
+public struct BetaMCPToolDefaultConfig: Codable, Sendable {
+    /// Defer Loading
     public var deferLoading: Bool?
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+    /// Enabled
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {

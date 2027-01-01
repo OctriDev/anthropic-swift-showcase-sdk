@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedThinking domain models
-
-public indirect enum ThinkingConfigParam {
+public indirect enum ThinkingConfigParam: Sendable {
     case thinkingConfigEnabled(ThinkingConfigEnabled)
     case thinkingConfigDisabled(ThinkingConfigDisabled)
     case thinkingConfigAdaptive(ThinkingConfigAdaptive)
@@ -51,9 +49,8 @@ extension ThinkingConfigParam {
     }
 }
 
-/// Typed representation of the `ThinkingConfigDisabled` API schema.
-public struct ThinkingConfigDisabled: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct ThinkingConfigDisabled: Codable, Sendable {
+    /// Type
     public var type: ThinkingConfigDisabledType
 
     enum CodingKeys: String, CodingKey {
@@ -74,9 +71,8 @@ extension ThinkingConfigDisabled {
     }
 }
 
-/// Typed representation of the `ThinkingConfigAdaptive` API schema.
-public struct ThinkingConfigAdaptive: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct ThinkingConfigAdaptive: Codable, Sendable {
+    /// Type
     public var type: ThinkingConfigAdaptiveType
     /// Controls how thinking content appears in the response. When set to `summarized`, thinking is returned
     /// normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn
@@ -91,7 +87,7 @@ public struct ThinkingConfigAdaptive: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case display
     }
 
@@ -125,13 +121,12 @@ extension ThinkingConfigAdaptive {
     }
 }
 
-/// Typed representation of the `ThinkingConfigEnabled` API schema.
-public struct ThinkingConfigEnabled: Codable {
+public struct ThinkingConfigEnabled: Codable, Sendable {
     /// Determines how many tokens Claude can use for its internal reasoning process. Larger budgets can enable more
     /// thorough analysis for complex problems, improving response quality. Must be ≥1024 and less than
     /// `max_tokens`. See extended thinking for details.
     public var budgetTokens: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ThinkingConfigEnabledType
     /// Controls how thinking content appears in the response. When set to `summarized`, thinking is returned
     /// normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn
@@ -147,7 +142,7 @@ public struct ThinkingConfigEnabled: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case display
     }
 
@@ -203,7 +198,6 @@ extension ThinkingConfigEnabled {
     }
 }
 
-/// Typed representation of the `ThinkingDisplayMode` API schema.
 public struct ThinkingDisplayMode: SdkOpenEnum {
     public let rawValue: String
 
@@ -213,8 +207,7 @@ public struct ThinkingDisplayMode: SdkOpenEnum {
     public static let omitted: Self = "omitted"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ThinkingConfigDisabledType: String, CaseIterable, Codable {
+public enum ThinkingConfigDisabledType: String, CaseIterable, Codable, Sendable {
     case disabled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -231,8 +224,7 @@ public enum ThinkingConfigDisabledType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ThinkingConfigEnabledType: String, CaseIterable, Codable {
+public enum ThinkingConfigEnabledType: String, CaseIterable, Codable, Sendable {
     case enabled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -249,8 +241,7 @@ public enum ThinkingConfigEnabledType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ThinkingConfigAdaptiveType: String, CaseIterable, Codable {
+public enum ThinkingConfigAdaptiveType: String, CaseIterable, Codable, Sendable {
     case adaptive
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

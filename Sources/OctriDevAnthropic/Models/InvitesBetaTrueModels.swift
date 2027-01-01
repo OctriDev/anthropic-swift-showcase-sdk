@@ -3,10 +3,7 @@
 
 import Foundation
 
-// InvitesBetaTrue domain models
-
-/// Typed representation of the `BetaCreateInviteParams` API schema.
-public struct BetaCreateInviteParams: Codable {
+public struct BetaCreateInviteParams: Codable, Sendable {
     /// Email of the User.
     public var email: String
     /// Role for the invited User. The accepted values depend on the organization type. Console and API
@@ -48,9 +45,8 @@ extension BetaCreateInviteParams {
     }
 }
 
-/// Typed representation of the `BetaListResponse_InviteSchema_` API schema.
-public struct BetaListResponseInviteSchema: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaListResponseInviteSchema: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaInviteSchema]
     /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
     public var firstId: String?

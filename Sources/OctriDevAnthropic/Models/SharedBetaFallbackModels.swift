@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaFallback domain models
-
-public indirect enum BetaFallbackConfigV2Thinking {
+public indirect enum BetaFallbackConfigV2Thinking: Sendable {
     case betaThinkingConfigEnabled(BetaThinkingConfigEnabled)
     case betaThinkingConfigDisabled(BetaThinkingConfigDisabled)
     case betaThinkingConfigAdaptive(BetaThinkingConfigAdaptive)
@@ -51,7 +49,7 @@ extension BetaFallbackConfigV2Thinking {
     }
 }
 
-public indirect enum BetaFallbackCreditUsageStatus {
+public indirect enum BetaFallbackCreditUsageStatus: Sendable {
     case betaFallbackCreditRedeemed(BetaFallbackCreditRedeemed)
     case betaFallbackCreditNotApplied(BetaFallbackCreditNotApplied)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -95,11 +93,11 @@ extension BetaFallbackCreditUsageStatus {
 }
 
 /// The `from` model declined for policy reasons.
-public struct BetaFallbackRefusalTrigger: Codable {
+public struct BetaFallbackRefusalTrigger: Codable, Sendable {
     /// The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't
     /// map to a named category. Same vocabulary as `stop_details.category`.
     public var category: BetaRefusalCategory?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaFallbackRefusalTriggerType
 
     enum CodingKeys: String, CodingKey {
@@ -124,11 +122,11 @@ extension BetaFallbackRefusalTrigger {
 }
 
 /// No reprice was applied; ``reason`` says why.
-public struct BetaFallbackCreditNotApplied: Codable {
+public struct BetaFallbackCreditNotApplied: Codable, Sendable {
     /// Why the reprice was not applied. A closed enum; additions to the redemption-check vocabulary arrive as
     /// deliberate schema updates.
     public var reason: BetaFallbackCreditNotAppliedReason
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaFallbackCreditNotAppliedType
     /// Request fields to remove before retrying, so the retry can redeem this token. Present exactly when `reason`
     /// is `variant_fields_present` — never null, never an empty array; absent otherwise. Fields are named only from
@@ -166,8 +164,8 @@ extension BetaFallbackCreditNotApplied {
 }
 
 /// The reprice was applied: the retry is billed as if the conversation had been on the retry model all along.
-public struct BetaFallbackCreditRedeemed: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaFallbackCreditRedeemed: Codable, Sendable {
+    /// Type
     public var type: BetaFallbackCreditRedeemedType
 
     enum CodingKeys: String, CodingKey {
@@ -192,7 +190,7 @@ extension BetaFallbackCreditRedeemed {
 /// fallback-credit-2026-07-01``; without that header the field accepts the bare string only. The bare string and
 /// the mode-less object are equivalent (both select ``strict``), so wrapping an existing token changes nothing by
 /// itself.
-public struct BetaFallbackCreditTokenParam: Codable {
+public struct BetaFallbackCreditTokenParam: Codable, Sendable {
     /// The opaque `fallback_credit_token` from a prior refusal's `stop_details` — the same string the bare-string
     /// form carries.
     public var token: String
@@ -227,16 +225,14 @@ extension BetaFallbackCreditTokenParam {
 /// One entry in the `fallbacks` chain on a `/v1/messages` request. `model` is required. The override fields
 /// (`max_tokens`, `thinking`, `output_config`, and `speed`) set the corresponding parameter for this attempt only
 /// and are validated as if the request were made to `model`. Any other key is rejected at parse time.
-public struct BetaFallbackConfigV2: Codable {
+public struct BetaFallbackConfigV2: Codable, Sendable {
     /// The model that will complete your prompt. See models for additional details and options.
     public var model: Model
-    /// Optional `integer` value serialized in the `max_tokens` wire field.
+    /// Max Tokens
     public var maxTokens: Int?
-    /// Optional API value serialized in the `output_config` wire field.
     public var outputConfig: BetaOutputConfig?
-    /// Optional API value serialized in the `speed` wire field.
     public var speed: BetaSpeed?
-    /// Optional API value serialized in the `thinking` wire field.
+    /// Thinking
     public var thinking: BetaFallbackConfigV2Thinking?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -252,7 +248,7 @@ public struct BetaFallbackConfigV2: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case maxTokens = "max_tokens"
         case outputConfig = "output_config"
         case speed
@@ -304,7 +300,7 @@ extension BetaFallbackConfigV2 {
 /// Token usage for the fallback-model attempt of a server-side fallback request. Produced in place of a `message`
 /// entry for whichever hop served the response. A declined hop produces the existing `message` entry. Whether a
 /// fallback model served the response is signalled by the presence of this entry in `usage.iterations`.
-public struct BetaFallbackMessageIterationUsage: Codable {
+public struct BetaFallbackMessageIterationUsage: Codable, Sendable {
     /// Breakdown of cached tokens by TTL
     public var cacheCreation: BetaCacheCreation?
     /// The number of input tokens used to create the cache entry.
@@ -437,7 +433,7 @@ extension BetaFallbackMessageIterationUsage {
 }
 
 /// Outcome of the ``fallback_credit_token`` presented on this request.
-public struct BetaFallbackCreditUsage: Codable {
+public struct BetaFallbackCreditUsage: Codable, Sendable {
     /// Whether the fallback-credit reprice was applied to this response's billing. A union discriminated on `type`.
     /// `redeemed`: the retry is billed as if the conversation had been on the retry model all along — including
     /// when the resulting shift is zero because there was nothing to move. `not_applied`: no reprice was applied;
@@ -461,7 +457,7 @@ extension BetaFallbackCreditUsage {
 }
 
 /// Usage for the fallback-model attempt that served the response
-public enum BetaFallbackMessageIterationUsageType: String, CaseIterable, Codable {
+public enum BetaFallbackMessageIterationUsageType: String, CaseIterable, Codable, Sendable {
     case fallbackMessage = "fallback_message"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -513,8 +509,7 @@ public struct BetaFallbackCreditNotAppliedReason: SdkOpenEnum {
     public static let wrongWorkspace: Self = "wrong_workspace"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaFallbackCreditNotAppliedType: String, CaseIterable, Codable {
+public enum BetaFallbackCreditNotAppliedType: String, CaseIterable, Codable, Sendable {
     case notApplied = "not_applied"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -531,8 +526,7 @@ public enum BetaFallbackCreditNotAppliedType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaFallbackRefusalTriggerType: String, CaseIterable, Codable {
+public enum BetaFallbackRefusalTriggerType: String, CaseIterable, Codable, Sendable {
     case refusal
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -549,8 +543,7 @@ public enum BetaFallbackRefusalTriggerType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaFallbackCreditRedeemedType: String, CaseIterable, Codable {
+public enum BetaFallbackCreditRedeemedType: String, CaseIterable, Codable, Sendable {
     case redeemed
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

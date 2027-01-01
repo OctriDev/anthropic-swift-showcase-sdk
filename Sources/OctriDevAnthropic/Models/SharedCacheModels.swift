@@ -3,11 +3,8 @@
 
 import Foundation
 
-// SharedCache domain models
-
-/// Typed representation of the `CacheControlEphemeral` API schema.
-public struct CacheControlEphemeral: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct CacheControlEphemeral: Codable, Sendable {
+    /// Type
     public var type: CacheControlEphemeralType
     /// The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes -
     /// `1h`: 1 hour Defaults to `5m`. See prompt caching pricing for details.
@@ -34,8 +31,7 @@ extension CacheControlEphemeral {
     }
 }
 
-/// Typed representation of the `CacheCreation` API schema.
-public struct CacheCreation: Codable {
+public struct CacheCreation: Codable, Sendable {
     /// The number of input tokens used to create the 1 hour cache entry.
     public var ephemeral1hInputTokens: Int
     /// The number of input tokens used to create the 5 minute cache entry.
@@ -107,8 +103,7 @@ public struct CacheControlEphemeralTtl: SdkOpenEnum {
     public static let value1h: Self = "1h"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum CacheControlEphemeralType: String, CaseIterable, Codable {
+public enum CacheControlEphemeralType: String, CaseIterable, Codable, Sendable {
     case ephemeral
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

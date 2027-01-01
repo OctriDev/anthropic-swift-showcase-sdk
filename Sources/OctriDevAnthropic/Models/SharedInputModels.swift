@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedInput domain models
-
-public indirect enum InputContentBlock {
+public indirect enum InputContentBlock: Sendable {
     case requestTextBlock(RequestTextBlock)
     case requestImageBlock(RequestImageBlock)
     case requestDocumentBlock(RequestDocumentBlock)
@@ -121,7 +119,7 @@ extension InputContentBlock {
     }
 }
 
-public indirect enum InputMessageContent {
+public indirect enum InputMessageContent: Sendable {
     case stringValue(String)
     case inputContentBlockList([InputContentBlock])
 }
@@ -154,11 +152,10 @@ extension InputMessageContent: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `InputMessage` API schema.
-public struct InputMessage: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct InputMessage: Codable, Sendable {
+    /// Content
     public var content: InputMessageContent
-    /// Required enumerated value serialized in the `role` wire field.
+    /// Role
     public var role: InputMessageRole
 
     enum CodingKeys: String, CodingKey {
@@ -180,13 +177,12 @@ extension InputMessage {
     }
 }
 
-/// Typed representation of the `InputSchema` API schema.
-public struct InputSchema: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct InputSchema: Codable, Sendable {
+    /// Type
     public var type: InputSchemaType
-    /// Optional object value serialized in the `properties` wire field.
+    /// Properties
     public var properties: [String: JSONValue]?
-    /// Optional array value serialized in the `required` wire field.
+    /// Required
     public var required: [String]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -200,7 +196,7 @@ public struct InputSchema: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case properties
         case required
     }
@@ -241,7 +237,6 @@ extension InputSchema {
     }
 }
 
-/// Required enumerated value serialized in the `role` wire field.
 public struct InputMessageRole: SdkOpenEnum {
     public let rawValue: String
 
@@ -252,8 +247,7 @@ public struct InputMessageRole: SdkOpenEnum {
     public static let system: Self = "system"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum InputSchemaType: String, CaseIterable, Codable {
+public enum InputSchemaType: String, CaseIterable, Codable, Sendable {
     case object
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

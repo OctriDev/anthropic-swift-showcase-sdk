@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SessionsBetaTrue domain models
-
-public indirect enum BetaManagedAgentsCreateSessionAgentUnionParams {
+public indirect enum BetaManagedAgentsCreateSessionAgentUnionParams: Sendable {
     case stringValue(String)
     case betaManagedAgentsCreateSessionAgentUnionParamsChoice(BetaManagedAgentsCreateSessionAgentUnionParamsChoice)
 }
@@ -38,7 +36,7 @@ extension BetaManagedAgentsCreateSessionAgentUnionParams: ExpressibleByStringLit
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum BetaManagedAgentsSessionInitialEventParams {
+public indirect enum BetaManagedAgentsSessionInitialEventParams: Sendable {
     case betaManagedAgentsUserMessageEventParams(BetaManagedAgentsUserMessageEventParams)
     case betaManagedAgentsUserDefineOutcomeEventParams(BetaManagedAgentsUserDefineOutcomeEventParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -86,7 +84,7 @@ extension BetaManagedAgentsSessionInitialEventParams {
     }
 }
 
-public indirect enum BetaManagedAgentsCreateSessionAgentUnionParamsChoice {
+public indirect enum BetaManagedAgentsCreateSessionAgentUnionParamsChoice: Sendable {
     case betaManagedAgentsAgentParams(BetaManagedAgentsAgentParams)
     case betaManagedAgentsAgentWithOverridesParams(BetaManagedAgentsAgentWithOverridesParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -132,8 +130,7 @@ extension BetaManagedAgentsCreateSessionAgentUnionParamsChoice {
 
 /// Reference to an `agent` plus optional configuration overrides. Each provided field replaces the agent's value
 /// for the caller's use; the agent resource is unchanged.
-public struct BetaManagedAgentsAgentWithOverridesParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsAgentWithOverridesParams: Codable, Sendable {
     public var type: BetaManagedAgentsAgentWithOverridesParamsType
     /// The `agent` ID.
     public var id: String
@@ -169,7 +166,7 @@ public struct BetaManagedAgentsAgentWithOverridesParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case system
     }
 
@@ -238,7 +235,7 @@ extension BetaManagedAgentsAgentWithOverridesParams {
 }
 
 /// Paginated list of sessions.
-public struct BetaManagedAgentsListSessions: Codable, SdkResource {
+public struct BetaManagedAgentsListSessions: Codable, Sendable, SdkResource {
     /// List of sessions.
     public var data: [BetaManagedAgentsSession]?
     /// Opaque cursor for the next page. Null when no more results.
@@ -271,7 +268,7 @@ extension BetaManagedAgentsListSessions {
 }
 
 /// Request parameters for creating a `session`.
-public struct BetaManagedAgentsCreateSessionParams: Codable {
+public struct BetaManagedAgentsCreateSessionParams: Codable, Sendable {
     /// Agent identifier. Accepts the `agent` ID string, which pins the latest version for the session, or an
     /// `agent` object with both id and version specified.
     public var agent: BetaManagedAgentsCreateSessionAgentUnionParams
@@ -308,7 +305,7 @@ public struct BetaManagedAgentsCreateSessionParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case title
     }
 
@@ -366,8 +363,7 @@ extension BetaManagedAgentsCreateSessionParams {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsAgentWithOverridesParamsType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsAgentWithOverridesParamsType: String, CaseIterable, Codable, Sendable {
     case agentWithOverrides = "agent_with_overrides"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

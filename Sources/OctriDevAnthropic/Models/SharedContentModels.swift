@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedContent domain models
-
-public indirect enum ContentBlock {
+public indirect enum ContentBlock: Sendable {
     case responseTextBlock(ResponseTextBlock)
     case responseThinkingBlock(ResponseThinkingBlock)
     case responseRedactedThinkingBlock(ResponseRedactedThinkingBlock)
@@ -91,7 +89,7 @@ extension ContentBlock {
     }
 }
 
-public indirect enum ContentBlockSourceContentItem {
+public indirect enum ContentBlockSourceContentItem: Sendable {
     case requestTextBlock(RequestTextBlock)
     case requestImageBlock(RequestImageBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -134,7 +132,7 @@ extension ContentBlockSourceContentItem {
     }
 }
 
-public indirect enum ContentBlockSourceContent {
+public indirect enum ContentBlockSourceContent: Sendable {
     case stringValue(String)
     case contentBlockSourceContentItemList([ContentBlockSourceContentItem])
 }
@@ -167,11 +165,10 @@ extension ContentBlockSourceContent: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `ContentBlockSource` API schema.
-public struct ContentBlockSource: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct ContentBlockSource: Codable, Sendable {
+    /// Content
     public var content: ContentBlockSourceContent
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ContentBlockSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -195,8 +192,7 @@ extension ContentBlockSource {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ContentBlockSourceType: String, CaseIterable, Codable {
+public enum ContentBlockSourceType: String, CaseIterable, Codable, Sendable {
     case content
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

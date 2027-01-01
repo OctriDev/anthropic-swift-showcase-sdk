@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsMeNamespace {
+public final class BetaOrganizationsMeNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieve information about the organization associated with the authenticated API key.
+    /// Retrieve information about the organization associated with the authenticated API key.
     public func retrieve(requestOptions: RequestOptions? = nil) async throws -> BetaOrganizationSchema {
         return try await BetaOrganizationsMeMethods.retrieveBetaOrganizationsMe(
             config: config,

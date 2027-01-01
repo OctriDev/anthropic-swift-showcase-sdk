@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Environments domain models
-
-public indirect enum BetaPublicEnvironmentUpdateRequestConfig {
+public indirect enum BetaPublicEnvironmentUpdateRequestConfig: Sendable {
     case betaCloudConfigParams(BetaCloudConfigParams)
     case betaSelfHostedConfigParams(BetaSelfHostedConfigParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -49,7 +47,7 @@ extension BetaPublicEnvironmentUpdateRequestConfig {
 }
 
 /// Public API request to update an environment (without org/account fields).
-public struct BetaPublicEnvironmentUpdateRequest: Codable {
+public struct BetaPublicEnvironmentUpdateRequest: Codable, Sendable {
     /// Updated environment configuration
     public var config: BetaPublicEnvironmentUpdateRequestConfig?
     /// Updated description of the environment. Omit to preserve; null clears to null; an empty string is stored as
@@ -74,7 +72,7 @@ public struct BetaPublicEnvironmentUpdateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case config
         case description
         case name
@@ -122,7 +120,7 @@ extension BetaPublicEnvironmentUpdateRequest {
 }
 
 /// Response after deleting an environment.
-public struct BetaEnvironmentDeleteResponse: Codable, SdkResource {
+public struct BetaEnvironmentDeleteResponse: Codable, Sendable, SdkResource {
     /// Environment identifier
     public var id: String
     /// The type of response
@@ -148,7 +146,6 @@ extension BetaEnvironmentDeleteResponse {
     }
 }
 
-/// Optional enumerated value serialized in the `scope` wire field.
 public struct BetaPublicEnvironmentUpdateRequestScopePreset: SdkOpenEnum {
     public let rawValue: String
 

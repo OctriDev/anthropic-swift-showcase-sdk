@@ -85,7 +85,7 @@ extension BetaOrganizationsRbacRolesMethods {
         ) { $0.items }
     }
 
-    public struct PermissionsBetaOrganizationsRbacRolesPage {
+    public struct PermissionsBetaOrganizationsRbacRolesPage: Sendable {
         public let data: BetaRbacRolePermissionList
         public let items: [BetaRbacRolePermission]
         public let hasMore: Bool

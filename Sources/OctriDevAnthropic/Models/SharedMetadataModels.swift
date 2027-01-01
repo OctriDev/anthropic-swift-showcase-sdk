@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Shared domain models
-
-/// Typed representation of the `Metadata` API schema.
-public struct Metadata: Codable {
+public struct Metadata: Codable, Sendable {
     /// An external identifier for the user who is associated with the request. This should be a uuid, hash value,
     /// or other opaque identifier. Anthropic may use this id to help detect abuse. Do not include any identifying
     /// information such as name, email address, or phone number.
@@ -19,7 +16,7 @@ public struct Metadata: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case userId = "user_id"
     }
 
@@ -44,11 +41,10 @@ extension Metadata {
     }
 }
 
-/// Typed representation of the `PermissionError` API schema.
-public struct PermissionError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct PermissionError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: PermissionErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -72,20 +68,19 @@ extension PermissionError {
     }
 }
 
-/// Typed representation of the `MemoryTool_20250818` API schema.
-public struct MemoryTool20250818: Codable {
+public struct MemoryTool20250818: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: MemoryTool20250818Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: MemoryTool20250818Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: MemoryTool20250818CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: JsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -103,7 +98,7 @@ public struct MemoryTool20250818: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -184,8 +179,7 @@ public struct AllowedCaller: SdkOpenEnum {
     public static let codeExecution20260521: Self = "code_execution_20260521"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum AuthenticationErrorType: String, CaseIterable, Codable {
+public enum AuthenticationErrorType: String, CaseIterable, Codable, Sendable {
     case authenticationError = "authentication_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -202,8 +196,7 @@ public enum AuthenticationErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum NotFoundErrorType: String, CaseIterable, Codable {
+public enum NotFoundErrorType: String, CaseIterable, Codable, Sendable {
     case notFoundError = "not_found_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -220,7 +213,6 @@ public enum NotFoundErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `StopReason` API schema.
 public struct StopReason: SdkOpenEnum {
     public let rawValue: String
 
@@ -235,8 +227,7 @@ public struct StopReason: SdkOpenEnum {
     public static let modelContextWindowExceeded: Self = "model_context_window_exceeded"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum MemoryTool20250818Type: String, CaseIterable, Codable {
+public enum MemoryTool20250818Type: String, CaseIterable, Codable, Sendable {
     case memory20250818 = "memory_20250818"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -253,8 +244,7 @@ public enum MemoryTool20250818Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum UserLocationType: String, CaseIterable, Codable {
+public enum UserLocationType: String, CaseIterable, Codable, Sendable {
     case approximate
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -271,8 +261,7 @@ public enum UserLocationType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum PlainTextSourceType: String, CaseIterable, Codable {
+public enum PlainTextSourceType: String, CaseIterable, Codable, Sendable {
     case text
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -289,7 +278,6 @@ public enum PlainTextSourceType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `service_tier` wire field.
 public struct UsageServiceTierPreset: SdkOpenEnum {
     public let rawValue: String
 
@@ -300,8 +288,7 @@ public struct UsageServiceTierPreset: SdkOpenEnum {
     public static let batch: Self = "batch"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum GatewayTimeoutErrorType: String, CaseIterable, Codable {
+public enum GatewayTimeoutErrorType: String, CaseIterable, Codable, Sendable {
     case timeoutError = "timeout_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -318,8 +305,7 @@ public enum GatewayTimeoutErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BillingErrorType: String, CaseIterable, Codable {
+public enum BillingErrorType: String, CaseIterable, Codable, Sendable {
     case billingError = "billing_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -349,8 +335,7 @@ public struct EffortLevel: SdkOpenEnum {
     public static let max: Self = "max"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RateLimitErrorType: String, CaseIterable, Codable {
+public enum RateLimitErrorType: String, CaseIterable, Codable, Sendable {
     case rateLimitError = "rate_limit_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -367,8 +352,7 @@ public enum RateLimitErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum APIErrorType: String, CaseIterable, Codable {
+public enum APIErrorType: String, CaseIterable, Codable, Sendable {
     case apiError = "api_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -385,8 +369,7 @@ public enum APIErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `media_type` wire field.
-public enum PlainTextSourceMediaType: String, CaseIterable, Codable {
+public enum PlainTextSourceMediaType: String, CaseIterable, Codable, Sendable {
     case textPlain = "text/plain"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -403,8 +386,7 @@ public enum PlainTextSourceMediaType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum URLPDFSourceType: String, CaseIterable, Codable {
+public enum URLPDFSourceType: String, CaseIterable, Codable, Sendable {
     case url
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -421,8 +403,7 @@ public enum URLPDFSourceType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum InvalidRequestErrorType: String, CaseIterable, Codable {
+public enum InvalidRequestErrorType: String, CaseIterable, Codable, Sendable {
     case invalidRequestError = "invalid_request_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -439,8 +420,7 @@ public enum InvalidRequestErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum DirectCallerType: String, CaseIterable, Codable {
+public enum DirectCallerType: String, CaseIterable, Codable, Sendable {
     case direct
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -457,8 +437,7 @@ public enum DirectCallerType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum URLImageSourceType: String, CaseIterable, Codable {
+public enum URLImageSourceType: String, CaseIterable, Codable, Sendable {
     case url
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -475,8 +454,7 @@ public enum URLImageSourceType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum OverloadedErrorType: String, CaseIterable, Codable {
+public enum OverloadedErrorType: String, CaseIterable, Codable, Sendable {
     case overloadedError = "overloaded_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -520,7 +498,7 @@ public struct Model: SdkOpenEnum {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum MemoryTool20250818Name: String, CaseIterable, Codable {
+public enum MemoryTool20250818Name: String, CaseIterable, Codable, Sendable {
     case memory
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -537,8 +515,7 @@ public enum MemoryTool20250818Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum PermissionErrorType: String, CaseIterable, Codable {
+public enum PermissionErrorType: String, CaseIterable, Codable, Sendable {
     case permissionError = "permission_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

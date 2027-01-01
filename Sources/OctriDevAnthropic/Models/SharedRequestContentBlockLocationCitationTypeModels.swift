@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedRequest domain models
-
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestContentBlockLocationCitationType: String, CaseIterable, Codable {
+public enum RequestContentBlockLocationCitationType: String, CaseIterable, Codable, Sendable {
     case contentBlockLocation = "content_block_location"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -23,8 +20,7 @@ public enum RequestContentBlockLocationCitationType: String, CaseIterable, Codab
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestContainerUploadBlockType: String, CaseIterable, Codable {
+public enum RequestContainerUploadBlockType: String, CaseIterable, Codable, Sendable {
     case containerUpload = "container_upload"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -41,8 +37,7 @@ public enum RequestContainerUploadBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestCharLocationCitationType: String, CaseIterable, Codable {
+public enum RequestCharLocationCitationType: String, CaseIterable, Codable, Sendable {
     case charLocation = "char_location"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -59,8 +54,7 @@ public enum RequestCharLocationCitationType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestEncryptedCodeExecutionResultBlockType: String, CaseIterable, Codable {
+public enum RequestEncryptedCodeExecutionResultBlockType: String, CaseIterable, Codable, Sendable {
     case encryptedCodeExecutionResult = "encrypted_code_execution_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -77,8 +71,7 @@ public enum RequestEncryptedCodeExecutionResultBlockType: String, CaseIterable, 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestPageLocationCitationType: String, CaseIterable, Codable {
+public enum RequestPageLocationCitationType: String, CaseIterable, Codable, Sendable {
     case pageLocation = "page_location"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -95,8 +88,7 @@ public enum RequestPageLocationCitationType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestThinkingBlockType: String, CaseIterable, Codable {
+public enum RequestThinkingBlockType: String, CaseIterable, Codable, Sendable {
     case thinking
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

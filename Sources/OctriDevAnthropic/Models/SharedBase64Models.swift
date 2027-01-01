@@ -3,15 +3,12 @@
 
 import Foundation
 
-// SharedBase64 domain models
-
-/// Typed representation of the `Base64PDFSource` API schema.
-public struct Base64PDFSource: Codable {
-    /// Required `byte`-formatted value serialized in the `data` wire field.
+public struct Base64PDFSource: Codable, Sendable {
+    /// Data
     public var data: Data
-    /// Required `string` value serialized in the `media_type` wire field.
+    /// Media Type
     public var mediaType: Base64PDFSourceMediaType
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: Base64PDFSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -40,13 +37,12 @@ extension Base64PDFSource {
     }
 }
 
-/// Typed representation of the `Base64ImageSource` API schema.
-public struct Base64ImageSource: Codable {
-    /// Required `byte`-formatted value serialized in the `data` wire field.
+public struct Base64ImageSource: Codable, Sendable {
+    /// Data
     public var data: Data
-    /// Required enumerated value serialized in the `media_type` wire field.
+    /// Media Type
     public var mediaType: Base64ImageSourceMediaType
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: Base64ImageSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -73,8 +69,7 @@ extension Base64ImageSource {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum Base64PDFSourceType: String, CaseIterable, Codable {
+public enum Base64PDFSourceType: String, CaseIterable, Codable, Sendable {
     case base64
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -91,7 +86,6 @@ public enum Base64PDFSourceType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `media_type` wire field.
 public struct Base64ImageSourceMediaType: SdkOpenEnum {
     public let rawValue: String
 
@@ -103,8 +97,7 @@ public struct Base64ImageSourceMediaType: SdkOpenEnum {
     public static let imageWebp: Self = "image/webp"
 }
 
-/// Required `string` value serialized in the `media_type` wire field.
-public enum Base64PDFSourceMediaType: String, CaseIterable, Codable {
+public enum Base64PDFSourceMediaType: String, CaseIterable, Codable, Sendable {
     case applicationPdf = "application/pdf"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -121,8 +114,7 @@ public enum Base64PDFSourceMediaType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum Base64ImageSourceType: String, CaseIterable, Codable {
+public enum Base64ImageSourceType: String, CaseIterable, Codable, Sendable {
     case base64
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

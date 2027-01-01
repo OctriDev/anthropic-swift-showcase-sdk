@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaBrowser domain models
-
 /// ``get_page_text``'s config overrides.
-public struct BetaBrowserGetPageTextConfig: Codable {
+public struct BetaBrowserGetPageTextConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -21,7 +19,7 @@ public struct BetaBrowserGetPageTextConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -51,7 +49,7 @@ extension BetaBrowserGetPageTextConfig {
 }
 
 /// ``triple_click``'s config overrides.
-public struct BetaBrowserTripleClickConfig: Codable {
+public struct BetaBrowserTripleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -66,7 +64,7 @@ public struct BetaBrowserTripleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -99,10 +97,10 @@ extension BetaBrowserTripleClickConfig {
 /// not an event log. Carries only the `tab_id`; the tab's `title` and `url` live on its `tabs` entry, which must
 /// include the same `tab_id`. A tab opened during a failed call gets no deferred `tab_opened`; it simply appears in
 /// the next result's `tabs` inventory.
-public struct BetaBrowserStateChangeTabOpened: Codable {
+public struct BetaBrowserStateChangeTabOpened: Codable, Sendable {
     /// The `tab_id` of the opened tab, present in `tabs`.
     public var tabId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaBrowserStateChangeTabOpenedType
 
     enum CodingKeys: String, CodingKey {
@@ -131,7 +129,7 @@ extension BetaBrowserStateChangeTabOpened {
 }
 
 /// ``left_mouse_up``'s config overrides.
-public struct BetaBrowserLeftMouseUpConfig: Codable {
+public struct BetaBrowserLeftMouseUpConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -146,7 +144,7 @@ public struct BetaBrowserLeftMouseUpConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -176,7 +174,7 @@ extension BetaBrowserLeftMouseUpConfig {
 }
 
 /// ``scroll``'s config overrides.
-public struct BetaBrowserScrollConfig: Codable {
+public struct BetaBrowserScrollConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -191,7 +189,7 @@ public struct BetaBrowserScrollConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -221,7 +219,7 @@ extension BetaBrowserScrollConfig {
 }
 
 /// ``double_click``'s config overrides.
-public struct BetaBrowserDoubleClickConfig: Codable {
+public struct BetaBrowserDoubleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -236,7 +234,7 @@ public struct BetaBrowserDoubleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -266,7 +264,7 @@ extension BetaBrowserDoubleClickConfig {
 }
 
 /// ``navigate``'s config overrides.
-public struct BetaBrowserNavigateConfig: Codable {
+public struct BetaBrowserNavigateConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -281,7 +279,7 @@ public struct BetaBrowserNavigateConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -310,7 +308,7 @@ extension BetaBrowserNavigateConfig {
     }
 }
 
-public indirect enum BetaBrowserToolset20260801CacheControl {
+public indirect enum BetaBrowserToolset20260801CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -354,7 +352,7 @@ extension BetaBrowserToolset20260801CacheControl {
 /// identifier for the tab; `title` and `url` describe the page the tab is currently showing and may be empty
 /// strings (a blank tab legitimately has both empty). `active` marks the tab that is active after this call;
 /// whenever `tabs` is non-empty, exactly one entry is marked.
-public struct BetaBrowserStateTabEntry: Codable {
+public struct BetaBrowserStateTabEntry: Codable, Sendable {
     /// The caller-assigned identifier for this tab, unique within the inventory.
     public var tabId: String
     /// The title of the page the tab is showing. May be empty.
@@ -403,7 +401,7 @@ extension BetaBrowserStateTabEntry {
 }
 
 /// ``key``'s config overrides.
-public struct BetaBrowserKeyConfig: Codable {
+public struct BetaBrowserKeyConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -418,7 +416,7 @@ public struct BetaBrowserKeyConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -450,10 +448,10 @@ extension BetaBrowserKeyConfig {
 /// A file download that finished during this call, reported with the same `download_id` as its `download_started` —
 /// or without a prior `download_started`, when the download finished during the call that started it (at most one
 /// state change per `download_id` per result).
-public struct BetaBrowserStateChangeDownloadCompleted: Codable {
+public struct BetaBrowserStateChangeDownloadCompleted: Codable, Sendable {
     /// The caller-assigned identifier for this download, stable across the state changes reporting it.
     public var downloadId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaBrowserStateChangeDownloadCompletedType
     /// The final post-redirect URL the download was served from.
     public var url: String
@@ -474,7 +472,7 @@ public struct BetaBrowserStateChangeDownloadCompleted: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case path
         case sizeBytes = "size_bytes"
     }
@@ -544,10 +542,10 @@ extension BetaBrowserStateChangeDownloadCompleted {
 }
 
 /// A file download that failed — or was cancelled — during this call.
-public struct BetaBrowserStateChangeDownloadFailed: Codable {
+public struct BetaBrowserStateChangeDownloadFailed: Codable, Sendable {
     /// The caller-assigned identifier for this download, stable across the state changes reporting it.
     public var downloadId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaBrowserStateChangeDownloadFailedType
     /// The final post-redirect URL the download was served from.
     public var url: String
@@ -564,7 +562,7 @@ public struct BetaBrowserStateChangeDownloadFailed: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case error
     }
 

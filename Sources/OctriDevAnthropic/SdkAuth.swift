@@ -61,7 +61,6 @@ struct AuthResolved {
 
 func resolveAuth(_ config: ClientConfig, operationId: String) async throws -> AuthResolved {
 
-
     var headers: [String: String] = [:]
     let query: [(String, String?)] = []
     guard let security = apiKeyOperationSecurity(operationId) else {

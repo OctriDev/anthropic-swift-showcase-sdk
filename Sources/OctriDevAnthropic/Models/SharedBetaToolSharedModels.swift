@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaTool domain models
-
-public indirect enum BetaToolChoice {
+public indirect enum BetaToolChoice: Sendable {
     case betaToolChoiceAuto(BetaToolChoiceAuto)
     case betaToolChoiceAny(BetaToolChoiceAny)
     case betaToolChoiceTool(BetaToolChoiceTool)
@@ -55,10 +53,10 @@ extension BetaToolChoice {
 }
 
 /// Reference to every tool in the named MCP server's toolset.
-public struct BetaToolChangeMCPToolsetReference: Codable {
-    /// Required `string` value serialized in the `server_name` wire field.
+public struct BetaToolChangeMCPToolsetReference: Codable, Sendable {
+    /// Server Name
     public var serverName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaToolChangeMCPToolsetReferenceType
 
     enum CodingKeys: String, CodingKey {
@@ -83,8 +81,8 @@ extension BetaToolChangeMCPToolsetReference {
 }
 
 /// The model will not be allowed to use tools.
-public struct BetaToolChoiceNone: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaToolChoiceNone: Codable, Sendable {
+    /// Type
     public var type: BetaToolChoiceNoneType
 
     enum CodingKeys: String, CodingKey {
@@ -106,8 +104,8 @@ extension BetaToolChoiceNone {
 }
 
 /// The model will automatically decide whether to use tools.
-public struct BetaToolChoiceAuto: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaToolChoiceAuto: Codable, Sendable {
+    /// Type
     public var type: BetaToolChoiceAutoType
     /// Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output at most
     /// one tool use.
@@ -134,14 +132,13 @@ extension BetaToolChoiceAuto {
     }
 }
 
-/// Typed representation of the `BetaTool` API schema.
-public struct BetaTool: Codable {
+public struct BetaTool: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: String
     /// JSON schema for this tool's input. This defines the shape of the `input` that your tool accepts and that the
     /// model will produce.
     public var inputSchema: BetaInputSchema
-    /// Optional API value serialized in the `type` wire field.
+    /// Type
     public var type: BetaToolTypeCustom?
     /// Description of what this tool does. Tool descriptions should be as detailed as possible. The more
     /// information that the model has about what the tool is and how to use it, the better it will perform. You can
@@ -156,12 +153,12 @@ public struct BetaTool: Codable {
     /// When false, streaming is disabled for this tool even if the fine-grained-tool-streaming beta is active. When
     /// null (default), uses the default behavior based on beta headers.
     public var eagerInputStreaming: Bool?
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -180,7 +177,7 @@ public struct BetaTool: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case type
         case cacheControl = "cache_control"
         case eagerInputStreaming = "eager_input_streaming"
@@ -250,13 +247,12 @@ extension BetaTool {
     }
 }
 
-/// Typed representation of the `BetaToolSearchToolBM25_20251119` API schema.
-public struct BetaToolSearchToolBM2520251119: Codable {
+public struct BetaToolSearchToolBM2520251119: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaToolSearchToolBM2520251119Name
-    /// Required enumerated value serialized in the `type` wire field.
+    /// Type
     public var type: BetaToolSearchToolBM2520251119Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaToolSearchToolBM2520251119CacheControl?
@@ -278,7 +274,7 @@ public struct BetaToolSearchToolBM2520251119: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -331,10 +327,10 @@ extension BetaToolSearchToolBM2520251119 {
 /// Reference to a single tool the caller declared directly in ``tools[]``. Does not accept the composed
 /// ``{server}_{name}`` form the server assigns to MCP-resolved tools — use ``mcp_tool_reference`` or
 /// ``mcp_toolset_reference`` for those.
-public struct BetaToolChangeToolReference: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct BetaToolChangeToolReference: Codable, Sendable {
+    /// Name
     public var name: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaToolChangeToolReferenceType
 
     enum CodingKeys: String, CodingKey {
@@ -360,7 +356,7 @@ extension BetaToolChangeToolReference {
     }
 }
 
-public indirect enum BetaToolSearchToolBM2520251119CacheControl {
+public indirect enum BetaToolSearchToolBM2520251119CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -402,12 +398,12 @@ extension BetaToolSearchToolBM2520251119CacheControl {
 
 /// Reference to a single MCP tool by its server and remote name — the same ``server_name``/``name`` pair
 /// ``mcp_tool_use`` carries.
-public struct BetaToolChangeMCPToolReference: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct BetaToolChangeMCPToolReference: Codable, Sendable {
+    /// Name
     public var name: String
-    /// Required `string` value serialized in the `server_name` wire field.
+    /// Server Name
     public var serverName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaToolChangeMCPToolReferenceType
 
     enum CodingKeys: String, CodingKey {
@@ -435,8 +431,8 @@ extension BetaToolChangeMCPToolReference {
 }
 
 /// The model will use any available tools.
-public struct BetaToolChoiceAny: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaToolChoiceAny: Codable, Sendable {
+    /// Type
     public var type: BetaToolChoiceAnyType
     /// Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly
     /// one tool use.
@@ -463,7 +459,7 @@ extension BetaToolChoiceAny {
     }
 }
 
-public indirect enum BetaToolSearchToolRegex20251119CacheControl {
+public indirect enum BetaToolSearchToolRegex20251119CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -503,13 +499,12 @@ extension BetaToolSearchToolRegex20251119CacheControl {
     }
 }
 
-/// Typed representation of the `BetaToolSearchToolRegex_20251119` API schema.
-public struct BetaToolSearchToolRegex20251119: Codable {
+public struct BetaToolSearchToolRegex20251119: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaToolSearchToolRegex20251119Name
-    /// Required enumerated value serialized in the `type` wire field.
+    /// Type
     public var type: BetaToolSearchToolRegex20251119Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaToolSearchToolRegex20251119CacheControl?
@@ -531,7 +526,7 @@ public struct BetaToolSearchToolRegex20251119: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -578,5 +573,50 @@ extension BetaToolSearchToolRegex20251119 {
         try container.encodeIfPresent(deferLoading, forKey: .deferLoading)
         try container.encodeIfPresent(strict, forKey: .strict)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
+    }
+}
+
+public struct BetaToolUsesTrigger: Codable, Sendable {
+    /// Type
+    public var type: BetaToolUsesTriggerType
+    /// Value
+    public var value: Int
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case value
+    }
+
+    public init(type: BetaToolUsesTriggerType, value: Int) throws {
+        self.type = type
+        self.value = value
+            try sdkValidateRawEnum("type", self.type, BetaToolUsesTriggerType.allCases.map(\.rawValue))
+            try validateRange(
+                "value",
+                Double(self.value),
+                min: 1,
+                max: nil,
+                exclusiveMin: nil,
+                exclusiveMax: nil,
+                multipleOf: nil
+            )
+    }
+}
+
+extension BetaToolUsesTrigger {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeRequired(.type)
+        self.value = try container.sdkDecodeRequired(.value)
+            try sdkValidateRawEnum("type", self.type, BetaToolUsesTriggerType.allCases.map(\.rawValue))
+            try validateRange(
+                "value",
+                Double(self.value),
+                min: 1,
+                max: nil,
+                exclusiveMin: nil,
+                exclusiveMax: nil,
+                multipleOf: nil
+            )
     }
 }

@@ -3,21 +3,18 @@
 
 import Foundation
 
-// SharedRequest domain models
-
-/// Typed representation of the `RequestPageLocationCitation` API schema.
-public struct RequestPageLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct RequestPageLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required API value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
-    /// Required `integer` value serialized in the `end_page_number` wire field.
+    /// End Page Number
     public var endPageNumber: Int
-    /// Required `integer` value serialized in the `start_page_number` wire field.
+    /// Start Page Number
     public var startPageNumber: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestPageLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -108,23 +105,22 @@ extension RequestPageLocationCitation {
     }
 }
 
-/// Typed representation of the `RequestContentBlockLocationCitation` API schema.
-public struct RequestContentBlockLocationCitation: Codable {
+public struct RequestContentBlockLocationCitation: Codable, Sendable {
     /// The full text of the cited block range, concatenated. Always equals the contents of
     /// `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit;
     /// this field is never a substring of a single block. Not counted toward output tokens, and not counted toward
     /// input tokens when sent back in subsequent turns.
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required API value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
     /// Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
     /// `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
     public var endBlockIndex: Int
     /// 0-based index of the first cited block in the source's `content` array.
     public var startBlockIndex: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestContentBlockLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -215,19 +211,18 @@ extension RequestContentBlockLocationCitation {
     }
 }
 
-/// Typed representation of the `RequestCharLocationCitation` API schema.
-public struct RequestCharLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct RequestCharLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required API value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
-    /// Required `integer` value serialized in the `end_char_index` wire field.
+    /// End Char Index
     public var endCharIndex: Int
-    /// Required `integer` value serialized in the `start_char_index` wire field.
+    /// Start Char Index
     public var startCharIndex: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestCharLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -320,10 +315,10 @@ extension RequestCharLocationCitation {
 
 /// A content block that represents a file to be uploaded to the container Files uploaded via this block will be
 /// available in the container's input directory.
-public struct RequestContainerUploadBlock: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct RequestContainerUploadBlock: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestContainerUploadBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestContainerUploadBlockCacheControl?
@@ -337,7 +332,7 @@ public struct RequestContainerUploadBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -375,8 +370,7 @@ extension RequestContainerUploadBlock {
     }
 }
 
-/// Typed representation of the `RequestCounts` API schema.
-public struct RequestCounts: Codable {
+public struct RequestCounts: Codable, Sendable {
     /// Number of requests in the Message Batch that have been canceled. This is zero until processing of the entire
     /// Message Batch has ended.
     public var canceled: Int
@@ -420,12 +414,11 @@ extension RequestCounts {
     }
 }
 
-/// Typed representation of the `RequestRedactedThinkingBlock` API schema.
-public struct RequestRedactedThinkingBlock: Codable {
+public struct RequestRedactedThinkingBlock: Codable, Sendable {
     /// The `data` value of this redacted thinking block, exactly as returned by the API in a previous response.
     /// Opaque and encrypted; pass it back unchanged.
     public var data: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestRedactedThinkingBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -449,7 +442,7 @@ extension RequestRedactedThinkingBlock {
     }
 }
 
-public indirect enum RequestContainerUploadBlockCacheControl {
+public indirect enum RequestContainerUploadBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -489,15 +482,14 @@ extension RequestContainerUploadBlockCacheControl {
     }
 }
 
-/// Typed representation of the `RequestThinkingBlock` API schema.
-public struct RequestThinkingBlock: Codable {
+public struct RequestThinkingBlock: Codable, Sendable {
     /// The `signature` value of this thinking block, exactly as returned by the API in a previous response. Used to
     /// verify that the block was generated by Claude. Thinking blocks must be passed back unmodified and in their
     /// original order; a modified block results in a 400 `invalid_request_error`.
     public var signature: String
     /// The `thinking` text of this block as returned by the API.
     public var thinking: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestThinkingBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -524,9 +516,8 @@ extension RequestThinkingBlock {
     }
 }
 
-/// Typed representation of the `RequestCitationsConfig` API schema.
-public struct RequestCitationsConfig: Codable {
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+public struct RequestCitationsConfig: Codable, Sendable {
+    /// Enabled
     public var enabled: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -546,16 +537,16 @@ extension RequestCitationsConfig {
 }
 
 /// Code execution result with encrypted stdout for PFC + web_search results.
-public struct RequestEncryptedCodeExecutionResultBlock: Codable {
-    /// Required array value serialized in the `content` wire field.
+public struct RequestEncryptedCodeExecutionResultBlock: Codable, Sendable {
+    /// Content
     public var content: [RequestCodeExecutionOutputBlock]
-    /// Required `string` value serialized in the `encrypted_stdout` wire field.
+    /// Encrypted Stdout
     public var encryptedStdout: String
-    /// Required `integer` value serialized in the `return_code` wire field.
+    /// Return Code
     public var returnCode: Int
-    /// Required `string` value serialized in the `stderr` wire field.
+    /// Stderr
     public var stderr: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestEncryptedCodeExecutionResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -602,8 +593,7 @@ extension RequestEncryptedCodeExecutionResultBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestRedactedThinkingBlockType: String, CaseIterable, Codable {
+public enum RequestRedactedThinkingBlockType: String, CaseIterable, Codable, Sendable {
     case redactedThinking = "redacted_thinking"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

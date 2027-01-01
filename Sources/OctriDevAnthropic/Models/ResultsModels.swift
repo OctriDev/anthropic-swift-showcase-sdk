@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Results domain models
-
-public indirect enum MessageBatchIndividualResponseResult {
+public indirect enum MessageBatchIndividualResponseResult: Sendable {
     case succeededResult(SucceededResult)
     case erroredResult(ErroredResult)
     case canceledResult(CanceledResult)
@@ -54,11 +52,10 @@ extension MessageBatchIndividualResponseResult {
     }
 }
 
-/// Typed representation of the `SucceededResult` API schema.
-public struct SucceededResult: Codable {
-    /// Required object value serialized in the `message` wire field.
+public struct SucceededResult: Codable, Sendable {
+    /// Message
     public var message: Message
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: SucceededResultType
 
     enum CodingKeys: String, CodingKey {
@@ -82,9 +79,8 @@ extension SucceededResult {
     }
 }
 
-/// Typed representation of the `CanceledResult` API schema.
-public struct CanceledResult: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct CanceledResult: Codable, Sendable {
+    /// Type
     public var type: CanceledResultType
 
     enum CodingKeys: String, CodingKey {
@@ -105,11 +101,10 @@ extension CanceledResult {
     }
 }
 
-/// Typed representation of the `ErroredResult` API schema.
-public struct ErroredResult: Codable {
-    /// Required object value serialized in the `error` wire field.
+public struct ErroredResult: Codable, Sendable {
+    /// ErrorResponse
     public var error: ErrorResponse
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ErroredResultType
 
     enum CodingKeys: String, CodingKey {
@@ -134,7 +129,7 @@ extension ErroredResult {
 }
 
 /// This is a single line in the response `.jsonl` file and does not represent the response as a whole.
-public struct MessageBatchIndividualResponse: Codable, SdkResource {
+public struct MessageBatchIndividualResponse: Codable, Sendable, SdkResource {
     /// Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests,
     /// as results may be given out of request order. Must be unique for each request within the Message Batch.
     public var customId: String
@@ -163,9 +158,8 @@ extension MessageBatchIndividualResponse {
     }
 }
 
-/// Typed representation of the `ExpiredResult` API schema.
-public struct ExpiredResult: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct ExpiredResult: Codable, Sendable {
+    /// Type
     public var type: ExpiredResultType
 
     enum CodingKeys: String, CodingKey {
@@ -186,8 +180,7 @@ extension ExpiredResult {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum CanceledResultType: String, CaseIterable, Codable {
+public enum CanceledResultType: String, CaseIterable, Codable, Sendable {
     case canceled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -204,8 +197,7 @@ public enum CanceledResultType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum SucceededResultType: String, CaseIterable, Codable {
+public enum SucceededResultType: String, CaseIterable, Codable, Sendable {
     case succeeded
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -222,8 +214,7 @@ public enum SucceededResultType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ErroredResultType: String, CaseIterable, Codable {
+public enum ErroredResultType: String, CaseIterable, Codable, Sendable {
     case errored
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -240,8 +231,7 @@ public enum ErroredResultType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ExpiredResultType: String, CaseIterable, Codable {
+public enum ExpiredResultType: String, CaseIterable, Codable, Sendable {
     case expired
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

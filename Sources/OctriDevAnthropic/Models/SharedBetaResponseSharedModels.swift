@@ -3,16 +3,13 @@
 
 import Foundation
 
-// SharedBetaResponse domain models
-
-/// Typed representation of the `BetaResponseRedactedThinkingBlock` API schema.
-public struct BetaResponseRedactedThinkingBlock: Codable {
+public struct BetaResponseRedactedThinkingBlock: Codable, Sendable {
     /// The contents of this redacted thinking block, returned when portions of the model's thinking were
     /// safety-redacted. This field is opaque and encrypted, with no readable content. Pass `redacted_thinking`
     /// blocks back to the API unchanged when continuing a multi-turn conversation. See extended thinking for
     /// details.
     public var data: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseRedactedThinkingBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -36,21 +33,20 @@ extension BetaResponseRedactedThinkingBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseCharLocationCitation` API schema.
-public struct BetaResponseCharLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct BetaResponseCharLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required `string` value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
-    /// Required `integer` value serialized in the `end_char_index` wire field.
+    /// End Char Index
     public var endCharIndex: Int
-    /// Required `string` value serialized in the `file_id` wire field.
+    /// File Id
     public var fileId: String?
-    /// Required `integer` value serialized in the `start_char_index` wire field.
+    /// Start Char Index
     public var startCharIndex: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseCharLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -136,12 +132,12 @@ extension BetaResponseCharLocationCitation {
 /// A compaction block returned when autocompact is triggered. When content is None, it indicates the compaction
 /// failed to produce a valid summary (e.g., malformed output from the model). Clients may round-trip compaction
 /// blocks with null content; the server treats them as no-ops.
-public struct BetaResponseCompactionBlock: Codable {
+public struct BetaResponseCompactionBlock: Codable, Sendable {
     /// Summary of compacted content, or null if compaction failed
     public var content: String?
     /// Opaque metadata from prior compaction, to be round-tripped verbatim
     public var encryptedContent: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseCompactionBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -168,21 +164,20 @@ extension BetaResponseCompactionBlock {
     }
 }
 
-/// Typed representation of the `BetaResponsePageLocationCitation` API schema.
-public struct BetaResponsePageLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct BetaResponsePageLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required `string` value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
-    /// Required `integer` value serialized in the `end_page_number` wire field.
+    /// End Page Number
     public var endPageNumber: Int
-    /// Required `string` value serialized in the `file_id` wire field.
+    /// File Id
     public var fileId: String?
-    /// Required `integer` value serialized in the `start_page_number` wire field.
+    /// Start Page Number
     public var startPageNumber: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponsePageLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -266,16 +261,16 @@ extension BetaResponsePageLocationCitation {
 }
 
 /// Code execution result with encrypted stdout for PFC + web_search results.
-public struct BetaResponseEncryptedCodeExecutionResultBlock: Codable {
-    /// Required array value serialized in the `content` wire field.
+public struct BetaResponseEncryptedCodeExecutionResultBlock: Codable, Sendable {
+    /// Content
     public var content: [BetaResponseCodeExecutionOutputBlock]
-    /// Required `string` value serialized in the `encrypted_stdout` wire field.
+    /// Encrypted Stdout
     public var encryptedStdout: String
-    /// Required `integer` value serialized in the `return_code` wire field.
+    /// Return Code
     public var returnCode: Int
-    /// Required `string` value serialized in the `stderr` wire field.
+    /// Stderr
     public var stderr: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseEncryptedCodeExecutionResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -322,9 +317,8 @@ extension BetaResponseEncryptedCodeExecutionResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseCitationsConfig` API schema.
-public struct BetaResponseCitationsConfig: Codable {
-    /// Required `boolean` value serialized in the `enabled` wire field.
+public struct BetaResponseCitationsConfig: Codable, Sendable {
+    /// Enabled
     public var enabled: Bool
 
     enum CodingKeys: String, CodingKey {
@@ -343,8 +337,7 @@ extension BetaResponseCitationsConfig {
     }
 }
 
-/// Typed representation of the `BetaResponseSearchResultLocationCitation` API schema.
-public struct BetaResponseSearchResultLocationCitation: Codable {
+public struct BetaResponseSearchResultLocationCitation: Codable, Sendable {
     /// The full text of the cited block range, concatenated. Always equals the contents of
     /// `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit;
     /// this field is never a substring of a single block. Not counted toward output tokens, and not counted toward
@@ -357,13 +350,13 @@ public struct BetaResponseSearchResultLocationCitation: Codable {
     /// order they appear across messages and tool results. Counted separately from `document_index`; server-side
     /// web search results are not included in this count.
     public var searchResultIndex: Int
-    /// Required `string` value serialized in the `source` wire field.
+    /// Source
     public var source: String
     /// 0-based index of the first cited block in the source's `content` array.
     public var startBlockIndex: Int
-    /// Required `string` value serialized in the `title` wire field.
+    /// Title
     public var title: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseSearchResultLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -455,10 +448,10 @@ extension BetaResponseSearchResultLocationCitation {
 }
 
 /// Response model for a file uploaded to the container.
-public struct BetaResponseContainerUploadBlock: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct BetaResponseContainerUploadBlock: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseContainerUploadBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -482,25 +475,24 @@ extension BetaResponseContainerUploadBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseContentBlockLocationCitation` API schema.
-public struct BetaResponseContentBlockLocationCitation: Codable {
+public struct BetaResponseContentBlockLocationCitation: Codable, Sendable {
     /// The full text of the cited block range, concatenated. Always equals the contents of
     /// `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit;
     /// this field is never a substring of a single block. Not counted toward output tokens, and not counted toward
     /// input tokens when sent back in subsequent turns.
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required `string` value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
     /// Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
     /// `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
     public var endBlockIndex: Int
-    /// Required `string` value serialized in the `file_id` wire field.
+    /// File Id
     public var fileId: String?
     /// 0-based index of the first cited block in the source's `content` array.
     public var startBlockIndex: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseContentBlockLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -588,5 +580,40 @@ extension BetaResponseContentBlockLocationCitation {
                 self.type,
                 BetaResponseContentBlockLocationCitationType.allCases.map(\.rawValue)
             )
+    }
+}
+
+public struct BetaResponseThinkingBlock: Codable, Sendable {
+    /// A value used to verify that this thinking block was generated by Claude when it is passed back to the API.
+    /// This is an opaque field and should not be interpreted or parsed. When passing thinking blocks back to the
+    /// API (required when using tools with extended thinking), pass them back exactly as received, with this field
+    /// intact. See extended thinking for details.
+    public var signature: String
+    /// The text of Claude's thinking process for this block.
+    public var thinking: String
+    /// Type
+    public var type: BetaResponseThinkingBlockType
+
+    enum CodingKeys: String, CodingKey {
+        case signature
+        case thinking
+        case type
+    }
+
+    public init(signature: String, thinking: String, type: BetaResponseThinkingBlockType) throws {
+        self.signature = signature
+        self.thinking = thinking
+        self.type = type
+            try sdkValidateRawEnum("type", self.type, BetaResponseThinkingBlockType.allCases.map(\.rawValue))
+    }
+}
+
+extension BetaResponseThinkingBlock {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.signature = try container.sdkDecodeRequired(.signature)
+        self.thinking = try container.sdkDecodeRequired(.thinking)
+        self.type = try container.sdkDecodeRequired(.type)
+            try sdkValidateRawEnum("type", self.type, BetaResponseThinkingBlockType.allCases.map(\.rawValue))
     }
 }

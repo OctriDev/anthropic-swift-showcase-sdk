@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BetaDeploymentsMethods {
-    public struct ListBetaDeploymentsOptions: Codable {
+    public struct ListBetaDeploymentsOptions: Codable, Sendable {
         public var limit: Int?
         public var page: String?
         public var agentId: String?
@@ -146,7 +146,7 @@ extension BetaDeploymentsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaDeploymentsPage {
+    public struct ListBetaDeploymentsPage: Sendable {
         public let data: BetaManagedAgentsListDeploymentsData
         public let items: [BetaManagedAgentsDeployment]
         public let hasMore: Bool

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Work domain models
-
 /// Request to update work item metadata.
-public struct BetaSelfHostedWorkUpdateRequest: Codable {
+public struct BetaSelfHostedWorkUpdateRequest: Codable, Sendable {
     /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve
     /// existing metadata.
     public var metadata: [String: String?]

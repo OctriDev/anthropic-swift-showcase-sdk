@@ -3,10 +3,7 @@
 
 import Foundation
 
-// BatchesBetaTrue domain models
-
-/// Typed representation of the `BetaMessageBatchIndividualRequestParams` API schema.
-public struct BetaMessageBatchIndividualRequestParams: Codable {
+public struct BetaMessageBatchIndividualRequestParams: Codable, Sendable {
     /// Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests,
     /// as results may be given out of request order. Must be unique for each request within the Message Batch.
     public var customId: String
@@ -38,8 +35,7 @@ extension BetaMessageBatchIndividualRequestParams {
     }
 }
 
-/// Typed representation of the `BetaCreateMessageBatchParams` API schema.
-public struct BetaCreateMessageBatchParams: Codable {
+public struct BetaCreateMessageBatchParams: Codable, Sendable {
     /// List of requests for prompt completion. Each is an individual request to create a Message.
     public var requests: [BetaMessageBatchIndividualRequestParams]
 
@@ -61,9 +57,8 @@ extension BetaCreateMessageBatchParams {
     }
 }
 
-/// Typed representation of the `BetaListResponse_MessageBatch_` API schema.
-public struct BetaListResponseMessageBatch: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaListResponseMessageBatch: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaMessageBatch]
     /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
     public var firstId: String?

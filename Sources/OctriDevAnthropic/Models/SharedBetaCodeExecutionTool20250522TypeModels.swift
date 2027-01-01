@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBetaCode domain models
-
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCodeExecutionTool20250522Type: String, CaseIterable, Codable {
+public enum BetaCodeExecutionTool20250522Type: String, CaseIterable, Codable, Sendable {
     case codeExecution20250522 = "code_execution_20250522"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

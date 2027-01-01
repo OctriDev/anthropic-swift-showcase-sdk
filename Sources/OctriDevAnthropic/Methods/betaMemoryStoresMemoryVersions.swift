@@ -10,7 +10,7 @@ import Foundation
 public enum BetaMemoryStoresMemoryVersionsMethods {}
 
 extension BetaMemoryStoresMemoryVersionsMethods {
-    public struct ListBetaMemoryStoresMemoryVersionsOptions: Codable {
+    public struct ListBetaMemoryStoresMemoryVersionsOptions: Codable, Sendable {
         public var memoryStoreId: String
         public var memoryId: String?
         public var sessionId: String?
@@ -165,7 +165,7 @@ extension BetaMemoryStoresMemoryVersionsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaMemoryStoresMemoryVersionsPage {
+    public struct ListBetaMemoryStoresMemoryVersionsPage: Sendable {
         public let data: BetaManagedAgentsListMemoryVersionsResult
         public let items: [BetaManagedAgentsMemoryVersion]
         public let hasMore: Bool

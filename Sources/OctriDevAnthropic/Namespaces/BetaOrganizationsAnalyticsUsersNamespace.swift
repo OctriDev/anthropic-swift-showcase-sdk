@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsAnalyticsUsersNamespace {
+public final class BetaOrganizationsAnalyticsUsersNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Get per-user activity for a given day, with cursor-based pagination. Returns activity metrics for each user in the
-/// organization, sorted by email address. Use `group_by[]` for per-RBAC-group aggregates, or `filter[]` to scope
-/// results to specific members, groups, or a chat project. Available to organizations on a Claude Enterprise plan.
-/// Requires an API key with the `read:analytics` scope.
+    /// Get per-user activity for a given day, with cursor-based pagination. Returns activity metrics for each user in
+    /// the organization, sorted by email address. Use `group_by[]` for per-RBAC-group aggregates, or `filter[]` to
+    /// scope results to specific members, groups, or a chat project. Available to organizations on a Claude Enterprise
+    /// plan. Requires an API key with the `read:analytics` scope.
     public func list(
         options: BetaOrganizationsAnalyticsUsersMethods.ListBetaOrganizationsAnalyticsUsersOptions,
         requestOptions: RequestOptions? = nil
@@ -28,10 +28,10 @@ public class BetaOrganizationsAnalyticsUsersNamespace {
         )
     }
 
-/// Get per-user activity for a given day, with cursor-based pagination. Returns activity metrics for each user in the
-/// organization, sorted by email address. Use `group_by[]` for per-RBAC-group aggregates, or `filter[]` to scope
-/// results to specific members, groups, or a chat project. Available to organizations on a Claude Enterprise plan.
-/// Requires an API key with the `read:analytics` scope.
+    /// Get per-user activity for a given day, with cursor-based pagination. Returns activity metrics for each user in
+    /// the organization, sorted by email address. Use `group_by[]` for per-RBAC-group aggregates, or `filter[]` to
+    /// scope results to specific members, groups, or a chat project. Available to organizations on a Claude Enterprise
+    /// plan. Requires an API key with the `read:analytics` scope.
     public func listPaginated(
         options: BetaOrganizationsAnalyticsUsersMethods.ListBetaOrganizationsAnalyticsUsersOptions,
         requestOptions: RequestOptions? = nil

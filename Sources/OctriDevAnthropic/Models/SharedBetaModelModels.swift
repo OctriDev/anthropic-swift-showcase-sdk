@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaModel domain models
-
 /// Model capability information.
-public struct BetaModelCapabilities: Codable {
+public struct BetaModelCapabilities: Codable, Sendable {
     /// Whether the model supports the Batch API.
     public var batch: BetaCapabilitySupport
     /// Whether the model supports citation generation.
@@ -76,8 +74,7 @@ extension BetaModelCapabilities {
     }
 }
 
-/// Typed representation of the `BetaModelInfo` API schema.
-public struct BetaModelInfo: Codable, SdkResource {
+public struct BetaModelInfo: Codable, Sendable, SdkResource {
     /// Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An empty list means the
     /// `fallbacks` parameter is not supported for this model as primary.
     public var allowedFallbackModels: [String]?
@@ -150,7 +147,7 @@ extension BetaModelInfo {
 }
 
 /// Object type. For Models, this is always `"model"`.
-public enum BetaModelInfoType: String, CaseIterable, Codable {
+public enum BetaModelInfoType: String, CaseIterable, Codable, Sendable {
     case model
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

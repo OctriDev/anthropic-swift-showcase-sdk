@@ -10,7 +10,7 @@ import Foundation
 public enum MessagesMethods {}
 
 extension MessagesMethods {
-    public struct CreateMessagesOptions: Codable {
+    public struct CreateMessagesOptions: Codable, Sendable {
         public var model: Model
         public var messages: [InputMessage]
         public var maxTokens: Int

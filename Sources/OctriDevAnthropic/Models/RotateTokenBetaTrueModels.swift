@@ -3,10 +3,7 @@
 
 import Foundation
 
-// RotateTokenBetaTrue domain models
-
-/// Typed representation of the `BetaRotateTunnelTokenRequestBody` API schema.
-public struct BetaRotateTunnelTokenRequestBody: Codable {
+public struct BetaRotateTunnelTokenRequestBody: Codable, Sendable {
     /// Optional free-text reason for the rotation, recorded for audit.
     public var reason: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
@@ -17,7 +14,7 @@ public struct BetaRotateTunnelTokenRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case reason
     }
 
@@ -42,8 +39,7 @@ extension BetaRotateTunnelTokenRequestBody {
     }
 }
 
-/// Typed representation of the `BetaRotateTunnelTokenParams` API schema.
-public struct BetaRotateTunnelTokenParams: Codable {
+public struct BetaRotateTunnelTokenParams: Codable, Sendable {
     /// Optional free-text reason for the rotation, recorded for audit.
     public var reason: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
@@ -54,7 +50,7 @@ public struct BetaRotateTunnelTokenParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case reason
     }
 

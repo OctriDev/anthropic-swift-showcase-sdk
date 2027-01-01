@@ -17,8 +17,6 @@ extension BetaOrganizationsSpendLimitIncreaseRequestsMethods {
     ///
     /// - Parameters:
     ///   - spendLimitIncreaseRequestId: ID of the spend limit increase request.
-    ///   - suppressNotification: Optional `boolean` value serialized in the
-    ///     `suppress_notification` wire field.
     public static func denyBetaOrganizationsSpendLimitIncreaseRequests(
         config: ClientConfig,
         spendLimitIncreaseRequestId: String,

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ComplianceSettingsBetaTrue domain models
-
-public indirect enum BetaComplianceSettingsState {
+public indirect enum BetaComplianceSettingsState: Sendable {
     case betaComplianceSettingsStateEnabled(BetaComplianceSettingsStateEnabled)
     case betaComplianceSettingsStateDisabled(BetaComplianceSettingsStateDisabled)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -52,7 +50,7 @@ extension BetaComplianceSettingsState {
     }
 }
 
-public indirect enum BetaComplianceSettingsUpdateParamsState {
+public indirect enum BetaComplianceSettingsUpdateParamsState: Sendable {
     case betaComplianceSettingsStateEnabledParams(BetaComplianceSettingsStateEnabledParams)
     case betaComplianceSettingsStateDisabledParams(BetaComplianceSettingsStateDisabledParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -99,9 +97,8 @@ extension BetaComplianceSettingsUpdateParamsState {
     }
 }
 
-/// Typed representation of the `BetaComplianceSettingsStateEnabledParams` API schema.
-public struct BetaComplianceSettingsStateEnabledParams: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaComplianceSettingsStateEnabledParams: Codable, Sendable {
+    /// Type
     public var type: BetaComplianceSettingsStateEnabledParamsType
 
     enum CodingKeys: String, CodingKey {
@@ -130,9 +127,8 @@ extension BetaComplianceSettingsStateEnabledParams {
     }
 }
 
-/// Typed representation of the `BetaComplianceSettingsStateDisabledParams` API schema.
-public struct BetaComplianceSettingsStateDisabledParams: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaComplianceSettingsStateDisabledParams: Codable, Sendable {
+    /// Type
     public var type: BetaComplianceSettingsStateDisabledParamsType
 
     enum CodingKeys: String, CodingKey {
@@ -161,8 +157,7 @@ extension BetaComplianceSettingsStateDisabledParams {
     }
 }
 
-/// Typed representation of the `BetaComplianceSettingsUpdateParams` API schema.
-public struct BetaComplianceSettingsUpdateParams: Codable {
+public struct BetaComplianceSettingsUpdateParams: Codable, Sendable {
     /// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the
     /// response always returns the canonical object form.
     public var state: BetaComplianceSettingsUpdateParamsState
@@ -183,9 +178,8 @@ extension BetaComplianceSettingsUpdateParams {
     }
 }
 
-/// Typed representation of the `BetaComplianceSettingsStateDisabled` API schema.
-public struct BetaComplianceSettingsStateDisabled: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaComplianceSettingsStateDisabled: Codable, Sendable {
+    /// Type
     public var type: BetaComplianceSettingsStateDisabledType
 
     enum CodingKeys: String, CodingKey {
@@ -206,11 +200,10 @@ extension BetaComplianceSettingsStateDisabled {
     }
 }
 
-/// Typed representation of the `BetaComplianceSettings` API schema.
-public struct BetaComplianceSettings: Codable, SdkResource {
+public struct BetaComplianceSettings: Codable, Sendable, SdkResource {
     /// Whether the Compliance API is enabled for this organization.
     public var state: BetaComplianceSettingsState
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaComplianceSettingsType
     public var sdkResource = SdkResourceContext()
 
@@ -235,9 +228,8 @@ extension BetaComplianceSettings {
     }
 }
 
-/// Typed representation of the `BetaComplianceSettingsStateEnabled` API schema.
-public struct BetaComplianceSettingsStateEnabled: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaComplianceSettingsStateEnabled: Codable, Sendable {
+    /// Type
     public var type: BetaComplianceSettingsStateEnabledType
 
     enum CodingKeys: String, CodingKey {
@@ -258,8 +250,7 @@ extension BetaComplianceSettingsStateEnabled {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComplianceSettingsStateDisabledType: String, CaseIterable, Codable {
+public enum BetaComplianceSettingsStateDisabledType: String, CaseIterable, Codable, Sendable {
     case disabled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -276,8 +267,7 @@ public enum BetaComplianceSettingsStateDisabledType: String, CaseIterable, Codab
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComplianceSettingsStateEnabledParamsType: String, CaseIterable, Codable {
+public enum BetaComplianceSettingsStateEnabledParamsType: String, CaseIterable, Codable, Sendable {
     case enabled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -294,8 +284,7 @@ public enum BetaComplianceSettingsStateEnabledParamsType: String, CaseIterable, 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComplianceSettingsStateDisabledParamsType: String, CaseIterable, Codable {
+public enum BetaComplianceSettingsStateDisabledParamsType: String, CaseIterable, Codable, Sendable {
     case disabled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -312,8 +301,7 @@ public enum BetaComplianceSettingsStateDisabledParamsType: String, CaseIterable,
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComplianceSettingsStateEnabledType: String, CaseIterable, Codable {
+public enum BetaComplianceSettingsStateEnabledType: String, CaseIterable, Codable, Sendable {
     case enabled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -330,8 +318,7 @@ public enum BetaComplianceSettingsStateEnabledType: String, CaseIterable, Codabl
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComplianceSettingsType: String, CaseIterable, Codable {
+public enum BetaComplianceSettingsType: String, CaseIterable, Codable, Sendable {
     case complianceSettings = "compliance_settings"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

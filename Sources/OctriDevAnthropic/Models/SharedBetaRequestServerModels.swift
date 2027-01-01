@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaRequestServer domain models
-
-public indirect enum BetaRequestServerToolUseBlockCaller {
+public indirect enum BetaRequestServerToolUseBlockCaller: Sendable {
     case betaDirectCaller(BetaDirectCaller)
     case betaServerToolCaller(BetaServerToolCaller)
     case betaServerToolCaller20260120(BetaServerToolCaller20260120)
@@ -53,7 +51,7 @@ extension BetaRequestServerToolUseBlockCaller {
     }
 }
 
-public indirect enum BetaRequestServerToolUseBlockCacheControl {
+public indirect enum BetaRequestServerToolUseBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -93,19 +91,18 @@ extension BetaRequestServerToolUseBlockCacheControl {
     }
 }
 
-/// Typed representation of the `BetaRequestServerToolUseBlock` API schema.
-public struct BetaRequestServerToolUseBlock: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct BetaRequestServerToolUseBlock: Codable, Sendable {
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required enumerated value serialized in the `name` wire field.
+    /// Name
     public var name: BetaRequestServerToolUseBlockName
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestServerToolUseBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestServerToolUseBlockCacheControl?
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: BetaRequestServerToolUseBlockCaller?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -120,7 +117,7 @@ public struct BetaRequestServerToolUseBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -172,8 +169,7 @@ extension BetaRequestServerToolUseBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestServerToolUseBlockType: String, CaseIterable, Codable {
+public enum BetaRequestServerToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case serverToolUse = "server_tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -190,7 +186,6 @@ public enum BetaRequestServerToolUseBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `name` wire field.
 public struct BetaRequestServerToolUseBlockName: SdkOpenEnum {
     public let rawValue: String
 

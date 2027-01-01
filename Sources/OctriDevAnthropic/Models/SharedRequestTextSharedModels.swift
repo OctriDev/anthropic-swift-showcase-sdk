@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestText domain models
-
-public indirect enum RequestTextBlockCitationsItem {
+public indirect enum RequestTextBlockCitationsItem: Sendable {
     case requestCharLocationCitation(RequestCharLocationCitation)
     case requestPageLocationCitation(RequestPageLocationCitation)
     case requestContentBlockLocationCitation(RequestContentBlockLocationCitation)
@@ -62,7 +60,7 @@ extension RequestTextBlockCitationsItem {
     }
 }
 
-public indirect enum RequestTextEditorCodeExecutionToolResultBlockContent {
+public indirect enum RequestTextEditorCodeExecutionToolResultBlockContent: Sendable {
     case requestTextEditorCodeExecutionToolResultError(RequestTextEditorCodeExecutionToolResultError)
     case requestTextEditorCodeExecutionViewResultBlock(RequestTextEditorCodeExecutionViewResultBlock)
     case requestTextEditorCodeExecutionCreateResultBlock(RequestTextEditorCodeExecutionCreateResultBlock)
@@ -123,7 +121,7 @@ extension RequestTextEditorCodeExecutionToolResultBlockContent {
     }
 }
 
-public indirect enum RequestTextBlockCacheControl {
+public indirect enum RequestTextBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -163,15 +161,14 @@ extension RequestTextBlockCacheControl {
     }
 }
 
-/// Typed representation of the `RequestTextBlock` API schema.
-public struct RequestTextBlock: Codable {
-    /// Required `string` value serialized in the `text` wire field.
+public struct RequestTextBlock: Codable, Sendable {
+    /// Text
     public var text: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestTextBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestTextBlockCacheControl?
-    /// Optional array value serialized in the `citations` wire field.
+    /// Citations
     public var citations: [RequestTextBlockCitationsItem]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -184,7 +181,7 @@ public struct RequestTextBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case citations
     }
@@ -229,11 +226,10 @@ extension RequestTextBlock {
     }
 }
 
-/// Typed representation of the `RequestTextEditorCodeExecutionCreateResultBlock` API schema.
-public struct RequestTextEditorCodeExecutionCreateResultBlock: Codable {
-    /// Required `boolean` value serialized in the `is_file_update` wire field.
+public struct RequestTextEditorCodeExecutionCreateResultBlock: Codable, Sendable {
+    /// Is File Update
     public var isFileUpdate: Bool
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestTextEditorCodeExecutionCreateResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -265,19 +261,18 @@ extension RequestTextEditorCodeExecutionCreateResultBlock {
     }
 }
 
-/// Typed representation of the `RequestTextEditorCodeExecutionViewResultBlock` API schema.
-public struct RequestTextEditorCodeExecutionViewResultBlock: Codable {
-    /// Required `string` value serialized in the `content` wire field.
+public struct RequestTextEditorCodeExecutionViewResultBlock: Codable, Sendable {
+    /// Content
     public var content: String
-    /// Required enumerated value serialized in the `file_type` wire field.
+    /// File Type
     public var fileType: RequestTextEditorCodeExecutionViewResultBlockFileType
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestTextEditorCodeExecutionViewResultBlockType
-    /// Optional `integer` value serialized in the `num_lines` wire field.
+    /// Num Lines
     public var numLines: Int?
-    /// Optional `integer` value serialized in the `start_line` wire field.
+    /// Start Line
     public var startLine: Int?
-    /// Optional `integer` value serialized in the `total_lines` wire field.
+    /// Total Lines
     public var totalLines: Int?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -292,7 +287,7 @@ public struct RequestTextEditorCodeExecutionViewResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case numLines = "num_lines"
         case startLine = "start_line"
         case totalLines = "total_lines"
@@ -352,13 +347,12 @@ extension RequestTextEditorCodeExecutionViewResultBlock {
     }
 }
 
-/// Typed representation of the `RequestTextEditorCodeExecutionToolResultBlock` API schema.
-public struct RequestTextEditorCodeExecutionToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct RequestTextEditorCodeExecutionToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: RequestTextEditorCodeExecutionToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestTextEditorCodeExecutionToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestTextEditorCodeExecutionToolResultBlockCacheControl?
@@ -373,7 +367,7 @@ public struct RequestTextEditorCodeExecutionToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -425,13 +419,12 @@ extension RequestTextEditorCodeExecutionToolResultBlock {
     }
 }
 
-/// Typed representation of the `RequestTextEditorCodeExecutionToolResultError` API schema.
-public struct RequestTextEditorCodeExecutionToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct RequestTextEditorCodeExecutionToolResultError: Codable, Sendable {
+    /// TextEditorCodeExecutionToolResultErrorCode
     public var errorCode: TextEditorCodeExecutionToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestTextEditorCodeExecutionToolResultErrorType
-    /// Optional `string` value serialized in the `error_message` wire field.
+    /// Error Message
     public var errorMessage: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -443,7 +436,7 @@ public struct RequestTextEditorCodeExecutionToolResultError: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case errorMessage = "error_message"
     }
 
@@ -489,19 +482,18 @@ extension RequestTextEditorCodeExecutionToolResultError {
     }
 }
 
-/// Typed representation of the `RequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
-public struct RequestTextEditorCodeExecutionStrReplaceResultBlock: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct RequestTextEditorCodeExecutionStrReplaceResultBlock: Codable, Sendable {
+    /// Type
     public var type: RequestTextEditorCodeExecutionStrReplaceResultBlockType
-    /// Optional array value serialized in the `lines` wire field.
+    /// Lines
     public var lines: [String]?
-    /// Optional `integer` value serialized in the `new_lines` wire field.
+    /// New Lines
     public var newLines: Int?
-    /// Optional `integer` value serialized in the `new_start` wire field.
+    /// New Start
     public var newStart: Int?
-    /// Optional `integer` value serialized in the `old_lines` wire field.
+    /// Old Lines
     public var oldLines: Int?
-    /// Optional `integer` value serialized in the `old_start` wire field.
+    /// Old Start
     public var oldStart: Int?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -516,7 +508,7 @@ public struct RequestTextEditorCodeExecutionStrReplaceResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case lines
         case newLines = "new_lines"
         case newStart = "new_start"
@@ -578,7 +570,7 @@ extension RequestTextEditorCodeExecutionStrReplaceResultBlock {
     }
 }
 
-public indirect enum RequestTextEditorCodeExecutionToolResultBlockCacheControl {
+public indirect enum RequestTextEditorCodeExecutionToolResultBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)

@@ -30,6 +30,7 @@ extension BetaOrganizationsTunnelsMethods {
     ///     are excluded by default.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listBetaOrganizationsTunnels(
         config: ClientConfig,
         anthropicBeta: [AnthropicBeta],
@@ -97,6 +98,7 @@ extension BetaOrganizationsTunnelsMethods {
     ///     are excluded by default.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listBetaOrganizationsTunnelsPaginated(
         config: ClientConfig,
         anthropicBeta: [AnthropicBeta],
@@ -119,12 +121,13 @@ extension BetaOrganizationsTunnelsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsTunnelsPage {
+    public struct ListBetaOrganizationsTunnelsPage: Sendable {
         public let data: BetaTunnelListResponse
         public let items: [BetaOrganizationTunnel]
         public let hasMore: Bool
     }
 
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listBetaOrganizationsTunnelsPages(
         config: ClientConfig,
         anthropicBeta: [AnthropicBeta],

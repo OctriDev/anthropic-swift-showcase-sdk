@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedContainer domain models
-
 /// Information about the container used in the request (for the code execution tool)
-public struct Container: Codable {
+public struct Container: Codable, Sendable {
     /// The time at which the container will expire.
     public var expiresAt: Date
     /// Identifier for the container used in this request
@@ -39,7 +37,7 @@ extension Container {
 }
 
 /// Container parameters with skills to be loaded.
-public struct ContainerParams: Codable {
+public struct ContainerParams: Codable, Sendable {
     /// Container id
     public var id: String?
     /// List of skills to load in the container
@@ -53,7 +51,7 @@ public struct ContainerParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case id
         case skills
     }
@@ -89,7 +87,7 @@ extension ContainerParams {
 }
 
 /// A skill that was loaded in a container (response model).
-public struct ContainerSkill: Codable {
+public struct ContainerSkill: Codable, Sendable {
     /// Skill ID
     public var skillId: String
     /// Type of skill - either 'anthropic' (built-in) or 'custom' (user-defined)

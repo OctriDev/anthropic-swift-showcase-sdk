@@ -3,9 +3,6 @@
 
 import Foundation
 
-// SharedWeb domain models
-
-/// Typed representation of the `WebSearchToolResultErrorCode` API schema.
 public struct WebSearchToolResultErrorCode: SdkOpenEnum {
     public let rawValue: String
 
@@ -20,7 +17,7 @@ public struct WebSearchToolResultErrorCode: SdkOpenEnum {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum WebSearchTool20260318Name: String, CaseIterable, Codable {
+public enum WebSearchTool20260318Name: String, CaseIterable, Codable, Sendable {
     case webSearch = "web_search"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -37,8 +34,7 @@ public enum WebSearchTool20260318Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum WebFetchTool20260318Type: String, CaseIterable, Codable {
+public enum WebFetchTool20260318Type: String, CaseIterable, Codable, Sendable {
     case webFetch20260318 = "web_fetch_20260318"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -55,7 +51,6 @@ public enum WebFetchTool20260318Type: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `WebFetchToolResultErrorCode` API schema.
 public struct WebFetchToolResultErrorCode: SdkOpenEnum {
     public let rawValue: String
 
@@ -72,8 +67,7 @@ public struct WebFetchToolResultErrorCode: SdkOpenEnum {
     public static let unavailable: Self = "unavailable"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum WebFetchTool20260309Type: String, CaseIterable, Codable {
+public enum WebFetchTool20260309Type: String, CaseIterable, Codable, Sendable {
     case webFetch20260309 = "web_fetch_20260309"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -91,7 +85,7 @@ public enum WebFetchTool20260309Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum WebFetchTool20250910Name: String, CaseIterable, Codable {
+public enum WebFetchTool20250910Name: String, CaseIterable, Codable, Sendable {
     case webFetch = "web_fetch"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -134,8 +128,7 @@ public struct WebFetchTool20260318ResponseInclusion: SdkOpenEnum {
     public static let excluded: Self = "excluded"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum WebSearchTool20250305Type: String, CaseIterable, Codable {
+public enum WebSearchTool20250305Type: String, CaseIterable, Codable, Sendable {
     case webSearch20250305 = "web_search_20250305"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -152,8 +145,7 @@ public enum WebSearchTool20250305Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum WebFetchTool20250910Type: String, CaseIterable, Codable {
+public enum WebFetchTool20250910Type: String, CaseIterable, Codable, Sendable {
     case webFetch20250910 = "web_fetch_20250910"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -170,8 +162,7 @@ public enum WebFetchTool20250910Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum WebFetchTool20260209Type: String, CaseIterable, Codable {
+public enum WebFetchTool20260209Type: String, CaseIterable, Codable, Sendable {
     case webFetch20260209 = "web_fetch_20260209"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -188,8 +179,7 @@ public enum WebFetchTool20260209Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum WebSearchTool20260318Type: String, CaseIterable, Codable {
+public enum WebSearchTool20260318Type: String, CaseIterable, Codable, Sendable {
     case webSearch20260318 = "web_search_20260318"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -207,7 +197,7 @@ public enum WebSearchTool20260318Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum WebFetchTool20260209Name: String, CaseIterable, Codable {
+public enum WebFetchTool20260209Name: String, CaseIterable, Codable, Sendable {
     case webFetch = "web_fetch"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -225,7 +215,7 @@ public enum WebFetchTool20260209Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum WebSearchTool20250305Name: String, CaseIterable, Codable {
+public enum WebSearchTool20250305Name: String, CaseIterable, Codable, Sendable {
     case webSearch = "web_search"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

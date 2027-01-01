@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ExternalKeys domain models
-
-public indirect enum BetaExternalKeyUpdateParamsProviderConfig {
+public indirect enum BetaExternalKeyUpdateParamsProviderConfig: Sendable {
     case betaAwsExternalKeyConfig(BetaAwsExternalKeyConfig)
     case betaGcpExternalKeyConfig(BetaGcpExternalKeyConfig)
     case betaAzureExternalKeyConfigParams(BetaAzureExternalKeyConfigParams)
@@ -53,7 +51,7 @@ extension BetaExternalKeyUpdateParamsProviderConfig {
 
 /// Partial update — omitted fields are unchanged. `display_name` is always editable. `geo` and `provider_config`
 /// cannot be changed once any workspace references this config.
-public struct BetaExternalKeyUpdateParams: Codable {
+public struct BetaExternalKeyUpdateParams: Codable, Sendable {
     /// Human-friendly display name.
     public var displayName: String?
     /// Data residency geo. Only `us` is supported.
@@ -70,7 +68,7 @@ public struct BetaExternalKeyUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case displayName = "display_name"
         case geo
         case providerConfig = "provider_config"
@@ -108,11 +106,10 @@ extension BetaExternalKeyUpdateParams {
     }
 }
 
-/// Typed representation of the `BetaDeleteExternalKeyResponse` API schema.
-public struct BetaDeleteExternalKeyResponse: Codable, SdkResource {
+public struct BetaDeleteExternalKeyResponse: Codable, Sendable, SdkResource {
     /// ID of the deleted External Key.
     public var id: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaDeleteExternalKeyResponseType
     public var sdkResource = SdkResourceContext()
 
@@ -137,8 +134,7 @@ extension BetaDeleteExternalKeyResponse {
     }
 }
 
-/// Optional `string` value serialized in the `geo` wire field.
-public enum BetaExternalKeyUpdateParamsGeoUs: String, CaseIterable, Codable {
+public enum BetaExternalKeyUpdateParamsGeoUs: String, CaseIterable, Codable, Sendable {
     case us
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -155,8 +151,7 @@ public enum BetaExternalKeyUpdateParamsGeoUs: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaDeleteExternalKeyResponseType: String, CaseIterable, Codable {
+public enum BetaDeleteExternalKeyResponseType: String, CaseIterable, Codable, Sendable {
     case externalKeyDeleted = "external_key_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

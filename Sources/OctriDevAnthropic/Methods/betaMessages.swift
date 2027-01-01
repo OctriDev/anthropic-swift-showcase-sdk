@@ -10,7 +10,7 @@ import Foundation
 public enum BetaMessagesMethods {}
 
 extension BetaMessagesMethods {
-    public struct CreateBetaMessagesOptions: Codable {
+    public struct CreateBetaMessagesOptions: Codable, Sendable {
         public var model: Model
         public var messages: [BetaInputMessage]
         public var maxTokens: Int

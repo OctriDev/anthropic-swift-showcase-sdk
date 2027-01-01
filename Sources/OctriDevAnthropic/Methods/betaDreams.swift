@@ -16,17 +16,11 @@ extension BetaDreamsMethods {
     /// consolidation. Poll the returned Dream's status to follow the job through its lifecycle.
     ///
     /// - Parameters:
-    ///   - inputs: Required array value serialized in the `inputs` wire field.
-    ///   - model: Required API value serialized in the `model` wire field.
     ///   - anthropicWorkspaceId: Optional header to select the Workspace for this
     ///     request. The value is a Workspace ID (for example,
     ///     `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
     ///     on more than one Workspace. A credential that belongs to a specific
     ///     Workspace may omit it; if sent, it must match that Workspace.
-    ///   - instructions: Optional API value serialized in the `instructions` wire
-    ///     field.
-    ///   - outputBehavior: Optional object value serialized in the `output_behavior`
-    ///     wire field.
     public static func createBetaDreams(
         config: ClientConfig,
         inputs: [BetaDreamInput],

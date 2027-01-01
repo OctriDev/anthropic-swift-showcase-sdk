@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedMessage domain models
-
-/// Typed representation of the `MessageBatch` API schema.
-public struct MessageBatch: Codable, SdkResource {
+public struct MessageBatch: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string representing the time at which the Message Batch was archived and its results
     /// became unavailable.
     public var archivedAt: Date?
@@ -98,8 +95,7 @@ extension MessageBatch {
     }
 }
 
-/// Typed representation of the `Message` API schema.
-public struct Message: Codable {
+public struct Message: Codable, Sendable {
     /// Unique object identifier. The format and length of IDs may change over time.
     public var id: String
     /// Object type. For Messages, this is always `"message"`.
@@ -195,7 +191,7 @@ extension Message {
 }
 
 /// Object type. For Messages, this is always `"message"`.
-public enum MessageType: String, CaseIterable, Codable {
+public enum MessageType: String, CaseIterable, Codable, Sendable {
     case message
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -213,7 +209,7 @@ public enum MessageType: String, CaseIterable, Codable {
 }
 
 /// Conversational role of the generated message. This will always be `"assistant"`.
-public enum MessageRole: String, CaseIterable, Codable {
+public enum MessageRole: String, CaseIterable, Codable, Sendable {
     case assistant
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -231,7 +227,7 @@ public enum MessageRole: String, CaseIterable, Codable {
 }
 
 /// Object type. For Message Batches, this is always `"message_batch"`.
-public enum MessageBatchType: String, CaseIterable, Codable {
+public enum MessageBatchType: String, CaseIterable, Codable, Sendable {
     case messageBatch = "message_batch"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

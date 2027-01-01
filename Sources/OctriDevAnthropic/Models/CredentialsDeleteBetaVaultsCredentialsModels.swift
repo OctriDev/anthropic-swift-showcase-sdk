@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Credentials domain models
-
 /// Confirmation of a deleted credential.
-public struct BetaManagedAgentsDeletedCredential: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsDeletedCredential: Codable, Sendable, SdkResource {
     public var type: BetaManagedAgentsDeletedCredentialType
     /// Unique identifier of the deleted credential.
     public var id: String
@@ -32,7 +29,6 @@ extension BetaManagedAgentsDeletedCredential {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct BetaManagedAgentsDeletedCredentialType: SdkOpenEnum {
     public let rawValue: String
 

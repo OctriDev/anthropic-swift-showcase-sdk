@@ -3,13 +3,10 @@
 
 import Foundation
 
-// SharedBetaRequestMcpserver domain models
-
-/// Typed representation of the `BetaRequestMCPServerToolConfiguration` API schema.
-public struct BetaRequestMCPServerToolConfiguration: Codable {
-    /// Optional array value serialized in the `allowed_tools` wire field.
+public struct BetaRequestMCPServerToolConfiguration: Codable, Sendable {
+    /// Allowed Tools
     public var allowedTools: [String]?
-    /// Optional `boolean` value serialized in the `enabled` wire field.
+    /// Enabled
     public var enabled: Bool?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -20,7 +17,7 @@ public struct BetaRequestMCPServerToolConfiguration: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedTools = "allowed_tools"
         case enabled
     }
@@ -49,17 +46,15 @@ extension BetaRequestMCPServerToolConfiguration {
     }
 }
 
-/// Typed representation of the `BetaRequestMCPServerURLDefinition` API schema.
-public struct BetaRequestMCPServerURLDefinition: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct BetaRequestMCPServerURLDefinition: Codable, Sendable {
+    /// Name
     public var name: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestMCPServerURLDefinitionType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
-    /// Optional `string` value serialized in the `authorization_token` wire field.
+    /// Authorization Token
     public var authorizationToken: String?
-    /// Optional API value serialized in the `tool_configuration` wire field.
     public var toolConfiguration: BetaRequestMCPServerToolConfiguration?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -73,7 +68,7 @@ public struct BetaRequestMCPServerURLDefinition: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case authorizationToken = "authorization_token"
         case toolConfiguration = "tool_configuration"
     }
@@ -120,8 +115,7 @@ extension BetaRequestMCPServerURLDefinition {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestMCPServerURLDefinitionType: String, CaseIterable, Codable {
+public enum BetaRequestMCPServerURLDefinitionType: String, CaseIterable, Codable, Sendable {
     case url
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

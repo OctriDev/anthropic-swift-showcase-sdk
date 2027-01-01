@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaThinking domain models
-
-public indirect enum BetaThinkingConfigParam {
+public indirect enum BetaThinkingConfigParam: Sendable {
     case betaThinkingConfigEnabled(BetaThinkingConfigEnabled)
     case betaThinkingConfigDisabled(BetaThinkingConfigDisabled)
     case betaThinkingConfigAdaptive(BetaThinkingConfigAdaptive)
@@ -51,9 +49,8 @@ extension BetaThinkingConfigParam {
     }
 }
 
-/// Typed representation of the `BetaThinkingConfigAdaptive` API schema.
-public struct BetaThinkingConfigAdaptive: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaThinkingConfigAdaptive: Codable, Sendable {
+    /// Type
     public var type: BetaThinkingConfigAdaptiveType
     /// Controls for block binding: what happens when a thinking block this request sends back fails the
     /// conversation check. `null`, absent or an empty object means every default.
@@ -72,7 +69,7 @@ public struct BetaThinkingConfigAdaptive: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case blockBinding = "block_binding"
         case display
     }
@@ -113,7 +110,7 @@ extension BetaThinkingConfigAdaptive {
 
 /// Controls for block binding: what happens when a thinking block this request sends back fails the conversation
 /// check. Every field is optional; an empty object means every default.
-public struct BetaThinkingBlockBinding: Codable {
+public struct BetaThinkingBlockBinding: Codable, Sendable {
     /// "error" (default) | "drop_block". What happens when a thinking block in `messages` fails the conversation
     /// check (it was created in a different conversation, or the messages before it have changed since). "error"
     /// fails the request with a 400 error. "drop_block" removes the failing blocks and the request proceeds; each
@@ -127,7 +124,7 @@ public struct BetaThinkingBlockBinding: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case prefixMismatchBehavior = "prefix_mismatch_behavior"
     }
 
@@ -152,13 +149,12 @@ extension BetaThinkingBlockBinding {
     }
 }
 
-/// Typed representation of the `BetaThinkingConfigEnabled` API schema.
-public struct BetaThinkingConfigEnabled: Codable {
+public struct BetaThinkingConfigEnabled: Codable, Sendable {
     /// Determines how many tokens Claude can use for its internal reasoning process. Larger budgets can enable more
     /// thorough analysis for complex problems, improving response quality. Must be ≥1024 and less than
     /// `max_tokens`. See extended thinking for details.
     public var budgetTokens: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaThinkingConfigEnabledType
     /// Controls for block binding: what happens when a thinking block this request sends back fails the
     /// conversation check. `null`, absent or an empty object means every default.
@@ -178,7 +174,7 @@ public struct BetaThinkingConfigEnabled: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case blockBinding = "block_binding"
         case display
     }
@@ -240,7 +236,7 @@ extension BetaThinkingConfigEnabled {
 }
 
 /// Supported thinking type configurations.
-public struct BetaThinkingTypes: Codable {
+public struct BetaThinkingTypes: Codable, Sendable {
     /// Whether the model supports thinking with type 'adaptive' (auto).
     public var adaptive: BetaCapabilitySupport
     /// Whether the model supports thinking with type 'enabled'.
@@ -266,7 +262,7 @@ extension BetaThinkingTypes {
 }
 
 /// Thinking capability details.
-public struct BetaThinkingCapability: Codable {
+public struct BetaThinkingCapability: Codable, Sendable {
     /// Whether this capability is supported by the model.
     public var supported: Bool
     /// Supported thinking type configurations.
@@ -291,11 +287,10 @@ extension BetaThinkingCapability {
     }
 }
 
-/// Typed representation of the `BetaThinkingTurns` API schema.
-public struct BetaThinkingTurns: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaThinkingTurns: Codable, Sendable {
+    /// Type
     public var type: BetaThinkingTurnsType
-    /// Required `integer` value serialized in the `value` wire field.
+    /// Value
     public var value: Int
 
     enum CodingKeys: String, CodingKey {
@@ -337,8 +332,7 @@ extension BetaThinkingTurns {
     }
 }
 
-/// Typed representation of the `BetaThinkingDroppedInputTransformation` API schema.
-public struct BetaThinkingDroppedInputTransformation: Codable {
+public struct BetaThinkingDroppedInputTransformation: Codable, Sendable {
     /// Where the removed block was in your request, as `messages.{i}.content.{j}`: `i` indexes the `messages` array
     /// you sent and `j` that message's `content` array — the same form error messages use.
     public var path: String
@@ -387,9 +381,8 @@ extension BetaThinkingDroppedInputTransformation {
     }
 }
 
-/// Typed representation of the `BetaThinkingConfigDisabled` API schema.
-public struct BetaThinkingConfigDisabled: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaThinkingConfigDisabled: Codable, Sendable {
+    /// Type
     public var type: BetaThinkingConfigDisabledType
 
     enum CodingKeys: String, CodingKey {
@@ -410,8 +403,7 @@ extension BetaThinkingConfigDisabled {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaThinkingConfigEnabledType: String, CaseIterable, Codable {
+public enum BetaThinkingConfigEnabledType: String, CaseIterable, Codable, Sendable {
     case enabled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -428,8 +420,7 @@ public enum BetaThinkingConfigEnabledType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaThinkingConfigAdaptiveType: String, CaseIterable, Codable {
+public enum BetaThinkingConfigAdaptiveType: String, CaseIterable, Codable, Sendable {
     case adaptive
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -462,8 +453,7 @@ public struct BetaThinkingDroppedInputTransformationReason: SdkOpenEnum {
     public static let endUserBindingMismatch: Self = "end_user_binding_mismatch"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaThinkingConfigDisabledType: String, CaseIterable, Codable {
+public enum BetaThinkingConfigDisabledType: String, CaseIterable, Codable, Sendable {
     case disabled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -481,7 +471,7 @@ public enum BetaThinkingConfigDisabledType: String, CaseIterable, Codable {
 }
 
 /// Always `thinking_dropped` for this entry type.
-public enum BetaThinkingDroppedInputTransformationType: String, CaseIterable, Codable {
+public enum BetaThinkingDroppedInputTransformationType: String, CaseIterable, Codable, Sendable {
     case thinkingDropped = "thinking_dropped"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -511,7 +501,6 @@ public struct BetaThinkingPrefixMismatchBehavior: SdkOpenEnum {
     public static let dropBlock: Self = "drop_block"
 }
 
-/// Typed representation of the `BetaThinkingDisplayMode` API schema.
 public struct BetaThinkingDisplayMode: SdkOpenEnum {
     public let rawValue: String
 
@@ -522,8 +511,7 @@ public struct BetaThinkingDisplayMode: SdkOpenEnum {
     public static let updates: Self = "updates"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaThinkingTurnsType: String, CaseIterable, Codable {
+public enum BetaThinkingTurnsType: String, CaseIterable, Codable, Sendable {
     case thinkingTurns = "thinking_turns"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

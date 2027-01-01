@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestImage domain models
-
-public indirect enum RequestImageBlockSource {
+public indirect enum RequestImageBlockSource: Sendable {
     case base64ImageSource(Base64ImageSource)
     case uRlImageSource(URLImageSource)
     case fileImageSource(FileImageSource)
@@ -54,7 +52,7 @@ extension RequestImageBlockSource {
 /// Configures the transformations the server applies to this image before the model observes it. Each key names a
 /// condition the server transforms images for; its value selects the transformation applied. Omitted keys keep
 /// their default behavior, and an empty object is equivalent to omitting the field.
-public struct RequestImageTransformations: Codable {
+public struct RequestImageTransformations: Codable, Sendable {
     /// What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default)
     /// scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"`
     /// instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that
@@ -77,7 +75,7 @@ extension RequestImageTransformations {
     }
 }
 
-public indirect enum RequestImageBlockCacheControl {
+public indirect enum RequestImageBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -117,11 +115,10 @@ extension RequestImageBlockCacheControl {
     }
 }
 
-/// Typed representation of the `RequestImageBlock` API schema.
-public struct RequestImageBlock: Codable {
-    /// Required API value serialized in the `source` wire field.
+public struct RequestImageBlock: Codable, Sendable {
+    /// Source
     public var source: RequestImageBlockSource
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestImageBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestImageBlockCacheControl?
@@ -140,7 +137,7 @@ public struct RequestImageBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case transformations
     }
@@ -196,8 +193,7 @@ public struct RequestImageTransformationsOversizedImage: SdkOpenEnum {
     public static let error: Self = "error"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestImageBlockType: String, CaseIterable, Codable {
+public enum RequestImageBlockType: String, CaseIterable, Codable, Sendable {
     case image
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

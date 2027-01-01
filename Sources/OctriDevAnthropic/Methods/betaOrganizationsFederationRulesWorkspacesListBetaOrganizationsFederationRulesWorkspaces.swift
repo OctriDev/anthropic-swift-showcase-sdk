@@ -104,7 +104,7 @@ extension BetaOrganizationsFederationRulesWorkspacesMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaOrganizationsFederationRulesWorkspacesPage {
+    public struct ListBetaOrganizationsFederationRulesWorkspacesPage: Sendable {
         public let data: BetaFederationRuleWorkspaceListResponse
         public let items: [BetaFederationRuleWorkspace]
         public let hasMore: Bool

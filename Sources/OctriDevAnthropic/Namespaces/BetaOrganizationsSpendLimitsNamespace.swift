@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsSpendLimitsNamespace {
+public final class BetaOrganizationsSpendLimitsNamespace: Sendable {
     let config: ClientConfig
     public let effective: BetaOrganizationsSpendLimitsEffectiveNamespace
     public init(config: ClientConfig) {
@@ -15,8 +15,8 @@ public class BetaOrganizationsSpendLimitsNamespace {
         effective = BetaOrganizationsSpendLimitsEffectiveNamespace(config: config)
     }
 
-/// Retrieves a configured spend limit by its unique identifier, including its amount, currency, scope, and reset
-/// period. Use `spend_limit_id` to look up a specific limit and inspect its current configuration and timestamps.
+    /// Retrieves a configured spend limit by its unique identifier, including its amount, currency, scope, and reset
+    /// period. Use `spend_limit_id` to look up a specific limit and inspect its current configuration and timestamps.
     ///
     /// Retrieve a spend limit by ID.
     public func retrieve(spendLimitId: String, requestOptions: RequestOptions? = nil) async throws -> BetaSpendLimit {
@@ -27,8 +27,8 @@ public class BetaOrganizationsSpendLimitsNamespace {
         )
     }
 
-/// Delete a per-user spend limit override. The member falls back to any inherited spend limit at that period.
-/// Seat-tier, group, and organization-level rows cannot be deleted via this endpoint.
+    /// Delete a per-user spend limit override. The member falls back to any inherited spend limit at that period.
+    /// Seat-tier, group, and organization-level rows cannot be deleted via this endpoint.
     public func delete(
         spendLimitId: String,
         requestOptions: RequestOptions? = nil
@@ -40,9 +40,9 @@ public class BetaOrganizationsSpendLimitsNamespace {
         )
     }
 
-/// Creates or replaces a per-user spend limit override keyed by `scope` and `period`. Supply `amount` and a user scope;
-/// `period` can be daily, monthly, or weekly, and setting an existing scope-period pair overwrites its limit. A `null`
-/// amount sets an explicit no-limit override for that scope and period only.
+    /// Creates or replaces a per-user spend limit override keyed by `scope` and `period`. Supply `amount` and a user
+    /// scope; `period` can be daily, monthly, or weekly, and setting an existing scope-period pair overwrites its
+    /// limit. A `null` amount sets an explicit no-limit override for that scope and period only.
     ///
     /// Set a per-user spend limit override. Upsert keyed on (scope, period): setting a limit that already exists
     /// overwrites it in place. Only `scope.type: "user"` is accepted; seat-tier, group, and organization-level defaults

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BetaOrganizationsFederationIssuersMethods {
-    public struct UpdateBetaOrganizationsFederationIssuersOptions: Codable {
+    public struct UpdateBetaOrganizationsFederationIssuersOptions: Codable, Sendable {
         public var federationIssuerId: String
         public var anthropicBeta: [AnthropicBeta]?
         public var checkJti: Bool?

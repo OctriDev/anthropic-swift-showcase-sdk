@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaExternal domain models
-
-public indirect enum BetaExternalKeyAttachment {
+public indirect enum BetaExternalKeyAttachment: Sendable {
     case betaAttachedAttachment(BetaAttachedAttachment)
     case betaUnattachedAttachment(BetaUnattachedAttachment)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,7 +46,7 @@ extension BetaExternalKeyAttachment {
     }
 }
 
-public indirect enum BetaExternalKeyProviderConfig {
+public indirect enum BetaExternalKeyProviderConfig: Sendable {
     case betaAwsExternalKeyConfig(BetaAwsExternalKeyConfig)
     case betaGcpExternalKeyConfig(BetaGcpExternalKeyConfig)
     case betaAzureExternalKeyConfig(BetaAzureExternalKeyConfig)
@@ -97,12 +95,12 @@ extension BetaExternalKeyProviderConfig {
 /// CMEK external key config belonging to the caller's organization. Configs are organization-scoped. Workspaces
 /// attach to a config; once any workspace references it, the provider fields become effectively immutable (existing
 /// encrypted data needs the config for decrypt).
-public struct BetaExternalKey: Codable, SdkResource {
+public struct BetaExternalKey: Codable, Sendable, SdkResource {
     /// Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an
     /// archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached
     /// config is used by the encryption path; an `unattached` config is inert and can be deleted.
     public var attachment: BetaExternalKeyAttachment
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
+    /// Created At
     public var createdAt: Date
     /// Human-friendly display name. Null if none was set.
     public var displayName: String?
@@ -113,9 +111,9 @@ public struct BetaExternalKey: Codable, SdkResource {
     public var id: String
     /// KMS provider identity and auth coordinates.
     public var providerConfig: BetaExternalKeyProviderConfig
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaExternalKeyType
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
+    /// Updated At
     public var updatedAt: Date
     public var sdkResource = SdkResourceContext()
 
@@ -171,8 +169,7 @@ extension BetaExternalKey {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaExternalKeyType: String, CaseIterable, Codable {
+public enum BetaExternalKeyType: String, CaseIterable, Codable, Sendable {
     case externalKey = "external_key"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

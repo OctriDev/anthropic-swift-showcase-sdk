@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaManagedAgents domain models
-
-public indirect enum BetaManagedAgentsSessionResourceParams {
+public indirect enum BetaManagedAgentsSessionResourceParams: Sendable {
     case betaManagedAgentsGitHubRepositoryResourceParams(BetaManagedAgentsGitHubRepositoryResourceParams)
     case betaManagedAgentsFileResourceParams(BetaManagedAgentsFileResourceParams)
     case betaManagedAgentsMemoryStoreResourceParam(BetaManagedAgentsMemoryStoreResourceParam)
@@ -56,7 +54,7 @@ extension BetaManagedAgentsSessionResourceParams {
     }
 }
 
-public indirect enum BetaManagedAgentsSessionRosterEntry {
+public indirect enum BetaManagedAgentsSessionRosterEntry: Sendable {
     case betaManagedAgentsSessionThreadAgent(BetaManagedAgentsSessionThreadAgent)
     case betaManagedAgentsAdvisor(BetaManagedAgentsAdvisor)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -101,7 +99,7 @@ extension BetaManagedAgentsSessionRosterEntry {
     }
 }
 
-public indirect enum BetaManagedAgentsSessionStatusIdleEventStopReason {
+public indirect enum BetaManagedAgentsSessionStatusIdleEventStopReason: Sendable {
     case betaManagedAgentsSessionEndTurn(BetaManagedAgentsSessionEndTurn)
     case betaManagedAgentsSessionRequiresAction(BetaManagedAgentsSessionRequiresAction)
     case betaManagedAgentsSessionRetriesExhausted(BetaManagedAgentsSessionRetriesExhausted)
@@ -155,7 +153,7 @@ extension BetaManagedAgentsSessionStatusIdleEventStopReason {
     }
 }
 
-public indirect enum BetaManagedAgentsSessionThreadAgentEntry {
+public indirect enum BetaManagedAgentsSessionThreadAgentEntry: Sendable {
     case betaManagedAgentsSessionThreadAgent(BetaManagedAgentsSessionThreadAgent)
     case betaManagedAgentsAdvisor(BetaManagedAgentsAdvisor)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -200,7 +198,7 @@ extension BetaManagedAgentsSessionThreadAgentEntry {
     }
 }
 
-public indirect enum BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
+public indirect enum BetaManagedAgentsSessionThreadStatusIdleEventStopReason: Sendable {
     case betaManagedAgentsSessionEndTurn(BetaManagedAgentsSessionEndTurn)
     case betaManagedAgentsSessionRequiresAction(BetaManagedAgentsSessionRequiresAction)
     case betaManagedAgentsSessionRetriesExhausted(BetaManagedAgentsSessionRetriesExhausted)
@@ -254,7 +252,7 @@ extension BetaManagedAgentsSessionThreadStatusIdleEventStopReason {
     }
 }
 
-public indirect enum BetaManagedAgentsSkill {
+public indirect enum BetaManagedAgentsSkill: Sendable {
     case betaManagedAgentsAnthropicSkill(BetaManagedAgentsAnthropicSkill)
     case betaManagedAgentsCustomSkill(BetaManagedAgentsCustomSkill)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -297,7 +295,7 @@ extension BetaManagedAgentsSkill {
     }
 }
 
-public indirect enum BetaManagedAgentsSkillParams {
+public indirect enum BetaManagedAgentsSkillParams: Sendable {
     case betaManagedAgentsAnthropicSkillParams(BetaManagedAgentsAnthropicSkillParams)
     case betaManagedAgentsCustomSkillParams(BetaManagedAgentsCustomSkillParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -344,7 +342,7 @@ extension BetaManagedAgentsSkillParams {
 
 public typealias BetaManagedAgentsStruct = [String: JSONValue]
 
-public indirect enum BetaManagedAgentsSystemContentBlock {
+public indirect enum BetaManagedAgentsSystemContentBlock: Sendable {
     case betaManagedAgentsTextBlock(BetaManagedAgentsTextBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -384,7 +382,7 @@ extension BetaManagedAgentsSystemContentBlock {
     }
 }
 
-public indirect enum BetaManagedAgentsToolResultContentBlock {
+public indirect enum BetaManagedAgentsToolResultContentBlock: Sendable {
     case betaManagedAgentsTextBlock(BetaManagedAgentsTextBlock)
     case betaManagedAgentsImageBlock(BetaManagedAgentsImageBlock)
     case betaManagedAgentsDocumentBlock(BetaManagedAgentsDocumentBlock)
@@ -435,7 +433,7 @@ extension BetaManagedAgentsToolResultContentBlock {
     }
 }
 
-public indirect enum BetaManagedAgentsTriggerContext {
+public indirect enum BetaManagedAgentsTriggerContext: Sendable {
     case betaManagedAgentsScheduleTriggerContext(BetaManagedAgentsScheduleTriggerContext)
     case betaManagedAgentsManualTriggerContext(BetaManagedAgentsManualTriggerContext)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -482,7 +480,7 @@ extension BetaManagedAgentsTriggerContext {
     }
 }
 
-public indirect enum BetaManagedAgentsUserContentBlock {
+public indirect enum BetaManagedAgentsUserContentBlock: Sendable {
     case betaManagedAgentsTextBlock(BetaManagedAgentsTextBlock)
     case betaManagedAgentsImageBlock(BetaManagedAgentsImageBlock)
     case betaManagedAgentsDocumentBlock(BetaManagedAgentsDocumentBlock)
@@ -532,12 +530,9 @@ extension BetaManagedAgentsUserContentBlock {
 }
 
 /// Configuration for the read tool.
-public struct BetaManagedAgentsReadToolConfig: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaManagedAgentsReadToolConfig: Codable, Sendable {
     public var type: BetaManagedAgentsReadToolConfigType
-    /// Required `string` value serialized in the `name` wire field.
     public var name: BetaManagedAgentsReadToolConfigName
-    /// Required `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool
     /// Permission policy for tool execution.
     public var permissionPolicy: BetaManagedAgentsPermissionPolicy

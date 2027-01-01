@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedRequestSearch domain models
-
-/// Typed representation of the `RequestSearchResultLocationCitation` API schema.
-public struct RequestSearchResultLocationCitation: Codable {
+public struct RequestSearchResultLocationCitation: Codable, Sendable {
     /// The full text of the cited block range, concatenated. Always equals the contents of
     /// `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit;
     /// this field is never a substring of a single block. Not counted toward output tokens, and not counted toward
@@ -19,13 +16,13 @@ public struct RequestSearchResultLocationCitation: Codable {
     /// order they appear across messages and tool results. Counted separately from `document_index`; server-side
     /// web search results are not included in this count.
     public var searchResultIndex: Int
-    /// Required `string` value serialized in the `source` wire field.
+    /// Source
     public var source: String
     /// 0-based index of the first cited block in the source's `content` array.
     public var startBlockIndex: Int
-    /// Required `string` value serialized in the `title` wire field.
+    /// Title
     public var title: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestSearchResultLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -121,19 +118,18 @@ extension RequestSearchResultLocationCitation {
     }
 }
 
-/// Typed representation of the `RequestSearchResultBlock` API schema.
-public struct RequestSearchResultBlock: Codable {
-    /// Required array value serialized in the `content` wire field.
+public struct RequestSearchResultBlock: Codable, Sendable {
+    /// Content
     public var content: [RequestTextBlock]
-    /// Required `string` value serialized in the `source` wire field.
+    /// Source
     public var source: String
-    /// Required `string` value serialized in the `title` wire field.
+    /// Title
     public var title: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestSearchResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestSearchResultBlockCacheControl?
-    /// Optional object value serialized in the `citations` wire field.
+    /// RequestCitationsConfig
     public var citations: RequestCitationsConfig?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -148,7 +144,7 @@ public struct RequestSearchResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -198,7 +194,7 @@ extension RequestSearchResultBlock {
     }
 }
 
-public indirect enum RequestSearchResultBlockCacheControl {
+public indirect enum RequestSearchResultBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -238,8 +234,7 @@ extension RequestSearchResultBlockCacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestSearchResultLocationCitationType: String, CaseIterable, Codable {
+public enum RequestSearchResultLocationCitationType: String, CaseIterable, Codable, Sendable {
     case searchResultLocation = "search_result_location"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -256,8 +251,7 @@ public enum RequestSearchResultLocationCitationType: String, CaseIterable, Codab
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum RequestSearchResultBlockType: String, CaseIterable, Codable {
+public enum RequestSearchResultBlockType: String, CaseIterable, Codable, Sendable {
     case searchResult = "search_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

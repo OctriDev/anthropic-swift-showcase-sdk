@@ -3,11 +3,8 @@
 
 import Foundation
 
-// RbacRolesBetaTrue domain models
-
-/// Typed representation of the `BetaRbacRoleList` API schema.
-public struct BetaRbacRoleList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaRbacRoleList: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaRbacRole]
     /// Indicates whether there are more results beyond this page.
     public var hasMore: Bool

@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaVaultsCredentialsNamespace {
+public final class BetaVaultsCredentialsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a credential in a vault for use by agents during sessions. Provide the required `auth` configuration and
-/// optionally set a display name or metadata. The response includes the created credential record, but sensitive fields
-/// are not returned.
+    /// Creates a credential in a vault for use by agents during sessions. Provide the required `auth` configuration and
+    /// optionally set a display name or metadata. The response includes the created credential record, but sensitive
+    /// fields are not returned.
     public func create(
         vaultId: String,
         auth: BetaManagedAgentsCredentialCreateAuth,
@@ -37,8 +37,8 @@ public class BetaVaultsCredentialsNamespace {
         )
     }
 
-/// Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit` to
-/// set the page size and pass the returned `next_page` value as `page` to retrieve another page.
+    /// Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit`
+    /// to set the page size and pass the returned `next_page` value as `page` to retrieve another page.
     public func list(
         vaultId: String,
         limit: Int? = nil,
@@ -60,8 +60,8 @@ public class BetaVaultsCredentialsNamespace {
         )
     }
 
-/// Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit` to
-/// set the page size and pass the returned `next_page` value as `page` to retrieve another page.
+    /// Lists credentials stored in a vault, with pagination and an option to include archived credentials. Use `limit`
+    /// to set the page size and pass the returned `next_page` value as `page` to retrieve another page.
     public func listPaginated(
         vaultId: String,
         limit: Int? = nil,
@@ -83,8 +83,8 @@ public class BetaVaultsCredentialsNamespace {
         )
     }
 
-/// Retrieves a credential stored in a vault. Use both identifiers to select the credential within its vault; the
-/// response includes its metadata and authentication configuration but not sensitive fields.
+    /// Retrieves a credential stored in a vault. Use both identifiers to select the credential within its vault; the
+    /// response includes its metadata and authentication configuration but not sensitive fields.
     public func retrieve(
         vaultId: String,
         credentialId: String,
@@ -102,9 +102,9 @@ public class BetaVaultsCredentialsNamespace {
         )
     }
 
-/// Updates a credential's display name, metadata, or authentication configuration. Supply only the fields you want to
-/// change; when updating `auth`, its type must remain the same as the stored credential's type. The response returns
-/// the updated credential without sensitive fields.
+    /// Updates a credential's display name, metadata, or authentication configuration. Supply only the fields you want
+    /// to change; when updating `auth`, its type must remain the same as the stored credential's type. The response
+    /// returns the updated credential without sensitive fields.
     public func update(
         vaultId: String,
         credentialId: String,
@@ -128,8 +128,8 @@ public class BetaVaultsCredentialsNamespace {
         )
     }
 
-/// Deletes a credential from a vault. Use the vault and credential identifiers to select the credential to remove; a
-/// successful response confirms the deletion and includes the credential's identifier.
+    /// Deletes a credential from a vault. Use the vault and credential identifiers to select the credential to remove;
+    /// a successful response confirms the deletion and includes the credential's identifier.
     public func delete(
         vaultId: String,
         credentialId: String,
@@ -147,8 +147,8 @@ public class BetaVaultsCredentialsNamespace {
         )
     }
 
-/// Archives a credential stored in a vault. Use the vault and credential identifiers to select the credential; the
-/// response returns the credential record with its archive state.
+    /// Archives a credential stored in a vault. Use the vault and credential identifiers to select the credential; the
+    /// response returns the credential record with its archive state.
     public func archive(
         vaultId: String,
         credentialId: String,
@@ -166,9 +166,9 @@ public class BetaVaultsCredentialsNamespace {
         )
     }
 
-/// Verifies a credential by probing its configured MCP server and reports the validation result. Use the vault and
-/// credential identifiers to select the credential; inspect the response's status and probe details to understand the
-/// outcome.
+    /// Verifies a credential by probing its configured MCP server and reports the validation result. Use the vault and
+    /// credential identifiers to select the credential; inspect the response's status and probe details to understand
+    /// the outcome.
     public func validateMcpOauth(
         vaultId: String,
         credentialId: String,

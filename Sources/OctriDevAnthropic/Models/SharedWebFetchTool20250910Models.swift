@@ -3,15 +3,12 @@
 
 import Foundation
 
-// SharedWeb domain models
-
-/// Typed representation of the `WebFetchTool_20250910` API schema.
-public struct WebFetchTool20250910: Codable {
+public struct WebFetchTool20250910: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: WebFetchTool20250910Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: WebFetchTool20250910Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// List of domains to allow fetching from
     public var allowedDomains: [String]?
@@ -49,7 +46,7 @@ public struct WebFetchTool20250910: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -126,7 +123,7 @@ extension WebFetchTool20250910 {
     }
 }
 
-public indirect enum WebFetchTool20260318CacheControl {
+public indirect enum WebFetchTool20260318CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -166,7 +163,7 @@ extension WebFetchTool20260318CacheControl {
     }
 }
 
-public indirect enum WebFetchTool20260309CacheControl {
+public indirect enum WebFetchTool20260309CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -206,7 +203,7 @@ extension WebFetchTool20260309CacheControl {
     }
 }
 
-public indirect enum WebSearchTool20260318CacheControl {
+public indirect enum WebSearchTool20260318CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -247,12 +244,12 @@ extension WebSearchTool20260318CacheControl {
 }
 
 /// Web fetch tool with use_cache parameter for bypassing cached content.
-public struct WebFetchTool20260309: Codable {
+public struct WebFetchTool20260309: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: WebFetchTool20260309Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: WebFetchTool20260309Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// List of domains to allow fetching from
     public var allowedDomains: [String]?
@@ -294,7 +291,7 @@ public struct WebFetchTool20260309: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -375,13 +372,12 @@ extension WebFetchTool20260309 {
     }
 }
 
-/// Typed representation of the `WebFetchTool_20260318` API schema.
-public struct WebFetchTool20260318: Codable {
+public struct WebFetchTool20260318: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: WebFetchTool20260318Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: WebFetchTool20260318Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// List of domains to allow fetching from
     public var allowedDomains: [String]?
@@ -429,7 +425,7 @@ public struct WebFetchTool20260318: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -514,7 +510,7 @@ extension WebFetchTool20260318 {
     }
 }
 
-public indirect enum WebFetchTool20250910CacheControl {
+public indirect enum WebFetchTool20250910CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -555,7 +551,7 @@ extension WebFetchTool20250910CacheControl {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum WebFetchTool20260318Name: String, CaseIterable, Codable {
+public enum WebFetchTool20260318Name: String, CaseIterable, Codable, Sendable {
     case webFetch = "web_fetch"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -573,7 +569,7 @@ public enum WebFetchTool20260318Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum WebFetchTool20260309Name: String, CaseIterable, Codable {
+public enum WebFetchTool20260309Name: String, CaseIterable, Codable, Sendable {
     case webFetch = "web_fetch"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -591,7 +587,7 @@ public enum WebFetchTool20260309Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum WebSearchTool20260209Name: String, CaseIterable, Codable {
+public enum WebSearchTool20260209Name: String, CaseIterable, Codable, Sendable {
     case webSearch = "web_search"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -608,8 +604,7 @@ public enum WebSearchTool20260209Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum WebSearchTool20260209Type: String, CaseIterable, Codable {
+public enum WebSearchTool20260209Type: String, CaseIterable, Codable, Sendable {
     case webSearch20260209 = "web_search_20260209"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

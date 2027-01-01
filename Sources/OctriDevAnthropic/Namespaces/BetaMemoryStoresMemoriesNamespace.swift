@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaMemoryStoresMemoriesNamespace {
+public final class BetaMemoryStoresMemoriesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the path must be unoccupied,
-/// and content can be an empty string. Use `view` to choose whether the response includes the memory content.
+    /// Creates a memory at a hierarchical path in a memory store. Supply `path` and `content`; the path must be
+    /// unoccupied, and content can be an empty string. Use `view` to choose whether the response includes the memory
+    /// content.
     public func create(
         memoryStoreId: String,
         path: String,
@@ -36,9 +37,9 @@ public class BetaMemoryStoresMemoriesNamespace {
         )
     }
 
-/// Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix` to
-/// scope results and `depth` to choose recursive results or immediate children; `view` controls whether item content is
-/// populated. Pass the response's `next_page` value as `page` to fetch another page.
+    /// Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix`
+    /// to scope results and `depth` to choose recursive results or immediate children; `view` controls whether item
+    /// content is populated. Pass the response's `next_page` value as `page` to fetch another page.
     public func list(
         options: BetaMemoryStoresMemoriesMethods.ListBetaMemoryStoresMemoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -50,9 +51,9 @@ public class BetaMemoryStoresMemoriesNamespace {
         )
     }
 
-/// Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix` to
-/// scope results and `depth` to choose recursive results or immediate children; `view` controls whether item content is
-/// populated. Pass the response's `next_page` value as `page` to fetch another page.
+    /// Lists memories in a memory store, with optional path filtering and hierarchical depth control. Use `path_prefix`
+    /// to scope results and `depth` to choose recursive results or immediate children; `view` controls whether item
+    /// content is populated. Pass the response's `next_page` value as `page` to fetch another page.
     public func listPaginated(
         options: BetaMemoryStoresMemoriesMethods.ListBetaMemoryStoresMemoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -64,8 +65,8 @@ public class BetaMemoryStoresMemoriesNamespace {
         )
     }
 
-/// Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the response includes the
-/// memory content; the response also includes content size and hash values regardless of that choice.
+    /// Retrieves a specific memory from a memory store by its ID. Use `view` to choose whether the response includes
+    /// the memory content; the response also includes content size and hash values regardless of that choice.
     public func retrieve(
         memoryStoreId: String,
         memoryId: String,
@@ -85,9 +86,9 @@ public class BetaMemoryStoresMemoriesNamespace {
         )
     }
 
-/// Updates a memory's content, path, or both within a memory store. Provide at least one of `content` or `path`; a path
-/// change renames the memory and does not overwrite another memory. Use `precondition` when you want the update to
-/// apply only if the memory's current state matches.
+    /// Updates a memory's content, path, or both within a memory store. Provide at least one of `content` or `path`; a
+    /// path change renames the memory and does not overwrite another memory. Use `precondition` when you want the
+    /// update to apply only if the memory's current state matches.
     public func update(
         options: BetaMemoryStoresMemoriesMethods.UpdateBetaMemoryStoresMemoriesOptions,
         requestOptions: RequestOptions? = nil
@@ -99,9 +100,9 @@ public class BetaMemoryStoresMemoriesNamespace {
         )
     }
 
-/// Deletes a memory from a memory store and returns a tombstone identifying the deleted memory. Supply
-/// `expected_content_sha256` when you want to guard against deleting content that has changed since you last read it;
-/// deleting the memory does not erase its retained version history.
+    /// Deletes a memory from a memory store and returns a tombstone identifying the deleted memory. Supply
+    /// `expected_content_sha256` when you want to guard against deleting content that has changed since you last read
+    /// it; deleting the memory does not erase its retained version history.
     public func delete(
         memoryStoreId: String,
         memoryId: String,

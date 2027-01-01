@@ -3,15 +3,12 @@
 
 import Foundation
 
-// SharedBetaWeb domain models
-
-/// Typed representation of the `BetaWebFetchTool_20260209` API schema.
-public struct BetaWebFetchTool20260209: Codable {
+public struct BetaWebFetchTool20260209: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaWebFetchTool20260209Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaWebFetchTool20260209Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// List of domains to allow fetching from
     public var allowedDomains: [String]?
@@ -49,7 +46,7 @@ public struct BetaWebFetchTool20260209: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -126,13 +123,12 @@ extension BetaWebFetchTool20260209 {
     }
 }
 
-/// Typed representation of the `BetaWebFetchTool_20260318` API schema.
-public struct BetaWebFetchTool20260318: Codable {
+public struct BetaWebFetchTool20260318: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaWebFetchTool20260318Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaWebFetchTool20260318Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// List of domains to allow fetching from
     public var allowedDomains: [String]?
@@ -180,7 +176,7 @@ public struct BetaWebFetchTool20260318: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -265,13 +261,12 @@ extension BetaWebFetchTool20260318 {
     }
 }
 
-/// Typed representation of the `BetaWebFetchTool_20250910` API schema.
-public struct BetaWebFetchTool20250910: Codable {
+public struct BetaWebFetchTool20250910: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaWebFetchTool20250910Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaWebFetchTool20250910Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// List of domains to allow fetching from
     public var allowedDomains: [String]?
@@ -309,7 +304,7 @@ public struct BetaWebFetchTool20250910: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -386,13 +381,12 @@ extension BetaWebFetchTool20250910 {
     }
 }
 
-/// Typed representation of the `BetaWebSearchTool_20260209` API schema.
-public struct BetaWebSearchTool20260209: Codable {
+public struct BetaWebSearchTool20260209: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaWebSearchTool20260209Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaWebSearchTool20260209Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
     public var allowedDomains: [String]?
@@ -426,7 +420,7 @@ public struct BetaWebSearchTool20260209: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -498,7 +492,7 @@ extension BetaWebSearchTool20260209 {
     }
 }
 
-public indirect enum BetaWebSearchTool20260209CacheControl {
+public indirect enum BetaWebSearchTool20260209CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -538,7 +532,7 @@ extension BetaWebSearchTool20260209CacheControl {
     }
 }
 
-public indirect enum BetaWebFetchTool20260309CacheControl {
+public indirect enum BetaWebFetchTool20260309CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -578,8 +572,7 @@ extension BetaWebFetchTool20260309CacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebSearchTool20260318Type: String, CaseIterable, Codable {
+public enum BetaWebSearchTool20260318Type: String, CaseIterable, Codable, Sendable {
     case webSearch20260318 = "web_search_20260318"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -597,8 +590,25 @@ public enum BetaWebSearchTool20260318Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaWebFetchTool20250910Name: String, CaseIterable, Codable {
+public enum BetaWebFetchTool20250910Name: String, CaseIterable, Codable, Sendable {
     case webFetch = "web_fetch"
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+public enum BetaWebFetchTool20250910Type: String, CaseIterable, Codable, Sendable {
+    case webFetch20250910 = "web_fetch_20250910"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

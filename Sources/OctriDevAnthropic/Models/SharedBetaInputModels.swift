@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaInput domain models
-
-public indirect enum BetaInputContentBlock {
+public indirect enum BetaInputContentBlock: Sendable {
     case betaRequestTextBlock(BetaRequestTextBlock)
     case betaRequestImageBlock(BetaRequestImageBlock)
     case betaRequestDocumentBlock(BetaRequestDocumentBlock)
@@ -164,18 +162,16 @@ extension BetaInputContentBlock {
     }
 }
 
-/// Typed representation of the `BetaInputMessage` API schema.
-public struct BetaInputMessage: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaInputMessage: Codable, Sendable {
+    /// Content
     public var content: BetaInputMessageContent
-    /// Required enumerated value serialized in the `role` wire field.
+    /// Role
     public var role: BetaInputMessageRole
     /// How long this system message's text stays in front of the model. `"never"` (the default) renders it on every
     /// request that includes it. `"next_user_message"` renders it only for the user turn it follows: once a later
     /// `role: "user"` message exists in `messages` the message stays in the array (send it unchanged) but is no
     /// longer shown to the model. Only permitted on `role: "system"` messages.
     public var clearAt: BetaInputMessageClearAtPreset?
-    /// Optional API value serialized in the `output_config` wire field.
     public var outputConfig: BetaSystemMessageOutputConfig?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -188,7 +184,7 @@ public struct BetaInputMessage: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case clearAt = "clear_at"
         case outputConfig = "output_config"
     }
@@ -229,7 +225,7 @@ extension BetaInputMessage {
     }
 }
 
-public indirect enum BetaInputMessageContent {
+public indirect enum BetaInputMessageContent: Sendable {
     case stringValue(String)
     case betaInputContentBlockList([BetaInputContentBlock])
 }
@@ -262,11 +258,10 @@ extension BetaInputMessageContent: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `BetaInputTokensTrigger` API schema.
-public struct BetaInputTokensTrigger: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaInputTokensTrigger: Codable, Sendable {
+    /// Type
     public var type: BetaInputTokensTriggerType
-    /// Required `integer` value serialized in the `value` wire field.
+    /// Value
     public var value: Int
 
     enum CodingKeys: String, CodingKey {
@@ -308,13 +303,12 @@ extension BetaInputTokensTrigger {
     }
 }
 
-/// Typed representation of the `BetaInputSchema` API schema.
-public struct BetaInputSchema: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaInputSchema: Codable, Sendable {
+    /// Type
     public var type: BetaInputSchemaType
-    /// Optional object value serialized in the `properties` wire field.
+    /// Properties
     public var properties: [String: JSONValue]?
-    /// Optional array value serialized in the `required` wire field.
+    /// Required
     public var required: [String]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -328,7 +322,7 @@ public struct BetaInputSchema: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case properties
         case required
     }
@@ -369,11 +363,10 @@ extension BetaInputSchema {
     }
 }
 
-/// Typed representation of the `BetaInputTokensClearAtLeast` API schema.
-public struct BetaInputTokensClearAtLeast: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaInputTokensClearAtLeast: Codable, Sendable {
+    /// Type
     public var type: BetaInputTokensClearAtLeastType
-    /// Required `integer` value serialized in the `value` wire field.
+    /// Value
     public var value: Int
 
     enum CodingKeys: String, CodingKey {
@@ -415,7 +408,6 @@ extension BetaInputTokensClearAtLeast {
     }
 }
 
-/// Required enumerated value serialized in the `role` wire field.
 public struct BetaInputMessageRole: SdkOpenEnum {
     public let rawValue: String
 
@@ -426,8 +418,7 @@ public struct BetaInputMessageRole: SdkOpenEnum {
     public static let system: Self = "system"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaInputSchemaType: String, CaseIterable, Codable {
+public enum BetaInputSchemaType: String, CaseIterable, Codable, Sendable {
     case object
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -444,7 +435,6 @@ public enum BetaInputSchemaType: String, CaseIterable, Codable {
     }
 }
 
-/// Optional enumerated value serialized in the `clear_at` wire field.
 public struct BetaInputMessageClearAtPreset: SdkOpenEnum {
     public let rawValue: String
 
@@ -454,8 +444,7 @@ public struct BetaInputMessageClearAtPreset: SdkOpenEnum {
     public static let never: Self = "never"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaInputTokensTriggerType: String, CaseIterable, Codable {
+public enum BetaInputTokensTriggerType: String, CaseIterable, Codable, Sendable {
     case inputTokens = "input_tokens"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -472,8 +461,7 @@ public enum BetaInputTokensTriggerType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaInputTokensClearAtLeastType: String, CaseIterable, Codable {
+public enum BetaInputTokensClearAtLeastType: String, CaseIterable, Codable, Sendable {
     case inputTokens = "input_tokens"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

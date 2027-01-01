@@ -3,17 +3,11 @@
 
 import Foundation
 
-// BetaWebhookBetaWebhookEnvironment domain models
-
-/// Typed representation of the `BetaWebhookEnvironmentUpdatedEventData` API schema.
-public struct BetaWebhookEnvironmentUpdatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookEnvironmentUpdatedEventData: Codable, Sendable {
     public var type: BetaWebhookEnvironmentUpdatedEventDataType
     /// ID of the environment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -56,15 +50,11 @@ extension BetaWebhookEnvironmentUpdatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookEnvironmentDeletedEventData` API schema.
-public struct BetaWebhookEnvironmentDeletedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookEnvironmentDeletedEventData: Codable, Sendable {
     public var type: BetaWebhookEnvironmentDeletedEventDataType
     /// ID of the environment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -107,15 +97,11 @@ extension BetaWebhookEnvironmentDeletedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookEnvironmentCreatedEventData` API schema.
-public struct BetaWebhookEnvironmentCreatedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookEnvironmentCreatedEventData: Codable, Sendable {
     public var type: BetaWebhookEnvironmentCreatedEventDataType
     /// ID of the environment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -158,15 +144,11 @@ extension BetaWebhookEnvironmentCreatedEventData {
     }
 }
 
-/// Typed representation of the `BetaWebhookEnvironmentArchivedEventData` API schema.
-public struct BetaWebhookEnvironmentArchivedEventData: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaWebhookEnvironmentArchivedEventData: Codable, Sendable {
     public var type: BetaWebhookEnvironmentArchivedEventDataType
     /// ID of the environment that triggered the event.
     public var id: String
-    /// Required `string` value serialized in the `organization_id` wire field.
     public var organizationId: String
-    /// Required `string` value serialized in the `workspace_id` wire field.
     public var workspaceId: String
 
     enum CodingKeys: String, CodingKey {
@@ -209,8 +191,7 @@ extension BetaWebhookEnvironmentArchivedEventData {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookEnvironmentArchivedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookEnvironmentArchivedEventDataType: String, CaseIterable, Codable, Sendable {
     case environmentArchived = "environment.archived"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -227,8 +208,7 @@ public enum BetaWebhookEnvironmentArchivedEventDataType: String, CaseIterable, C
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookEnvironmentUpdatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookEnvironmentUpdatedEventDataType: String, CaseIterable, Codable, Sendable {
     case environmentUpdated = "environment.updated"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -245,8 +225,7 @@ public enum BetaWebhookEnvironmentUpdatedEventDataType: String, CaseIterable, Co
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookEnvironmentCreatedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookEnvironmentCreatedEventDataType: String, CaseIterable, Codable, Sendable {
     case environmentCreated = "environment.created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -263,8 +242,7 @@ public enum BetaWebhookEnvironmentCreatedEventDataType: String, CaseIterable, Co
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaWebhookEnvironmentDeletedEventDataType: String, CaseIterable, Codable {
+public enum BetaWebhookEnvironmentDeletedEventDataType: String, CaseIterable, Codable, Sendable {
     case environmentDeleted = "environment.deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

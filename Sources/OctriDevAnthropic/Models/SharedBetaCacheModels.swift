@@ -3,14 +3,11 @@
 
 import Foundation
 
-// SharedBetaCache domain models
-
-/// Typed representation of the `BetaCacheMissModelChanged` API schema.
-public struct BetaCacheMissModelChanged: Codable {
+public struct BetaCacheMissModelChanged: Codable, Sendable {
     /// Approximate number of input tokens that would have been read from cache had the prefix matched the previous
     /// request.
     public var cacheMissedInputTokens: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCacheMissModelChangedType
 
     enum CodingKeys: String, CodingKey {
@@ -34,12 +31,11 @@ extension BetaCacheMissModelChanged {
     }
 }
 
-/// Typed representation of the `BetaCacheMissSystemChanged` API schema.
-public struct BetaCacheMissSystemChanged: Codable {
+public struct BetaCacheMissSystemChanged: Codable, Sendable {
     /// Approximate number of input tokens that would have been read from cache had the prefix matched the previous
     /// request.
     public var cacheMissedInputTokens: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCacheMissSystemChangedType
 
     enum CodingKeys: String, CodingKey {
@@ -63,9 +59,8 @@ extension BetaCacheMissSystemChanged {
     }
 }
 
-/// Typed representation of the `BetaCacheMissUnavailable` API schema.
-public struct BetaCacheMissUnavailable: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaCacheMissUnavailable: Codable, Sendable {
+    /// Type
     public var type: BetaCacheMissUnavailableType
 
     enum CodingKeys: String, CodingKey {
@@ -86,9 +81,8 @@ extension BetaCacheMissUnavailable {
     }
 }
 
-/// Typed representation of the `BetaCacheControlEphemeral` API schema.
-public struct BetaCacheControlEphemeral: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaCacheControlEphemeral: Codable, Sendable {
+    /// Type
     public var type: BetaCacheControlEphemeralType
     /// The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes -
     /// `1h`: 1 hour Defaults to `5m`. See prompt caching pricing for details.
@@ -115,8 +109,7 @@ extension BetaCacheControlEphemeral {
     }
 }
 
-/// Typed representation of the `BetaCacheCreation` API schema.
-public struct BetaCacheCreation: Codable {
+public struct BetaCacheCreation: Codable, Sendable {
     /// The number of input tokens used to create the 1 hour cache entry.
     public var ephemeral1hInputTokens: Int
     /// The number of input tokens used to create the 5 minute cache entry.
@@ -177,9 +170,8 @@ extension BetaCacheCreation {
     }
 }
 
-/// Typed representation of the `BetaCacheMissPreviousMessageNotFound` API schema.
-public struct BetaCacheMissPreviousMessageNotFound: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaCacheMissPreviousMessageNotFound: Codable, Sendable {
+    /// Type
     public var type: BetaCacheMissPreviousMessageNotFoundType
 
     enum CodingKeys: String, CodingKey {
@@ -200,12 +192,11 @@ extension BetaCacheMissPreviousMessageNotFound {
     }
 }
 
-/// Typed representation of the `BetaCacheMissMessagesChanged` API schema.
-public struct BetaCacheMissMessagesChanged: Codable {
+public struct BetaCacheMissMessagesChanged: Codable, Sendable {
     /// Approximate number of input tokens that would have been read from cache had the prefix matched the previous
     /// request.
     public var cacheMissedInputTokens: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCacheMissMessagesChangedType
 
     enum CodingKeys: String, CodingKey {
@@ -229,12 +220,11 @@ extension BetaCacheMissMessagesChanged {
     }
 }
 
-/// Typed representation of the `BetaCacheMissToolsChanged` API schema.
-public struct BetaCacheMissToolsChanged: Codable {
+public struct BetaCacheMissToolsChanged: Codable, Sendable {
     /// Approximate number of input tokens that would have been read from cache had the prefix matched the previous
     /// request.
     public var cacheMissedInputTokens: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCacheMissToolsChangedType
 
     enum CodingKeys: String, CodingKey {
@@ -269,8 +259,7 @@ public struct BetaCacheControlEphemeralTtl: SdkOpenEnum {
     public static let value1h: Self = "1h"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCacheMissSystemChangedType: String, CaseIterable, Codable {
+public enum BetaCacheMissSystemChangedType: String, CaseIterable, Codable, Sendable {
     case systemChanged = "system_changed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -287,8 +276,7 @@ public enum BetaCacheMissSystemChangedType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCacheMissMessagesChangedType: String, CaseIterable, Codable {
+public enum BetaCacheMissMessagesChangedType: String, CaseIterable, Codable, Sendable {
     case messagesChanged = "messages_changed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -305,8 +293,7 @@ public enum BetaCacheMissMessagesChangedType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCacheMissUnavailableType: String, CaseIterable, Codable {
+public enum BetaCacheMissUnavailableType: String, CaseIterable, Codable, Sendable {
     case unavailable
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -323,8 +310,7 @@ public enum BetaCacheMissUnavailableType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCacheControlEphemeralType: String, CaseIterable, Codable {
+public enum BetaCacheControlEphemeralType: String, CaseIterable, Codable, Sendable {
     case ephemeral
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -341,8 +327,7 @@ public enum BetaCacheControlEphemeralType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCacheMissPreviousMessageNotFoundType: String, CaseIterable, Codable {
+public enum BetaCacheMissPreviousMessageNotFoundType: String, CaseIterable, Codable, Sendable {
     case previousMessageNotFound = "previous_message_not_found"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -359,8 +344,7 @@ public enum BetaCacheMissPreviousMessageNotFoundType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCacheMissToolsChangedType: String, CaseIterable, Codable {
+public enum BetaCacheMissToolsChangedType: String, CaseIterable, Codable, Sendable {
     case toolsChanged = "tools_changed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -377,8 +361,7 @@ public enum BetaCacheMissToolsChangedType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCacheMissModelChangedType: String, CaseIterable, Codable {
+public enum BetaCacheMissModelChangedType: String, CaseIterable, Codable, Sendable {
     case modelChanged = "model_changed"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

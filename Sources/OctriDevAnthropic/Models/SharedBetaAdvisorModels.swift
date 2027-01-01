@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaAdvisor domain models
-
 /// Token usage for an advisor sub-inference iteration.
-public struct BetaAdvisorMessageIterationUsage: Codable {
+public struct BetaAdvisorMessageIterationUsage: Codable, Sendable {
     /// Breakdown of cached tokens by TTL
     public var cacheCreation: BetaCacheCreation?
     /// The number of input tokens used to create the cache entry.
@@ -138,15 +136,14 @@ extension BetaAdvisorMessageIterationUsage {
     }
 }
 
-/// Typed representation of the `BetaAdvisorTool_20260301` API schema.
-public struct BetaAdvisorTool20260301: Codable {
+public struct BetaAdvisorTool20260301: Codable, Sendable {
     /// The model that will complete your prompt. See models for additional details and options.
     public var model: Model
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaAdvisorTool20260301Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaAdvisorTool20260301Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaAdvisorTool20260301CacheControl?
@@ -184,7 +181,7 @@ public struct BetaAdvisorTool20260301: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case caching
         case maxTokens = "max_tokens"
@@ -255,7 +252,7 @@ extension BetaAdvisorTool20260301 {
     }
 }
 
-public indirect enum BetaAdvisorTool20260301Caching {
+public indirect enum BetaAdvisorTool20260301Caching: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -295,7 +292,7 @@ extension BetaAdvisorTool20260301Caching {
     }
 }
 
-public indirect enum BetaAdvisorTool20260301CacheControl {
+public indirect enum BetaAdvisorTool20260301CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -335,8 +332,7 @@ extension BetaAdvisorTool20260301CacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaAdvisorTool20260301Type: String, CaseIterable, Codable {
+public enum BetaAdvisorTool20260301Type: String, CaseIterable, Codable, Sendable {
     case advisor20260301 = "advisor_20260301"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -354,7 +350,7 @@ public enum BetaAdvisorTool20260301Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaAdvisorTool20260301Name: String, CaseIterable, Codable {
+public enum BetaAdvisorTool20260301Name: String, CaseIterable, Codable, Sendable {
     case advisor
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -372,7 +368,7 @@ public enum BetaAdvisorTool20260301Name: String, CaseIterable, Codable {
 }
 
 /// Usage for an advisor sub-inference iteration
-public enum BetaAdvisorMessageIterationUsageType: String, CaseIterable, Codable {
+public enum BetaAdvisorMessageIterationUsageType: String, CaseIterable, Codable, Sendable {
     case advisorMessage = "advisor_message"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -389,7 +385,6 @@ public enum BetaAdvisorMessageIterationUsageType: String, CaseIterable, Codable 
     }
 }
 
-/// Typed representation of the `BetaAdvisorToolResultErrorCode` API schema.
 public struct BetaAdvisorToolResultErrorCode: SdkOpenEnum {
     public let rawValue: String
 

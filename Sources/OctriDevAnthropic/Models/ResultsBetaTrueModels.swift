@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ResultsBetaTrue domain models
-
-public indirect enum BetaMessageBatchIndividualResponseResult {
+public indirect enum BetaMessageBatchIndividualResponseResult: Sendable {
     case betaSucceededResult(BetaSucceededResult)
     case betaErroredResult(BetaErroredResult)
     case betaCanceledResult(BetaCanceledResult)
@@ -54,9 +52,8 @@ extension BetaMessageBatchIndividualResponseResult {
     }
 }
 
-/// Typed representation of the `BetaCanceledResult` API schema.
-public struct BetaCanceledResult: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaCanceledResult: Codable, Sendable {
+    /// Type
     public var type: BetaCanceledResultType
 
     enum CodingKeys: String, CodingKey {
@@ -78,7 +75,7 @@ extension BetaCanceledResult {
 }
 
 /// This is a single line in the response `.jsonl` file and does not represent the response as a whole.
-public struct BetaMessageBatchIndividualResponse: Codable, SdkResource {
+public struct BetaMessageBatchIndividualResponse: Codable, Sendable, SdkResource {
     /// Developer-provided ID created for each request in a Message Batch. Useful for matching results to requests,
     /// as results may be given out of request order. Must be unique for each request within the Message Batch.
     public var customId: String
@@ -107,11 +104,10 @@ extension BetaMessageBatchIndividualResponse {
     }
 }
 
-/// Typed representation of the `BetaSucceededResult` API schema.
-public struct BetaSucceededResult: Codable {
-    /// Required object value serialized in the `message` wire field.
+public struct BetaSucceededResult: Codable, Sendable {
+    /// Message
     public var message: BetaMessage
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaSucceededResultType
 
     enum CodingKeys: String, CodingKey {
@@ -135,11 +131,10 @@ extension BetaSucceededResult {
     }
 }
 
-/// Typed representation of the `BetaErroredResult` API schema.
-public struct BetaErroredResult: Codable {
-    /// Required object value serialized in the `error` wire field.
+public struct BetaErroredResult: Codable, Sendable {
+    /// ErrorResponse
     public var error: BetaErrorResponse
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaErroredResultType
 
     enum CodingKeys: String, CodingKey {
@@ -163,9 +158,8 @@ extension BetaErroredResult {
     }
 }
 
-/// Typed representation of the `BetaExpiredResult` API schema.
-public struct BetaExpiredResult: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaExpiredResult: Codable, Sendable {
+    /// Type
     public var type: BetaExpiredResultType
 
     enum CodingKeys: String, CodingKey {
@@ -186,8 +180,7 @@ extension BetaExpiredResult {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCanceledResultType: String, CaseIterable, Codable {
+public enum BetaCanceledResultType: String, CaseIterable, Codable, Sendable {
     case canceled
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -204,8 +197,7 @@ public enum BetaCanceledResultType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaErroredResultType: String, CaseIterable, Codable {
+public enum BetaErroredResultType: String, CaseIterable, Codable, Sendable {
     case errored
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -222,8 +214,7 @@ public enum BetaErroredResultType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaExpiredResultType: String, CaseIterable, Codable {
+public enum BetaExpiredResultType: String, CaseIterable, Codable, Sendable {
     case expired
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -240,8 +231,7 @@ public enum BetaExpiredResultType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaSucceededResultType: String, CaseIterable, Codable {
+public enum BetaSucceededResultType: String, CaseIterable, Codable, Sendable {
     case succeeded
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

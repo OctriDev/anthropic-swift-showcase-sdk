@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ThreadsBetaTrue domain models
-
 /// Paginated list of threads within a `session`.
-public struct BetaManagedAgentsListSessionThreads: Codable, SdkResource {
+public struct BetaManagedAgentsListSessionThreads: Codable, Sendable, SdkResource {
     /// Threads in the session, primary first then children in spawn order.
     public var data: [BetaManagedAgentsSessionThread]?
     /// Opaque cursor for the next page. Null when no more results.

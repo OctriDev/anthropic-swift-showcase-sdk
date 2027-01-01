@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaManagedAgents domain models
-
-public indirect enum BetaManagedAgentsRetryStatus {
+public indirect enum BetaManagedAgentsRetryStatus: Sendable {
     case betaManagedAgentsRetryStatusRetrying(BetaManagedAgentsRetryStatusRetrying)
     case betaManagedAgentsRetryStatusExhausted(BetaManagedAgentsRetryStatusExhausted)
     case betaManagedAgentsRetryStatusTerminal(BetaManagedAgentsRetryStatusTerminal)
@@ -57,7 +55,7 @@ extension BetaManagedAgentsRetryStatus {
     }
 }
 
-public indirect enum BetaManagedAgentsRubric {
+public indirect enum BetaManagedAgentsRubric: Sendable {
     case betaManagedAgentsFileRubric(BetaManagedAgentsFileRubric)
     case betaManagedAgentsTextRubric(BetaManagedAgentsTextRubric)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -100,7 +98,7 @@ extension BetaManagedAgentsRubric {
     }
 }
 
-public indirect enum BetaManagedAgentsRubricParams {
+public indirect enum BetaManagedAgentsRubricParams: Sendable {
     case betaManagedAgentsFileRubricParams(BetaManagedAgentsFileRubricParams)
     case betaManagedAgentsTextRubricParams(BetaManagedAgentsTextRubricParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -143,7 +141,7 @@ extension BetaManagedAgentsRubricParams {
     }
 }
 
-public indirect enum BetaManagedAgentsRunError {
+public indirect enum BetaManagedAgentsRunError: Sendable {
     case betaManagedAgentsEnvironmentArchivedRunError(BetaManagedAgentsEnvironmentArchivedRunError)
     case betaManagedAgentsAgentArchivedRunError(BetaManagedAgentsAgentArchivedRunError)
     case betaManagedAgentsEnvironmentNotFoundRunError(BetaManagedAgentsEnvironmentNotFoundRunError)
@@ -286,7 +284,7 @@ extension BetaManagedAgentsRunError {
     }
 }
 
-public indirect enum BetaManagedAgentsSchedule {
+public indirect enum BetaManagedAgentsSchedule: Sendable {
     case betaManagedAgentsCronSchedule(BetaManagedAgentsCronSchedule)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -326,7 +324,7 @@ extension BetaManagedAgentsSchedule {
     }
 }
 
-public indirect enum BetaManagedAgentsScheduleParams {
+public indirect enum BetaManagedAgentsScheduleParams: Sendable {
     case betaManagedAgentsCronScheduleParams(BetaManagedAgentsCronScheduleParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -366,7 +364,7 @@ extension BetaManagedAgentsScheduleParams {
     }
 }
 
-public indirect enum BetaManagedAgentsSessionErrorEventError {
+public indirect enum BetaManagedAgentsSessionErrorEventError: Sendable {
     case betaManagedAgentsUnknownError(BetaManagedAgentsUnknownError)
     case betaManagedAgentsModelOverloadedError(BetaManagedAgentsModelOverloadedError)
     case betaManagedAgentsModelRateLimitedError(BetaManagedAgentsModelRateLimitedError)
@@ -437,7 +435,7 @@ extension BetaManagedAgentsSessionErrorEventError {
     }
 }
 
-public indirect enum BetaManagedAgentsSessionMultiagent {
+public indirect enum BetaManagedAgentsSessionMultiagent: Sendable {
     case betaManagedAgentsSessionMultiagentCoordinator(BetaManagedAgentsSessionMultiagentCoordinator)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -480,7 +478,7 @@ extension BetaManagedAgentsSessionMultiagent {
     }
 }
 
-public indirect enum BetaManagedAgentsSessionResource {
+public indirect enum BetaManagedAgentsSessionResource: Sendable {
     case betaManagedAgentsGitHubRepositoryResource(BetaManagedAgentsGitHubRepositoryResource)
     case betaManagedAgentsFileResource(BetaManagedAgentsFileResource)
     case betaManagedAgentsMemoryStoreResource(BetaManagedAgentsMemoryStoreResource)
@@ -529,7 +527,7 @@ extension BetaManagedAgentsSessionResource {
     }
 }
 
-public indirect enum BetaManagedAgentsSessionResourceConfig {
+public indirect enum BetaManagedAgentsSessionResourceConfig: Sendable {
     case betaManagedAgentsGitHubRepositoryResourceConfig(BetaManagedAgentsGitHubRepositoryResourceConfig)
     case betaManagedAgentsFileResourceConfig(BetaManagedAgentsFileResourceConfig)
     case betaManagedAgentsMemoryStoreResourceConfig(BetaManagedAgentsMemoryStoreResourceConfig)

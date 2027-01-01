@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaComputer domain models
-
-public indirect enum BetaComputerToolset20260801CacheControl {
+public indirect enum BetaComputerToolset20260801CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -46,7 +44,7 @@ extension BetaComputerToolset20260801CacheControl {
 }
 
 /// ``key``'s config overrides.
-public struct BetaComputerKeyConfig: Codable {
+public struct BetaComputerKeyConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -61,7 +59,7 @@ public struct BetaComputerKeyConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -91,7 +89,7 @@ extension BetaComputerKeyConfig {
 }
 
 /// ``left_mouse_down``'s config overrides.
-public struct BetaComputerLeftMouseDownConfig: Codable {
+public struct BetaComputerLeftMouseDownConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -106,7 +104,7 @@ public struct BetaComputerLeftMouseDownConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -136,7 +134,7 @@ extension BetaComputerLeftMouseDownConfig {
 }
 
 /// ``middle_click``'s config overrides.
-public struct BetaComputerMiddleClickConfig: Codable {
+public struct BetaComputerMiddleClickConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -151,7 +149,7 @@ public struct BetaComputerMiddleClickConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -181,7 +179,7 @@ extension BetaComputerMiddleClickConfig {
 }
 
 /// ``cursor_position``'s config overrides.
-public struct BetaComputerCursorPositionConfig: Codable {
+public struct BetaComputerCursorPositionConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -196,7 +194,7 @@ public struct BetaComputerCursorPositionConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -225,7 +223,7 @@ extension BetaComputerCursorPositionConfig {
     }
 }
 
-public indirect enum BetaComputerUseTool20250124CacheControl {
+public indirect enum BetaComputerUseTool20250124CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -266,7 +264,7 @@ extension BetaComputerUseTool20250124CacheControl {
 }
 
 /// ``left_mouse_up``'s config overrides.
-public struct BetaComputerLeftMouseUpConfig: Codable {
+public struct BetaComputerLeftMouseUpConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -281,7 +279,7 @@ public struct BetaComputerLeftMouseUpConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -310,7 +308,7 @@ extension BetaComputerLeftMouseUpConfig {
     }
 }
 
-public indirect enum BetaComputerUseTool20251124CacheControl {
+public indirect enum BetaComputerUseTool20251124CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -351,7 +349,7 @@ extension BetaComputerUseTool20251124CacheControl {
 }
 
 /// ``wait``'s config overrides.
-public struct BetaComputerWaitConfig: Codable {
+public struct BetaComputerWaitConfig: Codable, Sendable {
     /// Defer loading for this member. Must resolve to the same value on every enabled member of the toolset.
     public var deferLoading: Bool?
     /// Whether this member is offered to the model. Default is per member, per the toolset's documentation. A
@@ -366,7 +364,7 @@ public struct BetaComputerWaitConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case deferLoading = "defer_loading"
         case enabled
     }
@@ -396,7 +394,7 @@ extension BetaComputerWaitConfig {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaComputerUseTool20241022Name: String, CaseIterable, Codable {
+public enum BetaComputerUseTool20241022Name: String, CaseIterable, Codable, Sendable {
     case computer
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -413,8 +411,7 @@ public enum BetaComputerUseTool20241022Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComputerUseTool20250124Type: String, CaseIterable, Codable {
+public enum BetaComputerUseTool20250124Type: String, CaseIterable, Codable, Sendable {
     case computer20250124 = "computer_20250124"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -431,8 +428,7 @@ public enum BetaComputerUseTool20250124Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComputerToolset20260801Type: String, CaseIterable, Codable {
+public enum BetaComputerToolset20260801Type: String, CaseIterable, Codable, Sendable {
     case computerToolset20260801 = "computer_toolset_20260801"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -450,7 +446,7 @@ public enum BetaComputerToolset20260801Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaComputerUseTool20251124Name: String, CaseIterable, Codable {
+public enum BetaComputerUseTool20251124Name: String, CaseIterable, Codable, Sendable {
     case computer
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -467,8 +463,7 @@ public enum BetaComputerUseTool20251124Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComputerUseTool20251124Type: String, CaseIterable, Codable {
+public enum BetaComputerUseTool20251124Type: String, CaseIterable, Codable, Sendable {
     case computer20251124 = "computer_20251124"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -486,7 +481,7 @@ public enum BetaComputerUseTool20251124Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaComputerUseTool20250124Name: String, CaseIterable, Codable {
+public enum BetaComputerUseTool20250124Name: String, CaseIterable, Codable, Sendable {
     case computer
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -503,8 +498,7 @@ public enum BetaComputerUseTool20250124Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaComputerUseTool20241022Type: String, CaseIterable, Codable {
+public enum BetaComputerUseTool20241022Type: String, CaseIterable, Codable, Sendable {
     case computer20241022 = "computer_20241022"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

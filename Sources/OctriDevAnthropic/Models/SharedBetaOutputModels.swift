@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaOutput domain models
-
-public indirect enum BetaOutputBehavior {
+public indirect enum BetaOutputBehavior: Sendable {
     case betaOutputBehaviorCreateNew(BetaOutputBehaviorCreateNew)
     case betaOutputBehaviorUpdateExisting(BetaOutputBehaviorUpdateExisting)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -52,8 +50,7 @@ extension BetaOutputBehavior {
 
 /// The default destination: the job creates a new output memory store as a clone of the memory_store input and
 /// writes the consolidated memories into it. The input store is never mutated.
-public struct BetaOutputBehaviorCreateNew: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaOutputBehaviorCreateNew: Codable, Sendable {
     public var type: BetaOutputBehaviorCreateNewType
 
     enum CodingKeys: String, CodingKey {
@@ -76,10 +73,8 @@ extension BetaOutputBehaviorCreateNew {
 
 /// The job writes the consolidated memories into this existing memory store instead of creating one. In EAP the
 /// store must be the job's own memory_store input, so the job consolidates the store in place.
-public struct BetaOutputBehaviorUpdateExisting: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaOutputBehaviorUpdateExisting: Codable, Sendable {
     public var type: BetaOutputBehaviorUpdateExistingType
-    /// Required `string` value serialized in the `memory_store_id` wire field.
     public var memoryStoreId: String
 
     enum CodingKeys: String, CodingKey {
@@ -105,8 +100,7 @@ extension BetaOutputBehaviorUpdateExisting {
     }
 }
 
-/// Typed representation of the `BetaOutputConfig` API schema.
-public struct BetaOutputConfig: Codable {
+public struct BetaOutputConfig: Codable, Sendable {
     /// How much effort the model should put into its response. Higher effort levels may result in more thorough
     /// analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
     public var effort: BetaEffortLevel?
@@ -124,7 +118,7 @@ public struct BetaOutputConfig: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case effort
         case format
         case taskBudget = "task_budget"
@@ -162,8 +156,7 @@ extension BetaOutputConfig {
     }
 }
 
-/// Typed representation of the `BetaOutputTokensDetails` API schema.
-public struct BetaOutputTokensDetails: Codable {
+public struct BetaOutputTokensDetails: Codable, Sendable {
     /// Number of output tokens the model generated as internal reasoning, including the thinking-block delimiter
     /// tokens. Reflects the raw reasoning the model produced, not the (possibly shorter) summarized thinking text
     /// returned in the response body. Computed by re-tokenizing the raw reasoning text, so it may differ from the
@@ -205,8 +198,7 @@ extension BetaOutputTokensDetails {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaOutputBehaviorUpdateExistingType: String, CaseIterable, Codable {
+public enum BetaOutputBehaviorUpdateExistingType: String, CaseIterable, Codable, Sendable {
     case updateExisting = "update_existing"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -223,8 +215,7 @@ public enum BetaOutputBehaviorUpdateExistingType: String, CaseIterable, Codable 
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaOutputBehaviorCreateNewType: String, CaseIterable, Codable {
+public enum BetaOutputBehaviorCreateNewType: String, CaseIterable, Codable, Sendable {
     case createNew = "create_new"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestTool domain models
-
-public indirect enum RequestToolResultBlockContentItem {
+public indirect enum RequestToolResultBlockContentItem: Sendable {
     case requestTextBlock(RequestTextBlock)
     case requestImageBlock(RequestImageBlock)
     case requestSearchResultBlock(RequestSearchResultBlock)
@@ -60,7 +58,7 @@ extension RequestToolResultBlockContentItem {
     }
 }
 
-public indirect enum RequestToolSearchToolResultBlockContent {
+public indirect enum RequestToolSearchToolResultBlockContent: Sendable {
     case requestToolSearchToolResultError(RequestToolSearchToolResultError)
     case requestToolSearchToolSearchResultBlock(RequestToolSearchToolSearchResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -106,7 +104,7 @@ extension RequestToolSearchToolResultBlockContent {
     }
 }
 
-public indirect enum RequestToolUseBlockCaller {
+public indirect enum RequestToolUseBlockCaller: Sendable {
     case directCaller(DirectCaller)
     case serverToolCaller(ServerToolCaller)
     case serverToolCaller20260120(ServerToolCaller20260120)
@@ -152,17 +150,16 @@ extension RequestToolUseBlockCaller {
     }
 }
 
-/// Typed representation of the `RequestToolResultBlock` API schema.
-public struct RequestToolResultBlock: Codable {
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+public struct RequestToolResultBlock: Codable, Sendable {
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestToolResultBlockCacheControl?
-    /// Optional API value serialized in the `content` wire field.
+    /// Content
     public var content: RequestToolResultBlockContent?
-    /// Optional `boolean` value serialized in the `is_error` wire field.
+    /// Is Error
     public var isError: Bool?
     /// For a toolset member tool_result, the toolset family of the paired tool_use.
     public var toolsetName: String?
@@ -179,7 +176,7 @@ public struct RequestToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case toolsetName = "toolset_name"
     }
@@ -232,19 +229,18 @@ extension RequestToolResultBlock {
     }
 }
 
-/// Typed representation of the `RequestToolUseBlock` API schema.
-public struct RequestToolUseBlock: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct RequestToolUseBlock: Codable, Sendable {
+    /// Id
     public var id: String
-    /// Required object value serialized in the `input` wire field.
+    /// Input
     public var input: [String: JSONValue]
-    /// Required `string` value serialized in the `name` wire field.
+    /// Name
     public var name: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestToolUseBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestToolUseBlockCacheControl?
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: RequestToolUseBlockCaller?
     /// For a toolset member tool_use, the toolset family this member belongs to.
     public var toolsetName: String?
@@ -262,7 +258,7 @@ public struct RequestToolUseBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case toolsetName = "toolset_name"
     }
@@ -321,7 +317,7 @@ extension RequestToolUseBlock {
     }
 }
 
-public indirect enum RequestToolSearchToolResultBlockCacheControl {
+public indirect enum RequestToolSearchToolResultBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -361,7 +357,7 @@ extension RequestToolSearchToolResultBlockCacheControl {
     }
 }
 
-public indirect enum RequestToolReferenceBlockCacheControl {
+public indirect enum RequestToolReferenceBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -401,7 +397,7 @@ extension RequestToolReferenceBlockCacheControl {
     }
 }
 
-public indirect enum RequestToolUseBlockCacheControl {
+public indirect enum RequestToolUseBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -441,13 +437,12 @@ extension RequestToolUseBlockCacheControl {
     }
 }
 
-/// Typed representation of the `RequestToolSearchToolResultError` API schema.
-public struct RequestToolSearchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct RequestToolSearchToolResultError: Codable, Sendable {
+    /// ToolSearchToolResultErrorCode
     public var errorCode: ToolSearchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestToolSearchToolResultErrorType
-    /// Optional `string` value serialized in the `error_message` wire field.
+    /// Error Message
     public var errorMessage: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -459,7 +454,7 @@ public struct RequestToolSearchToolResultError: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case errorMessage = "error_message"
     }
 
@@ -497,11 +492,10 @@ extension RequestToolSearchToolResultError {
     }
 }
 
-/// Typed representation of the `RequestToolSearchToolSearchResultBlock` API schema.
-public struct RequestToolSearchToolSearchResultBlock: Codable {
-    /// Required array value serialized in the `tool_references` wire field.
+public struct RequestToolSearchToolSearchResultBlock: Codable, Sendable {
+    /// Tool References
     public var toolReferences: [RequestToolReferenceBlock]
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestToolSearchToolSearchResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -533,13 +527,12 @@ extension RequestToolSearchToolSearchResultBlock {
     }
 }
 
-/// Typed representation of the `RequestToolSearchToolResultBlock` API schema.
-public struct RequestToolSearchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct RequestToolSearchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: RequestToolSearchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestToolSearchToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestToolSearchToolResultBlockCacheControl?
@@ -554,7 +547,7 @@ public struct RequestToolSearchToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 

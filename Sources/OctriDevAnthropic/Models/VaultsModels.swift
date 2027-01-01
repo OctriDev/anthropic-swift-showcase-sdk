@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Vaults domain models
-
-/// Typed representation of the `BetaManagedAgentsUpdateVaultRequestBody` API schema.
-public struct BetaManagedAgentsUpdateVaultRequestBody: Codable {
+public struct BetaManagedAgentsUpdateVaultRequestBody: Codable, Sendable {
     /// Updated human-readable name for the vault. 1-255 characters.
     public var displayName: String?
     /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omitted keys are preserved.
@@ -20,7 +17,7 @@ public struct BetaManagedAgentsUpdateVaultRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case displayName = "display_name"
         case metadata
     }
@@ -50,8 +47,7 @@ extension BetaManagedAgentsUpdateVaultRequestBody {
 }
 
 /// Confirmation of a deleted vault.
-public struct BetaManagedAgentsDeletedVault: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsDeletedVault: Codable, Sendable, SdkResource {
     public var type: BetaManagedAgentsDeletedVaultType
     /// Unique identifier of the deleted vault.
     public var id: String
@@ -76,7 +72,6 @@ extension BetaManagedAgentsDeletedVault {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct BetaManagedAgentsDeletedVaultType: SdkOpenEnum {
     public let rawValue: String
 

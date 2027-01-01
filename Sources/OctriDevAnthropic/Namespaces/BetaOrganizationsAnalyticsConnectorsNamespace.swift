@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsAnalyticsConnectorsNamespace {
+public final class BetaOrganizationsAnalyticsConnectorsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
-/// organization, sorted by connector name. Connector names are normalized from their various sources — for example,
-/// "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
-/// member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list the
-/// supported dimensions. Available to organizations on a Claude Enterprise plan. Requires an API key with the
-/// `read:analytics` scope.
+    /// Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
+    /// organization, sorted by connector name. Connector names are normalized from their various sources — for example,
+    /// "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
+    /// member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list
+    /// the supported dimensions. Available to organizations on a Claude Enterprise plan. Requires an API key with the
+    /// `read:analytics` scope.
     public func list(
         options: BetaOrganizationsAnalyticsConnectorsMethods.ListBetaOrganizationsAnalyticsConnectorsOptions,
         requestOptions: RequestOptions? = nil
@@ -30,12 +30,12 @@ public class BetaOrganizationsAnalyticsConnectorsNamespace {
         )
     }
 
-/// Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
-/// organization, sorted by connector name. Connector names are normalized from their various sources — for example,
-/// "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
-/// member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list the
-/// supported dimensions. Available to organizations on a Claude Enterprise plan. Requires an API key with the
-/// `read:analytics` scope.
+    /// Get per-connector usage for a given day, with cursor-based pagination. Returns connector usage metrics for the
+    /// organization, sorted by connector name. Connector names are normalized from their various sources — for example,
+    /// "Atlassian MCP server" and "mcp-atlassian" both appear as "atlassian". Use `group_by[]` to break usage out per
+    /// member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list
+    /// the supported dimensions. Available to organizations on a Claude Enterprise plan. Requires an API key with the
+    /// `read:analytics` scope.
     public func listPaginated(
         options: BetaOrganizationsAnalyticsConnectorsMethods.ListBetaOrganizationsAnalyticsConnectorsOptions,
         requestOptions: RequestOptions? = nil

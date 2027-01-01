@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Workspaces domain models
-
-public indirect enum BetaDataResidencyUpdateParamsAllowedInferenceGeos {
+public indirect enum BetaDataResidencyUpdateParamsAllowedInferenceGeos: Sendable {
     case betaAllowedInferenceGeoList([BetaAllowedInferenceGeo])
     case stringValue(String)
 }
@@ -39,7 +37,7 @@ extension BetaDataResidencyUpdateParamsAllowedInferenceGeos: ExpressibleByString
 }
 
 /// Partial update — omitted fields are unchanged.
-public struct BetaWorkspaceUpdateParams: Codable {
+public struct BetaWorkspaceUpdateParams: Codable, Sendable {
     /// Data residency configuration for the workspace.
     public var dataResidency: BetaDataResidencyUpdateParams?
     /// Hex color code representing the Workspace in the Anthropic Console.
@@ -66,7 +64,7 @@ public struct BetaWorkspaceUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case dataResidency = "data_residency"
         case tags
     }
@@ -125,11 +123,10 @@ extension BetaWorkspaceUpdateParams {
     }
 }
 
-/// Typed representation of the `BetaRemoveFederationRuleWorkspaceResponse` API schema.
-public struct BetaRemoveFederationRuleWorkspaceResponse: Codable, SdkResource {
+public struct BetaRemoveFederationRuleWorkspaceResponse: Codable, Sendable, SdkResource {
     /// Tagged ID of the federation rule.
     public var federationRuleId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRemoveFederationRuleWorkspaceResponseType
     /// Tagged ID of the workspace named in the delete request. Removal is idempotent.
     public var workspaceId: String
@@ -171,8 +168,7 @@ extension BetaRemoveFederationRuleWorkspaceResponse {
     }
 }
 
-/// Typed representation of the `BetaDataResidencyUpdateParams` API schema.
-public struct BetaDataResidencyUpdateParams: Codable {
+public struct BetaDataResidencyUpdateParams: Codable, Sendable {
     /// Permitted inference geo values. Use 'unrestricted' to allow all geos, or a list of specific geos.
     public var allowedInferenceGeos: BetaDataResidencyUpdateParamsAllowedInferenceGeos?
     /// Default inference geo applied when requests omit the parameter. Must be a member of `allowed_inference_geos`
@@ -187,7 +183,7 @@ public struct BetaDataResidencyUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedInferenceGeos = "allowed_inference_geos"
         case defaultInferenceGeo = "default_inference_geo"
     }
@@ -220,8 +216,7 @@ extension BetaDataResidencyUpdateParams {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRemoveFederationRuleWorkspaceResponseType: String, CaseIterable, Codable {
+public enum BetaRemoveFederationRuleWorkspaceResponseType: String, CaseIterable, Codable, Sendable {
     case federationRuleWorkspaceDeleted = "federation_rule_workspace_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -238,8 +233,7 @@ public enum BetaRemoveFederationRuleWorkspaceResponseType: String, CaseIterable,
     }
 }
 
-/// Optional `string` value serialized in the `allowed_inference_geos` wire field.
-public enum UnrestrictedModel: String, CaseIterable, Codable {
+public enum UnrestrictedModel: String, CaseIterable, Codable, Sendable {
     case unrestricted
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

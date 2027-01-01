@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsAnalyticsArtifactsNamespace {
+public final class BetaOrganizationsAnalyticsArtifactsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
-/// `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube can
-/// be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`. Requires an
-/// API key with the `read:analytics` scope.
+    /// Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
+    /// `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
+    /// can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`.
+    /// Requires an API key with the `read:analytics` scope.
     public func list(
         date: String,
         limit: Int? = nil,
@@ -36,10 +36,10 @@ public class BetaOrganizationsAnalyticsArtifactsNamespace {
         )
     }
 
-/// Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
-/// `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube can
-/// be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`. Requires an
-/// API key with the `read:analytics` scope.
+    /// Get artifact-creation activity for a given day, broken out by MIME type. Returns the full (`artifact_type`,
+    /// `is_shared`) cube for the organization; `next_page` is null except for grouped queries, which paginate. The cube
+    /// can be broken out per product, per member, or per RBAC group via `group_by[]`, and scoped via `filter[]`.
+    /// Requires an API key with the `read:analytics` scope.
     public func listPaginated(
         date: String,
         limit: Int? = nil,

@@ -123,7 +123,7 @@ extension BetaOrganizationsCostReportMethods {
         ) { $0.items }
     }
 
-    public struct RetrieveBetaOrganizationsCostReportPage {
+    public struct RetrieveBetaOrganizationsCostReportPage: Sendable {
         public let data: BetaGetCostReportResponse
         public let items: [BetaCostReportTimeBucket]
         public let hasMore: Bool

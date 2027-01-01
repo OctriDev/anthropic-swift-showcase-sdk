@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaCode domain models
-
-public indirect enum BetaCodeExecutionTool20260521CacheControl {
+public indirect enum BetaCodeExecutionTool20260521CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -45,7 +43,7 @@ extension BetaCodeExecutionTool20260521CacheControl {
     }
 }
 
-public indirect enum BetaCodeExecutionTool20250522CacheControl {
+public indirect enum BetaCodeExecutionTool20250522CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -85,13 +83,12 @@ extension BetaCodeExecutionTool20250522CacheControl {
     }
 }
 
-/// Typed representation of the `BetaCodeExecutionTool_20250825` API schema.
-public struct BetaCodeExecutionTool20250825: Codable {
+public struct BetaCodeExecutionTool20250825: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaCodeExecutionTool20250825Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCodeExecutionTool20250825Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaCodeExecutionTool20250825CacheControl?
@@ -113,7 +110,7 @@ public struct BetaCodeExecutionTool20250825: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -165,13 +162,12 @@ extension BetaCodeExecutionTool20250825 {
     }
 }
 
-/// Typed representation of the `BetaCodeExecutionTool_20250522` API schema.
-public struct BetaCodeExecutionTool20250522: Codable {
+public struct BetaCodeExecutionTool20250522: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaCodeExecutionTool20250522Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCodeExecutionTool20250522Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaCodeExecutionTool20250522CacheControl?
@@ -193,7 +189,7 @@ public struct BetaCodeExecutionTool20250522: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -246,12 +242,12 @@ extension BetaCodeExecutionTool20250522 {
 }
 
 /// Code execution tool with REPL state persistence (daemon mode + gVisor checkpoint).
-public struct BetaCodeExecutionTool20260120: Codable {
+public struct BetaCodeExecutionTool20260120: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaCodeExecutionTool20260120Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCodeExecutionTool20260120Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaCodeExecutionTool20260120CacheControl?
@@ -273,7 +269,7 @@ public struct BetaCodeExecutionTool20260120: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -325,7 +321,7 @@ extension BetaCodeExecutionTool20260120 {
     }
 }
 
-public indirect enum BetaCodeExecutionTool20260120CacheControl {
+public indirect enum BetaCodeExecutionTool20260120CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -365,7 +361,7 @@ extension BetaCodeExecutionTool20260120CacheControl {
     }
 }
 
-public indirect enum BetaCodeExecutionTool20250825CacheControl {
+public indirect enum BetaCodeExecutionTool20250825CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -406,12 +402,12 @@ extension BetaCodeExecutionTool20250825CacheControl {
 }
 
 /// Code execution tool with REPL state persistence.
-public struct BetaCodeExecutionTool20260521: Codable {
+public struct BetaCodeExecutionTool20260521: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaCodeExecutionTool20260521Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaCodeExecutionTool20260521Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaCodeExecutionTool20260521CacheControl?
@@ -433,7 +429,7 @@ public struct BetaCodeExecutionTool20260521: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -486,7 +482,7 @@ extension BetaCodeExecutionTool20260521 {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaCodeExecutionTool20250522Name: String, CaseIterable, Codable {
+public enum BetaCodeExecutionTool20250522Name: String, CaseIterable, Codable, Sendable {
     case codeExecution = "code_execution"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -504,7 +500,7 @@ public enum BetaCodeExecutionTool20250522Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaCodeExecutionTool20260120Name: String, CaseIterable, Codable {
+public enum BetaCodeExecutionTool20260120Name: String, CaseIterable, Codable, Sendable {
     case codeExecution = "code_execution"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -521,8 +517,7 @@ public enum BetaCodeExecutionTool20260120Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCodeExecutionTool20260521Type: String, CaseIterable, Codable {
+public enum BetaCodeExecutionTool20260521Type: String, CaseIterable, Codable, Sendable {
     case codeExecution20260521 = "code_execution_20260521"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -540,7 +535,7 @@ public enum BetaCodeExecutionTool20260521Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaCodeExecutionTool20250825Name: String, CaseIterable, Codable {
+public enum BetaCodeExecutionTool20250825Name: String, CaseIterable, Codable, Sendable {
     case codeExecution = "code_execution"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -558,7 +553,7 @@ public enum BetaCodeExecutionTool20250825Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaCodeExecutionTool20260521Name: String, CaseIterable, Codable {
+public enum BetaCodeExecutionTool20260521Name: String, CaseIterable, Codable, Sendable {
     case codeExecution = "code_execution"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -575,7 +570,6 @@ public enum BetaCodeExecutionTool20260521Name: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `BetaCodeExecutionToolResultErrorCode` API schema.
 public struct BetaCodeExecutionToolResultErrorCode: SdkOpenEnum {
     public let rawValue: String
 
@@ -587,8 +581,7 @@ public struct BetaCodeExecutionToolResultErrorCode: SdkOpenEnum {
     public static let executionTimeExceeded: Self = "execution_time_exceeded"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCodeExecutionTool20250825Type: String, CaseIterable, Codable {
+public enum BetaCodeExecutionTool20250825Type: String, CaseIterable, Codable, Sendable {
     case codeExecution20250825 = "code_execution_20250825"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -605,8 +598,7 @@ public enum BetaCodeExecutionTool20250825Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaCodeExecutionTool20260120Type: String, CaseIterable, Codable {
+public enum BetaCodeExecutionTool20260120Type: String, CaseIterable, Codable, Sendable {
     case codeExecution20260120 = "code_execution_20260120"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

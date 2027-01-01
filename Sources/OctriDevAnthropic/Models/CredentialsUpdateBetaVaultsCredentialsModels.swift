@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Credentials domain models
-
-public indirect enum BetaManagedAgentsCredentialUpdateAuth {
+public indirect enum BetaManagedAgentsCredentialUpdateAuth: Sendable {
     case betaManagedAgentsMcpOauthUpdateParams(BetaManagedAgentsMcpOauthUpdateParams)
     case betaManagedAgentsStaticBearerUpdateParams(BetaManagedAgentsStaticBearerUpdateParams)
     case betaManagedAgentsEnvironmentVariableUpdateParams(BetaManagedAgentsEnvironmentVariableUpdateParams)
@@ -57,7 +55,7 @@ extension BetaManagedAgentsCredentialUpdateAuth {
     }
 }
 
-public indirect enum BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth {
+public indirect enum BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth: Sendable {
     case betaManagedAgentsTokenEndpointAuthBasicUpdateParam(BetaManagedAgentsTokenEndpointAuthBasicUpdateParam)
     case betaManagedAgentsTokenEndpointAuthPostUpdateParam(BetaManagedAgentsTokenEndpointAuthPostUpdateParam)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -107,8 +105,7 @@ extension BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth {
 }
 
 /// Parameters for updating an environment variable credential. `secret_name` is immutable.
-public struct BetaManagedAgentsEnvironmentVariableUpdateParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsEnvironmentVariableUpdateParams: Codable, Sendable {
     public var type: BetaManagedAgentsEnvironmentVariableUpdateParamsType
     /// Updated secret value.
     public var secretValue: String?
@@ -127,7 +124,7 @@ public struct BetaManagedAgentsEnvironmentVariableUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case secretValue = "secret_value"
         case networking
     }
@@ -179,8 +176,7 @@ extension BetaManagedAgentsEnvironmentVariableUpdateParams {
 }
 
 /// Updated HTTP Basic authentication parameters for the token endpoint.
-public struct BetaManagedAgentsTokenEndpointAuthBasicUpdateParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsTokenEndpointAuthBasicUpdateParam: Codable, Sendable {
     public var type: BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType
     /// Updated OAuth client secret.
     public var clientSecret: String?
@@ -193,7 +189,7 @@ public struct BetaManagedAgentsTokenEndpointAuthBasicUpdateParam: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case clientSecret = "client_secret"
     }
 
@@ -236,8 +232,7 @@ extension BetaManagedAgentsTokenEndpointAuthBasicUpdateParam {
 }
 
 /// Parameters for updating a static bearer token credential. The `mcp_server_url` is immutable.
-public struct BetaManagedAgentsStaticBearerUpdateParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsStaticBearerUpdateParams: Codable, Sendable {
     public var type: BetaManagedAgentsStaticBearerUpdateParamsType
     /// Updated static bearer token value.
     public var token: String?
@@ -250,7 +245,7 @@ public struct BetaManagedAgentsStaticBearerUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case token
     }
 
@@ -293,8 +288,7 @@ extension BetaManagedAgentsStaticBearerUpdateParams {
 }
 
 /// Updated POST body authentication parameters for the token endpoint.
-public struct BetaManagedAgentsTokenEndpointAuthPostUpdateParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsTokenEndpointAuthPostUpdateParam: Codable, Sendable {
     public var type: BetaManagedAgentsTokenEndpointAuthPostUpdateParamType
     /// Updated OAuth client secret.
     public var clientSecret: String?
@@ -307,7 +301,7 @@ public struct BetaManagedAgentsTokenEndpointAuthPostUpdateParam: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case clientSecret = "client_secret"
     }
 
@@ -350,12 +344,10 @@ extension BetaManagedAgentsTokenEndpointAuthPostUpdateParam {
 }
 
 /// Parameters for updating an MCP OAuth credential. The `mcp_server_url` is immutable.
-public struct BetaManagedAgentsMcpOauthUpdateParams: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsMcpOauthUpdateParams: Codable, Sendable {
     public var type: BetaManagedAgentsMcpOauthUpdateParamsType
     /// Updated OAuth access token.
     public var accessToken: String?
-    /// Optional API value serialized in the `expires_at` wire field.
     public var expiresAt: BetaTimestamp?
     /// Updated refresh token configuration.
     public var refresh: BetaManagedAgentsMcpOauthRefreshUpdateParams?
@@ -370,7 +362,7 @@ public struct BetaManagedAgentsMcpOauthUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case accessToken = "access_token"
         case expiresAt = "expires_at"
         case refresh
@@ -423,12 +415,11 @@ extension BetaManagedAgentsMcpOauthUpdateParams {
 }
 
 /// Parameters for updating OAuth refresh token configuration.
-public struct BetaManagedAgentsMcpOauthRefreshUpdateParams: Codable {
+public struct BetaManagedAgentsMcpOauthRefreshUpdateParams: Codable, Sendable {
     /// Updated OAuth refresh token.
     public var refreshToken: String?
     /// Updated OAuth scope for the refresh request.
     public var scope: String?
-    /// Optional object value serialized in the `token_endpoint_auth` wire field.
     public var tokenEndpointAuth: BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -440,7 +431,7 @@ public struct BetaManagedAgentsMcpOauthRefreshUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case refreshToken = "refresh_token"
         case scope
     }
@@ -478,7 +469,7 @@ extension BetaManagedAgentsMcpOauthRefreshUpdateParams {
 }
 
 /// Updated injection location.
-public struct BetaManagedAgentsInjectionLocationUpdateParams: Codable {
+public struct BetaManagedAgentsInjectionLocationUpdateParams: Codable, Sendable {
     /// Substitute when the placeholder appears in a request header value.
     public var header: Bool?
     /// Substitute when the placeholder appears in the request body.
@@ -503,8 +494,7 @@ extension BetaManagedAgentsInjectionLocationUpdateParams {
     }
 }
 
-/// Typed representation of the `BetaManagedAgentsUpdateCredentialRequestBody` API schema.
-public struct BetaManagedAgentsUpdateCredentialRequestBody: Codable {
+public struct BetaManagedAgentsUpdateCredentialRequestBody: Codable, Sendable {
     /// Updated human-readable name for the credential. 1-255 characters.
     public var displayName: String?
     /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omitted keys are preserved.
@@ -522,7 +512,7 @@ public struct BetaManagedAgentsUpdateCredentialRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case displayName = "display_name"
         case metadata
     }
@@ -559,8 +549,7 @@ extension BetaManagedAgentsUpdateCredentialRequestBody {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsMcpOauthUpdateParamsType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsMcpOauthUpdateParamsType: String, CaseIterable, Codable, Sendable {
     case mcpOauth = "mcp_oauth"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -577,8 +566,7 @@ public enum BetaManagedAgentsMcpOauthUpdateParamsType: String, CaseIterable, Cod
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsTokenEndpointAuthPostUpdateParamType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsTokenEndpointAuthPostUpdateParamType: String, CaseIterable, Codable, Sendable {
     case clientSecretPost = "client_secret_post"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -595,9 +583,25 @@ public enum BetaManagedAgentsTokenEndpointAuthPostUpdateParamType: String, CaseI
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType: String, CaseIterable, Codable, Sendable {
     case clientSecretBasic = "client_secret_basic"
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+public enum BetaManagedAgentsStaticBearerUpdateParamsType: String, CaseIterable, Codable, Sendable {
+    case staticBearer = "static_bearer"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

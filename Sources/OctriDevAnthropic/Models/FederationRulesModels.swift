@@ -3,12 +3,10 @@
 
 import Foundation
 
-// FederationRules domain models
-
 /// Partial update. Set fields are applied; omitted fields are unchanged. `issuer_id` is immutable. `match` and
 /// `target` are replaced as whole objects when set. Explicit `null` clears `description` and `attributes`; other
 /// fields can only be replaced, not cleared.
-public struct BetaFederationRuleUpdateParams: Codable {
+public struct BetaFederationRuleUpdateParams: Codable, Sendable {
     /// When true, enables this rule for every workspace in the org (including workspaces created later). Setting
     /// `false` is rejected with 400 if no workspace would remain enabled; a rule with only a legacy `workspace_id`
     /// binding continues to mint.
@@ -53,7 +51,7 @@ public struct BetaFederationRuleUpdateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case appliesToAllWorkspaces = "applies_to_all_workspaces"
         case attributes
         case description

@@ -3,11 +3,9 @@
 
 import Foundation
 
-// SharedBetaUser domain models
-
 /// A user within the organization. `name` and `email_address` are null when the underlying account is unavailable
 /// or has been deleted; `deleted` is true only for deleted accounts.
-public struct BetaUserActorSchema: Codable {
+public struct BetaUserActorSchema: Codable, Sendable {
     /// True only when the underlying account has been deleted.
     public var deleted: Bool
     /// The user's email address. Null when the account is unavailable or has been deleted.
@@ -55,8 +53,7 @@ extension BetaUserActorSchema {
     }
 }
 
-/// Typed representation of the `BetaUser` API schema.
-public struct BetaUser: Codable, SdkResource {
+public struct BetaUser: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string indicating when the User joined the Organization.
     public var addedAt: Date
     /// Email of the User.
@@ -113,9 +110,8 @@ extension BetaUser {
     }
 }
 
-/// Typed representation of the `BetaUserLocation` API schema.
-public struct BetaUserLocation: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaUserLocation: Codable, Sendable {
+    /// Type
     public var type: BetaUserLocationType
     /// The city of the user.
     public var city: String?
@@ -137,7 +133,7 @@ public struct BetaUserLocation: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case city
         case country
         case region
@@ -186,8 +182,7 @@ extension BetaUserLocation {
     }
 }
 
-/// Typed representation of the `BetaUserProfileTrustGrant` API schema.
-public struct BetaUserProfileTrustGrant: Codable {
+public struct BetaUserProfileTrustGrant: Codable, Sendable {
     /// Status of the trust grant.
     public var status: BetaUserProfileTrustGrantStatus
 
@@ -207,8 +202,7 @@ extension BetaUserProfileTrustGrant {
     }
 }
 
-/// Typed representation of the `BetaUserProfile` API schema.
-public struct BetaUserProfile: Codable, SdkResource {
+public struct BetaUserProfile: Codable, Sendable, SdkResource {
     /// Unique identifier for this user profile, prefixed `uprof_`.
     public var id: String
     /// Object type. Always `user_profile`.
@@ -291,7 +285,7 @@ extension BetaUserProfile {
 }
 
 /// Scope selecting a single member of the organization.
-public struct BetaUserScope: Codable {
+public struct BetaUserScope: Codable, Sendable {
     /// Scope type. Always `user` for this scope.
     public var type: BetaUserScopeType
     /// Tagged ID of the member the spend limit applies to.
@@ -332,7 +326,7 @@ public struct BetaUserProfileAccessType: SdkOpenEnum {
 }
 
 /// Scope type. Always `user` for this scope.
-public enum BetaUserScopeType: String, CaseIterable, Codable {
+public enum BetaUserScopeType: String, CaseIterable, Codable, Sendable {
     case user
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -359,7 +353,7 @@ public struct BetaUserProfileType: SdkOpenEnum {
 }
 
 /// Object type. For Users, this is always `"user"`.
-public enum BetaUserType: String, CaseIterable, Codable {
+public enum BetaUserType: String, CaseIterable, Codable, Sendable {
     case user
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -376,8 +370,7 @@ public enum BetaUserType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaUserLocationType: String, CaseIterable, Codable {
+public enum BetaUserLocationType: String, CaseIterable, Codable, Sendable {
     case approximate
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -395,7 +388,7 @@ public enum BetaUserLocationType: String, CaseIterable, Codable {
 }
 
 /// Actor type. Always `user_actor`.
-public enum BetaUserActorSchemaType: String, CaseIterable, Codable {
+public enum BetaUserActorSchemaType: String, CaseIterable, Codable, Sendable {
     case userActor = "user_actor"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

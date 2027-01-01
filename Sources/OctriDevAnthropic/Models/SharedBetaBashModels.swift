@@ -3,22 +3,19 @@
 
 import Foundation
 
-// SharedBetaBash domain models
-
-/// Typed representation of the `BetaBashTool_20250124` API schema.
-public struct BetaBashTool20250124: Codable {
+public struct BetaBashTool20250124: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaBashTool20250124Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaBashTool20250124Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaBashTool20250124CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -36,7 +33,7 @@ public struct BetaBashTool20250124: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -92,7 +89,7 @@ extension BetaBashTool20250124 {
     }
 }
 
-public indirect enum BetaBashTool20241022CacheControl {
+public indirect enum BetaBashTool20241022CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -132,7 +129,7 @@ extension BetaBashTool20241022CacheControl {
     }
 }
 
-public indirect enum BetaBashTool20250124CacheControl {
+public indirect enum BetaBashTool20250124CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -172,20 +169,19 @@ extension BetaBashTool20250124CacheControl {
     }
 }
 
-/// Typed representation of the `BetaBashTool_20241022` API schema.
-public struct BetaBashTool20241022: Codable {
+public struct BetaBashTool20241022: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaBashTool20241022Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaBashTool20241022Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaBashTool20241022CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -203,7 +199,7 @@ public struct BetaBashTool20241022: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -260,7 +256,7 @@ extension BetaBashTool20241022 {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaBashTool20250124Name: String, CaseIterable, Codable {
+public enum BetaBashTool20250124Name: String, CaseIterable, Codable, Sendable {
     case bash
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -278,7 +274,7 @@ public enum BetaBashTool20250124Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaBashTool20241022Name: String, CaseIterable, Codable {
+public enum BetaBashTool20241022Name: String, CaseIterable, Codable, Sendable {
     case bash
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -295,8 +291,7 @@ public enum BetaBashTool20241022Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaBashTool20250124Type: String, CaseIterable, Codable {
+public enum BetaBashTool20250124Type: String, CaseIterable, Codable, Sendable {
     case bash20250124 = "bash_20250124"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -313,8 +308,7 @@ public enum BetaBashTool20250124Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaBashTool20241022Type: String, CaseIterable, Codable {
+public enum BetaBashTool20241022Type: String, CaseIterable, Codable, Sendable {
     case bash20241022 = "bash_20241022"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -331,7 +325,6 @@ public enum BetaBashTool20241022Type: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `BetaBashCodeExecutionToolResultErrorCode` API schema.
 public struct BetaBashCodeExecutionToolResultErrorCode: SdkOpenEnum {
     public let rawValue: String
 

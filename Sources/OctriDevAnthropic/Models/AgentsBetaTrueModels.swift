@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentsBetaTrue domain models
-
 /// Request parameters for creating an `agent`.
-public struct BetaManagedAgentsCreateAgentParams: Codable {
+public struct BetaManagedAgentsCreateAgentParams: Codable, Sendable {
     /// Human-readable name for the agent.
     public var name: String
     /// Model identifier. Accepts the model string, e.g. `claude-opus-5`, or a `model_config` object for additional
@@ -44,7 +42,7 @@ public struct BetaManagedAgentsCreateAgentParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
         case system
         case multiagent
@@ -109,7 +107,7 @@ extension BetaManagedAgentsCreateAgentParams {
 }
 
 /// Paginated list of agents.
-public struct BetaManagedAgentsListAgents: Codable, SdkResource {
+public struct BetaManagedAgentsListAgents: Codable, Sendable, SdkResource {
     /// List of agents.
     public var data: [BetaManagedAgentsAgent]
     /// Opaque cursor for the next page. Null when no more results.

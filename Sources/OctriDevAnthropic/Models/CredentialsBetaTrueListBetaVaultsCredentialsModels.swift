@@ -3,10 +3,8 @@
 
 import Foundation
 
-// CredentialsBetaTrue domain models
-
 /// Response containing a paginated list of credentials.
-public struct BetaManagedAgentsListCredentialsResponse: Codable, SdkResource {
+public struct BetaManagedAgentsListCredentialsResponse: Codable, Sendable, SdkResource {
     /// List of credentials.
     public var data: [BetaManagedAgentsCredential]?
     /// Pagination token for the next page, or null if no more results.

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaResponseWeb domain models
-
-public indirect enum BetaResponseWebFetchToolResultBlockCaller {
+public indirect enum BetaResponseWebFetchToolResultBlockCaller: Sendable {
     case betaDirectCaller(BetaDirectCaller)
     case betaServerToolCaller(BetaServerToolCaller)
     case betaServerToolCaller20260120(BetaServerToolCaller20260120)
@@ -53,7 +51,7 @@ extension BetaResponseWebFetchToolResultBlockCaller {
     }
 }
 
-public indirect enum BetaResponseWebFetchToolResultBlockContent {
+public indirect enum BetaResponseWebFetchToolResultBlockContent: Sendable {
     case betaResponseWebFetchToolResultError(BetaResponseWebFetchToolResultError)
     case betaResponseWebFetchResultBlock(BetaResponseWebFetchResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -99,7 +97,7 @@ extension BetaResponseWebFetchToolResultBlockContent {
     }
 }
 
-public indirect enum BetaResponseWebSearchToolResultBlockCaller {
+public indirect enum BetaResponseWebSearchToolResultBlockCaller: Sendable {
     case betaDirectCaller(BetaDirectCaller)
     case betaServerToolCaller(BetaServerToolCaller)
     case betaServerToolCaller20260120(BetaServerToolCaller20260120)
@@ -147,7 +145,7 @@ extension BetaResponseWebSearchToolResultBlockCaller {
     }
 }
 
-public indirect enum BetaResponseWebSearchToolResultBlockContent {
+public indirect enum BetaResponseWebSearchToolResultBlockContent: Sendable {
     case betaResponseWebSearchToolResultError(BetaResponseWebSearchToolResultError)
     case betaResponseWebSearchResultBlockList([BetaResponseWebSearchResultBlock])
 }
@@ -176,17 +174,16 @@ extension BetaResponseWebSearchToolResultBlockContent: Codable {
     }
 }
 
-/// Typed representation of the `BetaResponseWebSearchResultBlock` API schema.
-public struct BetaResponseWebSearchResultBlock: Codable {
-    /// Required `string` value serialized in the `encrypted_content` wire field.
+public struct BetaResponseWebSearchResultBlock: Codable, Sendable {
+    /// Encrypted Content
     public var encryptedContent: String
-    /// Required `string` value serialized in the `page_age` wire field.
+    /// Page Age
     public var pageAge: String?
-    /// Required `string` value serialized in the `title` wire field.
+    /// Title
     public var title: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseWebSearchResultBlockType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -225,11 +222,10 @@ extension BetaResponseWebSearchResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseWebFetchToolResultError` API schema.
-public struct BetaResponseWebFetchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaResponseWebFetchToolResultError: Codable, Sendable {
+    /// WebFetchToolResultErrorCode
     public var errorCode: BetaWebFetchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseWebFetchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -253,15 +249,14 @@ extension BetaResponseWebFetchToolResultError {
     }
 }
 
-/// Typed representation of the `BetaResponseWebSearchToolResultBlock` API schema.
-public struct BetaResponseWebSearchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaResponseWebSearchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaResponseWebSearchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseWebSearchToolResultBlockType
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: BetaResponseWebSearchToolResultBlockCaller?
 
     enum CodingKeys: String, CodingKey {
@@ -298,11 +293,10 @@ extension BetaResponseWebSearchToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseWebSearchToolResultError` API schema.
-public struct BetaResponseWebSearchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct BetaResponseWebSearchToolResultError: Codable, Sendable {
+    /// WebSearchToolResultErrorCode
     public var errorCode: BetaWebSearchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseWebSearchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -326,15 +320,14 @@ extension BetaResponseWebSearchToolResultError {
     }
 }
 
-/// Typed representation of the `BetaResponseWebFetchToolResultBlock` API schema.
-public struct BetaResponseWebFetchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct BetaResponseWebFetchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: BetaResponseWebFetchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseWebFetchToolResultBlockType
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: BetaResponseWebFetchToolResultBlockCaller?
 
     enum CodingKeys: String, CodingKey {
@@ -371,13 +364,12 @@ extension BetaResponseWebFetchToolResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseWebFetchResultBlock` API schema.
-public struct BetaResponseWebFetchResultBlock: Codable {
-    /// Required object value serialized in the `content` wire field.
+public struct BetaResponseWebFetchResultBlock: Codable, Sendable {
+    /// ResponseDocumentBlock
     public var content: BetaResponseDocumentBlock
     /// ISO 8601 timestamp when the content was retrieved
     public var retrievedAt: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseWebFetchResultBlockType
     /// Fetched content URL
     public var url: String
@@ -414,17 +406,16 @@ extension BetaResponseWebFetchResultBlock {
     }
 }
 
-/// Typed representation of the `BetaResponseWebSearchResultLocationCitation` API schema.
-public struct BetaResponseWebSearchResultLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct BetaResponseWebSearchResultLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `string` value serialized in the `encrypted_index` wire field.
+    /// Encrypted Index
     public var encryptedIndex: String
-    /// Required API value serialized in the `title` wire field.
+    /// Title
     public var title: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseWebSearchResultLocationCitationType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -471,8 +462,7 @@ extension BetaResponseWebSearchResultLocationCitation {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseWebFetchResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseWebFetchResultBlockType: String, CaseIterable, Codable, Sendable {
     case webFetchResult = "web_fetch_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -489,8 +479,7 @@ public enum BetaResponseWebFetchResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseWebSearchToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseWebSearchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case webSearchToolResult = "web_search_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -507,8 +496,7 @@ public enum BetaResponseWebSearchToolResultBlockType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseWebSearchResultLocationCitationType: String, CaseIterable, Codable {
+public enum BetaResponseWebSearchResultLocationCitationType: String, CaseIterable, Codable, Sendable {
     case webSearchResultLocation = "web_search_result_location"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -525,8 +513,7 @@ public enum BetaResponseWebSearchResultLocationCitationType: String, CaseIterabl
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseWebSearchToolResultErrorType: String, CaseIterable, Codable {
+public enum BetaResponseWebSearchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case webSearchToolResultError = "web_search_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -543,8 +530,7 @@ public enum BetaResponseWebSearchToolResultErrorType: String, CaseIterable, Coda
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseWebFetchToolResultErrorType: String, CaseIterable, Codable {
+public enum BetaResponseWebFetchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case webFetchToolResultError = "web_fetch_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -561,8 +547,7 @@ public enum BetaResponseWebFetchToolResultErrorType: String, CaseIterable, Codab
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseWebFetchToolResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseWebFetchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case webFetchToolResult = "web_fetch_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -579,8 +564,7 @@ public enum BetaResponseWebFetchToolResultBlockType: String, CaseIterable, Codab
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseWebSearchResultBlockType: String, CaseIterable, Codable {
+public enum BetaResponseWebSearchResultBlockType: String, CaseIterable, Codable, Sendable {
     case webSearchResult = "web_search_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

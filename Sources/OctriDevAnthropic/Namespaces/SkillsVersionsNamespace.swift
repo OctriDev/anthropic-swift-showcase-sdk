@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SkillsVersionsNamespace {
+public final class SkillsVersionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a new version of a skill by uploading its files. Put all files in the same top-level directory and include
-/// `SKILL.md` at that directory's root. The response contains the created skill version and its generated identifier.
+    /// Creates a new version of a skill by uploading its files. Put all files in the same top-level directory and
+    /// include `SKILL.md` at that directory's root. The response contains the created skill version and its generated
+    /// identifier.
     public func create(
         skillId: String,
         files: [SdkUploadFile],
@@ -30,8 +31,8 @@ public class SkillsVersionsNamespace {
         )
     }
 
-/// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
-/// `limit` to control the number of results per page.
+    /// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
+    /// `limit` to control the number of results per page.
     public func list(
         skillId: String,
         page: String? = nil,
@@ -49,8 +50,8 @@ public class SkillsVersionsNamespace {
         )
     }
 
-/// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
-/// `limit` to control the number of results per page.
+    /// Lists versions of a specific skill. Use `page` to continue from the previous response's `next_page` token and
+    /// `limit` to control the number of results per page.
     public func listPaginated(
         skillId: String,
         page: String? = nil,
@@ -68,9 +69,9 @@ public class SkillsVersionsNamespace {
         )
     }
 
-/// Retrieves a specific version of a skill. Use `version` to identify the version by its ID or request `latest` for the
-/// skill's most recent version. With the `skills-2025-10-02` beta header, identify the version by its Unix epoch
-/// timestamp instead.
+    /// Retrieves a specific version of a skill. Use `version` to identify the version by its ID or request `latest` for
+    /// the skill's most recent version. With the `skills-2025-10-02` beta header, identify the version by its Unix
+    /// epoch timestamp instead.
     public func retrieve(
         skillId: String,
         version: String,
@@ -86,8 +87,8 @@ public class SkillsVersionsNamespace {
         )
     }
 
-/// Deletes a specific version of a skill. Supply the skill and version identifiers to select the version to remove. The
-/// response confirms the deletion with the deleted version's ID.
+    /// Deletes a specific version of a skill. Supply the skill and version identifiers to select the version to remove.
+    /// The response confirms the deletion with the deleted version's ID.
     public func delete(
         skillId: String,
         version: String,

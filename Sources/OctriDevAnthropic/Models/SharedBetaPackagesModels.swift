@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaPackages domain models
-
 /// Packages (and their versions) available in this environment.
-public struct BetaPackages: Codable {
+public struct BetaPackages: Codable, Sendable {
     /// Ubuntu/Debian packages to install
     public var apt: [String]
     /// Rust packages to install
@@ -74,7 +72,7 @@ extension BetaPackages {
 /// semantics relevant for the package manager, e.g. for `pip` use `package==1.0.0`. You are responsible for
 /// validating the package and version exist. Unversioned installs the latest. Under `limited` networking, requires
 /// `networking.allow_package_managers` to be `true`.
-public struct BetaPackagesParams: Codable {
+public struct BetaPackagesParams: Codable, Sendable {
     /// Ubuntu/Debian packages to install
     public var apt: [String]?
     /// Rust packages to install
@@ -103,7 +101,7 @@ public struct BetaPackagesParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case apt
         case cargo
         case gem
@@ -167,7 +165,7 @@ extension BetaPackagesParams {
 }
 
 /// Package configuration type
-public enum BetaPackagesType: String, CaseIterable, Codable {
+public enum BetaPackagesType: String, CaseIterable, Codable, Sendable {
     case packages
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -185,7 +183,7 @@ public enum BetaPackagesType: String, CaseIterable, Codable {
 }
 
 /// Package configuration type
-public enum BetaPackagesParamsType: String, CaseIterable, Codable {
+public enum BetaPackagesParamsType: String, CaseIterable, Codable, Sendable {
     case packages
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

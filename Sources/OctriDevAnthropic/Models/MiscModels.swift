@@ -3,9 +3,6 @@
 
 import Foundation
 
-// Misc domain models
-
-/// Typed representation of the `ErrorType` API schema.
 public struct ErrorType: SdkOpenEnum {
     public let rawValue: String
 

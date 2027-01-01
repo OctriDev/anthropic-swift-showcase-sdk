@@ -109,7 +109,7 @@ extension SkillsMethods {
         ) { $0.items }
     }
 
-    public struct ListSkillsPage {
+    public struct ListSkillsPage: Sendable {
         public let data: ListSkillsResponse
         public let items: [Skill]
         public let hasMore: Bool

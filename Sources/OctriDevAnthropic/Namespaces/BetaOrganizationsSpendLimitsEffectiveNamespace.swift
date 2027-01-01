@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsSpendLimitsEffectiveNamespace {
+public final class BetaOrganizationsSpendLimitsEffectiveNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the member
-/// resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by member, so a
-/// member's periods never split across pages.
+    /// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the
+    /// member resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by
+    /// member, so a member's periods never split across pages.
     public func retrieve(
         userIds: [String]? = nil,
         period: [RetrieveBetaOrganizationsSpendLimitsEffectivePeriod]? = nil,
@@ -33,9 +33,9 @@ public class BetaOrganizationsSpendLimitsEffectiveNamespace {
         )
     }
 
-/// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the member
-/// resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by member, so a
-/// member's periods never split across pages.
+    /// List each member's effective spend limit and period-to-date spend. Returns one row per (member, period) the
+    /// member resolves a spend limit for, with the `source` scope the spend limit was inherited from. Paginates by
+    /// member, so a member's periods never split across pages.
     public func retrievePaginated(
         userIds: [String]? = nil,
         period: [RetrieveBetaOrganizationsSpendLimitsEffectivePeriod]? = nil,

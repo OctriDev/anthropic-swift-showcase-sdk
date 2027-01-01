@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension MessagesMethods {
-    public struct CountMessagesTokensOptions: Codable {
+    public struct CountMessagesTokensOptions: Codable, Sendable {
         public var messages: [InputMessage]
         public var model: Model
         public var anthropicUserProfileId: String?

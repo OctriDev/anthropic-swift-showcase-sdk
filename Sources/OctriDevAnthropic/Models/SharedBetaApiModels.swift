@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaApi domain models
-
-public indirect enum BetaApiKeyPrincipal {
+public indirect enum BetaApiKeyPrincipal: Sendable {
     case betaApiKeyUserActor(BetaApiKeyUserActor)
     case betaApiKeyServiceAccountActor(BetaApiKeyServiceAccountActor)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -50,7 +48,7 @@ extension BetaApiKeyPrincipal {
     }
 }
 
-public indirect enum BetaApiKeyScope {
+public indirect enum BetaApiKeyScope: Sendable {
     case betaApiKeyOrganizationScope(BetaApiKeyOrganizationScope)
     case betaApiKeyWorkspaceScope(BetaApiKeyWorkspaceScope)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -93,8 +91,7 @@ extension BetaApiKeyScope {
     }
 }
 
-/// Typed representation of the `BetaApiKeyWorkspaceScope` API schema.
-public struct BetaApiKeyWorkspaceScope: Codable {
+public struct BetaApiKeyWorkspaceScope: Codable, Sendable {
     /// Scope type. Always `"workspace"`: the API key belongs to one Workspace.
     public var type: BetaApiKeyWorkspaceScopeType
     /// ID of the Workspace the API key belongs to. Unlike the deprecated top-level `workspace_id`, this is the
@@ -122,8 +119,7 @@ extension BetaApiKeyWorkspaceScope {
     }
 }
 
-/// Typed representation of the `BetaApiKeyOrganizationScope` API schema.
-public struct BetaApiKeyOrganizationScope: Codable {
+public struct BetaApiKeyOrganizationScope: Codable, Sendable {
     /// Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have
     /// this scope.
     public var type: BetaApiKeyOrganizationScopeType
@@ -146,8 +142,7 @@ extension BetaApiKeyOrganizationScope {
     }
 }
 
-/// Typed representation of the `BetaApiKeyServiceAccountActor` API schema.
-public struct BetaApiKeyServiceAccountActor: Codable {
+public struct BetaApiKeyServiceAccountActor: Codable, Sendable {
     /// ID of the Service Account the API key acts as.
     public var serviceAccountId: String
     /// Principal type. Always `"service_account_actor"` for a Service Account.
@@ -174,8 +169,7 @@ extension BetaApiKeyServiceAccountActor {
     }
 }
 
-/// Typed representation of the `BetaApiKey` API schema.
-public struct BetaApiKey: Codable, SdkResource {
+public struct BetaApiKey: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string indicating when the API Key was created.
     public var createdAt: Date
     /// The ID and type of the actor that created the API key, or `null` when the creator is not recorded (legacy,
@@ -268,8 +262,7 @@ extension BetaApiKey {
     }
 }
 
-/// Typed representation of the `BetaApiKeyUserActor` API schema.
-public struct BetaApiKeyUserActor: Codable {
+public struct BetaApiKeyUserActor: Codable, Sendable {
     /// Principal type. Always `"user_actor"` for a User.
     public var type: BetaApiKeyUserActorType
     /// ID of the User the API key acts as.
@@ -297,7 +290,7 @@ extension BetaApiKeyUserActor {
 }
 
 /// Scope type. Always `"workspace"`: the API key belongs to one Workspace.
-public enum BetaApiKeyWorkspaceScopeType: String, CaseIterable, Codable {
+public enum BetaApiKeyWorkspaceScopeType: String, CaseIterable, Codable, Sendable {
     case workspace
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -316,7 +309,7 @@ public enum BetaApiKeyWorkspaceScopeType: String, CaseIterable, Codable {
 
 /// Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have
 /// this scope.
-public enum BetaApiKeyOrganizationScopeType: String, CaseIterable, Codable {
+public enum BetaApiKeyOrganizationScopeType: String, CaseIterable, Codable, Sendable {
     case organization
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -334,7 +327,7 @@ public enum BetaApiKeyOrganizationScopeType: String, CaseIterable, Codable {
 }
 
 /// Principal type. Always `"service_account_actor"` for a Service Account.
-public enum BetaApiKeyServiceAccountActorType: String, CaseIterable, Codable {
+public enum BetaApiKeyServiceAccountActorType: String, CaseIterable, Codable, Sendable {
     case serviceAccountActor = "service_account_actor"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -364,7 +357,7 @@ public struct BetaApiKeyStatus: SdkOpenEnum {
 }
 
 /// Object type. For API Keys, this is always `"api_key"`.
-public enum BetaApiKeyType: String, CaseIterable, Codable {
+public enum BetaApiKeyType: String, CaseIterable, Codable, Sendable {
     case apiKey = "api_key"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -382,7 +375,7 @@ public enum BetaApiKeyType: String, CaseIterable, Codable {
 }
 
 /// Principal type. Always `"user_actor"` for a User.
-public enum BetaApiKeyUserActorType: String, CaseIterable, Codable {
+public enum BetaApiKeyUserActorType: String, CaseIterable, Codable, Sendable {
     case userActor = "user_actor"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

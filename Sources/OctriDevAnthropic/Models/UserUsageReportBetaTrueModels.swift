@@ -3,10 +3,7 @@
 
 import Foundation
 
-// UserUsageReportBetaTrue domain models
-
-/// Typed representation of the `BetaAnalyticsUsageUsersResponse` API schema.
-public struct BetaAnalyticsUsageUsersResponse: Codable, SdkResource {
+public struct BetaAnalyticsUsageUsersResponse: Codable, Sendable, SdkResource {
     /// Rows for this page, ranked by `order_by` in the `order` direction. One row per user, or several per user
     /// when `group_by[]` or `bucket_width` breaks that user's usage or cost out across rows. Rows split out by
     /// `cost_type` or `token_type` (cost endpoint only) stay adjacent and are ranked as one unit.
@@ -60,8 +57,7 @@ extension BetaAnalyticsUsageUsersResponse {
     }
 }
 
-/// Typed representation of the `BetaAnalyticsUsageUsersItem` API schema.
-public struct BetaAnalyticsUsageUsersItem: Codable {
+public struct BetaAnalyticsUsageUsersItem: Codable, Sendable {
     /// The user this row's usage or cost is attributed to. Always a `user_actor`.
     public var actor: BetaAnalyticsUserActor
     /// The number of input tokens for cache creation.
@@ -218,7 +214,6 @@ public struct RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds: SdkOpenEn
     public static let standard: Self = "standard"
 }
 
-/// Required enumerated value serialized in the `speed` wire field.
 public struct BetaAnalyticsUsageUsersItemSpeedPreset: SdkOpenEnum {
     public let rawValue: String
 
@@ -228,7 +223,6 @@ public struct BetaAnalyticsUsageUsersItemSpeedPreset: SdkOpenEnum {
     public static let standard: Self = "standard"
 }
 
-/// Typed representation of the `BetaAnalyticsUsageUsersOrderBy` API schema.
 public struct BetaAnalyticsUsageUsersOrderBy: SdkOpenEnum {
     public let rawValue: String
 

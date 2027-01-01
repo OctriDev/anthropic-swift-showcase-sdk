@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaRequestFallback domain models
-
 /// Identifies one hop of a fallback transition.
-public struct BetaRequestFallbackHopInfo: Codable {
+public struct BetaRequestFallbackHopInfo: Codable, Sendable {
     /// The model that will complete your prompt. See models for additional details and options.
     public var model: Model
 
@@ -31,12 +29,12 @@ extension BetaRequestFallbackHopInfo {
 /// verbatim, including this block in its original position. The block marks the boundary between content produced
 /// before and after a fallback hop, and the server relies on that boundary to validate the turn: when thinking runs
 /// flank the boundary, omitting…
-public struct BetaRequestFallbackBlock: Codable {
+public struct BetaRequestFallbackBlock: Codable, Sendable {
     /// Identifies one hop of a fallback transition.
     public var from: BetaRequestFallbackHopInfo
     /// Identifies one hop of a fallback transition.
     public var to: BetaRequestFallbackHopInfo
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestFallbackBlockType
     /// The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any object or `null` is
     /// allowed.
@@ -74,8 +72,7 @@ extension BetaRequestFallbackBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaRequestFallbackBlockType: String, CaseIterable, Codable {
+public enum BetaRequestFallbackBlockType: String, CaseIterable, Codable, Sendable {
     case fallback
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

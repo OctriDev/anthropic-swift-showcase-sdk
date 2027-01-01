@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBeta domain models
-
-/// Typed representation of the `BetaCreatedBy` API schema.
-public struct BetaCreatedBy: Codable {
+public struct BetaCreatedBy: Codable, Sendable {
     /// ID of the actor that created the object.
     public var id: String
     /// Type of the actor that created the object.
@@ -31,20 +28,19 @@ extension BetaCreatedBy {
     }
 }
 
-/// Typed representation of the `BetaMemoryTool_20250818` API schema.
-public struct BetaMemoryTool20250818: Codable {
+public struct BetaMemoryTool20250818: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaMemoryTool20250818Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaMemoryTool20250818Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaMemoryTool20250818CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: BetaJsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -62,7 +58,7 @@ public struct BetaMemoryTool20250818: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -118,7 +114,7 @@ extension BetaMemoryTool20250818 {
     }
 }
 
-public indirect enum BetaMemoryTool20250818CacheControl {
+public indirect enum BetaMemoryTool20250818CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -158,11 +154,10 @@ extension BetaMemoryTool20250818CacheControl {
     }
 }
 
-/// Typed representation of the `BetaURLPDFSource` API schema.
-public struct BetaURLPDFSource: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaURLPDFSource: Codable, Sendable {
+    /// Type
     public var type: BetaURLPDFSourceType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -188,10 +183,10 @@ extension BetaURLPDFSource {
 
 /// Configuration for a group of tools from an MCP server. Allows configuring enabled status and defer_loading for
 /// all tools from an MCP server, with optional per-tool overrides.
-public struct BetaMCPToolset: Codable {
+public struct BetaMCPToolset: Codable, Sendable {
     /// Name of the MCP server to configure tools for
     public var mcpServerName: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaMCPToolsetType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaMCPToolsetCacheControl?
@@ -211,7 +206,7 @@ public struct BetaMCPToolset: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
         case configs
     }
@@ -262,7 +257,7 @@ extension BetaMCPToolset {
 
 /// Work data for session work items. This resource type is used when work represents a session that needs to be
 /// executed in a self-hosted environment.
-public struct BetaSessionWorkData: Codable {
+public struct BetaSessionWorkData: Codable, Sendable {
     /// Session identifier (e.g., 'session_...')
     public var id: String
     /// Type of work data
@@ -290,7 +285,7 @@ extension BetaSessionWorkData {
 }
 
 /// A monetary amount in a specific currency.
-public struct BetaMonetaryAmount: Codable {
+public struct BetaMonetaryAmount: Codable, Sendable {
     /// Uppercase ISO-4217 currency code. `USD` is the only currency currently supported; the accepted set is closed
     /// and grows only when a new currency is priced.
     public var currency: BetaCurrency
@@ -317,11 +312,10 @@ extension BetaMonetaryAmount {
     }
 }
 
-/// Typed representation of the `BetaBillingError` API schema.
-public struct BetaBillingError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct BetaBillingError: Codable, Sendable {
+    /// Message
     public var message: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaBillingErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -345,8 +339,7 @@ extension BetaBillingError {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaAwsExternalKeyConfigType: String, CaseIterable, Codable {
+public enum BetaAwsExternalKeyConfigType: String, CaseIterable, Codable, Sendable {
     case aws
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -363,8 +356,7 @@ public enum BetaAwsExternalKeyConfigType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `allowed_inference_geos` wire field.
-public enum Unrestricted: String, CaseIterable, Codable {
+public enum Unrestricted: String, CaseIterable, Codable, Sendable {
     case unrestricted
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -381,7 +373,6 @@ public enum Unrestricted: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `BetaCurrency` API schema.
 public struct BetaCurrency: SdkOpenEnum {
     public let rawValue: String
 
@@ -390,7 +381,6 @@ public struct BetaCurrency: SdkOpenEnum {
     public static let usd: Self = "USD"
 }
 
-/// Typed representation of the `BetaCostReportTokenType` API schema.
 public struct BetaCostReportTokenType: SdkOpenEnum {
     public let rawValue: String
 
@@ -404,7 +394,7 @@ public struct BetaCostReportTokenType: SdkOpenEnum {
 }
 
 /// Usage for a compaction iteration
-public enum BetaCompactionIterationUsageType: String, CaseIterable, Codable {
+public enum BetaCompactionIterationUsageType: String, CaseIterable, Codable, Sendable {
     case compaction
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -421,8 +411,7 @@ public enum BetaCompactionIterationUsageType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaSeatTierScopeType: String, CaseIterable, Codable {
+public enum BetaSeatTierScopeType: String, CaseIterable, Codable, Sendable {
     case seatTier = "seat_tier"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -439,8 +428,7 @@ public enum BetaSeatTierScopeType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `media_type` wire field.
-public enum BetaPlainTextSourceMediaType: String, CaseIterable, Codable {
+public enum BetaPlainTextSourceMediaType: String, CaseIterable, Codable, Sendable {
     case textPlain = "text/plain"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -458,7 +446,7 @@ public enum BetaPlainTextSourceMediaType: String, CaseIterable, Codable {
 }
 
 /// Type of work data
-public enum BetaSessionWorkDataType: String, CaseIterable, Codable {
+public enum BetaSessionWorkDataType: String, CaseIterable, Codable, Sendable {
     case session
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -475,7 +463,6 @@ public enum BetaSessionWorkDataType: String, CaseIterable, Codable {
     }
 }
 
-/// Typed representation of the `BetaStopReason` API schema.
 public struct BetaStopReason: SdkOpenEnum {
     public let rawValue: String
 
@@ -491,8 +478,7 @@ public struct BetaStopReason: SdkOpenEnum {
     public static let modelContextWindowExceeded: Self = "model_context_window_exceeded"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaAllThinkingTurnsType: String, CaseIterable, Codable {
+public enum BetaAllThinkingTurnsType: String, CaseIterable, Codable, Sendable {
     case all
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -510,7 +496,7 @@ public enum BetaAllThinkingTurnsType: String, CaseIterable, Codable {
 }
 
 /// Network policy type
-public enum BetaUnrestrictedNetworkType: String, CaseIterable, Codable {
+public enum BetaUnrestrictedNetworkType: String, CaseIterable, Codable, Sendable {
     case unrestricted
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -527,8 +513,7 @@ public enum BetaUnrestrictedNetworkType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaOrgServiceScopeType: String, CaseIterable, Codable {
+public enum BetaOrgServiceScopeType: String, CaseIterable, Codable, Sendable {
     case organizationService = "organization_service"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -545,8 +530,7 @@ public enum BetaOrgServiceScopeType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaOverloadedErrorType: String, CaseIterable, Codable {
+public enum BetaOverloadedErrorType: String, CaseIterable, Codable, Sendable {
     case overloadedError = "overloaded_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -563,8 +547,7 @@ public enum BetaOverloadedErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaURLImageSourceType: String, CaseIterable, Codable {
+public enum BetaURLImageSourceType: String, CaseIterable, Codable, Sendable {
     case url
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -582,7 +565,7 @@ public enum BetaURLImageSourceType: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BetaMemoryTool20250818Name: String, CaseIterable, Codable {
+public enum BetaMemoryTool20250818Name: String, CaseIterable, Codable, Sendable {
     case memory
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -599,8 +582,7 @@ public enum BetaMemoryTool20250818Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaURLPDFSourceType: String, CaseIterable, Codable {
+public enum BetaURLPDFSourceType: String, CaseIterable, Codable, Sendable {
     case url
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -615,4 +597,14 @@ public enum BetaURLPDFSourceType: String, CaseIterable, Codable {
         }
         self = value
     }
+}
+
+/// Type of the actor that created the object.
+public struct BetaCreatedByType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let serviceAccount: Self = "service_account"
+    public static let user: Self = "user"
 }

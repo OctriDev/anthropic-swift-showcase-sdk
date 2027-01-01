@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaTunnelsNamespace {
+public final class BetaTunnelsNamespace: Sendable {
     let config: ClientConfig
     public let certificates: BetaTunnelsCertificatesNamespace
     public init(config: ClientConfig) {
@@ -15,9 +15,9 @@ public class BetaTunnelsNamespace {
         certificates = BetaTunnelsCertificatesNamespace(config: config)
     }
 
-/// Creates a tunnel with a fresh hostname and provisions it for routing MCP server traffic. Supply the `anthropic-beta`
-/// header value `mcp-tunnels-2026-06-22`; tunnel creation is not idempotent, and you must add at least one CA
-/// certificate before the tunnel accepts MCP traffic.
+    /// Creates a tunnel with a fresh hostname and provisions it for routing MCP server traffic. Supply the
+    /// `anthropic-beta` header value `mcp-tunnels-2026-06-22`; tunnel creation is not idempotent, and you must add at
+    /// least one CA certificate before the tunnel accepts MCP traffic.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -38,9 +38,10 @@ public class BetaTunnelsNamespace {
         )
     }
 
-/// Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the `anthropic-beta`
-/// header with the research-preview value and use `limit` and `page` to paginate; archived tunnels are excluded unless
-/// `include_archived` is true. The Tunnels API is in research preview and may change without a deprecation period.
+    /// Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the
+    /// `anthropic-beta` header with the research-preview value and use `limit` and `page` to paginate; archived tunnels
+    /// are excluded unless `include_archived` is true. The Tunnels API is in research preview and may change without a
+    /// deprecation period.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -65,9 +66,10 @@ public class BetaTunnelsNamespace {
         )
     }
 
-/// Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the `anthropic-beta`
-/// header with the research-preview value and use `limit` and `page` to paginate; archived tunnels are excluded unless
-/// `include_archived` is true. The Tunnels API is in research preview and may change without a deprecation period.
+    /// Lists tunnels in the selected Workspace, ordered from newest to oldest by creation time. Send the
+    /// `anthropic-beta` header with the research-preview value and use `limit` and `page` to paginate; archived tunnels
+    /// are excluded unless `include_archived` is true. The Tunnels API is in research preview and may change without a
+    /// deprecation period.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -92,8 +94,8 @@ public class BetaTunnelsNamespace {
         )
     }
 
-/// Retrieves a tunnel by its ID. Use `tunnel_id` to identify the tunnel and send the `anthropic-beta` header with the
-/// research-preview value. The Tunnels API is in research preview and may change without a deprecation period.
+    /// Retrieves a tunnel by its ID. Use `tunnel_id` to identify the tunnel and send the `anthropic-beta` header with
+    /// the research-preview value. The Tunnels API is in research preview and may change without a deprecation period.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -113,10 +115,10 @@ public class BetaTunnelsNamespace {
         )
     }
 
-/// Archives a tunnel and returns its updated record. Archiving is irreversible: it also archives every non-archived
-/// certificate, retires the hostname permanently, and invalidates the tunnel token; repeating the request for an
-/// archived tunnel leaves its record unchanged. Send the `anthropic-beta` header with the research-preview value to use
-/// this operation.
+    /// Archives a tunnel and returns its updated record. Archiving is irreversible: it also archives every non-archived
+    /// certificate, retires the hostname permanently, and invalidates the tunnel token; repeating the request for an
+    /// archived tunnel leaves its record unchanged. Send the `anthropic-beta` header with the research-preview value to
+    /// use this operation.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -139,9 +141,10 @@ public class BetaTunnelsNamespace {
         )
     }
 
-/// Reveals the connector token for a tunnel and returns its stable identifier and token value. Use this operation when
-/// a connector needs the token; repeated calls return the same value until you rotate it, so treat the returned token
-/// as a credential. Send the `anthropic-beta` header with the research-preview value to use the Tunnels API.
+    /// Reveals the connector token for a tunnel and returns its stable identifier and token value. Use this operation
+    /// when a connector needs the token; repeated calls return the same value until you rotate it, so treat the
+    /// returned token as a credential. Send the `anthropic-beta` header with the research-preview value to use the
+    /// Tunnels API.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which
@@ -163,9 +166,9 @@ public class BetaTunnelsNamespace {
         )
     }
 
-/// Rotates a tunnel's connector token and returns the new token value. Rotation invalidates the previous token for new
-/// connections but does not sever established connections; restart connectors with the new value. Send an optional
-/// `reason` for the audit record and include the required research-preview beta header.
+    /// Rotates a tunnel's connector token and returns the new token value. Rotation invalidates the previous token for
+    /// new connections but does not sever established connections; restart connectors with the new value. Send an
+    /// optional `reason` for the audit record and include the required research-preview beta header.
     ///
     /// The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may
     /// change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Sessions domain models
-
 /// Request parameters for updating a `session`. Omit a field to preserve its current value.
-public struct BetaManagedAgentsUpdateSessionParams: Codable {
+public struct BetaManagedAgentsUpdateSessionParams: Codable, Sendable {
     /// Human-readable session title.
     public var title: String?
     /// Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve.
@@ -35,7 +33,7 @@ public struct BetaManagedAgentsUpdateSessionParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case title
         case metadata
         case budget
@@ -84,7 +82,7 @@ extension BetaManagedAgentsUpdateSessionParams {
 /// Mid-session agent configuration update. Only `tools` and `mcp_servers` are updatable. Full replacement: the
 /// provided array becomes the new value. To preserve existing entries, GET the session, modify the array, and POST
 /// it back.
-public struct BetaManagedAgentsSessionAgentUpdate: Codable {
+public struct BetaManagedAgentsSessionAgentUpdate: Codable, Sendable {
     /// Replacement tool list. Full replacement: the provided array becomes the new value. Send an empty array to
     /// clear; omit to preserve.
     public var tools: [BetaManagedAgentsAgentToolParams]?
@@ -115,10 +113,8 @@ extension BetaManagedAgentsSessionAgentUpdate {
 }
 
 /// Confirmation that a `session` has been permanently deleted.
-public struct BetaManagedAgentsDeletedSession: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsDeletedSession: Codable, Sendable, SdkResource {
     public var type: BetaManagedAgentsDeletedSessionType
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
     public var sdkResource = SdkResourceContext()
 
@@ -141,7 +137,6 @@ extension BetaManagedAgentsDeletedSession {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct BetaManagedAgentsDeletedSessionType: SdkOpenEnum {
     public let rawValue: String
 

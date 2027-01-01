@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaUserProfilesNamespace {
+public final class BetaUserProfilesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a user profile representing an individual end user or a company the platform resells API access to. Set
-/// `access_type` to `application` or `passthrough` to identify how the platform uses the API; it defaults to
-/// `application`.
+    /// Creates a user profile representing an individual end user or a company the platform resells API access to. Set
+    /// `access_type` to `application` or `passthrough` to identify how the platform uses the API; it defaults to
+    /// `application`.
     public func create(
         anthropicBeta: [AnthropicBeta]? = nil,
         externalId: String? = nil,
@@ -37,8 +37,8 @@ public class BetaUserProfilesNamespace {
         )
     }
 
-/// Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
-/// the returned `next_page` value as `page` to retrieve the next page.
+    /// Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and
+    /// pass the returned `next_page` value as `page` to retrieve the next page.
     public func list(
         limit: Int? = nil,
         page: String? = nil,
@@ -58,8 +58,8 @@ public class BetaUserProfilesNamespace {
         )
     }
 
-/// Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and pass
-/// the returned `next_page` value as `page` to retrieve the next page.
+    /// Lists user profiles with cursor-based pagination. Use `order` and `order_by` to control result ordering, and
+    /// pass the returned `next_page` value as `page` to retrieve the next page.
     public func listPaginated(
         limit: Int? = nil,
         page: String? = nil,
@@ -79,8 +79,8 @@ public class BetaUserProfilesNamespace {
         )
     }
 
-/// Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and inspect its represented
-/// entity, metadata, trust grants, and timestamps.
+    /// Retrieves a user profile by its identifier. Use `user_profile_id` to select the profile and inspect its
+    /// represented entity, metadata, trust grants, and timestamps.
     public func retrieve(
         userProfileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -94,9 +94,9 @@ public class BetaUserProfilesNamespace {
         )
     }
 
-/// Updates the supplied attributes of a user profile while leaving omitted attributes unchanged. Use `metadata` to
-/// merge key-value updates, and provide a complete RFC 3339 timestamp when setting `external_user_onboarded_at`; once
-/// set, that timestamp cannot be cleared.
+    /// Updates the supplied attributes of a user profile while leaving omitted attributes unchanged. Use `metadata` to
+    /// merge key-value updates, and provide a complete RFC 3339 timestamp when setting `external_user_onboarded_at`;
+    /// once set, that timestamp cannot be cleared.
     public func update(
         userProfileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,
@@ -120,8 +120,8 @@ public class BetaUserProfilesNamespace {
         )
     }
 
-/// Creates an enrollment URL for a user profile so you can send it to the represented end user. Use `user_profile_id`
-/// to choose the profile, and provide the returned URL before its `expires_at` time.
+    /// Creates an enrollment URL for a user profile so you can send it to the represented end user. Use
+    /// `user_profile_id` to choose the profile, and provide the returned URL before its `expires_at` time.
     public func createEnrollmentUrl(
         userProfileId: String,
         anthropicBeta: [AnthropicBeta]? = nil,

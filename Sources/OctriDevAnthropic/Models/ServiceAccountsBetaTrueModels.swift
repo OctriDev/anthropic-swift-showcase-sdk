@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ServiceAccountsBetaTrue domain models
-
-/// Typed representation of the `BetaServiceAccountWorkspaceMemberCreateParams` API schema.
-public struct BetaServiceAccountWorkspaceMemberCreateParams: Codable {
+public struct BetaServiceAccountWorkspaceMemberCreateParams: Codable, Sendable {
     /// Tagged service account ID to add.
     public var serviceAccountId: String
     /// Role to assign to the service account in this workspace.
@@ -31,8 +28,7 @@ extension BetaServiceAccountWorkspaceMemberCreateParams {
     }
 }
 
-/// Typed representation of the `BetaServiceAccountCreateParams` API schema.
-public struct BetaServiceAccountCreateParams: Codable {
+public struct BetaServiceAccountCreateParams: Codable, Sendable {
     /// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
     public var name: String
     /// Optional free-text description.
@@ -49,7 +45,7 @@ public struct BetaServiceAccountCreateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
     }
 
@@ -87,9 +83,8 @@ extension BetaServiceAccountCreateParams {
     }
 }
 
-/// Typed representation of the `BetaServiceAccountListResponse` API schema.
-public struct BetaServiceAccountListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaServiceAccountListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaServiceAccount]
     /// Opaque cursor for the next page, or null if no more results.
     public var nextPage: String?

@@ -3,11 +3,8 @@
 
 import Foundation
 
-// ApiKeysBetaTrue domain models
-
-/// Typed representation of the `BetaListResponse_ApiKey_` API schema.
-public struct BetaListResponseApiKey: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaListResponseApiKey: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaApiKey]
     /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
     public var firstId: String?

@@ -3,14 +3,12 @@
 
 import Foundation
 
-// ArtifactsBetaTrue domain models
-
 /// Artifact-creation activity for one (`artifact_type`, `is_shared`) bucket on a given day. Artifacts form a small
 /// finite cube — the canonical MIME type (8 values incl. `other`) crossed with shared-vs-private — so the response
 /// is the full set of non-empty buckets, not a ranked/paginated list. Claude Code and Cowork artifacts report under
 /// `text/html` and are counted from 2026-08-17 onward; earlier days contain claude.ai chat artifacts only. With
 /// `group_by[]=product` / `user_id`…
-public struct BetaAnalyticsArtifactActivity: Codable {
+public struct BetaAnalyticsArtifactActivity: Codable, Sendable {
     /// Canonical artifact MIME type (e.g. `text/markdown`, `application/vnd.ant.react`, `image/svg+xml`), or
     /// `other`. Claude Code and Cowork artifacts report as `text/html`.
     public var artifactType: String
@@ -92,8 +90,8 @@ extension BetaAnalyticsArtifactActivity {
 /// Response for GET /v1/organizations/analytics/artifacts. `next_page` is null on ungrouped queries — the
 /// artifact-type cube is finite and returned in full. Grouped queries (`group_by[]` on `product` / `user_id` /
 /// `rbac_group_id`) multiply the cube and paginate like the other analytics list endpoints.
-public struct BetaAnalyticsArtifactsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaAnalyticsArtifactsResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaAnalyticsArtifactActivity]
     /// Cursor for the next page of a grouped query; always null for the ungrouped artifact-type cube, which is
     /// returned in full.

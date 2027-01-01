@@ -10,7 +10,7 @@ import Foundation
 public enum BetaDeploymentRunsMethods {}
 
 extension BetaDeploymentRunsMethods {
-    public struct ListBetaDeploymentRunsOptions: Codable {
+    public struct ListBetaDeploymentRunsOptions: Codable, Sendable {
         public var limit: Int?
         public var page: String?
         public var deploymentId: String?
@@ -166,7 +166,7 @@ extension BetaDeploymentRunsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaDeploymentRunsPage {
+    public struct ListBetaDeploymentRunsPage: Sendable {
         public let data: BetaManagedAgentsListDeploymentRunsData
         public let items: [BetaManagedAgentsDeploymentRun]
         public let hasMore: Bool

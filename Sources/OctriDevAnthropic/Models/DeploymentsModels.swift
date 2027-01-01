@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Deployments domain models
-
 /// Request parameters for updating a `deployment`. Omit a field to preserve its current value.
-public struct BetaManagedAgentsUpdateDeploymentParams: Codable {
+public struct BetaManagedAgentsUpdateDeploymentParams: Codable, Sendable {
     /// Human-readable name. Must be non-empty. Omit to preserve. Cannot be cleared.
     public var name: String?
     /// Description. Omit to preserve; send empty string or null to clear.
@@ -49,7 +47,7 @@ public struct BetaManagedAgentsUpdateDeploymentParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case description
         case vaultIds = "vault_ids"
         case resources

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// StatsBetaTrue domain models
-
 /// Statistics about the work queue for an environment. Uses Redis Stream consumer group metrics for O(1) queries.
-public struct BetaSelfHostedWorkQueueStats: Codable, SdkResource {
+public struct BetaSelfHostedWorkQueueStats: Codable, Sendable, SdkResource {
     /// Number of work items waiting to be picked up (lag from consumer group)
     public var depth: Int
     /// RFC 3339 timestamp of oldest item in the work stream (includes both queued and pending items), null if
@@ -58,7 +56,7 @@ extension BetaSelfHostedWorkQueueStats {
 }
 
 /// The type of object
-public enum BetaSelfHostedWorkQueueStatsType: String, CaseIterable, Codable {
+public enum BetaSelfHostedWorkQueueStatsType: String, CaseIterable, Codable, Sendable {
     case workQueueStats = "work_queue_stats"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

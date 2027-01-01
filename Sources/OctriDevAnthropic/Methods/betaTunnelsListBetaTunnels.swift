@@ -114,7 +114,7 @@ extension BetaTunnelsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaTunnelsPage {
+    public struct ListBetaTunnelsPage: Sendable {
         public let data: BetaListTunnelsResponse
         public let items: [BetaTunnel]
         public let hasMore: Bool

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ExternalKeysBetaTrue domain models
-
-public indirect enum BetaExternalKeyCreateParamsProviderConfig {
+public indirect enum BetaExternalKeyCreateParamsProviderConfig: Sendable {
     case betaAwsExternalKeyConfig(BetaAwsExternalKeyConfig)
     case betaGcpExternalKeyConfig(BetaGcpExternalKeyConfig)
     case betaAzureExternalKeyConfigParams(BetaAzureExternalKeyConfigParams)
@@ -51,8 +49,7 @@ extension BetaExternalKeyCreateParamsProviderConfig {
     }
 }
 
-/// Typed representation of the `BetaExternalKeyCreateParams` API schema.
-public struct BetaExternalKeyCreateParams: Codable {
+public struct BetaExternalKeyCreateParams: Codable, Sendable {
     /// KMS provider identity and auth coordinates.
     public var providerConfig: BetaExternalKeyCreateParamsProviderConfig
     /// Human-friendly display name.
@@ -69,7 +66,7 @@ public struct BetaExternalKeyCreateParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case displayName = "display_name"
     }
 
@@ -112,8 +109,8 @@ extension BetaExternalKeyCreateParams {
 }
 
 /// Opaque-cursor page of external keys, ordered by creation time (newest first).
-public struct BetaExternalKeyListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaExternalKeyListResponse: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaExternalKey]
     /// Opaque cursor for the next page, or null if no more results. Pass as `?page=` to fetch the next page.
     public var nextPage: String?
@@ -139,7 +136,7 @@ extension BetaExternalKeyListResponse {
 }
 
 /// Data residency geo. Only `us` is supported.
-public enum BetaExternalKeyCreateParamsGeo: String, CaseIterable, Codable {
+public enum BetaExternalKeyCreateParamsGeo: String, CaseIterable, Codable, Sendable {
     case us
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

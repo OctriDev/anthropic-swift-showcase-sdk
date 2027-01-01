@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ResourcesBetaTrue domain models
-
-public indirect enum BetaManagedAgentsAddSessionResource {
+public indirect enum BetaManagedAgentsAddSessionResource: Sendable {
     case betaManagedAgentsFileResource(BetaManagedAgentsFileResource)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -45,7 +43,7 @@ extension BetaManagedAgentsAddSessionResource {
     }
 }
 
-public indirect enum BetaManagedAgentsAddSessionResourceParams {
+public indirect enum BetaManagedAgentsAddSessionResourceParams: Sendable {
     case betaManagedAgentsFileResourceParams(BetaManagedAgentsFileResourceParams)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -86,7 +84,7 @@ extension BetaManagedAgentsAddSessionResourceParams {
 }
 
 /// Paginated list of resources attached to a session.
-public struct BetaManagedAgentsListSessionResources: Codable, SdkResource {
+public struct BetaManagedAgentsListSessionResources: Codable, Sendable, SdkResource {
     /// Resources for the session, ordered by `created_at`.
     public var data: [BetaManagedAgentsSessionResource]
     /// Opaque cursor for the next page. Null when no more results.

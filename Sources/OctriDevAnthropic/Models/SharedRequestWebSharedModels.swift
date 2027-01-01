@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedRequestWeb domain models
-
-public indirect enum RequestWebFetchToolResultBlockCaller {
+public indirect enum RequestWebFetchToolResultBlockCaller: Sendable {
     case directCaller(DirectCaller)
     case serverToolCaller(ServerToolCaller)
     case serverToolCaller20260120(ServerToolCaller20260120)
@@ -51,7 +49,7 @@ extension RequestWebFetchToolResultBlockCaller {
     }
 }
 
-public indirect enum RequestWebFetchToolResultBlockContent {
+public indirect enum RequestWebFetchToolResultBlockContent: Sendable {
     case requestWebFetchToolResultError(RequestWebFetchToolResultError)
     case requestWebFetchResultBlock(RequestWebFetchResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -96,7 +94,7 @@ extension RequestWebFetchToolResultBlockContent {
     }
 }
 
-public indirect enum RequestWebSearchToolResultBlockCaller {
+public indirect enum RequestWebSearchToolResultBlockCaller: Sendable {
     case directCaller(DirectCaller)
     case serverToolCaller(ServerToolCaller)
     case serverToolCaller20260120(ServerToolCaller20260120)
@@ -142,11 +140,10 @@ extension RequestWebSearchToolResultBlockCaller {
     }
 }
 
-/// Typed representation of the `RequestWebSearchToolResultError` API schema.
-public struct RequestWebSearchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct RequestWebSearchToolResultError: Codable, Sendable {
+    /// WebSearchToolResultErrorCode
     public var errorCode: WebSearchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestWebSearchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -170,17 +167,16 @@ extension RequestWebSearchToolResultError {
     }
 }
 
-/// Typed representation of the `RequestWebSearchResultLocationCitation` API schema.
-public struct RequestWebSearchResultLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct RequestWebSearchResultLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `string` value serialized in the `encrypted_index` wire field.
+    /// Encrypted Index
     public var encryptedIndex: String
-    /// Required API value serialized in the `title` wire field.
+    /// Title
     public var title: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestWebSearchResultLocationCitationType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -240,7 +236,7 @@ extension RequestWebSearchResultLocationCitation {
     }
 }
 
-public indirect enum RequestWebFetchToolResultBlockCacheControl {
+public indirect enum RequestWebFetchToolResultBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -280,17 +276,16 @@ extension RequestWebFetchToolResultBlockCacheControl {
     }
 }
 
-/// Typed representation of the `RequestWebSearchResultBlock` API schema.
-public struct RequestWebSearchResultBlock: Codable {
-    /// Required `string` value serialized in the `encrypted_content` wire field.
+public struct RequestWebSearchResultBlock: Codable, Sendable {
+    /// Encrypted Content
     public var encryptedContent: String
-    /// Required `string` value serialized in the `title` wire field.
+    /// Title
     public var title: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestWebSearchResultBlockType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
-    /// Optional `string` value serialized in the `page_age` wire field.
+    /// Page Age
     public var pageAge: String?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -304,7 +299,7 @@ public struct RequestWebSearchResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case pageAge = "page_age"
     }
 
@@ -350,7 +345,7 @@ extension RequestWebSearchResultBlock {
     }
 }
 
-public indirect enum RequestWebSearchToolResultBlockCacheControl {
+public indirect enum RequestWebSearchToolResultBlockCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -390,17 +385,16 @@ extension RequestWebSearchToolResultBlockCacheControl {
     }
 }
 
-/// Typed representation of the `RequestWebFetchToolResultBlock` API schema.
-public struct RequestWebFetchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct RequestWebFetchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: RequestWebFetchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestWebFetchToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestWebFetchToolResultBlockCacheControl?
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: RequestWebFetchToolResultBlockCaller?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -414,7 +408,7 @@ public struct RequestWebFetchToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -462,11 +456,10 @@ extension RequestWebFetchToolResultBlock {
     }
 }
 
-/// Typed representation of the `RequestWebFetchResultBlock` API schema.
-public struct RequestWebFetchResultBlock: Codable {
-    /// Required object value serialized in the `content` wire field.
+public struct RequestWebFetchResultBlock: Codable, Sendable {
+    /// RequestDocumentBlock
     public var content: RequestDocumentBlock
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestWebFetchResultBlockType
     /// Fetched content URL
     public var url: String
@@ -483,7 +476,7 @@ public struct RequestWebFetchResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case retrievedAt = "retrieved_at"
     }
 
@@ -525,11 +518,10 @@ extension RequestWebFetchResultBlock {
     }
 }
 
-/// Typed representation of the `RequestWebFetchToolResultError` API schema.
-public struct RequestWebFetchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct RequestWebFetchToolResultError: Codable, Sendable {
+    /// WebFetchToolResultErrorCode
     public var errorCode: WebFetchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestWebFetchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -553,17 +545,16 @@ extension RequestWebFetchToolResultError {
     }
 }
 
-/// Typed representation of the `RequestWebSearchToolResultBlock` API schema.
-public struct RequestWebSearchToolResultBlock: Codable {
-    /// Required API value serialized in the `content` wire field.
+public struct RequestWebSearchToolResultBlock: Codable, Sendable {
+    /// Content
     public var content: RequestWebSearchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: RequestWebSearchToolResultBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: RequestWebSearchToolResultBlockCacheControl?
-    /// Optional API value serialized in the `caller` wire field.
+    /// Caller
     public var caller: RequestWebSearchToolResultBlockCaller?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -577,7 +568,7 @@ public struct RequestWebSearchToolResultBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 

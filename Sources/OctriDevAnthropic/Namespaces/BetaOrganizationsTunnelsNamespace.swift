@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsTunnelsNamespace {
+public final class BetaOrganizationsTunnelsNamespace: Sendable {
     let config: ClientConfig
     public let certificates: BetaOrganizationsTunnelsCertificatesNamespace
     public init(config: ClientConfig) {
@@ -15,14 +15,16 @@ public class BetaOrganizationsTunnelsNamespace {
         certificates = BetaOrganizationsTunnelsCertificatesNamespace(config: config)
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. List the organization's
-/// tunnels. Results span the caller's organization, ordered by creation time (newest first). Use `workspace_id` to
-/// filter to a single workspace; archived tunnels are excluded unless `include_archived` is set.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. List the organization's tunnels. Results span the caller's organization, ordered by creation
+    /// time (newest first). Use `workspace_id` to filter to a single workspace; archived tunnels are excluded unless
+    /// `include_archived` is set.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func list(
         anthropicBeta: [AnthropicBeta],
         page: String? = nil,
@@ -42,14 +44,16 @@ public class BetaOrganizationsTunnelsNamespace {
         )
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. List the organization's
-/// tunnels. Results span the caller's organization, ordered by creation time (newest first). Use `workspace_id` to
-/// filter to a single workspace; archived tunnels are excluded unless `include_archived` is set.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. List the organization's tunnels. Results span the caller's organization, ordered by creation
+    /// time (newest first). Use `workspace_id` to filter to a single workspace; archived tunnels are excluded unless
+    /// `include_archived` is set.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func listPaginated(
         anthropicBeta: [AnthropicBeta],
         page: String? = nil,
@@ -69,13 +73,14 @@ public class BetaOrganizationsTunnelsNamespace {
         )
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. Retrieve a single tunnel
-/// in the caller's organization by ID.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. Retrieve a single tunnel in the caller's organization by ID.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func retrieve(
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -89,15 +94,16 @@ public class BetaOrganizationsTunnelsNamespace {
         )
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. Archive a tunnel.
-/// Archival is irreversible. Every non-archived certificate on the tunnel is archived in the same operation, the
-/// hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an
-/// already-archived tunnel returns the existing record unchanged.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. Archive a tunnel. Archival is irreversible. Every non-archived certificate on the tunnel is
+    /// archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is
+    /// invalidated. Retrying against an already-archived tunnel returns the existing record unchanged.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func archive(
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -111,15 +117,16 @@ public class BetaOrganizationsTunnelsNamespace {
         )
     }
 
-/// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed after a
-/// migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta: mcp-tunnels-2026-06-22` header
-/// and a WIF token carrying the `workspace:manage_tunnels` scope. Existing integrations continue to work with the
-/// `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the migration window. Return the tunnel's
-/// current connection token. The value is fetched live on each call; Anthropic does not store it. Repeated calls return
-/// the same value until the token is rotated. Exposed as `POST` so the token does not appear in intermediary access
-/// logs.
+    /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
+    /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
+    /// mcp-tunnels-2026-06-22` header and a WIF token carrying the `workspace:manage_tunnels` scope. Existing
+    /// integrations continue to work with the `mcp-tunnels-2026-05-19` header and `org:manage_tunnels` scope during the
+    /// migration window. Return the tunnel's current connection token. The value is fetched live on each call;
+    /// Anthropic does not store it. Repeated calls return the same value until the token is rotated. Exposed as `POST`
+    /// so the token does not appear in intermediary access logs.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func revealToken(
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],
@@ -133,11 +140,11 @@ public class BetaOrganizationsTunnelsNamespace {
         )
     }
 
-/// Rotates the token for an organization tunnel, invalidating its current value for new connections and returning a
-/// fresh token. Use `tunnel_id` to identify the tunnel and optionally provide `reason` for the audit record;
-/// established connections remain active, but restarted connectors must use the new token. This deprecated Admin API
-/// operation is superseded by `/v1/tunnels`; during migration, send `mcp-tunnels-2026-05-19` and use the
-/// `org:manage_tunnels` scope.
+    /// Rotates the token for an organization tunnel, invalidating its current value for new connections and returning a
+    /// fresh token. Use `tunnel_id` to identify the tunnel and optionally provide `reason` for the audit record;
+    /// established connections remain active, but restarted connectors must use the new token. This deprecated Admin
+    /// API operation is superseded by `/v1/tunnels`; during migration, send `mcp-tunnels-2026-05-19` and use the
+    /// `org:manage_tunnels` scope.
     ///
     /// **Deprecated.** This Admin API endpoint is superseded by `/v1/tunnels` on the Claude API and will be removed
     /// after a migration window. New integrations should use `/v1/tunnels` with the `anthropic-beta:
@@ -148,6 +155,7 @@ public class BetaOrganizationsTunnelsNamespace {
     /// value. An optional `reason` is captured for operational context.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func rotateToken(
         tunnelId: String,
         anthropicBeta: [AnthropicBeta],

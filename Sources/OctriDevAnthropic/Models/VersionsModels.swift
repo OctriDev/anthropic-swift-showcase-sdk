@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Versions domain models
-
-/// Typed representation of the `DeletedSkillVersion` API schema.
-public struct DeletedSkillVersion: Codable, SdkResource {
+public struct DeletedSkillVersion: Codable, Sendable, SdkResource {
     /// Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
     public var id: String
     /// Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`.
@@ -34,8 +31,7 @@ extension DeletedSkillVersion {
     }
 }
 
-/// Typed representation of the `Body_create_skill_version_v1_skills__skill_id__versions_post` API schema.
-public struct BodyCreateSkillVersionV1SkillsSkillIdVersionsPost: Codable {
+public struct BodyCreateSkillVersionV1SkillsSkillIdVersionsPost: Codable, Sendable {
     /// Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md
     /// file at the root of that directory.
     public var files: [Data]
@@ -56,8 +52,7 @@ extension BodyCreateSkillVersionV1SkillsSkillIdVersionsPost {
     }
 }
 
-/// Typed representation of the `BetaDeletedSkillVersion` API schema.
-public struct BetaDeletedSkillVersion: Codable, SdkResource {
+public struct BetaDeletedSkillVersion: Codable, Sendable, SdkResource {
     /// Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
     public var id: String
     /// Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`.
@@ -85,8 +80,7 @@ extension BetaDeletedSkillVersion {
     }
 }
 
-/// Typed representation of the `SkillVersion` API schema.
-public struct SkillVersion: Codable, SdkResource {
+public struct SkillVersion: Codable, Sendable, SdkResource {
     /// ISO 8601 timestamp of when the skill was created.
     public var createdAt: Date
     /// Description of the skill version. This is extracted from the SKILL.md file in the skill upload.
@@ -145,8 +139,7 @@ extension SkillVersion {
     }
 }
 
-/// Typed representation of the `ListSkillVersionsResponse` API schema.
-public struct ListSkillVersionsResponse: Codable, SdkResource {
+public struct ListSkillVersionsResponse: Codable, Sendable, SdkResource {
     /// List of skills.
     public var data: [SkillVersion]
     /// Token for fetching the next page of results. If `null`, there are no more results available. Pass this value
@@ -174,7 +167,7 @@ extension ListSkillVersionsResponse {
 }
 
 /// Object type. For Skill Versions, this is always `"skill_version"`.
-public enum SkillVersionType: String, CaseIterable, Codable {
+public enum SkillVersionType: String, CaseIterable, Codable, Sendable {
     case skillVersion = "skill_version"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -192,7 +185,7 @@ public enum SkillVersionType: String, CaseIterable, Codable {
 }
 
 /// Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`.
-public enum BetaDeletedSkillVersionType: String, CaseIterable, Codable {
+public enum BetaDeletedSkillVersionType: String, CaseIterable, Codable, Sendable {
     case skillVersionDeleted = "skill_version_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -210,7 +203,7 @@ public enum BetaDeletedSkillVersionType: String, CaseIterable, Codable {
 }
 
 /// Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`.
-public enum DeletedSkillVersionType: String, CaseIterable, Codable {
+public enum DeletedSkillVersionType: String, CaseIterable, Codable, Sendable {
     case skillVersionDeleted = "skill_version_deleted"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

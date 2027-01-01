@@ -10,7 +10,7 @@ import Foundation
 public enum BetaAgentsMethods {}
 
 extension BetaAgentsMethods {
-    public struct CreateBetaAgentsOptions: Codable {
+    public struct CreateBetaAgentsOptions: Codable, Sendable {
         public var name: String
         public var model: BetaManagedAgentsModelParams
         public var anthropicBeta: [AnthropicBeta]?

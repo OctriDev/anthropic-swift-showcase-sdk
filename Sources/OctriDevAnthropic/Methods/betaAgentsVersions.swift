@@ -97,7 +97,7 @@ extension BetaAgentsVersionsMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaAgentsVersionsPage {
+    public struct ListBetaAgentsVersionsPage: Sendable {
         public let data: BetaManagedAgentsListAgentVersions
         public let items: [BetaManagedAgentsAgent]
         public let hasMore: Bool

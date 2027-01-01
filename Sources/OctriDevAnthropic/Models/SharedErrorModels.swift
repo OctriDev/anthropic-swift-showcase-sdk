@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedError domain models
-
-public indirect enum ErrorResponseError {
+public indirect enum ErrorResponseError: Sendable {
     case invalidRequestError(InvalidRequestError)
     case authenticationError(AuthenticationError)
     case billingError(BillingError)
@@ -69,13 +67,12 @@ extension ErrorResponseError {
     }
 }
 
-/// Typed representation of the `ErrorResponse` API schema.
-public struct ErrorResponse: Codable {
-    /// Required API value serialized in the `error` wire field.
+public struct ErrorResponse: Codable, Sendable {
+    /// Error
     public var error: ErrorResponseError
-    /// Required `string` value serialized in the `request_id` wire field.
+    /// Request Id
     public var requestId: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ErrorResponseType
 
     enum CodingKeys: String, CodingKey {
@@ -102,8 +99,7 @@ extension ErrorResponse {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ErrorResponseType: String, CaseIterable, Codable {
+public enum ErrorResponseType: String, CaseIterable, Codable, Sendable {
     case error
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

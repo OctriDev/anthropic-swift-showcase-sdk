@@ -3,13 +3,10 @@
 
 import Foundation
 
-// SharedBetaFile domain models
-
-/// Typed representation of the `BetaFileImageSource` API schema.
-public struct BetaFileImageSource: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct BetaFileImageSource: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaFileImageSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -33,11 +30,10 @@ extension BetaFileImageSource {
     }
 }
 
-/// Typed representation of the `BetaFileDocumentSource` API schema.
-public struct BetaFileDocumentSource: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct BetaFileDocumentSource: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaFileDocumentSourceType
 
     enum CodingKeys: String, CodingKey {
@@ -61,8 +57,7 @@ extension BetaFileDocumentSource {
     }
 }
 
-/// Typed representation of the `BetaFileMetadataSchema` API schema.
-public struct BetaFileMetadataSchema: Codable, SdkResource {
+public struct BetaFileMetadataSchema: Codable, Sendable, SdkResource {
     /// RFC 3339 datetime string representing when the file was created.
     public var createdAt: Date
     /// Original filename of the uploaded file.
@@ -161,8 +156,7 @@ extension BetaFileMetadataSchema {
     }
 }
 
-/// Typed representation of the `BetaFileScope` API schema.
-public struct BetaFileScope: Codable {
+public struct BetaFileScope: Codable, Sendable {
     /// The ID of the scoping resource (e.g., the session ID).
     public var id: String
     /// The type of scope (e.g., `"session"`).
@@ -190,7 +184,7 @@ extension BetaFileScope {
 }
 
 /// The type of scope (e.g., `"session"`).
-public enum BetaFileScopeType: String, CaseIterable, Codable {
+public enum BetaFileScopeType: String, CaseIterable, Codable, Sendable {
     case session
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -207,8 +201,7 @@ public enum BetaFileScopeType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaFileDocumentSourceType: String, CaseIterable, Codable {
+public enum BetaFileDocumentSourceType: String, CaseIterable, Codable, Sendable {
     case file
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -225,8 +218,7 @@ public enum BetaFileDocumentSourceType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaFileImageSourceType: String, CaseIterable, Codable {
+public enum BetaFileImageSourceType: String, CaseIterable, Codable, Sendable {
     case file
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -244,7 +236,7 @@ public enum BetaFileImageSourceType: String, CaseIterable, Codable {
 }
 
 /// Object type. For files, this is always `"file"`.
-public enum BetaFileMetadataSchemaType: String, CaseIterable, Codable {
+public enum BetaFileMetadataSchemaType: String, CaseIterable, Codable, Sendable {
     case file
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

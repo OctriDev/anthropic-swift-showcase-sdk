@@ -130,7 +130,7 @@ extension BetaMemoryStoresMethods {
         ) { $0.items }
     }
 
-    public struct ListBetaMemoryStoresPage {
+    public struct ListBetaMemoryStoresPage: Sendable {
         public let data: BetaManagedAgentsListMemoryStoresResponse
         public let items: [BetaManagedAgentsMemoryStore]
         public let hasMore: Bool

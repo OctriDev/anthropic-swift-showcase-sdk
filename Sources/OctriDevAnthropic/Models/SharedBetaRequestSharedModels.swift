@@ -3,19 +3,17 @@
 
 import Foundation
 
-// SharedBetaRequest domain models
-
 /// Code execution result with encrypted stdout for PFC + web_search results.
-public struct BetaRequestEncryptedCodeExecutionResultBlock: Codable {
-    /// Required array value serialized in the `content` wire field.
+public struct BetaRequestEncryptedCodeExecutionResultBlock: Codable, Sendable {
+    /// Content
     public var content: [BetaRequestCodeExecutionOutputBlock]
-    /// Required `string` value serialized in the `encrypted_stdout` wire field.
+    /// Encrypted Stdout
     public var encryptedStdout: String
-    /// Required `integer` value serialized in the `return_code` wire field.
+    /// Return Code
     public var returnCode: Int
-    /// Required `string` value serialized in the `stderr` wire field.
+    /// Stderr
     public var stderr: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestEncryptedCodeExecutionResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -62,23 +60,22 @@ extension BetaRequestEncryptedCodeExecutionResultBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestContentBlockLocationCitation` API schema.
-public struct BetaRequestContentBlockLocationCitation: Codable {
+public struct BetaRequestContentBlockLocationCitation: Codable, Sendable {
     /// The full text of the cited block range, concatenated. Always equals the contents of
     /// `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit;
     /// this field is never a substring of a single block. Not counted toward output tokens, and not counted toward
     /// input tokens when sent back in subsequent turns.
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required API value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
     /// Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than
     /// `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
     public var endBlockIndex: Int
     /// 0-based index of the first cited block in the source's `content` array.
     public var startBlockIndex: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestContentBlockLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -179,10 +176,10 @@ extension BetaRequestContentBlockLocationCitation {
 
 /// A content block that represents a file to be uploaded to the container Files uploaded via this block will be
 /// available in the container's input directory.
-public struct BetaRequestContainerUploadBlock: Codable {
-    /// Required `string` value serialized in the `file_id` wire field.
+public struct BetaRequestContainerUploadBlock: Codable, Sendable {
+    /// File Id
     public var fileId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestContainerUploadBlockType
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BetaRequestContainerUploadBlockCacheControl?
@@ -196,7 +193,7 @@ public struct BetaRequestContainerUploadBlock: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -234,8 +231,7 @@ extension BetaRequestContainerUploadBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestCounts` API schema.
-public struct BetaRequestCounts: Codable {
+public struct BetaRequestCounts: Codable, Sendable {
     /// Number of requests in the Message Batch that have been canceled. This is zero until processing of the entire
     /// Message Batch has ended.
     public var canceled: Int
@@ -279,19 +275,18 @@ extension BetaRequestCounts {
     }
 }
 
-/// Typed representation of the `BetaRequestPageLocationCitation` API schema.
-public struct BetaRequestPageLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct BetaRequestPageLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required API value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
-    /// Required `integer` value serialized in the `end_page_number` wire field.
+    /// End Page Number
     public var endPageNumber: Int
-    /// Required `integer` value serialized in the `start_page_number` wire field.
+    /// Start Page Number
     public var startPageNumber: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestPageLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -382,12 +377,11 @@ extension BetaRequestPageLocationCitation {
     }
 }
 
-/// Typed representation of the `BetaRequestRedactedThinkingBlock` API schema.
-public struct BetaRequestRedactedThinkingBlock: Codable {
+public struct BetaRequestRedactedThinkingBlock: Codable, Sendable {
     /// The `data` value of this redacted thinking block, exactly as returned by the API in a previous response.
     /// Opaque and encrypted; pass it back unchanged.
     public var data: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestRedactedThinkingBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -411,19 +405,18 @@ extension BetaRequestRedactedThinkingBlock {
     }
 }
 
-/// Typed representation of the `BetaRequestCharLocationCitation` API schema.
-public struct BetaRequestCharLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct BetaRequestCharLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `integer` value serialized in the `document_index` wire field.
+    /// Document Index
     public var documentIndex: Int
-    /// Required API value serialized in the `document_title` wire field.
+    /// Document Title
     public var documentTitle: String?
-    /// Required `integer` value serialized in the `end_char_index` wire field.
+    /// End Char Index
     public var endCharIndex: Int
-    /// Required `integer` value serialized in the `start_char_index` wire field.
+    /// Start Char Index
     public var startCharIndex: Int
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestCharLocationCitationType
 
     enum CodingKeys: String, CodingKey {
@@ -514,15 +507,14 @@ extension BetaRequestCharLocationCitation {
     }
 }
 
-/// Typed representation of the `BetaRequestThinkingBlock` API schema.
-public struct BetaRequestThinkingBlock: Codable {
+public struct BetaRequestThinkingBlock: Codable, Sendable {
     /// The `signature` value of this thinking block, exactly as returned by the API in a previous response. Used to
     /// verify that the block was generated by Claude. Thinking blocks must be passed back unmodified and in their
     /// original order; a modified block results in a 400 `invalid_request_error`.
     public var signature: String
     /// The `thinking` text of this block as returned by the API.
     public var thinking: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaRequestThinkingBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -549,7 +541,7 @@ extension BetaRequestThinkingBlock {
     }
 }
 
-public indirect enum BetaRequestContainerUploadBlockCacheControl {
+public indirect enum BetaRequestContainerUploadBlockCacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -581,6 +573,46 @@ extension BetaRequestContainerUploadBlockCacheControl: Codable {
 }
 
 extension BetaRequestContainerUploadBlockCacheControl {
+    static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
+        switch discriminator {
+        case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))
+        default: return nil
+        }
+    }
+}
+
+public indirect enum BetaRequestCompactionBlockCacheControl: Sendable {
+    case betaCacheControlEphemeral(BetaCacheControlEphemeral)
+    /// A member whose `type` names no branch this SDK knows, kept as received.
+    case unknown(tag: String, raw: JSONValue)
+}
+
+extension BetaRequestCompactionBlockCacheControl: Codable {
+
+    private enum CodingKeys: String, CodingKey {
+        case discriminator = "type"
+    }
+
+    public init(from decoder: Decoder) throws {
+        let tagged = try decoder.container(keyedBy: CodingKeys.self)
+        let discriminator = try tagged.decode(String.self, forKey: .discriminator)
+        if let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
+        }
+        self = try .unknown(tag: discriminator, raw: JSONValue(from: decoder))
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        switch self {
+        case let .betaCacheControlEphemeral(value): try container.encode(value)
+        case let .unknown(_, raw): try container.encode(raw)
+        }
+    }
+}
+
+extension BetaRequestCompactionBlockCacheControl {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "ephemeral": return .betaCacheControlEphemeral(try BetaCacheControlEphemeral(from: decoder))

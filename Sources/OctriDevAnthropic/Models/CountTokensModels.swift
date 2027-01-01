@@ -3,9 +3,7 @@
 
 import Foundation
 
-// CountTokens domain models
-
-public indirect enum CountMessageTokensParamsToolsItem {
+public indirect enum CountMessageTokensParamsToolsItem: Sendable {
     case tool(Tool)
     case bashTool20250124(BashTool20250124)
     case codeExecutionTool20250522(CodeExecutionTool20250522)
@@ -33,17 +31,12 @@ extension CountMessageTokensParamsToolsItem: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLosslessFromTool(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromComputerToolset20260801(from: container, raw) {
-                self = value
-                return
-            }
-            if let value = Self.decodeLosslessFromWebFetchTool20260309(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembersFromTool(to: &closest)
+            Self.offerMembersFromComputerToolset20260801(to: &closest)
+            Self.offerMembersFromWebFetchTool20260309(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -65,89 +58,38 @@ extension CountMessageTokensParamsToolsItem: Codable {
 }
 
 extension CountMessageTokensParamsToolsItem {
-    static func decodeLosslessFromTool(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(Tool.self), sdkKeepsEveryKey(value, of: raw) {
-            return .tool(value)
-        }
-        if let value = try? container.decode(BashTool20250124.self), sdkKeepsEveryKey(value, of: raw) {
-            return .bashTool20250124(value)
-        }
-        if let value = try? container.decode(CodeExecutionTool20250522.self), sdkKeepsEveryKey(value, of: raw) {
-            return .codeExecutionTool20250522(value)
-        }
-        if let value = try? container.decode(CodeExecutionTool20250825.self), sdkKeepsEveryKey(value, of: raw) {
-            return .codeExecutionTool20250825(value)
-        }
-        if let value = try? container.decode(CodeExecutionTool20260120.self), sdkKeepsEveryKey(value, of: raw) {
-            return .codeExecutionTool20260120(value)
-        }
-        if let value = try? container.decode(CodeExecutionTool20260521.self), sdkKeepsEveryKey(value, of: raw) {
-            return .codeExecutionTool20260521(value)
-        }
-        if let value = try? container.decode(BrowserToolset20260801.self), sdkKeepsEveryKey(value, of: raw) {
-            return .browserToolset20260801(value)
-        }
-        if let value = try? container.decode(MemoryTool20250818.self), sdkKeepsEveryKey(value, of: raw) {
-            return .memoryTool20250818(value)
-        }
-        return nil
+    static func offerMembersFromTool(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(Tool.self, as: Self.tool)
+        closest.offer(BashTool20250124.self, as: Self.bashTool20250124)
+        closest.offer(CodeExecutionTool20250522.self, as: Self.codeExecutionTool20250522)
+        closest.offer(CodeExecutionTool20250825.self, as: Self.codeExecutionTool20250825)
+        closest.offer(CodeExecutionTool20260120.self, as: Self.codeExecutionTool20260120)
+        closest.offer(CodeExecutionTool20260521.self, as: Self.codeExecutionTool20260521)
+        closest.offer(BrowserToolset20260801.self, as: Self.browserToolset20260801)
+        closest.offer(MemoryTool20250818.self, as: Self.memoryTool20250818)
     }
 }
 
 extension CountMessageTokensParamsToolsItem {
-    static func decodeLosslessFromComputerToolset20260801(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(ComputerToolset20260801.self), sdkKeepsEveryKey(value, of: raw) {
-            return .computerToolset20260801(value)
-        }
-        if let value = try? container.decode(TextEditor20250124.self), sdkKeepsEveryKey(value, of: raw) {
-            return .textEditor20250124(value)
-        }
-        if let value = try? container.decode(TextEditor20250429.self), sdkKeepsEveryKey(value, of: raw) {
-            return .textEditor20250429(value)
-        }
-        if let value = try? container.decode(TextEditor20250728.self), sdkKeepsEveryKey(value, of: raw) {
-            return .textEditor20250728(value)
-        }
-        if let value = try? container.decode(WebSearchTool20250305.self), sdkKeepsEveryKey(value, of: raw) {
-            return .webSearchTool20250305(value)
-        }
-        if let value = try? container.decode(WebFetchTool20250910.self), sdkKeepsEveryKey(value, of: raw) {
-            return .webFetchTool20250910(value)
-        }
-        if let value = try? container.decode(WebSearchTool20260209.self), sdkKeepsEveryKey(value, of: raw) {
-            return .webSearchTool20260209(value)
-        }
-        if let value = try? container.decode(WebFetchTool20260209.self), sdkKeepsEveryKey(value, of: raw) {
-            return .webFetchTool20260209(value)
-        }
-        return nil
+    static func offerMembersFromComputerToolset20260801(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ComputerToolset20260801.self, as: Self.computerToolset20260801)
+        closest.offer(TextEditor20250124.self, as: Self.textEditor20250124)
+        closest.offer(TextEditor20250429.self, as: Self.textEditor20250429)
+        closest.offer(TextEditor20250728.self, as: Self.textEditor20250728)
+        closest.offer(WebSearchTool20250305.self, as: Self.webSearchTool20250305)
+        closest.offer(WebFetchTool20250910.self, as: Self.webFetchTool20250910)
+        closest.offer(WebSearchTool20260209.self, as: Self.webSearchTool20260209)
+        closest.offer(WebFetchTool20260209.self, as: Self.webFetchTool20260209)
     }
 }
 
 extension CountMessageTokensParamsToolsItem {
-    static func decodeLosslessFromWebFetchTool20260309(
-        from container: SingleValueDecodingContainer,
-        _ raw: JSONValue
-    ) -> Self? {
-        if let value = try? container.decode(WebFetchTool20260309.self), sdkKeepsEveryKey(value, of: raw) {
-            return .webFetchTool20260309(value)
-        }
-        if let value = try? container.decode(WebSearchTool20260318.self), sdkKeepsEveryKey(value, of: raw) {
-            return .webSearchTool20260318(value)
-        }
-        if let value = try? container.decode(WebFetchTool20260318.self), sdkKeepsEveryKey(value, of: raw) {
-            return .webFetchTool20260318(value)
-        }
-        if let value = try? container.decode(ToolSearchToolBM2520251119.self), sdkKeepsEveryKey(value, of: raw) {
-            return .toolSearchToolBm2520251119(value)
-        }
-        if let value = try? container.decode(ToolSearchToolRegex20251119.self), sdkKeepsEveryKey(value, of: raw) {
-            return .toolSearchToolRegex20251119(value)
-        }
-        return nil
+    static func offerMembersFromWebFetchTool20260309(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(WebFetchTool20260309.self, as: Self.webFetchTool20260309)
+        closest.offer(WebSearchTool20260318.self, as: Self.webSearchTool20260318)
+        closest.offer(WebFetchTool20260318.self, as: Self.webFetchTool20260318)
+        closest.offer(ToolSearchToolBM2520251119.self, as: Self.toolSearchToolBm2520251119)
+        closest.offer(ToolSearchToolRegex20251119.self, as: Self.toolSearchToolRegex20251119)
     }
 }
 
@@ -235,8 +177,7 @@ extension CountMessageTokensParamsToolsItem {
     }
 }
 
-/// Typed representation of the `CountMessageTokensResponse` API schema.
-public struct CountMessageTokensResponse: Codable, SdkResource {
+public struct CountMessageTokensResponse: Codable, Sendable, SdkResource {
     /// The total number of tokens across the provided list of messages, system prompt, and tools.
     public var inputTokens: Int
     public var sdkResource = SdkResourceContext()
@@ -257,8 +198,7 @@ extension CountMessageTokensResponse {
     }
 }
 
-/// Typed representation of the `CountMessageTokensParams` API schema.
-public struct CountMessageTokensParams: Codable {
+public struct CountMessageTokensParams: Codable, Sendable {
     /// Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational
     /// turns. When creating a new `Message`, you specify the prior conversational turns with the `messages`
     /// parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or
@@ -303,7 +243,7 @@ public struct CountMessageTokensParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -359,7 +299,7 @@ extension CountMessageTokensParams {
     }
 }
 
-public indirect enum CountMessageTokensParamsSystem {
+public indirect enum CountMessageTokensParamsSystem: Sendable {
     case stringValue(String)
     case requestTextBlockList([RequestTextBlock])
 }
@@ -392,7 +332,7 @@ extension CountMessageTokensParamsSystem: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum CountMessageTokensParamsCacheControl {
+public indirect enum CountMessageTokensParamsCacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)

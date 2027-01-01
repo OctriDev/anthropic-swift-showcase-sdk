@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BetaOrganizationsWorkspacesRateLimitsNamespace {
+public final class BetaOrganizationsWorkspacesRateLimitsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
-/// workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
-/// /v1/organizations/rate_limits` to see those. When `limit` is omitted, every matching entry is returned in a single
-/// page; when `limit` truncates the result, follow `next_page` to fetch the remaining entries.
+    /// List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
+    /// workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
+    /// /v1/organizations/rate_limits` to see those. When `limit` is omitted, every matching entry is returned in a
+    /// single page; when `limit` truncates the result, follow `next_page` to fetch the remaining entries.
     public func list(
         workspaceId: String,
         groupType: ListBetaOrganizationsWorkspacesRateLimitsParameterPreset? = nil,
@@ -34,10 +34,10 @@ public class BetaOrganizationsWorkspacesRateLimitsNamespace {
         )
     }
 
-/// List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
-/// workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
-/// /v1/organizations/rate_limits` to see those. When `limit` is omitted, every matching entry is returned in a single
-/// page; when `limit` truncates the result, follow `next_page` to fetch the remaining entries.
+    /// List rate-limit overrides configured for a workspace. Returns only the groups and limiter types that have a
+    /// workspace-level override. Groups without overrides inherit the organization limits and are not listed; use `GET
+    /// /v1/organizations/rate_limits` to see those. When `limit` is omitted, every matching entry is returned in a
+    /// single page; when `limit` truncates the result, follow `next_page` to fetch the remaining entries.
     public func listPaginated(
         workspaceId: String,
         groupType: ListBetaOrganizationsWorkspacesRateLimitsParameterPreset? = nil,

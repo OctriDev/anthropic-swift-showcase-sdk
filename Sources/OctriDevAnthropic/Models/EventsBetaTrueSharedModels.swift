@@ -3,9 +3,7 @@
 
 import Foundation
 
-// EventsBetaTrue domain models
-
-public indirect enum BetaManagedAgentsSessionEvent {
+public indirect enum BetaManagedAgentsSessionEvent: Sendable {
     case betaManagedAgentsUserMessageEvent(BetaManagedAgentsUserMessageEvent)
     case betaManagedAgentsUserInterruptEvent(BetaManagedAgentsUserInterruptEvent)
     case betaManagedAgentsUserToolConfirmationEvent(BetaManagedAgentsUserToolConfirmationEvent)

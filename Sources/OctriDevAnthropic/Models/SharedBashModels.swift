@@ -3,22 +3,19 @@
 
 import Foundation
 
-// SharedBash domain models
-
-/// Typed representation of the `BashTool_20250124` API schema.
-public struct BashTool20250124: Codable {
+public struct BashTool20250124: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BashTool20250124Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BashTool20250124Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: BashTool20250124CacheControl?
     /// If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference
     /// from tool search.
     public var deferLoading: Bool?
-    /// Optional array value serialized in the `input_examples` wire field.
+    /// Input Examples
     public var inputExamples: [[String: JsonValue]]?
     /// When true, guarantees schema validation on tool names and inputs
     public var strict: Bool?
@@ -36,7 +33,7 @@ public struct BashTool20250124: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -92,7 +89,7 @@ extension BashTool20250124 {
     }
 }
 
-public indirect enum BashTool20250124CacheControl {
+public indirect enum BashTool20250124CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -132,7 +129,6 @@ extension BashTool20250124CacheControl {
     }
 }
 
-/// Typed representation of the `BashCodeExecutionToolResultErrorCode` API schema.
 public struct BashCodeExecutionToolResultErrorCode: SdkOpenEnum {
     public let rawValue: String
 
@@ -145,8 +141,7 @@ public struct BashCodeExecutionToolResultErrorCode: SdkOpenEnum {
     public static let outputFileTooLarge: Self = "output_file_too_large"
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BashTool20250124Type: String, CaseIterable, Codable {
+public enum BashTool20250124Type: String, CaseIterable, Codable, Sendable {
     case bash20250124 = "bash_20250124"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -164,7 +159,7 @@ public enum BashTool20250124Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum BashTool20250124Name: String, CaseIterable, Codable {
+public enum BashTool20250124Name: String, CaseIterable, Codable, Sendable {
     case bash
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// MemoryStoresBetaTrue domain models
-
-public indirect enum BetaManagedAgentsCreateMemoryStoreResponse {
+public indirect enum BetaManagedAgentsCreateMemoryStoreResponse: Sendable {
     case betaManagedAgentsMemoryStore(BetaManagedAgentsMemoryStore)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -46,7 +44,7 @@ extension BetaManagedAgentsCreateMemoryStoreResponse {
 }
 
 /// A page of `memory_store` results, ordered by `created_at` descending (newest first).
-public struct BetaManagedAgentsListMemoryStoresResponse: Codable, SdkResource {
+public struct BetaManagedAgentsListMemoryStoresResponse: Codable, Sendable, SdkResource {
     /// Memory stores on this page, newest first. Empty when there are no stores matching the filters.
     public var data: [BetaManagedAgentsMemoryStore]?
     /// Opaque cursor for the next page (a `page_...` value). Pass as `page` on the next request. `null` when there
@@ -74,7 +72,7 @@ extension BetaManagedAgentsListMemoryStoresResponse {
 }
 
 /// Request parameters for creating a `memory_store`.
-public struct BetaManagedAgentsCreateMemoryStoreRequest: Codable {
+public struct BetaManagedAgentsCreateMemoryStoreRequest: Codable, Sendable {
     /// Human-readable name for the store. Required; 1–255 characters; no control characters. The mount-path slug
     /// under `/mnt/memory/` is derived from this name (lowercased, non-alphanumeric runs collapsed to a hyphen).
     /// Names need not be unique within a workspace.

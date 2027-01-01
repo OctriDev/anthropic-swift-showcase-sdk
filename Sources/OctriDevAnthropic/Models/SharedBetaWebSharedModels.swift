@@ -3,15 +3,13 @@
 
 import Foundation
 
-// SharedBetaWeb domain models
-
 /// Web fetch tool with use_cache parameter for bypassing cached content.
-public struct BetaWebFetchTool20260309: Codable {
+public struct BetaWebFetchTool20260309: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaWebFetchTool20260309Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaWebFetchTool20260309Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// List of domains to allow fetching from
     public var allowedDomains: [String]?
@@ -53,7 +51,7 @@ public struct BetaWebFetchTool20260309: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -134,13 +132,12 @@ extension BetaWebFetchTool20260309 {
     }
 }
 
-/// Typed representation of the `BetaWebSearchTool_20250305` API schema.
-public struct BetaWebSearchTool20250305: Codable {
+public struct BetaWebSearchTool20250305: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaWebSearchTool20250305Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaWebSearchTool20250305Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
     public var allowedDomains: [String]?
@@ -174,7 +171,7 @@ public struct BetaWebSearchTool20250305: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"
@@ -246,7 +243,7 @@ extension BetaWebSearchTool20250305 {
     }
 }
 
-public indirect enum BetaWebFetchTool20260318CacheControl {
+public indirect enum BetaWebFetchTool20260318CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -286,7 +283,7 @@ extension BetaWebFetchTool20260318CacheControl {
     }
 }
 
-public indirect enum BetaWebFetchTool20260209CacheControl {
+public indirect enum BetaWebFetchTool20260209CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -326,7 +323,7 @@ extension BetaWebFetchTool20260209CacheControl {
     }
 }
 
-public indirect enum BetaWebSearchTool20250305CacheControl {
+public indirect enum BetaWebSearchTool20250305CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -366,7 +363,7 @@ extension BetaWebSearchTool20250305CacheControl {
     }
 }
 
-public indirect enum BetaWebFetchTool20250910CacheControl {
+public indirect enum BetaWebFetchTool20250910CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -406,7 +403,7 @@ extension BetaWebFetchTool20250910CacheControl {
     }
 }
 
-public indirect enum BetaWebSearchTool20260318CacheControl {
+public indirect enum BetaWebSearchTool20260318CacheControl: Sendable {
     case betaCacheControlEphemeral(BetaCacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -446,13 +443,12 @@ extension BetaWebSearchTool20260318CacheControl {
     }
 }
 
-/// Typed representation of the `BetaWebSearchTool_20260318` API schema.
-public struct BetaWebSearchTool20260318: Codable {
+public struct BetaWebSearchTool20260318: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: BetaWebSearchTool20260318Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaWebSearchTool20260318Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [BetaAllowedCaller]?
     /// If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`.
     public var allowedDomains: [String]?
@@ -492,7 +488,7 @@ public struct BetaWebSearchTool20260318: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case allowedDomains = "allowed_domains"
         case blockedDomains = "blocked_domains"
         case cacheControl = "cache_control"

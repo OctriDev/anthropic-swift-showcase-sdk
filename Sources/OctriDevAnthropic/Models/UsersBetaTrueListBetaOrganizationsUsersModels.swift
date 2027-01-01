@@ -3,11 +3,8 @@
 
 import Foundation
 
-// UsersBetaTrue domain models
-
-/// Typed representation of the `BetaListResponse_User_` API schema.
-public struct BetaListResponseUser: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaListResponseUser: Codable, Sendable, SdkResource {
+    /// Data
     public var data: [BetaUser]
     /// First ID in the `data` list. Can be used as the `before_id` for the previous page.
     public var firstId: String?

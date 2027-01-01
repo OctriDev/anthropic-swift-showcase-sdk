@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedResponseWeb domain models
-
-public indirect enum ResponseWebFetchToolResultBlockCaller {
+public indirect enum ResponseWebFetchToolResultBlockCaller: Sendable {
     case directCaller(DirectCaller)
     case serverToolCaller(ServerToolCaller)
     case serverToolCaller20260120(ServerToolCaller20260120)
@@ -51,7 +49,7 @@ extension ResponseWebFetchToolResultBlockCaller {
     }
 }
 
-public indirect enum ResponseWebFetchToolResultBlockContent {
+public indirect enum ResponseWebFetchToolResultBlockContent: Sendable {
     case responseWebFetchToolResultError(ResponseWebFetchToolResultError)
     case responseWebFetchResultBlock(ResponseWebFetchResultBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -96,7 +94,7 @@ extension ResponseWebFetchToolResultBlockContent {
     }
 }
 
-public indirect enum ResponseWebSearchToolResultBlockCaller {
+public indirect enum ResponseWebSearchToolResultBlockCaller: Sendable {
     case directCaller(DirectCaller)
     case serverToolCaller(ServerToolCaller)
     case serverToolCaller20260120(ServerToolCaller20260120)
@@ -142,17 +140,16 @@ extension ResponseWebSearchToolResultBlockCaller {
     }
 }
 
-/// Typed representation of the `ResponseWebSearchResultLocationCitation` API schema.
-public struct ResponseWebSearchResultLocationCitation: Codable {
-    /// Required `string` value serialized in the `cited_text` wire field.
+public struct ResponseWebSearchResultLocationCitation: Codable, Sendable {
+    /// Cited Text
     public var citedText: String
-    /// Required `string` value serialized in the `encrypted_index` wire field.
+    /// Encrypted Index
     public var encryptedIndex: String
-    /// Required API value serialized in the `title` wire field.
+    /// Title
     public var title: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseWebSearchResultLocationCitationType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -199,11 +196,10 @@ extension ResponseWebSearchResultLocationCitation {
     }
 }
 
-/// Typed representation of the `ResponseWebSearchToolResultError` API schema.
-public struct ResponseWebSearchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct ResponseWebSearchToolResultError: Codable, Sendable {
+    /// WebSearchToolResultErrorCode
     public var errorCode: WebSearchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseWebSearchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -227,15 +223,14 @@ extension ResponseWebSearchToolResultError {
     }
 }
 
-/// Typed representation of the `ResponseWebSearchToolResultBlock` API schema.
-public struct ResponseWebSearchToolResultBlock: Codable {
-    /// Required API value serialized in the `caller` wire field.
+public struct ResponseWebSearchToolResultBlock: Codable, Sendable {
+    /// Caller
     public var caller: ResponseWebSearchToolResultBlockCaller
-    /// Required API value serialized in the `content` wire field.
+    /// Content
     public var content: ResponseWebSearchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseWebSearchToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -272,13 +267,12 @@ extension ResponseWebSearchToolResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseWebFetchResultBlock` API schema.
-public struct ResponseWebFetchResultBlock: Codable {
-    /// Required object value serialized in the `content` wire field.
+public struct ResponseWebFetchResultBlock: Codable, Sendable {
+    /// ResponseDocumentBlock
     public var content: ResponseDocumentBlock
     /// ISO 8601 timestamp when the content was retrieved
     public var retrievedAt: String?
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseWebFetchResultBlockType
     /// Fetched content URL
     public var url: String
@@ -315,7 +309,7 @@ extension ResponseWebFetchResultBlock {
     }
 }
 
-public indirect enum ResponseWebSearchToolResultBlockContent {
+public indirect enum ResponseWebSearchToolResultBlockContent: Sendable {
     case responseWebSearchToolResultError(ResponseWebSearchToolResultError)
     case responseWebSearchResultBlockList([ResponseWebSearchResultBlock])
 }
@@ -344,11 +338,10 @@ extension ResponseWebSearchToolResultBlockContent: Codable {
     }
 }
 
-/// Typed representation of the `ResponseWebFetchToolResultError` API schema.
-public struct ResponseWebFetchToolResultError: Codable {
-    /// Required enumerated value serialized in the `error_code` wire field.
+public struct ResponseWebFetchToolResultError: Codable, Sendable {
+    /// WebFetchToolResultErrorCode
     public var errorCode: WebFetchToolResultErrorCode
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseWebFetchToolResultErrorType
 
     enum CodingKeys: String, CodingKey {
@@ -372,17 +365,16 @@ extension ResponseWebFetchToolResultError {
     }
 }
 
-/// Typed representation of the `ResponseWebSearchResultBlock` API schema.
-public struct ResponseWebSearchResultBlock: Codable {
-    /// Required `string` value serialized in the `encrypted_content` wire field.
+public struct ResponseWebSearchResultBlock: Codable, Sendable {
+    /// Encrypted Content
     public var encryptedContent: String
-    /// Required `string` value serialized in the `page_age` wire field.
+    /// Page Age
     public var pageAge: String?
-    /// Required `string` value serialized in the `title` wire field.
+    /// Title
     public var title: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseWebSearchResultBlockType
-    /// Required `string` value serialized in the `url` wire field.
+    /// Url
     public var url: String
 
     enum CodingKeys: String, CodingKey {
@@ -421,15 +413,14 @@ extension ResponseWebSearchResultBlock {
     }
 }
 
-/// Typed representation of the `ResponseWebFetchToolResultBlock` API schema.
-public struct ResponseWebFetchToolResultBlock: Codable {
-    /// Required API value serialized in the `caller` wire field.
+public struct ResponseWebFetchToolResultBlock: Codable, Sendable {
+    /// Caller
     public var caller: ResponseWebFetchToolResultBlockCaller
-    /// Required API value serialized in the `content` wire field.
+    /// Content
     public var content: ResponseWebFetchToolResultBlockContent
-    /// Required `string` value serialized in the `tool_use_id` wire field.
+    /// Tool Use Id
     public var toolUseId: String
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: ResponseWebFetchToolResultBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -466,8 +457,7 @@ extension ResponseWebFetchToolResultBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseWebSearchToolResultErrorType: String, CaseIterable, Codable {
+public enum ResponseWebSearchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case webSearchToolResultError = "web_search_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -484,8 +474,7 @@ public enum ResponseWebSearchToolResultErrorType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseWebSearchResultBlockType: String, CaseIterable, Codable {
+public enum ResponseWebSearchResultBlockType: String, CaseIterable, Codable, Sendable {
     case webSearchResult = "web_search_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -502,8 +491,7 @@ public enum ResponseWebSearchResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseWebFetchToolResultBlockType: String, CaseIterable, Codable {
+public enum ResponseWebFetchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case webFetchToolResult = "web_fetch_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -520,8 +508,7 @@ public enum ResponseWebFetchToolResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseWebFetchResultBlockType: String, CaseIterable, Codable {
+public enum ResponseWebFetchResultBlockType: String, CaseIterable, Codable, Sendable {
     case webFetchResult = "web_fetch_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -538,8 +525,7 @@ public enum ResponseWebFetchResultBlockType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseWebSearchToolResultBlockType: String, CaseIterable, Codable {
+public enum ResponseWebSearchToolResultBlockType: String, CaseIterable, Codable, Sendable {
     case webSearchToolResult = "web_search_tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -556,8 +542,7 @@ public enum ResponseWebSearchToolResultBlockType: String, CaseIterable, Codable 
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseWebFetchToolResultErrorType: String, CaseIterable, Codable {
+public enum ResponseWebFetchToolResultErrorType: String, CaseIterable, Codable, Sendable {
     case webFetchToolResultError = "web_fetch_tool_result_error"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -574,8 +559,7 @@ public enum ResponseWebFetchToolResultErrorType: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum ResponseWebSearchResultLocationCitationType: String, CaseIterable, Codable {
+public enum ResponseWebSearchResultLocationCitationType: String, CaseIterable, Codable, Sendable {
     case webSearchResultLocation = "web_search_result_location"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

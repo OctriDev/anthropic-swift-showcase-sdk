@@ -3,9 +3,7 @@
 
 import Foundation
 
-// DreamsBetaTrue domain models
-
-public indirect enum BetaDreamModelParams {
+public indirect enum BetaDreamModelParams: Sendable {
     case stringValue(String)
     case betaDreamModelConfigParams(BetaDreamModelConfigParams)
 }
@@ -38,15 +36,10 @@ extension BetaDreamModelParams: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `BetaCreateDreamRequest` API schema.
-public struct BetaCreateDreamRequest: Codable {
-    /// Required array value serialized in the `inputs` wire field.
+public struct BetaCreateDreamRequest: Codable, Sendable {
     public var inputs: [BetaDreamInput]
-    /// Required API value serialized in the `model` wire field.
     public var model: BetaDreamModelParams
-    /// Optional API value serialized in the `instructions` wire field.
     public var instructions: String?
-    /// Optional object value serialized in the `output_behavior` wire field.
     public var outputBehavior: BetaOutputBehavior?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -59,7 +52,7 @@ public struct BetaCreateDreamRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case instructions
     }
 
@@ -99,11 +92,8 @@ extension BetaCreateDreamRequest {
     }
 }
 
-/// Typed representation of the `BetaListDreamsResponse` API schema.
-public struct BetaListDreamsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BetaListDreamsResponse: Codable, Sendable, SdkResource {
     public var data: [BetaDream]
-    /// Required `string` value serialized in the `next_page` wire field.
     public var nextPage: String?
     public var sdkResource = SdkResourceContext()
 
@@ -127,7 +117,7 @@ extension BetaListDreamsResponse {
 }
 
 /// Model identifier and configuration applied to every pipeline stage.
-public struct BetaDreamModelConfigParams: Codable {
+public struct BetaDreamModelConfigParams: Codable, Sendable {
     /// Model identifier, e.g. "claude-opus-5". 1-256 characters.
     public var id: String
     /// Inference speed mode. Defaults to `standard`.
@@ -141,7 +131,7 @@ public struct BetaDreamModelConfigParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case speed
     }
 

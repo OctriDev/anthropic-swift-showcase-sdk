@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedBetaClear domain models
-
-public indirect enum BetaClearToolUses20250919Trigger {
+public indirect enum BetaClearToolUses20250919Trigger: Sendable {
     case betaInputTokensTrigger(BetaInputTokensTrigger)
     case betaToolUsesTrigger(BetaToolUsesTrigger)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -48,7 +46,7 @@ extension BetaClearToolUses20250919Trigger {
     }
 }
 
-public indirect enum BetaClearThinking20251015KeepChoice {
+public indirect enum BetaClearThinking20251015KeepChoice: Sendable {
     case betaThinkingTurns(BetaThinkingTurns)
     case betaAllThinkingTurns(BetaAllThinkingTurns)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -91,7 +89,7 @@ extension BetaClearThinking20251015KeepChoice {
     }
 }
 
-public indirect enum BetaClearThinking20251015Keep {
+public indirect enum BetaClearThinking20251015Keep: Sendable {
     case betaClearThinking20251015KeepChoice(BetaClearThinking20251015KeepChoice)
     case stringValue(String)
 }
@@ -124,7 +122,7 @@ extension BetaClearThinking20251015Keep: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum BetaClearToolUses20250919Keep {
+public indirect enum BetaClearToolUses20250919Keep: Sendable {
     case betaToolUsesKeep(BetaToolUsesKeep)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -164,9 +162,8 @@ extension BetaClearToolUses20250919Keep {
     }
 }
 
-/// Typed representation of the `BetaClearToolUses20250919` API schema.
-public struct BetaClearToolUses20250919: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaClearToolUses20250919: Codable, Sendable {
+    /// Type
     public var type: BetaClearToolUses20250919Type
     /// Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this
     /// many tokens can be removed.
@@ -192,7 +189,7 @@ public struct BetaClearToolUses20250919: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case clearAtLeast = "clear_at_least"
         case clearToolInputs = "clear_tool_inputs"
         case excludeTools = "exclude_tools"
@@ -244,9 +241,8 @@ extension BetaClearToolUses20250919 {
     }
 }
 
-/// Typed representation of the `BetaClearThinking20251015` API schema.
-public struct BetaClearThinking20251015: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct BetaClearThinking20251015: Codable, Sendable {
+    /// Type
     public var type: BetaClearThinking20251015Type
     /// Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking
     /// blocks removed.
@@ -273,7 +269,7 @@ extension BetaClearThinking20251015 {
     }
 }
 
-public indirect enum BetaClearToolUses20250919ClearToolInputs {
+public indirect enum BetaClearToolUses20250919ClearToolInputs: Sendable {
     case boolValue(Bool)
     case stringList([String])
 }
@@ -306,8 +302,7 @@ extension BetaClearToolUses20250919ClearToolInputs: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: String...) { self = .stringList(elements) }
 }
 
-/// Optional `string` value serialized in the `keep` wire field.
-public enum BetaClearThinking20251015KeepAll: String, CaseIterable, Codable {
+public enum BetaClearThinking20251015KeepAll: String, CaseIterable, Codable, Sendable {
     case all
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -324,8 +319,7 @@ public enum BetaClearThinking20251015KeepAll: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaClearThinking20251015Type: String, CaseIterable, Codable {
+public enum BetaClearThinking20251015Type: String, CaseIterable, Codable, Sendable {
     case clearThinking20251015 = "clear_thinking_20251015"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -342,8 +336,7 @@ public enum BetaClearThinking20251015Type: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaClearToolUses20250919Type: String, CaseIterable, Codable {
+public enum BetaClearToolUses20250919Type: String, CaseIterable, Codable, Sendable {
     case clearToolUses20250919 = "clear_tool_uses_20250919"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

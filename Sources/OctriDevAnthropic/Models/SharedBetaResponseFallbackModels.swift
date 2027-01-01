@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaResponseFallback domain models
-
 /// Identifies one hop of a fallback transition.
-public struct BetaResponseFallbackHopInfo: Codable {
+public struct BetaResponseFallbackHopInfo: Codable, Sendable {
     /// The model that will complete your prompt. See models for additional details and options.
     public var model: Model
 
@@ -31,7 +29,7 @@ extension BetaResponseFallbackHopInfo {
 /// such boundary and carries no block — the signal for whether a fallback model served the response is the presence
 /// of a `fallback_message` entry in `usage.iterations`, not this block. The block is treated like a server-tool
 /// content block for streaming: it…
-public struct BetaResponseFallbackBlock: Codable {
+public struct BetaResponseFallbackBlock: Codable, Sendable {
     /// The model whose output ends at this point — the model that declined at this hop. When the declining hop is
     /// the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical);
     /// when the declining hop is a fallback model, its `model` is that model's canonical id.
@@ -40,7 +38,7 @@ public struct BetaResponseFallbackBlock: Codable {
     public var to: BetaResponseFallbackHopInfo
     /// What caused the `from` model to hand over at this hop.
     public var trigger: BetaFallbackRefusalTrigger
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: BetaResponseFallbackBlockType
 
     enum CodingKeys: String, CodingKey {
@@ -75,8 +73,7 @@ extension BetaResponseFallbackBlock {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum BetaResponseFallbackBlockType: String, CaseIterable, Codable {
+public enum BetaResponseFallbackBlockType: String, CaseIterable, Codable, Sendable {
     case fallback
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

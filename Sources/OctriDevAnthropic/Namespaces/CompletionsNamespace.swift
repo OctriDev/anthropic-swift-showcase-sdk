@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class CompletionsNamespace {
+public final class CompletionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// [Legacy] Create a Text Completion. The Text Completions API is a legacy API. We recommend using the [Messages
-/// API](https://platform.claude.com/docs/en/api/messages) going forward. Future models and features will not be
-/// compatible with Text Completions. See our migration guide for guidance in migrating from Text Completions to
-/// Messages.
+    /// [Legacy] Create a Text Completion. The Text Completions API is a legacy API. We recommend using the [Messages
+    /// API](https://platform.claude.com/docs/en/api/messages) going forward. Future models and features will not be
+    /// compatible with Text Completions. See our migration guide for guidance in migrating from Text Completions to
+    /// Messages.
     public func create(
         options: CompletionsMethods.CreateCompletionsOptions,
         requestOptions: RequestOptions? = nil

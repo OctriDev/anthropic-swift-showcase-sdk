@@ -3,15 +3,12 @@
 
 import Foundation
 
-// SharedCode domain models
-
-/// Typed representation of the `CodeExecutionTool_20250825` API schema.
-public struct CodeExecutionTool20250825: Codable {
+public struct CodeExecutionTool20250825: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: CodeExecutionTool20250825Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: CodeExecutionTool20250825Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: CodeExecutionTool20250825CacheControl?
@@ -33,7 +30,7 @@ public struct CodeExecutionTool20250825: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -85,7 +82,7 @@ extension CodeExecutionTool20250825 {
     }
 }
 
-public indirect enum CodeExecutionTool20260120CacheControl {
+public indirect enum CodeExecutionTool20260120CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -126,12 +123,12 @@ extension CodeExecutionTool20260120CacheControl {
 }
 
 /// Code execution tool with REPL state persistence.
-public struct CodeExecutionTool20260521: Codable {
+public struct CodeExecutionTool20260521: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: CodeExecutionTool20260521Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: CodeExecutionTool20260521Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: CodeExecutionTool20260521CacheControl?
@@ -153,7 +150,7 @@ public struct CodeExecutionTool20260521: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -206,12 +203,12 @@ extension CodeExecutionTool20260521 {
 }
 
 /// Code execution tool with REPL state persistence (daemon mode + gVisor checkpoint).
-public struct CodeExecutionTool20260120: Codable {
+public struct CodeExecutionTool20260120: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: CodeExecutionTool20260120Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: CodeExecutionTool20260120Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: CodeExecutionTool20260120CacheControl?
@@ -233,7 +230,7 @@ public struct CodeExecutionTool20260120: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -285,13 +282,12 @@ extension CodeExecutionTool20260120 {
     }
 }
 
-/// Typed representation of the `CodeExecutionTool_20250522` API schema.
-public struct CodeExecutionTool20250522: Codable {
+public struct CodeExecutionTool20250522: Codable, Sendable {
     /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
     public var name: CodeExecutionTool20250522Name
-    /// Required `string` value serialized in the `type` wire field.
+    /// Type
     public var type: CodeExecutionTool20250522Type
-    /// Optional array value serialized in the `allowed_callers` wire field.
+    /// Allowed Callers
     public var allowedCallers: [AllowedCaller]?
     /// Create a cache control breakpoint at this content block.
     public var cacheControl: CodeExecutionTool20250522CacheControl?
@@ -313,7 +309,7 @@ public struct CodeExecutionTool20250522: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case cacheControl = "cache_control"
     }
 
@@ -365,7 +361,7 @@ extension CodeExecutionTool20250522 {
     }
 }
 
-public indirect enum CodeExecutionTool20260521CacheControl {
+public indirect enum CodeExecutionTool20260521CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -405,7 +401,7 @@ extension CodeExecutionTool20260521CacheControl {
     }
 }
 
-public indirect enum CodeExecutionTool20250825CacheControl {
+public indirect enum CodeExecutionTool20250825CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -445,7 +441,7 @@ extension CodeExecutionTool20250825CacheControl {
     }
 }
 
-public indirect enum CodeExecutionTool20250522CacheControl {
+public indirect enum CodeExecutionTool20250522CacheControl: Sendable {
     case cacheControlEphemeral(CacheControlEphemeral)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -485,8 +481,7 @@ extension CodeExecutionTool20250522CacheControl {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum CodeExecutionTool20250825Type: String, CaseIterable, Codable {
+public enum CodeExecutionTool20250825Type: String, CaseIterable, Codable, Sendable {
     case codeExecution20250825 = "code_execution_20250825"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -504,7 +499,7 @@ public enum CodeExecutionTool20250825Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum CodeExecutionTool20250522Name: String, CaseIterable, Codable {
+public enum CodeExecutionTool20250522Name: String, CaseIterable, Codable, Sendable {
     case codeExecution = "code_execution"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -521,8 +516,7 @@ public enum CodeExecutionTool20250522Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum CodeExecutionTool20260521Type: String, CaseIterable, Codable {
+public enum CodeExecutionTool20260521Type: String, CaseIterable, Codable, Sendable {
     case codeExecution20260521 = "code_execution_20260521"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -540,7 +534,7 @@ public enum CodeExecutionTool20260521Type: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum CodeExecutionTool20260521Name: String, CaseIterable, Codable {
+public enum CodeExecutionTool20260521Name: String, CaseIterable, Codable, Sendable {
     case codeExecution = "code_execution"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -558,7 +552,7 @@ public enum CodeExecutionTool20260521Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum CodeExecutionTool20250825Name: String, CaseIterable, Codable {
+public enum CodeExecutionTool20250825Name: String, CaseIterable, Codable, Sendable {
     case codeExecution = "code_execution"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -576,7 +570,7 @@ public enum CodeExecutionTool20250825Name: String, CaseIterable, Codable {
 }
 
 /// Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks.
-public enum CodeExecutionTool20260120Name: String, CaseIterable, Codable {
+public enum CodeExecutionTool20260120Name: String, CaseIterable, Codable, Sendable {
     case codeExecution = "code_execution"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -593,9 +587,25 @@ public enum CodeExecutionTool20260120Name: String, CaseIterable, Codable {
     }
 }
 
-/// Required `string` value serialized in the `type` wire field.
-public enum CodeExecutionTool20260120Type: String, CaseIterable, Codable {
+public enum CodeExecutionTool20260120Type: String, CaseIterable, Codable, Sendable {
     case codeExecution20260120 = "code_execution_20260120"
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+public enum CodeExecutionTool20250522Type: String, CaseIterable, Codable, Sendable {
+    case codeExecution20250522 = "code_execution_20250522"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

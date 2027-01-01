@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedBetaEffort domain models
-
 /// Effort (reasoning_effort) capability details.
-public struct BetaEffortCapability: Codable {
+public struct BetaEffortCapability: Codable, Sendable {
     /// Whether the model supports high effort level.
     public var high: BetaCapabilitySupport
     /// Whether the model supports low effort level.

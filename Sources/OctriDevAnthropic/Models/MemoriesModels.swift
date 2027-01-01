@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Memories domain models
-
-public indirect enum BetaManagedAgentsPrecondition {
+public indirect enum BetaManagedAgentsPrecondition: Sendable {
     case betaManagedAgentsContentSha256Precondition(BetaManagedAgentsContentSha256Precondition)
     /// A member whose `type` names no branch this SDK knows, kept as received.
     case unknown(tag: String, raw: JSONValue)
@@ -52,7 +50,7 @@ extension BetaManagedAgentsPrecondition {
 /// path occupied by a different memory returns `memory_path_conflict_error` (HTTP 409). Rename never overwrites;
 /// delete or rename the blocking memory first. An update where every supplied field already matches the stored
 /// value is a no-op: it returns 200 with the existing memory and writes no new version.
-public struct BetaManagedAgentsUpdateMemoryParams: Codable {
+public struct BetaManagedAgentsUpdateMemoryParams: Codable, Sendable {
     /// New UTF-8 text content for the memory. Maximum 100 kB (102,400 bytes). Omit to leave the content unchanged
     /// (e.g., for a rename-only update).
     public var content: String?
@@ -75,7 +73,7 @@ public struct BetaManagedAgentsUpdateMemoryParams: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case content
         case path
     }
@@ -116,8 +114,7 @@ extension BetaManagedAgentsUpdateMemoryParams {
 /// supplied value. On mismatch, the request returns `memory_precondition_failed_error` (HTTP 409); re-read the
 /// memory and retry against the fresh state. If the precondition fails but the stored state already exactly matches
 /// the requested `content` and `path`, the server returns 200 instead of 409.
-public struct BetaManagedAgentsContentSha256Precondition: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsContentSha256Precondition: Codable, Sendable {
     public var type: BetaManagedAgentsContentSha256PreconditionType
     /// Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the
     /// `content_sha256` returned by a prior read or list call. Because the server applies no content normalization,
@@ -156,8 +153,7 @@ extension BetaManagedAgentsContentSha256Precondition {
 /// Tombstone returned by Delete a memory. Deleting a memory does not erase its version history: its versions remain
 /// listable via List memory versions while they are retained (each version is kept for at least the version
 /// retention period after it was written, unless the store itself is deleted).
-public struct BetaManagedAgentsDeletedMemory: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct BetaManagedAgentsDeletedMemory: Codable, Sendable, SdkResource {
     public var type: BetaManagedAgentsDeletedMemoryType
     /// ID of the deleted memory (a `mem_...` value).
     public var id: String
@@ -182,7 +178,6 @@ extension BetaManagedAgentsDeletedMemory {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct BetaManagedAgentsDeletedMemoryType: SdkOpenEnum {
     public let rawValue: String
 
@@ -191,8 +186,7 @@ public struct BetaManagedAgentsDeletedMemoryType: SdkOpenEnum {
     public static let memoryDeleted: Self = "memory_deleted"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum BetaManagedAgentsContentSha256PreconditionType: String, CaseIterable, Codable {
+public enum BetaManagedAgentsContentSha256PreconditionType: String, CaseIterable, Codable, Sendable {
     case contentSha256 = "content_sha256"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

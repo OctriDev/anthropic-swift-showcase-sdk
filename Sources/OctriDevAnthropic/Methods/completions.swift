@@ -10,7 +10,7 @@ import Foundation
 public enum CompletionsMethods {}
 
 extension CompletionsMethods {
-    public struct CreateCompletionsOptions: Codable {
+    public struct CreateCompletionsOptions: Codable, Sendable {
         public var model: Model
         public var prompt: String
         public var maxTokensToSample: Int
